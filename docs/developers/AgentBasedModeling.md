@@ -20,8 +20,9 @@ persistence and the statistics are the ones of GenESyS.
 | `AgentMessage` | Extension point: a message to another agent or, with no receiver, to the environment. |
 | `AgentDecision` | The decision of one agent in one round, with the messages it sends. Subclassed when `apply` needs more. |
 
-Two specializations come with the mechanism. `RuleBehavior`, `RuleWorldModel`, `RuleDecision`
-and `RuleMessage` evaluate rules on GenESyS Variables. `LLMBehavior`, `LLMWorldModel`,
+Two specializations come with the mechanism. `RuleBehavior`, `RuleWorldModel`, `RuleDecision`,
+`GenericMessage` and `RuleEnvironment` run C++ code written by the modeler in properties of the
+model, compiled by a `CppCompiler` at the model check. `LLMBehavior`, `LLMWorldModel`,
 `LLMDecision`, `TextMessage` and `PublicConsultationEnvironment` consult an LLM through an
 `AISupport`.
 
@@ -46,7 +47,9 @@ round, and what an agent perceives does not depend on the order of the agents.
 
 ## Creating a new type of agent
 
-Write subclasses of the extension points and register them as plugins.
+Most new types of agents need no new class: write their decision as code in a `RuleBehavior`, as
+shown in the next section. Write subclasses of the extension points and register them as plugins
+only for what the code does not cover, as the LLM agents do.
 
 - `AgentWorldModel`: keep the initial configuration in fields saved by `_saveInstance` and loaded
   by `_loadInstance`, and the execution state in fields that `reset()` sets back to the initial
@@ -58,8 +61,8 @@ Write subclasses of the extension points and register them as plugins.
   produces a type that neither the environment nor its channels accept. Override `endRound` and
   `_createInternalStatisticReporters` to create counters and collectors. A behavior is shared by
   all the agents of its type, so any per-agent state belongs to the world model.
-- `AgentDecision`: add the fields `apply` needs beyond the messages, such as the values computed
-  by the rules. `show()` is what the trace prints.
+- `AgentDecision`: add the fields `apply` needs beyond the messages, such as the fields set by the
+  code of a rule-based agent. `show()` is what the trace prints.
 - `AgentMessage`: give it a type name, usually `Util::TypeOf<YourMessage>()`, and a `show()`.
 - `AgentEnvironment` (optional): implement `perceive(agent)`, `apply(messages)`, which receives
   the messages of a round ordered by sender name and resolves conflicts between them, and
@@ -74,28 +77,36 @@ every plugin with one. It returns `nullptr` only to wait for another element the
 as `AgentNode` waits for its behavior and `LLMBehavior` for its `AISupport`. Properties shown in
 the property editor are `SimulationControl` objects created in the constructor.
 
-`RuleBehavior` is the shortest complete example of properties, persistence, check and
-statistics.
+`RuleBehavior` is a complete example of properties, persistence, check and statistics.
 
 ## Building a model with agents
 
 ```cpp
 auto* network = new AgentNetwork(model, "Network");
+auto* compiler = new CppCompiler(model, "Compiler");
 auto* behavior = new RuleBehavior(model, "Credulous");
-behavior->setRules("informed = informed or (received > 0 and UNIF(0, 1) < p)");
-behavior->setCondition("informed == 1");
-behavior->setPerceptionVariable("received");
-behavior->setMeasuredVariables("informed");
+behavior->setCppCompiler(compiler);
+behavior->setInitializationCode(R"(set("informed", 0); set("p", 0.5);)");
+behavior->setDecisionCode(R"(
+	if (!get<double>("informed") && !received().empty() && random() < get<double>("p"))
+		set("informed", 1);
+	if (get<double>("informed"))
+		for (auto& neighbor : neighbors())
+			send(neighbor);
+)");
+behavior->setMeasuredFields("informed");
 
 auto* agent = new AgentNode(model, "Agent000");
 agent->setBehavior(behavior);
-agent->setWorldModel(new RuleWorldModel(model));   // owned by the agent
+auto* world = new RuleWorldModel(model);           // owned by the agent
+world->setInitialValues("informed = 1");
+agent->setWorldModel(world);
 network->addNode(agent);
 
 auto* channel = new AgentChannel(model, "Agent000_Agent001");
 channel->setSource(agent);
 channel->setDestination(other);
-channel->setAcceptedMessageTypes({Util::TypeOf<RuleMessage>()});
+channel->setAcceptedMessageTypes({Util::TypeOf<GenericMessage>()});
 network->addEdge(channel);
 
 network->setEnvironment(environment);   // optional, owned by the network
@@ -111,9 +122,32 @@ create->connectTo(modal);
 modal->connectTo(new Dispose(model, "Done"));
 ```
 
-Rule-based agents use Variables declared in the model, here `informed`, `received` and `p`. The
-initial value of a Variable holds for every agent unless the `RuleWorldModel` of an agent replaces
-it with `setInitialValues("informed = 1")`.
+The code of a rule-based agent is the body of a method of a class derived from `rule::Agent`,
+declared in `source/plugins/data/Agents/RuleCode.h`, so it calls these methods directly:
+
+| Method | What it does |
+|---|---|
+| `name()`, `round()` | Name of the agent and round of the network, from 1 in each replication |
+| `get<T>(field)`, `has(field)` | Reads a field of the world model as it was at the start of the round |
+| `set(field, value)` | Writes a field, applied to the world model after every agent decides |
+| `received()` | Messages received, each with `sender`, `receiver` and `get<T>(field)` |
+| `neighbors()` | Agents that the outgoing channels reach |
+| `send(agent)`, `sendToEnvironment()` | New message, whose fields the code fills with `set` |
+| `environment<T>(field)` | Reads a field of a `RuleEnvironment` |
+| `random()` | Uniform number in [0, 1) from the sampler of GenESyS |
+
+A field keeps a copy of a number, kept as `double`, a text, kept as `std::string`, or an object of
+a type declared in the includes, so the same declaration must be in the code of the sender and of
+the receiver. A pointer is refused at compilation. Reading a missing field or a field of another
+type throws, which fails the decision. The initialization code builds the world model common to
+the agents of the behavior at each replication, and the `InitialValues` of the `RuleWorldModel` of
+each agent replace numbers and texts of it, as `informed = 1; name = "first"`.
+
+The code is compiled at the model check, once per behavior and environment, and compiled again
+only when it changes. Libraries are kept in `genesys-rule-code-<uid>` in the temporary directory,
+so another execution with the same code does not compile it again. A `RuleEnvironment` has an
+initialization code and an update code, which receives with `received()` the messages sent to the
+environment in the round, ordered by sender, and changes its fields with `get` and `set`.
 
 LLM agents need an `AISupport` referenced by the `LLMBehavior` and an `LLMWorldModel` with the
 persona of each agent. For tests without an LLM, set the provider of the `AISupport` to
@@ -127,6 +161,10 @@ and the count starts again at each replication. A response is a JSON object whos
 - `source/applications/modelSpecific/smarts/Agents/Smart_InformationDissemination.cpp`, preset
   `terminal-smart-information-dissemination`: credulous and skeptical rule-based agents on a
   ring, a random network or a small world.
+- `source/applications/modelSpecific/smarts/Agents/Smart_CampusLogistics.cpp`, preset
+  `terminal-smart-campus-logistics`: the CampusLogistics of the multiagent systems book, with a
+  dispatcher that allocates deliveries by Contract Net, two couriers and a charging station with
+  reservations. The model is built in `CampusLogistics.h`, which the tests also use.
 - `source/applications/modelSpecific/smarts/Agents/Smart_PublicConsultation.cpp`, preset
   `terminal-smart-public-consultation`: three LLM agents on a public consultation, in a
   controlled mode with the simulated provider or a demonstration mode with an LLM provider.
@@ -135,5 +173,5 @@ and the count starts again at each replication. A response is a JSON object whos
 ```sh
 cmake --preset terminal-smart-information-dissemination
 cmake --build --preset terminal-smart-information-dissemination
-./build/terminal-smart-information-dissemination/source/applications/modelSpecific/genesys_terminal_application --topology=smallworld --agents=40 --skeptics=0.25 --rounds=20
+./build/terminal-smart-information-dissemination/source/applications/modelSpecific/genesys_modelspecific_app --topology=smallworld --agents=40 --skeptics=0.25 --rounds=20
 ```

@@ -21,6 +21,7 @@
 #include "plugins/data/Agents/RuleEnvironment.h"
 #include "plugins/data/Agents/RuleWorldModel.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
+#include "applications/modelSpecific/smarts/Agents/CampusLogistics.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
 
 #include <cstdio>
@@ -833,4 +834,75 @@ TEST_F(AgentsTest, LLMPropertiesAreEditableInThePropertyEditor) {
 	EXPECT_EQ(static_cast<PublicConsultationEnvironment*>(network->getEnvironment())->getLawText(), "New text.");
 	control(other, "SimulatedResponses")->setValue("A: {}");
 	EXPECT_EQ(other->getSimulatedResponses(), "A: {}");
+}
+
+namespace {
+// CampusLogistics with a single request, with initial values of its agents replaced by \p initialValues.
+class CampusLogisticsTest : public testing::Test, public AgentModel {
+public:
+	void campus(std::map<std::string, std::string> initialValues, unsigned int rounds) {
+		initialValues["Requisitante"] += "; maximo=1";
+		campus::Build(model, network, initialValues);
+		simulate(rounds);
+	}
+	const rule::Fields& fields(const std::string& name) { return ruleWorld(name)->getFields(); }
+};
+} // namespace
+
+// The request leaves in round 1, the call in round 2, the proposals in round 3, and the call closes
+// in round 5, after its deadline. The winner accepts in round 6 and delivers after the steps of the route.
+TEST_F(CampusLogisticsTest, TheCheapestProposalWinsAndTheDeliveryEndsWithAnInform) {
+	campus({}, 12);
+	EXPECT_EQ(network->getTotalFailures(), 0u);
+	EXPECT_EQ(fields("Dispatcher").get<int>("atribuidas"), 1);
+	EXPECT_EQ(fields("Dispatcher").get<int>("concluidas"), 1);
+	EXPECT_DOUBLE_EQ(fields("Dispatcher").get<double>("custoMedio"), 4.0);
+	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 1);
+	EXPECT_EQ(fields("Courier1").get<int>("bateria"), 76);
+	EXPECT_EQ(fields("Courier1").get<int>("x"), 4);
+	EXPECT_EQ(fields("Courier1").get<int>("y"), 0);
+	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 0);
+}
+
+TEST_F(CampusLogisticsTest, ACourierWithLowBatteryReservesTheStationAndCharges) {
+	campus({{"Courier1", "bateria=33"}}, 16);
+	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 1);
+	EXPECT_EQ(fields("Estacao").get<int>("confirmadas"), 1);
+	EXPECT_EQ(fields("Courier1").get<int>("bateria"), 100);
+	EXPECT_EQ(fields("Courier1").get<std::string>("estado"), "livre");
+}
+
+TEST_F(CampusLogisticsTest, AnUnavailableCourierRefuses) {
+	campus({{"Courier1", "estado=\"fora\""}}, 12);
+	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 0);
+	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 1);
+	EXPECT_DOUBLE_EQ(fields("Dispatcher").get<double>("custoMedio"), 5.0);
+}
+
+TEST_F(CampusLogisticsTest, ACourierWithoutBatteryRefuses) {
+	campus({{"Courier1", "bateria=10"}}, 12);
+	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 0);
+	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 1);
+}
+
+TEST_F(CampusLogisticsTest, WithoutValidProposalTheCallEndsWithoutWinner) {
+	campus({{"Courier1", "bateria=10"}, {"Courier2", "bateria=10"}}, 6);
+	EXPECT_EQ(fields("Dispatcher").get<int>("semProposta"), 1);
+	EXPECT_EQ(fields("Dispatcher").get<int>("atribuidas"), 0);
+}
+
+TEST_F(CampusLogisticsTest, AProposalSentAfterTheDeadlineDoesNotWin) {
+	campus({{"Courier1", "atraso=2"}}, 12);
+	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 0);
+	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 1);
+	EXPECT_DOUBLE_EQ(fields("Dispatcher").get<double>("custoMedio"), 5.0);
+}
+
+// Both couriers ask for the same interval in round 1. The station confirms the first and refuses the
+// second, which asks again for the interval after the first.
+TEST_F(CampusLogisticsTest, AConflictingReservationIsRefusedAndAskedAgainAfterTheOther) {
+	campus({{"Courier1", "bateria=25"}, {"Courier2", "bateria=25"}}, 8);
+	EXPECT_EQ(fields("Estacao").get<int>("conflitos"), 1);
+	EXPECT_EQ(fields("Estacao").get<int>("confirmadas"), 2);
+	EXPECT_EQ(fields("Courier2").get<int>("reservaFim"), 10);
 }
