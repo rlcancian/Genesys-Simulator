@@ -7,7 +7,7 @@
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
 #include "kernel/simulator/model/Model.h"
-#include "plugins/data/Logic/Variable.h"
+#include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 
 #include <algorithm>
 #include <functional>

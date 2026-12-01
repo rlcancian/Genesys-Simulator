@@ -6,8 +6,8 @@
 #include "kernel/simulator/essentialPlugins/Counter.h"
 #include "kernel/simulator/essentialPlugins/EntityType.h"
 #include "kernel/simulator/model/Model.h"
-#include "plugins/components/Logic/Create.h"
-#include "plugins/components/Logic/Dispose.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/ModalModel/ModalModel.h"
 #include "plugins/data/AI/AISupport.h"
 #include "plugins/data/Agents/AgentNetwork.h"
@@ -17,7 +17,7 @@
 #include "plugins/data/Agents/TextMessage.h"
 #include "plugins/data/Agents/RuleBehavior.h"
 #include "plugins/data/Agents/RuleWorldModel.h"
-#include "plugins/data/Logic/Variable.h"
+#include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
 
 #include <cstdio>
