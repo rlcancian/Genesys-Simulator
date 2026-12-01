@@ -21,7 +21,6 @@
 #include "plugins/data/Agents/RuleEnvironment.h"
 #include "plugins/data/Agents/RuleWorldModel.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
-#include "applications/modelSpecific/smarts/Agents/CampusLogistics.h"
 #include "applications/modelSpecific/smarts/Agents/Schelling.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
 
@@ -247,30 +246,6 @@ public:
 };
 
 class AgentsTest : public testing::Test, public AgentModel {};
-
-// Credulous agents in a ring where only A starts informed, as in the dissemination example.
-std::map<std::string, double> disseminate() {
-	AgentModel ring;
-	RuleBehavior* credulous = ring.ruleAgents({{"A", "informado=1"}, {"B", ""}, {"C", ""}, {"D", ""}, {"E", ""}, {"F", ""}});
-	credulous->setInitializationCode("set(\"informado\", 0); set(\"p\", 0.5);");
-	credulous->setDecisionCode(R"(
-		if (!get<double>("informado") && !received().empty() && random() < get<double>("p"))
-			set("informado", 1);
-		if (get<double>("informado"))
-			for (const std::string& neighbor : neighbors())
-				send(neighbor);
-	)");
-	const std::vector<std::string> names{"A", "B", "C", "D", "E", "F"};
-	for (std::size_t i = 0; i < names.size(); i++) {
-		ring.channel(names[i], names[(i + 1) % names.size()], "GenericMessage");
-	}
-	ring.simulate(8);
-	std::map<std::string, double> informed;
-	for (const std::string& name : names) {
-		informed[name] = ring.ruleWorld(name)->getFields().get<double>("informado");
-	}
-	return informed;
-}
 
 } // namespace
 
@@ -590,13 +565,6 @@ TEST_F(AgentsTest, CodeReadsOnlyItsOwnWorldModelAndMeasuresNumericFields) {
 	EXPECT_EQ(collector("Rules.label")->getStatistics()->numElements(), 0u);
 }
 
-TEST(AgentsDisseminationTest, SameSeedGivesTheSameResult) {
-	const std::map<std::string, double> first = disseminate();
-	EXPECT_EQ(first, disseminate());
-	EXPECT_EQ(first.at("A"), 1.0);
-	EXPECT_GT(first.at("B"), 0.0);
-}
-
 TEST_F(AgentsTest, InitialValuesReplaceTheFieldsSetByTheInitializationCode) {
 	RuleBehavior* behavior = ruleAgents({{"A", "x=5; label=\"agent A\""}, {"B", ""}});
 	behavior->setInitializationCode("set(\"x\", 1); set(\"label\", \"anyone\"); set(\"agent\", name());");
@@ -840,77 +808,6 @@ TEST_F(AgentsTest, LLMPropertiesAreEditableInThePropertyEditor) {
 }
 
 namespace {
-// CampusLogistics with a single request, with initial values of its agents replaced by \p initialValues.
-class CampusLogisticsTest : public testing::Test, public AgentModel {
-public:
-	void campus(std::map<std::string, std::string> initialValues, unsigned int rounds) {
-		initialValues["Requisitante"] += "; maximo=1";
-		campus::Build(model, network, initialValues);
-		simulate(rounds);
-	}
-	const rule::Fields& fields(const std::string& name) { return ruleWorld(name)->getFields(); }
-};
-} // namespace
-
-// The request leaves in round 1, the call in round 2, the proposals in round 3, and the call closes
-// in round 5, after its deadline. The winner accepts in round 6 and delivers after the steps of the route.
-TEST_F(CampusLogisticsTest, TheCheapestProposalWinsAndTheDeliveryEndsWithAnInform) {
-	campus({}, 12);
-	EXPECT_EQ(network->getTotalFailures(), 0u);
-	EXPECT_EQ(fields("Dispatcher").get<int>("atribuidas"), 1);
-	EXPECT_EQ(fields("Dispatcher").get<int>("concluidas"), 1);
-	EXPECT_DOUBLE_EQ(fields("Dispatcher").get<double>("custoMedio"), 4.0);
-	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 1);
-	EXPECT_EQ(fields("Courier1").get<int>("bateria"), 76);
-	EXPECT_EQ(fields("Courier1").get<int>("x"), 4);
-	EXPECT_EQ(fields("Courier1").get<int>("y"), 0);
-	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 0);
-}
-
-TEST_F(CampusLogisticsTest, ACourierWithLowBatteryReservesTheStationAndCharges) {
-	campus({{"Courier1", "bateria=33"}}, 16);
-	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 1);
-	EXPECT_EQ(fields("Estacao").get<int>("confirmadas"), 1);
-	EXPECT_EQ(fields("Courier1").get<int>("bateria"), 100);
-	EXPECT_EQ(fields("Courier1").get<std::string>("estado"), "livre");
-}
-
-TEST_F(CampusLogisticsTest, AnUnavailableCourierRefuses) {
-	campus({{"Courier1", "estado=\"fora\""}}, 12);
-	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 0);
-	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 1);
-	EXPECT_DOUBLE_EQ(fields("Dispatcher").get<double>("custoMedio"), 5.0);
-}
-
-TEST_F(CampusLogisticsTest, ACourierWithoutBatteryRefuses) {
-	campus({{"Courier1", "bateria=10"}}, 12);
-	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 0);
-	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 1);
-}
-
-TEST_F(CampusLogisticsTest, WithoutValidProposalTheCallEndsWithoutWinner) {
-	campus({{"Courier1", "bateria=10"}, {"Courier2", "bateria=10"}}, 6);
-	EXPECT_EQ(fields("Dispatcher").get<int>("semProposta"), 1);
-	EXPECT_EQ(fields("Dispatcher").get<int>("atribuidas"), 0);
-}
-
-TEST_F(CampusLogisticsTest, AProposalSentAfterTheDeadlineDoesNotWin) {
-	campus({{"Courier1", "atraso=2"}}, 12);
-	EXPECT_EQ(fields("Courier1").get<int>("entregas"), 0);
-	EXPECT_EQ(fields("Courier2").get<int>("entregas"), 1);
-	EXPECT_DOUBLE_EQ(fields("Dispatcher").get<double>("custoMedio"), 5.0);
-}
-
-// Both couriers ask for the same interval in round 1. The station confirms the first and refuses the
-// second, which asks again for the interval after the first.
-TEST_F(CampusLogisticsTest, AConflictingReservationIsRefusedAndAskedAgainAfterTheOther) {
-	campus({{"Courier1", "bateria=25"}, {"Courier2", "bateria=25"}}, 8);
-	EXPECT_EQ(fields("Estacao").get<int>("conflitos"), 1);
-	EXPECT_EQ(fields("Estacao").get<int>("confirmadas"), 2);
-	EXPECT_EQ(fields("Courier2").get<int>("reservaFim"), 10);
-}
-
-namespace {
 // Schelling model on a small grid.
 class SchellingTest : public testing::Test, public AgentModel {
 public:
@@ -955,4 +852,17 @@ TEST_F(SchellingTest, WithZeroToleranceNobodyMoves) {
 	const auto y = grid().get<std::vector<double>>("y");
 	EXPECT_EQ(std::set<double>(y.begin(), y.end()).size(), 1u);
 	EXPECT_DOUBLE_EQ(collector("Resident.satisfeito.Average")->getStatistics()->average(), 1.0);
+}
+
+TEST(SchellingSeedTest, SameSeedGivesTheSameResult) {
+	auto run = []() {
+		AgentModel neighborhood;
+		schelling::Build(neighborhood.model, neighborhood.network, 12, 0.7, 0.5);
+		neighborhood.simulate(10, 2);
+		const rule::Fields& grid = static_cast<RuleEnvironment*>(neighborhood.network->getEnvironment())->getFields();
+		return std::make_pair(grid.get<std::vector<int>>("grade"), grid.get<std::vector<double>>("y"));
+	};
+	const auto first = run();
+	EXPECT_EQ(first, run());
+	EXPECT_GT(first.second.back(), first.second.front());
 }

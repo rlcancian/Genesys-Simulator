@@ -9,9 +9,11 @@
  *   --rounds=N        (40)
  *   --replications=N  (1)
  *   --trace=0|1       (0)
+ *   --series=0|1      prints y(t) and the unsatisfied agents of every replication (0)
  * At the end of each replication it prints y(0), the first step without unsatisfied agents, the final
  * segregation index y and the moves. At the end it prints, for the last replication, y(t) and the number
- * of unsatisfied agents after each step, where step 0 is the initial configuration.
+ * of unsatisfied agents after each step, where step 0 is the initial configuration, the time per round
+ * and, on Linux, the peak resident memory of the process.
  */
 
 #include "Smart_Schelling.h"
@@ -25,6 +27,8 @@
 #include "kernel/simulator/OnEventManager.h"
 
 #include <chrono>
+#include <fstream>
+#include <sstream>
 #include <iostream>
 #include <map>
 #include <string>
@@ -44,18 +48,31 @@ int convergence(const std::vector<int>& unsatisfied) {
 // Prints the result of each replication, read from the fields of the environment before the next replication resets them.
 struct ReplicationSummary {
 	RuleEnvironment* environment = nullptr;
+	bool series = false;
 	int replication = 0;
 	void onReplicationEnd(SimulationEvent*) {
 		const rule::Fields& grid = environment->getFields();
 		const auto y = grid.get<std::vector<double>>("y");
-		std::cout << "replication=" << ++replication << " y0=" << y.front() << " converged=" << convergence(grid.get<std::vector<int>>("insatisfeitos"))
+		const auto unsatisfied = grid.get<std::vector<int>>("insatisfeitos");
+		std::cout << "replication=" << ++replication << " y0=" << y.front() << " converged=" << convergence(unsatisfied)
 				  << " yFinal=" << y.back() << " moves=" << grid.get<int>("movimentos") << " conflicts=" << grid.get<int>("conflitos") << std::endl;
+		if (series) {
+			std::cout << "series replication=" << replication << " y=";
+			for (std::size_t step = 0; step < y.size(); step++) {
+				std::cout << (step > 0 ? "," : "") << y[step];
+			}
+			std::cout << " unsatisfied=";
+			for (std::size_t step = 0; step < unsatisfied.size(); step++) {
+				std::cout << (step > 0 ? "," : "") << unsatisfied[step];
+			}
+			std::cout << std::endl;
+		}
 	}
 };
 }
 
 int Smart_Schelling::main(int argc, char** argv) {
-	std::map<std::string, std::string> args{{"size", "51"}, {"density", "0.7"}, {"tolerance", "0.5"}, {"rounds", "40"}, {"replications", "1"}, {"trace", "0"}};
+	std::map<std::string, std::string> args{{"size", "51"}, {"density", "0.7"}, {"tolerance", "0.5"}, {"rounds", "40"}, {"replications", "1"}, {"trace", "0"}, {"series", "0"}};
 	for (int i = 1; i < argc; i++) {
 		std::string arg = argv[i];
 		arg.erase(0, arg.find_first_not_of('-'));
@@ -95,6 +112,7 @@ int Smart_Schelling::main(int argc, char** argv) {
 
 	ReplicationSummary summary;
 	summary.environment = static_cast<RuleEnvironment*>(network->getEnvironment());
+	summary.series = args["series"] != "0";
 	model->getOnEventManager()->addOnReplicationEndHandler(&summary, &ReplicationSummary::onReplicationEnd);
 
 	if (!model->check()) {
@@ -105,6 +123,13 @@ int Smart_Schelling::main(int argc, char** argv) {
 	const auto start = std::chrono::steady_clock::now();
 	model->getSimulation()->start();
 	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+	unsigned long peakMemoryKB = 0;
+	std::ifstream status("/proc/self/status");
+	for (std::string line; std::getline(status, line);) {
+		if (line.rfind("VmHWM:", 0) == 0) {
+			std::istringstream(line.substr(6)) >> peakMemoryKB;
+		}
+	}
 
 	const rule::Fields& grid = static_cast<RuleEnvironment*>(network->getEnvironment())->getFields();
 	const auto y = grid.get<std::vector<double>>("y");
@@ -116,7 +141,8 @@ int Smart_Schelling::main(int argc, char** argv) {
 	std::cout << "size=" << size << " agents=" << schelling::Agents(size, density) << " density=" << density << " tolerance=" << tolerance
 			  << " y0=" << y.front() << " converged=" << convergence(unsatisfied) << " yFinal=" << y.back()
 			  << " moves=" << grid.get<int>("movimentos") << " conflicts=" << grid.get<int>("conflitos")
-			  << " seconds=" << seconds << " secondsPerRound=" << seconds / (rounds * replications) << std::endl;
+			  << " elements=" << model->getDataManager()->getNumberOfDataDefinitions()
+			  << " seconds=" << seconds << " secondsPerRound=" << seconds / (rounds * replications) << " peakMemoryKB=" << peakMemoryKB << std::endl;
 	delete genesys;
 	return 0;
 }

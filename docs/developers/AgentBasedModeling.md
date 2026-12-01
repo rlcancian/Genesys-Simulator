@@ -158,13 +158,6 @@ and the count starts again at each replication. A response is a JSON object whos
 
 ## Examples and tests
 
-- `source/applications/modelSpecific/smarts/Agents/Smart_InformationDissemination.cpp`, preset
-  `terminal-smart-information-dissemination`: credulous and skeptical rule-based agents on a
-  ring, a random network or a small world.
-- `source/applications/modelSpecific/smarts/Agents/Smart_CampusLogistics.cpp`, preset
-  `terminal-smart-campus-logistics`: the CampusLogistics of the multiagent systems book, with a
-  dispatcher that allocates deliveries by Contract Net, two couriers and a charging station with
-  reservations. The model is built in `CampusLogistics.h`, which the tests also use.
 - `source/applications/modelSpecific/smarts/Agents/Smart_Schelling.cpp`, preset
   `terminal-smart-schelling`: the Schelling segregation model of the chapter on agent-based
   modeling of R. L. Cancian, with the grid in a `RuleEnvironment` whose update code moves the
@@ -176,7 +169,7 @@ and the count starts again at each replication. A response is a JSON object whos
 - `source/tests/unit/test_agents.cpp`, target `genesys_test_agents`, label `abm`.
 
 ```sh
-cmake --preset terminal-smart-information-dissemination
-cmake --build --preset terminal-smart-information-dissemination
-./build/terminal-smart-information-dissemination/source/applications/modelSpecific/genesys_modelspecific_app --topology=smallworld --agents=40 --skeptics=0.25 --rounds=20
+cmake --preset terminal-smart-schelling
+cmake --build --preset terminal-smart-schelling
+./build/terminal-smart-schelling/source/applications/modelSpecific/genesys_modelspecific_app --size=51 --density=0.7 --tolerance=0.5 --rounds=40
 ```

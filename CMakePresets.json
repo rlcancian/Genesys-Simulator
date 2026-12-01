@@ -150,28 +150,6 @@
       }
     },
     {
-      "name": "terminal-smart-information-dissemination",
-      "displayName": "Application - Terminal Smart (Smart_InformationDissemination)",
-      "description": "Builds the terminal application directly as the Smart_InformationDissemination agent example, without LLM.",
-      "inherits": "terminal-model-specific",
-      "binaryDir": "${sourceDir}/build/terminal-smart-information-dissemination",
-      "cacheVariables": {
-        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_InformationDissemination.cpp",
-        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
-      }
-    },
-    {
-      "name": "terminal-smart-campus-logistics",
-      "displayName": "Application - Terminal Smart (Smart_CampusLogistics)",
-      "description": "Builds the terminal application directly as the Smart_CampusLogistics agent example, the CampusLogistics of the multiagent systems book.",
-      "inherits": "terminal-model-specific",
-      "binaryDir": "${sourceDir}/build/terminal-smart-campus-logistics",
-      "cacheVariables": {
-        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_CampusLogistics.cpp",
-        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
-      }
-    },
-    {
       "name": "terminal-smart-schelling",
       "displayName": "Application - Terminal Smart (Smart_Schelling)",
       "description": "Builds the terminal application directly as the Smart_Schelling agent example, the Schelling segregation model with rule-based agents.",
@@ -381,20 +359,6 @@
     {
       "name": "terminal-smart-ai-assistant",
       "configurePreset": "terminal-smart-ai-assistant",
-      "targets": [
-        "genesys_terminal_application"
-      ]
-    },
-    {
-      "name": "terminal-smart-information-dissemination",
-      "configurePreset": "terminal-smart-information-dissemination",
-      "targets": [
-        "genesys_terminal_application"
-      ]
-    },
-    {
-      "name": "terminal-smart-campus-logistics",
-      "configurePreset": "terminal-smart-campus-logistics",
       "targets": [
         "genesys_terminal_application"
       ]
