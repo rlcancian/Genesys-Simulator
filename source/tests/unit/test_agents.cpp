@@ -247,6 +247,30 @@ public:
 
 class AgentsTest : public testing::Test, public AgentModel {};
 
+// Credulous agents in a ring where only A starts informed, as in the dissemination example.
+std::map<std::string, double> disseminate() {
+	AgentModel ring;
+	RuleBehavior* credulous = ring.ruleAgents({{"A", "informado=1"}, {"B", ""}, {"C", ""}, {"D", ""}, {"E", ""}, {"F", ""}});
+	credulous->setInitializationCode("set(\"informado\", 0); set(\"p\", 0.5);");
+	credulous->setDecisionCode(R"(
+		if (!get<double>("informado") && !received().empty() && random() < get<double>("p"))
+			set("informado", 1);
+		if (get<double>("informado"))
+			for (const std::string& neighbor : neighbors())
+				send(neighbor);
+	)");
+	const std::vector<std::string> names{"A", "B", "C", "D", "E", "F"};
+	for (std::size_t i = 0; i < names.size(); i++) {
+		ring.channel(names[i], names[(i + 1) % names.size()], "GenericMessage");
+	}
+	ring.simulate(8);
+	std::map<std::string, double> informed;
+	for (const std::string& name : names) {
+		informed[name] = ring.ruleWorld(name)->getFields().get<double>("informado");
+	}
+	return informed;
+}
+
 } // namespace
 
 TEST_F(AgentsTest, EachEntityRunsExactlyOneRound) {
@@ -563,6 +587,13 @@ TEST_F(AgentsTest, CodeReadsOnlyItsOwnWorldModelAndMeasuresNumericFields) {
 	EXPECT_EQ(collector("Rules.x.Average")->getStatistics()->numElements(), 3u);
 	EXPECT_DOUBLE_EQ(collector("Rules.x.Average")->getStatistics()->average(), 17.0);
 	EXPECT_EQ(collector("Rules.label")->getStatistics()->numElements(), 0u);
+}
+
+TEST(AgentsDisseminationTest, SameSeedGivesTheSameResult) {
+	const std::map<std::string, double> first = disseminate();
+	EXPECT_EQ(first, disseminate());
+	EXPECT_EQ(first.at("A"), 1.0);
+	EXPECT_GT(first.at("B"), 0.0);
 }
 
 TEST_F(AgentsTest, InitialValuesReplaceTheFieldsSetByTheInitializationCode) {

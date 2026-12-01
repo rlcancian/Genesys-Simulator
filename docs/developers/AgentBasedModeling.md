@@ -158,6 +158,9 @@ and the count starts again at each replication. A response is a JSON object whos
 
 ## Examples and tests
 
+- `source/applications/modelSpecific/smarts/Agents/Smart_InformationDissemination.cpp`, preset
+  `terminal-smart-information-dissemination`: credulous and skeptical rule-based agents that send
+  notices to their neighbors on a ring, a random network or a small world.
 - `source/applications/modelSpecific/smarts/Agents/Smart_Schelling.cpp`, preset
   `terminal-smart-schelling`: the Schelling segregation model of the chapter on agent-based
   modeling of R. L. Cancian, with the grid in a `RuleEnvironment` whose update code moves the
