@@ -15,9 +15,12 @@
 #include "plugins/data/Agents/LLMWorldModel.h"
 #include "plugins/data/Agents/PublicConsultationEnvironment.h"
 #include "plugins/data/Agents/TextMessage.h"
+#include "plugins/data/Agents/GenericMessage.h"
 #include "plugins/data/Agents/RuleBehavior.h"
+#include "plugins/data/Agents/RuleDecision.h"
+#include "plugins/data/Agents/RuleEnvironment.h"
 #include "plugins/data/Agents/RuleWorldModel.h"
-#include "plugins/data/DiscreteProcessing/Logic/Variable.h"
+#include "plugins/data/ExternalIntegration/CppCompiler.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
 
 #include <cstdio>
@@ -150,9 +153,15 @@ public:
 	}
 	AgentNode* agent(const std::string& name) { return static_cast<AgentNode*>(network->findNodeByName(name)); }
 	TestWorldModel* world(const std::string& name) { return static_cast<TestWorldModel*>(agent(name)->getWorldModel()); }
+	// The CppCompiler of the model, created at the first use.
+	CppCompiler* compiler() {
+		auto* compiler = dynamic_cast<CppCompiler*>(model->getDataManager()->getDataDefinition(Util::TypeOf<CppCompiler>(), "Compiler"));
+		return compiler != nullptr ? compiler : new CppCompiler(model, "Compiler");
+	}
 	// Creates rule-based agents that share one RuleBehavior, each with the given initial values.
 	RuleBehavior* ruleAgents(const std::map<std::string, std::string>& initialValues) {
 		auto* behavior = new RuleBehavior(model, "Rules");
+		behavior->setCppCompiler(compiler());
 		for (const auto& [name, values] : initialValues) {
 			auto* agent = new AgentNode(model, name);
 			agent->setBehavior(behavior);
@@ -238,21 +247,23 @@ class AgentsTest : public testing::Test, public AgentModel {};
 // Credulous agents in a ring where only A starts informed, as in the dissemination example.
 std::map<std::string, double> disseminate() {
 	AgentModel ring;
-	new Variable(ring.model, "informado");
-	new Variable(ring.model, "recebidos");
-	(new Variable(ring.model, "p"))->setInitialValue(0.5);
 	RuleBehavior* credulous = ring.ruleAgents({{"A", "informado=1"}, {"B", ""}, {"C", ""}, {"D", ""}, {"E", ""}, {"F", ""}});
-	credulous->setRules("informado = informado or (recebidos > 0 and UNIF(0, 1) < p)");
-	credulous->setCondition("informado == 1");
-	credulous->setPerceptionVariable("recebidos");
+	credulous->setInitializationCode("set(\"informado\", 0); set(\"p\", 0.5);");
+	credulous->setDecisionCode(R"(
+		if (!get<double>("informado") && !received().empty() && random() < get<double>("p"))
+			set("informado", 1);
+		if (get<double>("informado"))
+			for (const std::string& neighbor : neighbors())
+				send(neighbor);
+	)");
 	const std::vector<std::string> names{"A", "B", "C", "D", "E", "F"};
 	for (std::size_t i = 0; i < names.size(); i++) {
-		ring.channel(names[i], names[(i + 1) % names.size()], "RuleMessage");
+		ring.channel(names[i], names[(i + 1) % names.size()], "GenericMessage");
 	}
 	ring.simulate(8);
 	std::map<std::string, double> informed;
 	for (const std::string& name : names) {
-		informed[name] = ring.ruleWorld(name)->getValue("informado", 0.0);
+		informed[name] = ring.ruleWorld(name)->getFields().get<double>("informado");
 	}
 	return informed;
 }
@@ -501,11 +512,19 @@ TEST_F(AgentsTest, CountersCountDecisionsAndMessagesOfEachRound) {
 	EXPECT_EQ(counter("Network.Failures"), 1.0);
 }
 
-TEST_F(AgentsTest, SaveAndLoadKeepAgentsChannelsAndWorldModels) {
-	new Variable(model, "x");
-	ruleAgents({{"A", "x=10"}, {"B", "x=20"}})->setRules("x = x + 1");
-	channel("A", "B", "RuleMessage");
-	channel("B", "A", "RuleMessage");
+TEST_F(AgentsTest, SaveAndLoadKeepAgentsChannelsWorldModelsAndCode) {
+	RuleBehavior* behavior = ruleAgents({{"A", "x=10; name=\"first\""}, {"B", "x=20"}});
+	behavior->setInitializationCode("set(\"x\", 0);");
+	behavior->setDecisionCode("set(\"x\", get<double>(\"x\") + 1);");
+	behavior->setIncludes("#include <cmath>");
+	behavior->setMeasuredFields("x");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
+	auto* environment = new RuleEnvironment(model, "Shared");
+	environment->setCppCompiler(compiler());
+	environment->setInitializationCode("set(\"count\", 0);");
+	environment->setUpdateCode("set(\"count\", get<double>(\"count\") + received().size());");
+	network->setEnvironment(environment);
 	network->setFailureLimit(3);
 	flow(2);
 	const std::string filename = testing::TempDir() + "genesys_test_agents_rules.gen";
@@ -521,42 +540,50 @@ TEST_F(AgentsTest, SaveAndLoadKeepAgentsChannelsAndWorldModels) {
 	EXPECT_EQ(loaded->getDataManager()->getNumberOfDataDefinitions(Util::TypeOf<RuleWorldModel>()), 0u);
 	auto* a = static_cast<AgentNode*>(network->findNodeByName("A"));
 	auto* b = static_cast<AgentNode*>(network->findNodeByName("B"));
-	EXPECT_EQ(static_cast<RuleBehavior*>(a->getBehavior())->getRules(), "x = x + 1");
-	EXPECT_EQ(b->getBehavior(), a->getBehavior());
-	EXPECT_EQ(dynamic_cast<RuleWorldModel*>(a->getWorldModel())->getInitialValues(), "x=10");
+	auto* loadedBehavior = static_cast<RuleBehavior*>(a->getBehavior());
+	EXPECT_EQ(b->getBehavior(), loadedBehavior);
+	EXPECT_EQ(loadedBehavior->getInitializationCode(), behavior->getInitializationCode());
+	EXPECT_EQ(loadedBehavior->getDecisionCode(), behavior->getDecisionCode());
+	EXPECT_EQ(loadedBehavior->getIncludes(), "#include <cmath>");
+	EXPECT_EQ(loadedBehavior->getMeasuredFields(), "x");
+	ASSERT_NE(loadedBehavior->getCppCompiler(), nullptr);
+	EXPECT_EQ(loadedBehavior->getCppCompiler()->getName(), "Compiler");
+	EXPECT_EQ(dynamic_cast<RuleWorldModel*>(a->getWorldModel())->getInitialValues(), "name=\"first\"; x=10");
 	EXPECT_EQ(dynamic_cast<RuleWorldModel*>(b->getWorldModel())->getInitialValues(), "x=20");
+	auto* loadedEnvironment = dynamic_cast<RuleEnvironment*>(network->getEnvironment());
+	ASSERT_NE(loadedEnvironment, nullptr);
+	EXPECT_EQ(loadedEnvironment->getInitializationCode(), environment->getInitializationCode());
+	EXPECT_EQ(loadedEnvironment->getUpdateCode(), environment->getUpdateCode());
+	EXPECT_EQ(loadedEnvironment->getCppCompiler(), loadedBehavior->getCppCompiler());
 	auto* ab = static_cast<AgentChannel*>(network->findEdgeByName("AB"));
 	EXPECT_EQ(ab->getSource(), a);
 	EXPECT_EQ(ab->getDestination(), b);
-	EXPECT_EQ(ab->acceptedMessageTypes(), (std::vector<std::string>{"RuleMessage"}));
-	EXPECT_EQ(network->getEdges().size(), 2u);
+	EXPECT_EQ(ab->acceptedMessageTypes(), (std::vector<std::string>{"GenericMessage"}));
 
 	ASSERT_TRUE(loaded->check());
 	loaded->getSimulation()->start();
 	EXPECT_EQ(network->getRound(), 2u);
-	EXPECT_EQ(dynamic_cast<RuleWorldModel*>(a->getWorldModel())->getValue("x", 0), 12.0);
+	EXPECT_EQ(dynamic_cast<RuleWorldModel*>(a->getWorldModel())->getFields().get<double>("x"), 12.0);
+	EXPECT_EQ(dynamic_cast<RuleWorldModel*>(b->getWorldModel())->getFields().get<double>("x"), 22.0);
+	EXPECT_EQ(loadedEnvironment->getFields().get<double>("count"), 0.0);
 }
 
-TEST_F(AgentsTest, RulesUseOnlyTheAgentValuesAndVariablesKeepTheirOwn) {
-	auto* x = new Variable(model, "x");
-	x->setInitialValue(100);
+TEST_F(AgentsTest, CodeReadsOnlyItsOwnWorldModelAndMeasuresNumericFields) {
 	RuleBehavior* behavior = ruleAgents({{"A", "x=10"}, {"B", "x=20"}});
-	behavior->setRules("x = x + 1");
-	behavior->setCondition("0");
-	behavior->setMeasuredVariables("x");
-	channel("A", "B", "RuleMessage");
-	channel("B", "A", "RuleMessage");
+	behavior->setInitializationCode("set(\"label\", \"text\");");
+	behavior->setDecisionCode("set(\"x\", get<double>(\"x\") + 1);");
+	behavior->setMeasuredFields("x, label");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
 	simulate(3);
-	EXPECT_EQ(ruleWorld("A")->getValue("x", 0), 13.0);
-	EXPECT_EQ(ruleWorld("B")->getValue("x", 0), 23.0);
-	EXPECT_EQ(x->getValue(), 100.0);
-	auto collector = [&](const std::string& name) {
-		return static_cast<StatisticsCollector*>(model->getDataManager()->getDataDefinition(Util::TypeOf<StatisticsCollector>(), name))->getStatistics();
-	};
-	// One value of each agent per round, and one average over the agents per round.
-	EXPECT_EQ(collector("Rules.x")->numElements(), 6u);
-	EXPECT_EQ(collector("Rules.x.Average")->numElements(), 3u);
-	EXPECT_DOUBLE_EQ(collector("Rules.x.Average")->average(), 17.0);
+	EXPECT_EQ(ruleWorld("A")->getFields().get<double>("x"), 13.0);
+	EXPECT_EQ(ruleWorld("B")->getFields().get<double>("x"), 23.0);
+	EXPECT_EQ(ruleWorld("A")->getFields().get<std::string>("label"), "text");
+	// One value of each agent per round, one average over the agents per round, and nothing for a text.
+	EXPECT_EQ(collector("Rules.x")->getStatistics()->numElements(), 6u);
+	EXPECT_EQ(collector("Rules.x.Average")->getStatistics()->numElements(), 3u);
+	EXPECT_DOUBLE_EQ(collector("Rules.x.Average")->getStatistics()->average(), 17.0);
+	EXPECT_EQ(collector("Rules.label")->getStatistics()->numElements(), 0u);
 }
 
 TEST(AgentsDisseminationTest, SameSeedGivesTheSameResult) {
@@ -566,17 +593,124 @@ TEST(AgentsDisseminationTest, SameSeedGivesTheSameResult) {
 	EXPECT_GT(first.at("B"), 0.0);
 }
 
-TEST_F(AgentsTest, RuleCheckRejectsUnknownVariables) {
-	new Variable(model, "x");
-	auto* behavior = new RuleBehavior(model, "Rules");
-	behavior->setRules("x = x + 1; y = x");
-	behavior->setCondition("w > 0");
-	behavior->setMeasuredVariables("x, z");
+TEST_F(AgentsTest, InitialValuesReplaceTheFieldsSetByTheInitializationCode) {
+	RuleBehavior* behavior = ruleAgents({{"A", "x=5; label=\"agent A\""}, {"B", ""}});
+	behavior->setInitializationCode("set(\"x\", 1); set(\"label\", \"anyone\"); set(\"agent\", name());");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
+	simulate(1, 2);
+	EXPECT_EQ(ruleWorld("A")->getFields().get<double>("x"), 5.0);
+	EXPECT_EQ(ruleWorld("A")->getFields().get<std::string>("label"), "agent A");
+	EXPECT_EQ(ruleWorld("A")->getFields().get<std::string>("agent"), "A");
+	EXPECT_EQ(ruleWorld("B")->getFields().get<double>("x"), 1.0);
+	EXPECT_EQ(ruleWorld("B")->getFields().get<std::string>("label"), "anyone");
+}
+
+TEST_F(AgentsTest, CheckRejectsCodeThatDoesNotCompileAndCompilesAgainOnlyWhenTheCodeChanges) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}});
 	std::string error;
+	behavior->setDecisionCode("this is not C++");
 	EXPECT_FALSE(ModelDataDefinition::Check(behavior, error));
-	EXPECT_NE(error.find("Rules uses unknown Variable \"y\""), std::string::npos) << error;
-	EXPECT_NE(error.find("MeasuredVariables uses unknown Variable \"z\""), std::string::npos);
-	EXPECT_NE(error.find("Expression \"w > 0\""), std::string::npos);
+	EXPECT_NE(error.find("RuleBehavior \"Rules\" code does not compile"), std::string::npos) << error;
+	error.clear();
+	behavior->setDecisionCode("int value = 0; set(\"pointer\", &value);");
+	EXPECT_FALSE(ModelDataDefinition::Check(behavior, error));
+	EXPECT_NE(error.find("cannot keep a pointer"), std::string::npos) << error;
+
+	// The code that compiles is the one decide() runs, and checking it again does not compile it again.
+	auto decide = [&]() {
+		AgentPerception perception;
+		perception.agent = agent("A");
+		auto decision = behavior->decide(perception, ruleWorld("A"));
+		return static_cast<RuleDecision*>(decision.get())->fields.get<double>("x");
+	};
+	error.clear();
+	behavior->setDecisionCode("set(\"x\", 1);");
+	ASSERT_TRUE(ModelDataDefinition::Check(behavior, error)) << error;
+	EXPECT_EQ(decide(), 1.0);
+	const unsigned int compilations = behavior->getCompilations();
+	EXPECT_TRUE(ModelDataDefinition::Check(behavior, error));
+	EXPECT_EQ(behavior->getCompilations(), compilations);
+	behavior->setDecisionCode("set(\"x\", 2);");
+	ASSERT_TRUE(ModelDataDefinition::Check(behavior, error)) << error;
+	EXPECT_EQ(decide(), 2.0);
+
+	behavior->setCppCompiler(nullptr);
+	EXPECT_FALSE(ModelDataDefinition::Check(behavior, error));
+	EXPECT_NE(error.find("RuleBehavior \"Rules\" has no CppCompiler"), std::string::npos);
+
+	// The network checks its environment, which is not in the model.
+	behavior->setCppCompiler(compiler());
+	auto* environment = new RuleEnvironment(model, "Shared");
+	environment->setCppCompiler(compiler());
+	environment->setUpdateCode("this is not C++");
+	network->setEnvironment(environment);
+	error.clear();
+	EXPECT_FALSE(ModelDataDefinition::Check(network, error));
+	EXPECT_NE(error.find("RuleEnvironment \"Shared\" code does not compile"), std::string::npos) << error;
+}
+
+TEST_F(AgentsTest, MissingFieldOrFieldOfAnotherTypeFailsTheDecision) {
+	RuleBehavior* behavior = ruleAgents({{"A", "kind=\"text\""}, {"B", ""}});
+	behavior->setDecisionCode("if (name() == \"A\") get<double>(\"kind\"); else get<double>(\"missing\");");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
+	simulate(2);
+	EXPECT_EQ(network->getRound(), 2u);
+	EXPECT_EQ(network->getTotalFailures(), 4u);
+}
+
+TEST_F(AgentsTest, FieldsKeepCopiesOfNumbersTextsAndObjects) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}, {"B", ""}});
+	behavior->setIncludes("#include <vector>\nstruct Task { int id; std::vector<int> cells; };");
+	behavior->setDecisionCode(R"(
+		if (name() == "A") {
+			Task task{7, {1, 2, 3}};
+			Message& message = send("B");
+			message.set("type", "cfp");
+			message.set("cost", 2.5);
+			message.set("task", task);
+			set("task", task);
+			task.cells.push_back(4);
+			if (has("task"))
+				set("kept", static_cast<double>(get<Task>("task").cells.size()));
+		} else {
+			for (const Message& message : received()) {
+				set("type", message.get<std::string>("type"));
+				set("cost", message.get<double>("cost"));
+				set("cells", static_cast<double>(message.get<Task>("task").cells.size()));
+				set("sender", message.sender);
+			}
+		}
+	)");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
+	simulate(2);
+	EXPECT_EQ(network->getTotalFailures(), 0u);
+	EXPECT_EQ(ruleWorld("B")->getFields().get<std::string>("type"), "cfp");
+	EXPECT_EQ(ruleWorld("B")->getFields().get<double>("cost"), 2.5);
+	EXPECT_EQ(ruleWorld("B")->getFields().get<double>("cells"), 3.0);
+	EXPECT_EQ(ruleWorld("B")->getFields().get<std::string>("sender"), "A");
+	EXPECT_EQ(ruleWorld("A")->getFields().get<double>("kept"), 3.0);
+	EXPECT_EQ(ruleWorld("A")->getFields().show(), "kept=3; task=<object>");
+}
+
+TEST_F(AgentsTest, RuleEnvironmentChangesArePerceivedOnlyInTheNextRound) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}, {"B", ""}});
+	behavior->setDecisionCode(R"(
+		set("seen", environment<double>("count"));
+		sendToEnvironment().set("amount", 1);
+	)");
+	auto* environment = new RuleEnvironment(model, "Shared");
+	environment->setCppCompiler(compiler());
+	environment->setInitializationCode("set(\"count\", 0);");
+	environment->setUpdateCode("for (const Message& message : received()) set(\"count\", get<double>(\"count\") + message.get<double>(\"amount\"));");
+	network->setEnvironment(environment);
+	simulate(3);
+	// The three rounds see 0, 2 and 4, and the environment ends with 6.
+	EXPECT_EQ(ruleWorld("A")->getFields().get<double>("seen"), 4.0);
+	EXPECT_EQ(ruleWorld("B")->getFields().get<double>("seen"), 4.0);
+	EXPECT_EQ(environment->getFields().get<double>("count"), 6.0);
 }
 
 TEST_F(AgentsTest, SimulatedProviderGivesEachAgentItsNthResponseAndRestartsEachReplication) {

@@ -4,6 +4,7 @@
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/essentialPlugins/Counter.h"
 #include "kernel/simulator/model/Model.h"
+#include "plugins/data/ExternalIntegration/CppCompiler.h"
 
 #include <algorithm>
 #include <functional>
@@ -54,12 +55,16 @@ PluginInformation* AgentNetwork::GetPluginInformation() {
 }
 
 ModelDataDefinition* AgentNetwork::LoadInstance(Model* model, PersistenceRecord* fields) {
-	// Agents load only after their behaviors. Until then, the loader tries this network again.
+	// Agents load only after their behaviors, and the environment after its CppCompiler. Until then, the loader tries this network again.
 	for (unsigned int i = 0; i < fields->loadField("graphNodesSize", 0u); i++) {
 		const std::string behavior = fields->loadField("graphNode" + Util::StrIndex(i) + ".behavior", std::string(""));
 		if (!behavior.empty() && AgentNode::FindBehavior(model, behavior) == nullptr) {
 			return nullptr;
 		}
+	}
+	const std::string compiler = fields->loadField("environment.cppCompiler", std::string(""));
+	if (!compiler.empty() && model->getDataManager()->getDataDefinition(Util::TypeOf<CppCompiler>(), compiler) == nullptr) {
+		return nullptr;
 	}
 	AgentNetwork* network = new AgentNetwork(model);
 	network->_loadInstance(fields);
@@ -138,6 +143,10 @@ void AgentNetwork::_saveInstance(PersistenceRecord* fields, bool saveDefaultValu
 
 bool AgentNetwork::_check(std::string& errorMessage) {
 	bool resultAll = DirectedGraphNetwork::_check(errorMessage);
+	// The environment belongs to the network and is not in the model, so the network checks it.
+	if (_environment != nullptr) {
+		resultAll &= ModelDataDefinition::Check(_environment, errorMessage);
+	}
 	for (GraphEdge* edge : getEdges()) {
 		auto* channel = static_cast<AgentChannel*>(edge);
 		AgentBehavior* source = static_cast<AgentNode*>(channel->getSource())->getBehavior();
@@ -188,11 +197,28 @@ void AgentNetwork::_initBetweenReplications() {
 		_totalFailures = 0;
 	}
 	_broker.clear();
-	for (GraphNode* node : getNodes()) {
-		static_cast<AgentNode*>(node)->getWorldModel()->reset();
+	std::map<AgentBehavior*, std::vector<AgentNode*>> agentsByBehavior;
+	for (AgentNode* agent : _agentsByKey()) {
+		agent->getWorldModel()->reset();
+		agentsByBehavior[agent->getBehavior()].push_back(agent);
+	}
+	for (const auto& [behavior, agents] : agentsByBehavior) {
+		if (behavior != nullptr) {
+			behavior->initialize(agents);
+		}
 	}
 	if (_environment != nullptr) {
 		ModelDataDefinition::InitBetweenReplications(_environment);
+	}
+}
+
+void AgentNetwork::_createEditableDataDefinitions() {
+	DirectedGraphNetwork::_createEditableDataDefinitions();
+	// What the environment references, such as its CppCompiler, is kept by the network, so the model check does not remove it.
+	if (_environment != nullptr) {
+		for (const auto& [key, data] : *_environment->getAttachedData()) {
+			_attachedDataInsert("Environment." + key, data);
+		}
 	}
 }
 
@@ -232,6 +258,7 @@ NetworkActivationResult AgentNetwork::_activate(const NetworkActivationFrame& /*
 	for (AgentNode* agent : agents) {
 		AgentPerception perception;
 		perception.agent = agent;
+		perception.round = _round;
 		for (AgentChannel* channel : channels[agent]) {
 			perception.neighbors.push_back(static_cast<AgentNode*>(channel->getDestination()));
 		}
@@ -265,8 +292,7 @@ NetworkActivationResult AgentNetwork::_activate(const NetworkActivationFrame& /*
 		for (const auto& [agent, failure] : failures) {
 			_traceRound(agent, nullptr, failure);
 		}
-		traceSimulation(this, TraceManager::Level::L5_event, "AgentNetwork \"" + getName() + "\" round=" + std::to_string(_round)
-				+ " cancelled: failure limit " + std::to_string(_failureLimit) + " reached");
+		_trace("AgentNetwork \"" + getName() + "\" round=" + std::to_string(_round) + " cancelled: failure limit " + std::to_string(_failureLimit) + " reached");
 		_parentModel->getSimulation()->stop();
 		return NetworkActivationResult(getNumOutputPorts());
 	}
@@ -364,5 +390,13 @@ void AgentNetwork::_traceRound(AgentNode* agent, const AgentDecision* decision, 
 		line += "]";
 	}
 	line += " world=\"" + agent->getWorldModel()->show() + "\"";
-	traceSimulation(this, TraceManager::Level::L5_event, line);
+	_trace(line);
+}
+
+void AgentNetwork::_trace(const std::string& text) {
+	// Unlike traceSimulation(), which always shows the text, the round trace follows the trace level of the simulator, so it can be turned off.
+	const TraceManager::Level level = TraceManager::Level::L5_event;
+	if (!isTraceLevelSpecificEnabled() || level <= getTraceLevelSpecific()) {
+		_parentModel->getTracer()->traceSimulation(this, text, level, false);
+	}
 }

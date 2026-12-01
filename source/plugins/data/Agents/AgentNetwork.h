@@ -53,6 +53,7 @@ protected:
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 	virtual void _createInternalStatisticReporters() override;
+	virtual void _createEditableDataDefinitions() override;
 	virtual NetworkActivationResult _activate(const NetworkActivationFrame& frame) override;
 
 private:
@@ -60,6 +61,7 @@ private:
 	std::map<AgentNode*, std::vector<AgentChannel*>> _channelsBySource() const;
 	bool _accepts(AgentNode* sender, const std::vector<AgentChannel*>& channels, const AgentMessage* message) const;
 	void _traceRound(AgentNode* agent, const AgentDecision* decision, const std::string& failure);
+	void _trace(const std::string& text);
 
 private:
 	AgentEnvironment* _environment = nullptr;

@@ -2,16 +2,17 @@
 #define RULEWORLDMODEL_H
 
 #include "AgentWorldModel.h"
+#include "RuleCode.h"
 #include "kernel/simulator/PluginInformation.h"
 
-#include <map>
 #include <string>
 
 /*!
- * \brief Values of one rule-based agent for the Variables its rules use.
+ * \brief Fields of one rule-based agent, each with a number, a text or an object.
  *
- * A Variable without a value here takes its own initial value. The initial values of this world
- * model replace those of the Variables for this agent only.
+ * At each replication the initialization code of the behavior builds the fields common to its
+ * agents, and the initial values of this world model replace numbers and texts of those fields for
+ * this agent only.
  */
 class RuleWorldModel : public AgentWorldModel {
 public:
@@ -24,13 +25,15 @@ public:
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
-	void setInitialValue(const std::string& variable, double value);
-	/*! \brief Initial values as "variable = value; ...". */
+	void setInitialValue(const std::string& field, double value);
+	void setInitialValue(const std::string& field, const std::string& value);
+	/*! \brief Initial values as "field = value; ...", with texts in double quotes. */
 	void setInitialValues(const std::string& text);
 	std::string getInitialValues() const;
-	double getValue(const std::string& variable, double defaultValue) const;
-	void setValue(const std::string& variable, double value);
-	const std::map<std::string, double>& getValues() const;
+	const rule::Fields& getInitialFields() const;
+	rule::Fields& getFields();
+	const rule::Fields& getFields() const;
+	/*! \brief Restores the initial values. The behavior then runs its initialization code. */
 	virtual void reset() override;
 	virtual std::string show() override;
 
@@ -39,8 +42,8 @@ protected:
 	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
 
 private:
-	std::map<std::string, double> _initialValues;
-	std::map<std::string, double> _values;
+	rule::Fields _initialValues;
+	rule::Fields _fields;
 };
 
 #endif /* RULEWORLDMODEL_H */

@@ -1,11 +1,11 @@
 #include "RuleWorldModel.h"
-#include "RuleDecision.h"
 
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/model/Model.h"
 
+#include <charconv>
 #include <functional>
-#include <sstream>
+#include <vector>
 
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -17,7 +17,8 @@ RuleWorldModel::RuleWorldModel(Model* model, std::string name)
 	: AgentWorldModel(model, Util::TypeOf<RuleWorldModel>(), name) {
 	auto* initialValues = new SimulationControlString(
 		std::bind(&RuleWorldModel::getInitialValues, this), std::bind(&RuleWorldModel::setInitialValues, this, std::placeholders::_1),
-		Util::TypeOf<RuleWorldModel>(), getName(), "InitialValues", "Values of this agent as variable = value; ...");
+		Util::TypeOf<RuleWorldModel>(), getName(), "InitialValues",
+		"Numbers and texts of this agent that replace those set by the initialization code, as field = value; field = \"text\"");
 	_parentModel->getControls()->insert(initialValues);
 	_addSimulationControl(initialValues);
 }
@@ -25,7 +26,7 @@ RuleWorldModel::RuleWorldModel(Model* model, std::string name)
 PluginInformation* RuleWorldModel::GetPluginInformation() {
 	PluginInformation* info = new PluginInformation(Util::TypeOf<RuleWorldModel>(), &RuleWorldModel::LoadInstance, &RuleWorldModel::NewInstance);
 	info->setCategory("Agents");
-	info->setDescriptionHelp("World model of a rule-based agent, with its values for the Variables the rules use.");
+	info->setDescriptionHelp("World model of a rule-based agent, with named fields that keep numbers, texts or objects.");
 	return info;
 }
 
@@ -39,46 +40,73 @@ ModelDataDefinition* RuleWorldModel::NewInstance(Model* model, std::string name)
 	return new RuleWorldModel(model, name);
 }
 
-void RuleWorldModel::setInitialValue(const std::string& variable, double value) {
-	_initialValues[variable] = value;
-	_values[variable] = value;
+void RuleWorldModel::setInitialValue(const std::string& field, double value) {
+	_initialValues.set(field, value);
+	_fields.set(field, value);
+}
+
+void RuleWorldModel::setInitialValue(const std::string& field, const std::string& value) {
+	_initialValues.set(field, value);
+	_fields.set(field, value);
 }
 
 void RuleWorldModel::setInitialValues(const std::string& text) {
 	_initialValues.clear();
-	std::istringstream clauses(text);
-	for (std::string clause; std::getline(clauses, clause, ';');) {
-		const std::size_t equals = clause.find('=');
-		if (equals != std::string::npos) {
-			_initialValues[Util::Trim(clause.substr(0, equals))] = std::stod(clause.substr(equals + 1));
+	// Clauses end at semicolons outside double quotes.
+	std::vector<std::string> clauses(1);
+	bool quoted = false;
+	for (char c : text) {
+		if (c == '"') {
+			quoted = !quoted;
+		}
+		if (c == ';' && !quoted) {
+			clauses.emplace_back();
+		} else {
+			clauses.back() += c;
 		}
 	}
-	_values = _initialValues;
+	for (const std::string& clause : clauses) {
+		const std::size_t equals = clause.find('=');
+		if (equals == std::string::npos) {
+			continue;
+		}
+		const std::string field = Util::Trim(clause.substr(0, equals));
+		const std::string value = Util::Trim(clause.substr(equals + 1));
+		double number = 0.0;
+		const auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), number);
+		if (value.size() >= 2 && value.front() == '"' && value.back() == '"') {
+			_initialValues.set(field, value.substr(1, value.size() - 2));
+		} else if (error == std::errc() && end == value.data() + value.size()) {
+			_initialValues.set(field, number);
+		} else {
+			_initialValues.set(field, value);
+		}
+	}
+	reset();
 }
 
 std::string RuleWorldModel::getInitialValues() const {
-	return ShowRuleValues(_initialValues);
+	return _initialValues.show();
 }
 
-double RuleWorldModel::getValue(const std::string& variable, double defaultValue) const {
-	auto it = _values.find(variable);
-	return it != _values.end() ? it->second : defaultValue;
+const rule::Fields& RuleWorldModel::getInitialFields() const {
+	return _initialValues;
 }
 
-void RuleWorldModel::setValue(const std::string& variable, double value) {
-	_values[variable] = value;
+rule::Fields& RuleWorldModel::getFields() {
+	return _fields;
 }
 
-const std::map<std::string, double>& RuleWorldModel::getValues() const {
-	return _values;
+const rule::Fields& RuleWorldModel::getFields() const {
+	return _fields;
 }
 
 void RuleWorldModel::reset() {
-	_values = _initialValues;
+	_fields = _initialValues;
 }
 
 std::string RuleWorldModel::show() {
-	return ShowRuleValues(_values);
+	return _fields.show();
 }
 
 bool RuleWorldModel::_loadInstance(PersistenceRecord* fields) {

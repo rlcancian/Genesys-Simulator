@@ -126,6 +126,7 @@
 #include "plugins/data/Agents/AgentNetwork.h"
 #include "plugins/data/Agents/RuleBehavior.h"
 #include "plugins/data/Agents/RuleWorldModel.h"
+#include "plugins/data/Agents/RuleEnvironment.h"
 #include "plugins/data/Agents/LLMBehavior.h"
 #include "plugins/data/Agents/LLMWorldModel.h"
 #include "plugins/data/Agents/PublicConsultationEnvironment.h"
@@ -227,6 +228,7 @@ List<std::string>* PluginConnectorDummyImpl1::find() {
     filenames->insert("agentnetwork.so");
     filenames->insert("rulebehavior.so");
     filenames->insert("ruleworldmodel.so");
+    filenames->insert("ruleenvironment.so");
     filenames->insert("llmbehavior.so");
     filenames->insert("llmworldmodel.so");
     filenames->insert("publicconsultationenvironment.so");
@@ -441,6 +443,8 @@ Plugin* PluginConnectorDummyImpl1::connect(const std::string dynamicLibraryFilen
         GetInfo = &RuleBehavior::GetPluginInformation;
     else if (fn == "ruleworldmodel.so")
         GetInfo = &RuleWorldModel::GetPluginInformation;
+    else if (fn == "ruleenvironment.so")
+        GetInfo = &RuleEnvironment::GetPluginInformation;
     else if (fn == "llmbehavior.so")
         GetInfo = &LLMBehavior::GetPluginInformation;
     else if (fn == "llmworldmodel.so")

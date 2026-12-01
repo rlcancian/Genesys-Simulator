@@ -1,5 +1,5 @@
 /*
- * Information dissemination with rule-based agents.
+ * Information dissemination with rule-based agents, whose decisions are C++ code compiled at the model check.
  *
  * A credulous agent becomes informed when it receives a notice, with probability p, and a
  * skeptical agent after it has received two notices. Every informed agent sends a notice to its
@@ -14,7 +14,7 @@
  *   --rounds=N                         (20)
  *   --replications=N                   (1)
  *   --trace=0|1                        (1)
- * With the trace on, each round writes one line per agent with its values, from which the
+ * With the trace on, each round writes one line per agent with its fields, from which the
  * fraction of informed agents per round is read. At the end it prints the time per round and,
  * on Linux, the peak resident memory of the process.
  */
@@ -26,10 +26,10 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/ModalModel/ModalModel.h"
 #include "plugins/data/Agents/AgentNetwork.h"
+#include "plugins/data/Agents/GenericMessage.h"
 #include "plugins/data/Agents/RuleBehavior.h"
-#include "plugins/data/Agents/RuleMessage.h"
 #include "plugins/data/Agents/RuleWorldModel.h"
-#include "plugins/data/DiscreteProcessing/Logic/Variable.h"
+#include "plugins/data/ExternalIntegration/CppCompiler.h"
 
 #include <algorithm>
 #include <chrono>
@@ -92,21 +92,38 @@ int Smart_InformationDissemination::main(int argc, char** argv) {
 	genesys->getPluginManager()->autoInsertPlugins();
 	Model* model = genesys->getModelManager()->newModel();
 
-	// The Variables the rules use. Each agent has its own values for them in its world model.
-	new Variable(model, "informado");
-	new Variable(model, "recebidos");
-	new Variable(model, "ouvidos");
-	(new Variable(model, "p"))->setInitialValue(0.5);
-	auto behavior = [&](const std::string& name, const std::string& rules) {
+	// Each behavior has the code of its decision, compiled at the model check. The code reads the
+	// fields of the start of the round, so an agent that becomes informed sends notices only in the next round.
+	auto* compiler = new CppCompiler(model, "Compiler");
+	auto behavior = [&](const std::string& name, const std::string& initialization, const std::string& decision) {
 		auto* rule = new RuleBehavior(model, name);
-		rule->setRules(rules);
-		rule->setCondition("informado == 1");
-		rule->setPerceptionVariable("recebidos");
-		rule->setMeasuredVariables("informado");
+		rule->setCppCompiler(compiler);
+		rule->setInitializationCode(initialization);
+		rule->setDecisionCode(decision);
+		rule->setMeasuredFields("informado");
 		return rule;
 	};
-	RuleBehavior* credulous = behavior("Credulos", "informado = informado or (recebidos > 0 and UNIF(0, 1) < p)");
-	RuleBehavior* skeptical = behavior("Ceticos", "ouvidos = ouvidos + recebidos; informado = informado or ouvidos + recebidos >= 2");
+	RuleBehavior* credulous = behavior("Credulos", R"(set("informado", 0);
+set("p", 0.5);
+)", R"(if (!get<double>("informado")
+    && !received().empty()
+    && random() < get<double>("p"))
+  set("informado", 1);
+if (get<double>("informado"))
+  for (auto& vizinho : neighbors())
+    send(vizinho);
+)");
+	RuleBehavior* skeptical = behavior("Ceticos", R"(set("informado", 0);
+set("ouvidos", 0);
+)", R"(double ouvidos = get<double>("ouvidos")
+               + received().size();
+set("ouvidos", ouvidos);
+if (ouvidos >= 2)
+  set("informado", 1);
+if (get<double>("informado"))
+  for (auto& vizinho : neighbors())
+    send(vizinho);
+)");
 
 	// The same seed gives the same network and the same skeptics in every execution.
 	std::mt19937 random(2026);
@@ -134,7 +151,7 @@ int Smart_InformationDissemination::main(int argc, char** argv) {
 			auto* channel = new AgentChannel(model, nodes[source]->getName() + "_" + nodes[destination]->getName());
 			channel->setSource(nodes[source]);
 			channel->setDestination(nodes[destination]);
-			channel->setAcceptedMessageTypes({Util::TypeOf<RuleMessage>()});
+			channel->setAcceptedMessageTypes({Util::TypeOf<GenericMessage>()});
 			network->addEdge(channel);
 		}
 	}
