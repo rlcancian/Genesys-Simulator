@@ -165,6 +165,11 @@ and the count starts again at each replication. A response is a JSON object whos
   `terminal-smart-campus-logistics`: the CampusLogistics of the multiagent systems book, with a
   dispatcher that allocates deliveries by Contract Net, two couriers and a charging station with
   reservations. The model is built in `CampusLogistics.h`, which the tests also use.
+- `source/applications/modelSpecific/smarts/Agents/Smart_Schelling.cpp`, preset
+  `terminal-smart-schelling`: the Schelling segregation model of the chapter on agent-based
+  modeling of R. L. Cancian, with the grid in a `RuleEnvironment` whose update code moves the
+  agents and resolves the conflicts between them. The model is built in `Schelling.h`, which the
+  tests also use.
 - `source/applications/modelSpecific/smarts/Agents/Smart_PublicConsultation.cpp`, preset
   `terminal-smart-public-consultation`: three LLM agents on a public consultation, in a
   controlled mode with the simulated provider or a demonstration mode with an LLM provider.

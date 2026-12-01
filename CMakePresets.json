@@ -172,6 +172,17 @@
       }
     },
     {
+      "name": "terminal-smart-schelling",
+      "displayName": "Application - Terminal Smart (Smart_Schelling)",
+      "description": "Builds the terminal application directly as the Smart_Schelling agent example, the Schelling segregation model with rule-based agents.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-schelling",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_Schelling.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
       "name": "terminal-smart-public-consultation",
       "displayName": "Application - Terminal Smart (Smart_PublicConsultation)",
       "description": "Builds the terminal application directly as the Smart_PublicConsultation agent example, with LLM agents.",
@@ -384,6 +395,13 @@
     {
       "name": "terminal-smart-campus-logistics",
       "configurePreset": "terminal-smart-campus-logistics",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
+      "name": "terminal-smart-schelling",
+      "configurePreset": "terminal-smart-schelling",
       "targets": [
         "genesys_terminal_application"
       ]

@@ -22,12 +22,15 @@
 #include "plugins/data/Agents/RuleWorldModel.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
 #include "applications/modelSpecific/smarts/Agents/CampusLogistics.h"
+#include "applications/modelSpecific/smarts/Agents/Schelling.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <fstream>
 #include <functional>
 #include <map>
+#include <set>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -905,4 +908,51 @@ TEST_F(CampusLogisticsTest, AConflictingReservationIsRefusedAndAskedAgainAfterTh
 	EXPECT_EQ(fields("Estacao").get<int>("conflitos"), 1);
 	EXPECT_EQ(fields("Estacao").get<int>("confirmadas"), 2);
 	EXPECT_EQ(fields("Courier2").get<int>("reservaFim"), 10);
+}
+
+namespace {
+// Schelling model on a small grid.
+class SchellingTest : public testing::Test, public AgentModel {
+public:
+	void schelling(int width, double density, double tolerance, unsigned int rounds) {
+		schelling::Build(model, network, width, density, tolerance);
+		simulate(rounds);
+	}
+	const rule::Fields& grid() { return static_cast<RuleEnvironment*>(network->getEnvironment())->getFields(); }
+};
+} // namespace
+
+TEST_F(SchellingTest, SegregationGrowsUntilEveryAgentIsSatisfied) {
+	schelling(12, 0.7, 0.5, 30);
+	const auto y = grid().get<std::vector<double>>("y");
+	const auto unsatisfied = grid().get<std::vector<int>>("insatisfeitos");
+	ASSERT_EQ(y.size(), 31u);
+	EXPECT_GT(unsatisfied.front(), 0);
+	EXPECT_EQ(unsatisfied.back(), 0);
+	EXPECT_GT(y.back(), y.front() + 0.2);
+	EXPECT_EQ(network->getTotalFailures(), 0u);
+}
+
+// With high density and tolerance, many agents draw the same cells in each round.
+TEST_F(SchellingTest, MovesKeepEachAgentInItsOwnCellWithItsGroup) {
+	schelling(12, 0.9, 0.7, 5);
+	const auto cells = grid().get<std::vector<int>>("grade");
+	const auto position = grid().get<std::vector<int>>("posicao");
+	const int agents = schelling::Agents(12, 0.9);
+	ASSERT_EQ(position.size(), static_cast<std::size_t>(agents));
+	EXPECT_EQ(std::count_if(cells.begin(), cells.end(), [](int cell) { return cell >= 0; }), agents);
+	EXPECT_EQ(std::set<int>(position.begin(), position.end()).size(), position.size());
+	for (int id = 0; id < agents; id++) {
+		EXPECT_EQ(cells[position[id]], id % 2);
+	}
+	EXPECT_GT(grid().get<int>("conflitos"), 0);
+	EXPECT_GT(grid().get<int>("movimentos"), 0);
+}
+
+TEST_F(SchellingTest, WithZeroToleranceNobodyMoves) {
+	schelling(12, 0.7, 0.0, 3);
+	EXPECT_EQ(grid().get<int>("movimentos"), 0);
+	const auto y = grid().get<std::vector<double>>("y");
+	EXPECT_EQ(std::set<double>(y.begin(), y.end()).size(), 1u);
+	EXPECT_DOUBLE_EQ(collector("Resident.satisfeito.Average")->getStatistics()->average(), 1.0);
 }
