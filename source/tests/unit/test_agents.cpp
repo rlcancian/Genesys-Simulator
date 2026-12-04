@@ -84,8 +84,10 @@ public:
 	}
 	std::function<void()> onEndRound;
 	std::string worldModelType() const override { return "TestWorldModel"; }
-	std::vector<std::string> producedMessageTypes() const override { return {"TestMessage"}; }
-	std::vector<std::string> acceptedMessageTypes() const override { return {"TestMessage"}; }
+	std::vector<std::string> producedMessageTypes() const override { return produced; }
+	std::vector<std::string> acceptedMessageTypes() const override { return accepted; }
+	std::vector<std::string> produced{"TestMessage"};
+	std::vector<std::string> accepted{"TestMessage"};
 
 private:
 	Decide _decide;
@@ -507,6 +509,31 @@ TEST_F(AgentsTest, MessageWithoutAcceptingChannelOrEnvironmentFailsTheDecision) 
 	EXPECT_EQ(world("A")->value, 0);
 	EXPECT_EQ(world("B")->value, 0);
 	EXPECT_EQ(world("C")->value, 0);
+}
+
+TEST_F(AgentsTest, MessageOfATypeTheReceiverDoesNotAcceptOrTheSenderDoesNotProduceFailsTheDecision) {
+	auto decide = [&](const AgentPerception& perception, const TestWorldModel*, TestDecision* decision) {
+		decision->value = 1;
+		if (perception.agent->getName() == "A") decision->messages.push_back(message(perception.agent, agent("B"), "", "Y"));
+		if (perception.agent->getName() == "B") decision->messages.push_back(message(perception.agent, agent("A"), "", "Z"));
+	};
+	agents({"A"}, decide);
+	agents({"B"}, decide);
+	auto* a = static_cast<TestBehavior*>(agent("A")->getBehavior());
+	a->produced = {"X", "Y"};
+	a->accepted = {"X", "Y", "Z"};
+	auto* b = static_cast<TestBehavior*>(agent("B")->getBehavior());
+	b->produced = {"X"};
+	b->accepted = {"X"};
+	channel("A", "B");
+	channel("B", "A");
+	// The channels accept the types sent, but B does not accept Y and does not produce Z.
+	static_cast<AgentChannel*>(network->findEdgeByName("AB"))->setAcceptedMessageTypes({"X", "Y"});
+	static_cast<AgentChannel*>(network->findEdgeByName("BA"))->setAcceptedMessageTypes({"X", "Z"});
+	simulate(1);
+	EXPECT_EQ(network->getTotalFailures(), 2u);
+	EXPECT_EQ(world("A")->value, 0);
+	EXPECT_EQ(world("B")->value, 0);
 }
 
 TEST_F(AgentsTest, EnvironmentReceivesMessagesAlwaysInTheSameOrder) {

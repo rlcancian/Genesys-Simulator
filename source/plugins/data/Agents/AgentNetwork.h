@@ -59,7 +59,11 @@ protected:
 private:
 	std::vector<AgentNode*> _agentsByKey() const;
 	std::map<AgentNode*, std::vector<AgentChannel*>> _channelsBySource() const;
-	bool _accepts(AgentNode* sender, const std::vector<AgentChannel*>& channels, const AgentMessage* message) const;
+	/*!
+	 * \brief Why \p message of \p sender is refused, or an empty text when it is accepted: its type must be produced by the
+	 * behavior of the sender and accepted by the environment or by a channel to the receiver and by the behavior of the receiver.
+	 */
+	std::string _refusal(AgentNode* sender, const std::vector<AgentChannel*>& channels, const AgentMessage* message) const;
 	void _traceRound(AgentNode* agent, const AgentDecision* decision, const std::string& failure);
 	/*! \brief Writes the error of \p step, which left the state inconsistent, and stops the simulation. Called inside a catch block. */
 	void _stop(const std::string& step);

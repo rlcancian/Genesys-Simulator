@@ -301,8 +301,9 @@ NetworkActivationResult AgentNetwork::_activate(const NetworkActivationFrame& /*
 				if (message == nullptr) {
 					throw std::invalid_argument("the decision has a null message");
 				}
-				if (!_accepts(agent, channels[agent], message.get())) {
-					throw std::invalid_argument("no channel or environment accepts message type \"" + message->getType() + "\"");
+				const std::string refusal = _refusal(agent, channels[agent], message.get());
+				if (!refusal.empty()) {
+					throw std::invalid_argument(refusal);
 				}
 			}
 			decisions[agent] = std::move(decision);
@@ -401,19 +402,27 @@ std::map<AgentNode*, std::vector<AgentChannel*>> AgentNetwork::_channelsBySource
 	return channels;
 }
 
-bool AgentNetwork::_accepts(AgentNode* sender, const std::vector<AgentChannel*>& channels, const AgentMessage* message) const {
+std::string AgentNetwork::_refusal(AgentNode* sender, const std::vector<AgentChannel*>& channels, const AgentMessage* message) const {
+	const std::string& type = message->getType();
 	if (message->getSender() != sender) {
-		return false;
+		return "the decision has a message of another sender";
 	}
-	if (message->getReceiver() == nullptr) {
-		return _environment != nullptr && contains(_environment->acceptedMessageTypes(), message->getType());
+	if (!contains(sender->getBehavior()->producedMessageTypes(), type)) {
+		return "the behavior of the sender does not produce message type \"" + type + "\"";
+	}
+	AgentNode* receiver = message->getReceiver();
+	if (receiver == nullptr) {
+		return _environment != nullptr && contains(_environment->acceptedMessageTypes(), type) ? "" : "no environment accepts message type \"" + type + "\"";
+	}
+	if (!contains(receiver->getBehavior()->acceptedMessageTypes(), type)) {
+		return "the behavior of \"" + receiver->getName() + "\" does not accept message type \"" + type + "\"";
 	}
 	for (AgentChannel* channel : channels) {
-		if (channel->getDestination() == message->getReceiver() && channel->accepts(message->getType())) {
-			return true;
+		if (channel->getDestination() == receiver && channel->accepts(type)) {
+			return "";
 		}
 	}
-	return false;
+	return "no channel to \"" + receiver->getName() + "\" accepts message type \"" + type + "\"";
 }
 
 void AgentNetwork::_traceRound(AgentNode* agent, const AgentDecision* decision, const std::string& failure) {
