@@ -138,8 +138,10 @@ declared in `source/plugins/data/Agents/RuleCode.h`, so it calls these methods d
 
 A field keeps a copy of a number, kept as `double`, a text, kept as `std::string`, or an object of
 a type declared in the includes, so the same declaration must be in the code of the sender and of
-the receiver. A pointer is refused at compilation. Reading a missing field or a field of another
-type throws, which fails the decision. The initialization code builds the world model common to
+the receiver. A pointer is refused at compilation. Reading a missing field, a field of another
+type or a number that the type read cannot represent, such as NaN or a value out of the range of an
+integer, throws, which fails the decision. An integer read from a number truncates its fractional
+part. The initialization code builds the world model common to
 the agents of the behavior at each replication, and the `InitialValues` of the `RuleWorldModel` of
 each agent replace numbers and texts of it, as `informed = 1; name = "first"`.
 

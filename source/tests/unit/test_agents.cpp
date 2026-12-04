@@ -839,6 +839,45 @@ TEST_F(AgentsTest, FieldsKeepCopiesOfNumbersTextsAndObjects) {
 	EXPECT_EQ(ruleWorld("A")->getFields().show(), "kept=3; task=<object>");
 }
 
+TEST(AgentsFieldsTest, NumbersThatTheTypeReadCannotRepresentAreRefused) {
+	rule::Fields fields;
+	auto as = [&fields](double value) -> rule::Fields& {
+		fields.set("x", value);
+		return fields;
+	};
+	EXPECT_EQ(as(0).get<int>("x"), 0);
+	EXPECT_EQ(as(-1).get<int>("x"), -1);
+	EXPECT_EQ(as(1.5).get<int>("x"), 1);
+	EXPECT_EQ(as(-1.5).get<int>("x"), -1);
+	EXPECT_EQ(as(-0.5).get<unsigned int>("x"), 0u);
+	EXPECT_THROW(as(-1).get<unsigned int>("x"), std::out_of_range);
+	const double nan = std::numeric_limits<double>::quiet_NaN();
+	const double infinity = std::numeric_limits<double>::infinity();
+	for (double value : {nan, infinity, -infinity}) {
+		EXPECT_THROW(as(value).get<int>("x"), std::out_of_range);
+		EXPECT_THROW(as(value).get<unsigned long long>("x"), std::out_of_range);
+		EXPECT_THROW(as(value).get<float>("x"), std::out_of_range);
+	}
+	EXPECT_TRUE(std::isnan(as(nan).get<double>("x")));
+	// The limits of the integer types and the values just outside them.
+	EXPECT_EQ(as(2147483647.0).get<int>("x"), std::numeric_limits<int>::max());
+	EXPECT_EQ(as(-2147483648.0).get<int>("x"), std::numeric_limits<int>::min());
+	EXPECT_THROW(as(2147483648.0).get<int>("x"), std::out_of_range);
+	EXPECT_THROW(as(-2147483649.0).get<int>("x"), std::out_of_range);
+	EXPECT_EQ(as(4294967295.0).get<unsigned int>("x"), std::numeric_limits<unsigned int>::max());
+	EXPECT_THROW(as(4294967296.0).get<unsigned int>("x"), std::out_of_range);
+	EXPECT_EQ(as(-9223372036854775808.0).get<long long>("x"), std::numeric_limits<long long>::min());
+	// The maximum of a 64-bit integer becomes 2^63 in a double, already out of the range.
+	EXPECT_THROW(as(static_cast<double>(std::numeric_limits<long long>::max())).get<long long>("x"), std::out_of_range);
+	EXPECT_EQ(as(18446744073709549568.0).get<unsigned long long>("x"), 18446744073709549568ull);
+	EXPECT_THROW(as(18446744073709551616.0).get<unsigned long long>("x"), std::out_of_range);
+	EXPECT_EQ(as(1.5).get<float>("x"), 1.5f);
+	EXPECT_THROW(as(1e39).get<float>("x"), std::out_of_range);
+	// An integer beyond the precision of a double keeps the nearest double.
+	fields.set("x", 9007199254740993LL);
+	EXPECT_EQ(fields.get<long long>("x"), 9007199254740992LL);
+}
+
 TEST_F(AgentsTest, RuleEnvironmentChangesArePerceivedOnlyInTheNextRound) {
 	RuleBehavior* behavior = ruleAgents({{"A", ""}, {"B", ""}});
 	behavior->setDecisionCode(R"(

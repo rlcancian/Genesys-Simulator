@@ -11,8 +11,10 @@
 
 #include <any>
 #include <charconv>
+#include <cmath>
 #include <deque>
 #include <functional>
+#include <limits>
 #include <map>
 #include <stdexcept>
 #include <string>
@@ -46,7 +48,7 @@ public:
 		}
 	}
 
-	/*! \brief Copy of the field \p name. Throws when the field does not exist or has another type. */
+	/*! \brief Copy of the field \p name. Throws when the field does not exist, has another type or has a number \p T cannot represent. */
 	template<typename T>
 	T get(const std::string& name) const {
 		using V = std::decay_t<T>;
@@ -56,6 +58,9 @@ public:
 		}
 		if constexpr (std::is_arithmetic_v<V>) {
 			if (const double* number = std::any_cast<double>(&it->second)) {
+				if (!representable<V>(*number)) {
+					throw std::out_of_range("field \"" + name + "\" has a number that the type read cannot represent");
+				}
 				return static_cast<V>(*number);
 			}
 		} else if (const V* value = std::any_cast<V>(&it->second)) {
@@ -96,6 +101,24 @@ public:
 	}
 
 private:
+	/*!
+	 * \brief Whether \p value converts to \p V without undefined behavior. Integers and float refuse NaN, infinity and values
+	 * out of their range, and an integer truncates the fractional part. The bounds of an integer are 2^digits, a power of
+	 * two and so exact in a double, unlike the maximum of a 64-bit integer.
+	 */
+	template<typename V>
+	static bool representable(double value) {
+		if constexpr (std::is_integral_v<V> && !std::is_same_v<V, bool>) {
+			const double above = std::ldexp(1.0, std::numeric_limits<V>::digits);
+			const double truncated = std::trunc(value);
+			return truncated >= (std::is_signed_v<V> ? -above : 0.0) && truncated < above;
+		} else if constexpr (std::is_same_v<V, float>) {
+			return std::isfinite(value) && std::abs(value) <= std::numeric_limits<float>::max();
+		} else {
+			return true;
+		}
+	}
+
 	std::map<std::string, std::any> _fields;
 };
 
