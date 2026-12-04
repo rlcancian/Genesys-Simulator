@@ -284,7 +284,13 @@ NetworkActivationResult AgentNetwork::_activate(const NetworkActivationFrame& /*
 		}
 		perception.messages = _broker.inbox(agent);
 		if (_environment != nullptr) {
-			perception.environment = _environment->perceive(agent);
+			// The environment is shared by every agent, so a failure here stops the simulation.
+			try {
+				perception.environment = _environment->perceive(agent);
+			} catch (...) {
+				_stop("perceive of the environment for agent \"" + agent->getName() + "\"");
+				return NetworkActivationResult(getNumOutputPorts());
+			}
 		}
 		try {
 			std::unique_ptr<AgentDecision> decision = agent->getBehavior()->decide(perception, agent->getWorldModel());

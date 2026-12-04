@@ -93,7 +93,11 @@ private:
 class TestEnvironment : public AgentEnvironment {
 public:
 	explicit TestEnvironment(Model* model) : AgentEnvironment(model, "TestEnvironment") {}
-	std::vector<std::shared_ptr<AgentMessage>> perceive(AgentNode*) const override { return received; }
+	std::vector<std::shared_ptr<AgentMessage>> perceive(AgentNode* agent) const override {
+		if (onPerceive) onPerceive(agent);
+		return received;
+	}
+	std::function<void(AgentNode*)> onPerceive;
 	void apply(const std::vector<std::shared_ptr<AgentMessage>>& messages) override {
 		received.insert(received.end(), messages.begin(), messages.end());
 	}
@@ -438,6 +442,24 @@ TEST_F(AgentsTest, EndRoundFailureStopsTheSimulationWithAnError) {
 	EXPECT_EQ(world("A")->value, 1);
 	EXPECT_NE(errors().find("round 1: endRound of behavior"), std::string::npos) << errors();
 	EXPECT_NE(errors().find("failed: unknown exception."), std::string::npos) << errors();
+}
+
+TEST_F(AgentsTest, PerceiveFailureStopsTheSimulationWithAnError) {
+	agents({"A", "B"}, [&](const AgentPerception& perception, const TestWorldModel* world, TestDecision* decision) {
+		decision->value = world->value + 1;
+		decision->messages.push_back(message(perception.agent, nullptr));
+	});
+	TestEnvironment* shared = environment();
+	shared->onPerceive = [&](AgentNode* agent) {
+		if (network->getRound() == 2 && agent->getName() == "B") throw std::runtime_error("perceive failed");
+	};
+	simulate(3);
+	// A decided in round 2, but no decision of that round was applied.
+	EXPECT_EQ(perceived["A"].size(), 2u);
+	EXPECT_EQ(perceived["B"].size(), 1u);
+	EXPECT_EQ(world("A")->value, 1);
+	EXPECT_EQ(shared->received.size(), 2u);
+	EXPECT_NE(errors().find("round 2: perceive of the environment for agent \"B\" failed: perceive failed."), std::string::npos) << errors();
 }
 
 TEST_F(AgentsTest, MessageWithoutAcceptingChannelOrEnvironmentFailsTheDecision) {
