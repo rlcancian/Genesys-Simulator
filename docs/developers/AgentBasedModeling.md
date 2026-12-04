@@ -50,7 +50,10 @@ writes an error with the step, the replication and the round and stops the simul
 the failure limit.
 
 Since every agent decides before any decision is applied, a message is perceived only in the next
-round, and what an agent perceives does not depend on the order of the agents.
+round, and what an agent perceives does not depend on the order of the agents. The random numbers
+do depend on it: the rule-based agents of a behavior draw from one sampler in the order of their
+names, so renaming or adding an agent, or an agent that draws more numbers, changes the numbers
+the others receive, even with the same seed.
 
 ## Creating a new type of agent
 
