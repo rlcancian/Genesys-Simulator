@@ -130,10 +130,11 @@ void RuleBehavior::initialize(const std::vector<AgentNode*>& agents) {
 		perception.agent = agent;
 		rule::AgentData data = _data(perception);
 		data.world = &empty;
+		// A failure reaches the network, which stops the simulation, and the agent keeps none of the fields set before it.
 		try {
 			_initialize(data);
 		} catch (const std::exception& e) {
-			traceError("Initialization code of RuleBehavior \"" + getName() + "\" failed for agent \"" + agent->getName() + "\": " + e.what());
+			throw std::runtime_error("agent \"" + agent->getName() + "\": " + e.what());
 		}
 		world->getFields() = std::move(data.changes);
 		world->getFields().merge(world->getInitialFields());

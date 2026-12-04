@@ -784,6 +784,34 @@ TEST_F(AgentsTest, RuleEnvironmentFailureKeepsItsFieldsAndStopsTheSimulation) {
 	EXPECT_NE(errors().find("round 2: apply of the environment failed: update failed."), std::string::npos) << errors();
 }
 
+TEST_F(AgentsTest, InitializationFailureStopsTheSimulationWithoutThePartialState) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}, {"B", ""}});
+	behavior->setInitializationCode(R"(
+		set("x", 1);
+		if (name() == "B") throw std::runtime_error("initialization failed");
+	)");
+	behavior->setDecisionCode("set(\"x\", 2);");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
+	simulate(2);
+	EXPECT_EQ(network->getRound(), 0u);
+	EXPECT_FALSE(ruleWorld("B")->getFields().has("x"));
+	EXPECT_NE(errors().find("round 0: initialization of behavior \"Rules\" failed: agent \"B\": initialization failed."), std::string::npos) << errors();
+}
+
+TEST_F(AgentsTest, EnvironmentInitializationFailureStopsTheSimulation) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}});
+	behavior->setDecisionCode("sendToEnvironment();");
+	auto* environment = new RuleEnvironment(model, "Shared");
+	environment->setCppCompiler(compiler());
+	environment->setInitializationCode("set(\"count\", 0); throw std::runtime_error(\"initialization failed\");");
+	network->setEnvironment(environment);
+	simulate(2);
+	EXPECT_EQ(network->getRound(), 0u);
+	EXPECT_FALSE(environment->getFields().has("count"));
+	EXPECT_NE(errors().find("round 0: initialization of the environment failed: initialization failed."), std::string::npos) << errors();
+}
+
 TEST_F(AgentsTest, SimulatedProviderGivesEachAgentItsNthResponseAndRestartsEachReplication) {
 	auto* support = new AISupport(model, "LLM");
 	support->setProvider("Simulated");

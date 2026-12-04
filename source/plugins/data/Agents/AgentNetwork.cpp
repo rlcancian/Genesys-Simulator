@@ -213,13 +213,22 @@ void AgentNetwork::_initBetweenReplications() {
 		agent->getWorldModel()->reset();
 		agentsByBehavior[agent->getBehavior()].push_back(agent);
 	}
-	for (const auto& [behavior, agents] : agentsByBehavior) {
-		if (behavior != nullptr) {
-			behavior->initialize(agents);
+	// A failure here would start the replication from an invalid state, so it stops the simulation.
+	std::string step;
+	try {
+		for (const auto& [behavior, agents] : agentsByBehavior) {
+			if (behavior != nullptr) {
+				step = "initialization of behavior \"" + behavior->getName() + "\"";
+				behavior->initialize(agents);
+			}
 		}
-	}
-	if (_environment != nullptr) {
-		ModelDataDefinition::InitBetweenReplications(_environment);
+		if (_environment != nullptr) {
+			// Called directly, since ModelDataDefinition::InitBetweenReplications() only writes the error and goes on.
+			step = "initialization of the environment";
+			_environment->_initBetweenReplications();
+		}
+	} catch (...) {
+		_stop(step);
 	}
 }
 

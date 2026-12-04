@@ -25,6 +25,10 @@ public:
 	/*! \brief Receives the messages of a round ordered by sender key, and resolves conflicts between them. */
 	virtual void apply(const std::vector<std::shared_ptr<AgentMessage>>& messages) = 0;
 	virtual std::vector<std::string> acceptedMessageTypes() const = 0;
+
+private:
+	// The network initializes its environment itself, so that a failure stops the simulation.
+	friend class AgentNetwork;
 };
 
 #endif /* AGENTENVIRONMENT_H */
