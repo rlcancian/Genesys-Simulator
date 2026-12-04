@@ -20,6 +20,17 @@ namespace {
 bool contains(const std::vector<std::string>& types, const std::string& type) {
 	return std::find(types.begin(), types.end(), type) != types.end();
 }
+
+// Text of the exception being handled, also of one that does not derive from std::exception. Called inside a catch block.
+std::string currentError() {
+	try {
+		throw;
+	} catch (const std::exception& e) {
+		return e.what();
+	} catch (...) {
+		return "unknown exception";
+	}
+}
 }
 
 AgentNetwork::AgentNetwork(Model* model, std::string name)
@@ -298,40 +309,50 @@ NetworkActivationResult AgentNetwork::_activate(const NetworkActivationFrame& /*
 	}
 
 	// Apply the valid decisions. An agent whose decision failed receives its messages again.
+	// A failure from here on leaves some agents updated and others not, so it stops the simulation.
 	std::vector<std::shared_ptr<AgentMessage>> environmentMessages;
 	unsigned int messages = 0;
-	for (AgentNode* agent : agents) {
-		auto decision = decisions.find(agent);
-		if (decision == decisions.end()) {
-			_broker.redeliver(agent);
-			continue;
-		}
-		agent->getBehavior()->apply(decision->second.get(), agent->getWorldModel());
-		messages += decision->second->messages.size();
-		for (const std::shared_ptr<AgentMessage>& message : decision->second->messages) {
-			if (message->getReceiver() != nullptr) {
-				_broker.send(message);
-			} else {
-				environmentMessages.push_back(message);
+	std::string step;
+	try {
+		for (AgentNode* agent : agents) {
+			auto decision = decisions.find(agent);
+			if (decision == decisions.end()) {
+				_broker.redeliver(agent);
+				continue;
+			}
+			step = "apply of agent \"" + agent->getName() + "\"";
+			agent->getBehavior()->apply(decision->second.get(), agent->getWorldModel());
+			messages += decision->second->messages.size();
+			for (const std::shared_ptr<AgentMessage>& message : decision->second->messages) {
+				if (message->getReceiver() != nullptr) {
+					_broker.send(message);
+				} else {
+					environmentMessages.push_back(message);
+				}
 			}
 		}
-	}
-	_broker.endRound();
-	if (_environment != nullptr) {
-		_environment->apply(environmentMessages);
-	}
+		_broker.endRound();
+		if (_environment != nullptr) {
+			step = "apply of the environment";
+			_environment->apply(environmentMessages);
+		}
 
-	// Record the round: the counters, the measures of each behavior over its agents and the trace.
-	if (_decisionsCounter != nullptr) {
-		_decisionsCounter->incCountValue(decisions.size());
-		_messagesCounter->incCountValue(messages);
-	}
-	std::map<AgentBehavior*, std::vector<AgentNode*>> agentsByBehavior;
-	for (AgentNode* agent : agents) {
-		agentsByBehavior[agent->getBehavior()].push_back(agent);
-	}
-	for (const auto& [behavior, behaviorAgents] : agentsByBehavior) {
-		behavior->endRound(behaviorAgents);
+		// Record the round: the counters, the measures of each behavior over its agents and the trace.
+		if (_decisionsCounter != nullptr) {
+			_decisionsCounter->incCountValue(decisions.size());
+			_messagesCounter->incCountValue(messages);
+		}
+		std::map<AgentBehavior*, std::vector<AgentNode*>> agentsByBehavior;
+		for (AgentNode* agent : agents) {
+			agentsByBehavior[agent->getBehavior()].push_back(agent);
+		}
+		for (const auto& [behavior, behaviorAgents] : agentsByBehavior) {
+			step = "endRound of behavior \"" + behavior->getName() + "\"";
+			behavior->endRound(behaviorAgents);
+		}
+	} catch (...) {
+		_stop(step);
+		return NetworkActivationResult(getNumOutputPorts());
 	}
 	for (AgentNode* agent : agents) {
 		auto decision = decisions.find(agent);
@@ -391,6 +412,14 @@ void AgentNetwork::_traceRound(AgentNode* agent, const AgentDecision* decision, 
 	}
 	line += " world=\"" + agent->getWorldModel()->show() + "\"";
 	_trace(line);
+}
+
+void AgentNetwork::_stop(const std::string& step) {
+	// The tracer is called directly because traceError() of an element is hidden by a trace level specific to it.
+	_parentModel->getTracer()->traceError("AgentNetwork \"" + getName() + "\" stopped the simulation in replication "
+			+ std::to_string(_parentModel->getSimulation()->getCurrentReplicationNumber()) + ", round " + std::to_string(_round)
+			+ ": " + step + " failed: " + currentError() + ". The results from this point on are not valid.");
+	_parentModel->getSimulation()->stop();
 }
 
 void AgentNetwork::_trace(const std::string& text) {

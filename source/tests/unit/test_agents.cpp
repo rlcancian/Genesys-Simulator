@@ -57,6 +57,7 @@ public:
 class TestDecision : public AgentDecision {
 public:
 	int value = 0;
+	bool applyFails = false;
 };
 
 // decide() is given by each test, and apply() stores the decided value in the world model.
@@ -71,8 +72,15 @@ public:
 		return decision;
 	}
 	void apply(AgentDecision* decision, AgentWorldModel* worldModel) override {
+		if (static_cast<TestDecision*>(decision)->applyFails) {
+			throw std::runtime_error("apply failed");
+		}
 		static_cast<TestWorldModel*>(worldModel)->value = static_cast<TestDecision*>(decision)->value;
 	}
+	void endRound(const std::vector<AgentNode*>&) override {
+		if (onEndRound) onEndRound();
+	}
+	std::function<void()> onEndRound;
 	std::string worldModelType() const override { return "TestWorldModel"; }
 	std::vector<std::string> producedMessageTypes() const override { return {"TestMessage"}; }
 	std::vector<std::string> acceptedMessageTypes() const override { return {"TestMessage"}; }
@@ -220,6 +228,12 @@ public:
 		return std::make_shared<TestMessage>(sender, receiver, text, type);
 	}
 	double now() { return model->getSimulation()->getSimulatedTime(); }
+	// Every error written to the tracer, one per line.
+	std::string errors() {
+		std::string text;
+		for (const std::string& error : *model->getTracer()->errorMessages()->list()) text += error + "\n";
+		return text;
+	}
 	double counter(const std::string& name) {
 		return static_cast<Counter*>(model->getDataManager()->getDataDefinition(Util::TypeOf<Counter>(), name))->getCountValue();
 	}
@@ -390,6 +404,40 @@ TEST_F(AgentsTest, FailureLimitCancelsTheRoundAndStopsTheSimulation) {
 	EXPECT_EQ(network->getTotalFailures(), 2u);
 	EXPECT_EQ(counter("Network.Failures"), 1.0);
 	EXPECT_EQ(counter("Network.TotalFailures"), 2.0);
+}
+
+TEST_F(AgentsTest, ApplyFailureStopsTheSimulationWithAnError) {
+	// B cannot apply its decision in round 2, after A has applied its own.
+	agents({"A", "B"}, [&](const AgentPerception& perception, const TestWorldModel* world, TestDecision* decision) {
+		decision->value = world->value + 1;
+		decision->applyFails = perception.agent->getName() == "B" && network->getRound() == 2;
+	});
+	channel("A", "B");
+	channel("B", "A");
+	simulate(4, 2);
+	// No other round runs, in this replication or in the next, and the failure is not counted as a failed decision.
+	EXPECT_EQ(perceived["A"].size(), 2u);
+	EXPECT_EQ(world("A")->value, 2);
+	EXPECT_EQ(world("B")->value, 1);
+	EXPECT_EQ(network->getTotalFailures(), 0u);
+	EXPECT_NE(errors().find("AgentNetwork \"Network\" stopped the simulation in replication 1, round 2: apply of agent \"B\" failed: apply failed."),
+	          std::string::npos) << errors();
+}
+
+TEST_F(AgentsTest, EndRoundFailureStopsTheSimulationWithAnError) {
+	agents({"A", "B"}, [&](const AgentPerception&, const TestWorldModel* world, TestDecision* decision) {
+		decision->value = world->value + 1;
+	});
+	channel("A", "B");
+	channel("B", "A");
+	static_cast<TestBehavior*>(agent("A")->getBehavior())->onEndRound = [&]() {
+		if (network->getRound() == 1) throw 1;
+	};
+	simulate(3);
+	EXPECT_EQ(perceived["A"].size(), 1u);
+	EXPECT_EQ(world("A")->value, 1);
+	EXPECT_NE(errors().find("round 1: endRound of behavior"), std::string::npos) << errors();
+	EXPECT_NE(errors().find("failed: unknown exception."), std::string::npos) << errors();
 }
 
 TEST_F(AgentsTest, MessageWithoutAcceptingChannelOrEnvironmentFailsTheDecision) {
