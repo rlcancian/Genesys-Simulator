@@ -153,7 +153,11 @@ void AgentNetwork::_saveInstance(PersistenceRecord* fields, bool saveDefaultValu
 }
 
 bool AgentNetwork::_check(std::string& errorMessage) {
-	bool resultAll = DirectedGraphNetwork::_check(errorMessage);
+	// Only after the graph check every channel links two agents of this network, as addNode and addEdge accept only agents and channels.
+	if (!DirectedGraphNetwork::_check(errorMessage)) {
+		return false;
+	}
+	bool resultAll = true;
 	// The environment belongs to the network and is not in the model, so the network checks it.
 	if (_environment != nullptr) {
 		resultAll &= ModelDataDefinition::Check(_environment, errorMessage);

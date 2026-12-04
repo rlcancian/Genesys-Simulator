@@ -571,6 +571,21 @@ TEST_F(AgentsTest, ModelCheckRejectsTheThreeCases) {
 	EXPECT_NE(error.find("Agent \"A\" has a world model of type OtherWorldModel"), std::string::npos);
 }
 
+TEST_F(AgentsTest, ModelCheckRejectsAChannelWithAnInvalidEndpointWithoutCrashing) {
+	agents({"A", "B"}, [](const AgentPerception&, const TestWorldModel*, TestDecision*) {});
+	channel("A", "B");
+	channel("B", "A");
+	auto* ab = static_cast<AgentChannel*>(network->findEdgeByName("AB"));
+	ab->setDestination(nullptr);
+	std::string error;
+	EXPECT_FALSE(ModelDataDefinition::Check(network, error));
+	EXPECT_NE(error.find("has edge \"AB\" with null endpoint"), std::string::npos) << error;
+	ab->setDestination(new GraphNode(model, "NotAnAgent"));
+	error.clear();
+	EXPECT_FALSE(ModelDataDefinition::Check(network, error));
+	EXPECT_NE(error.find("has edge \"AB\" whose destination is outside the graph"), std::string::npos) << error;
+}
+
 TEST_F(AgentsTest, SaveKeepsEachWorldModelInsideItsAgent) {
 	agents({"A", "B"}, [](const AgentPerception&, const TestWorldModel*, TestDecision*) {});
 	channel("A", "B");
