@@ -764,6 +764,26 @@ TEST_F(AgentsTest, RuleEnvironmentChangesArePerceivedOnlyInTheNextRound) {
 	EXPECT_EQ(environment->getFields().get<double>("count"), 6.0);
 }
 
+TEST_F(AgentsTest, RuleEnvironmentFailureKeepsItsFieldsAndStopsTheSimulation) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}});
+	behavior->setDecisionCode("sendToEnvironment();");
+	auto* environment = new RuleEnvironment(model, "Shared");
+	environment->setCppCompiler(compiler());
+	environment->setInitializationCode("set(\"count\", 0);");
+	// The second update changes the field and only then fails.
+	environment->setUpdateCode(R"(
+		set("count", get<double>("count") + 1);
+		if (get<double>("count") == 2) throw std::runtime_error("update failed");
+	)");
+	network->setEnvironment(environment);
+	simulate(3);
+	EXPECT_EQ(network->getRound(), 2u);
+	EXPECT_EQ(environment->getFields().get<double>("count"), 1.0);
+	auto perceived = std::static_pointer_cast<GenericMessage>(environment->perceive(agent("A"))[0]);
+	EXPECT_EQ(perceived->getContent().fields.get<double>("count"), 1.0);
+	EXPECT_NE(errors().find("round 2: apply of the environment failed: update failed."), std::string::npos) << errors();
+}
+
 TEST_F(AgentsTest, SimulatedProviderGivesEachAgentItsNthResponseAndRestartsEachReplication) {
 	auto* support = new AISupport(model, "LLM");
 	support->setProvider("Simulated");

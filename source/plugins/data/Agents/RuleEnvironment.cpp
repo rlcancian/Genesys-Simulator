@@ -8,8 +8,6 @@
 #include "kernel/statistics/SamplerDefaultImpl1.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
 
-#include <stdexcept>
-
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &RuleEnvironment::GetPluginInformation;
@@ -188,15 +186,14 @@ extern "C" void genesysEnvironmentUpdate(rule::EnvironmentData& data) { GenesysR
 }
 
 void RuleEnvironment::_run(Function function, rule::EnvironmentData& data) {
+	// The code changes a copy of the fields, published only when it ends. A failure reaches the network, which stops the simulation.
+	rule::Fields fields = _fields;
 	if (function != nullptr) {
-		data.fields = &_fields;
+		data.fields = &fields;
 		data.random = [this]() { return _sampler->random(); };
-		try {
-			function(data);
-		} catch (const std::exception& e) {
-			traceError("Code of RuleEnvironment \"" + getName() + "\" failed: " + e.what());
-		}
+		function(data);
 	}
+	_fields = std::move(fields);
 	_perceived = std::make_shared<GenericMessage>(nullptr, nullptr, rule::Message{"", "", _fields});
 }
 
