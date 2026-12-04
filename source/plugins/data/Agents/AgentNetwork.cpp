@@ -294,14 +294,20 @@ NetworkActivationResult AgentNetwork::_activate(const NetworkActivationFrame& /*
 		}
 		try {
 			std::unique_ptr<AgentDecision> decision = agent->getBehavior()->decide(perception, agent->getWorldModel());
+			if (decision == nullptr) {
+				throw std::invalid_argument("decide returned no decision");
+			}
 			for (const std::shared_ptr<AgentMessage>& message : decision->messages) {
+				if (message == nullptr) {
+					throw std::invalid_argument("the decision has a null message");
+				}
 				if (!_accepts(agent, channels[agent], message.get())) {
 					throw std::invalid_argument("no channel or environment accepts message type \"" + message->getType() + "\"");
 				}
 			}
 			decisions[agent] = std::move(decision);
-		} catch (const std::exception& e) {
-			failures[agent] = e.what();
+		} catch (...) {
+			failures[agent] = currentError();
 		}
 	}
 

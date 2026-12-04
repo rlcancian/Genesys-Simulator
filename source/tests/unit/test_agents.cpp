@@ -58,6 +58,7 @@ class TestDecision : public AgentDecision {
 public:
 	int value = 0;
 	bool applyFails = false;
+	bool returnsNull = false;
 };
 
 // decide() is given by each test, and apply() stores the decided value in the world model.
@@ -69,6 +70,7 @@ public:
 		auto decision = std::make_unique<TestDecision>();
 		decision->value = static_cast<const TestWorldModel*>(worldModel)->value;
 		_decide(perception, static_cast<const TestWorldModel*>(worldModel), decision.get());
+		if (decision->returnsNull) return nullptr;
 		return decision;
 	}
 	void apply(AgentDecision* decision, AgentWorldModel* worldModel) override {
@@ -460,6 +462,33 @@ TEST_F(AgentsTest, PerceiveFailureStopsTheSimulationWithAnError) {
 	EXPECT_EQ(world("A")->value, 1);
 	EXPECT_EQ(shared->received.size(), 2u);
 	EXPECT_NE(errors().find("round 2: perceive of the environment for agent \"B\" failed: perceive failed."), std::string::npos) << errors();
+}
+
+TEST_F(AgentsTest, NullDecisionOrNullMessageFailsTheDecision) {
+	agents({"A", "B"}, [&](const AgentPerception& perception, const TestWorldModel*, TestDecision* decision) {
+		decision->value = 1;
+		if (perception.agent->getName() == "A") decision->returnsNull = true;
+		if (perception.agent->getName() == "B") decision->messages.push_back(nullptr);
+	});
+	channel("A", "B");
+	channel("B", "A");
+	simulate(2);
+	EXPECT_EQ(network->getRound(), 2u);
+	EXPECT_EQ(network->getTotalFailures(), 4u);
+	EXPECT_EQ(world("A")->value, 0);
+	EXPECT_EQ(world("B")->value, 0);
+}
+
+TEST_F(AgentsTest, CodeThatThrowsAnythingFailsTheDecision) {
+	RuleBehavior* behavior = ruleAgents({{"A", ""}, {"B", ""}});
+	behavior->setDecisionCode("if (name() == \"A\") throw 1; set(\"x\", 1);");
+	channel("A", "B", "GenericMessage");
+	channel("B", "A", "GenericMessage");
+	simulate(2);
+	EXPECT_EQ(network->getRound(), 2u);
+	EXPECT_EQ(network->getTotalFailures(), 2u);
+	EXPECT_FALSE(ruleWorld("A")->getFields().has("x"));
+	EXPECT_EQ(ruleWorld("B")->getFields().get<double>("x"), 1.0);
 }
 
 TEST_F(AgentsTest, MessageWithoutAcceptingChannelOrEnvironmentFailsTheDecision) {
