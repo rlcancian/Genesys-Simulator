@@ -1000,6 +1000,39 @@ TEST_F(AgentsTest, LLMMemoryChangesOnlyInApplyEvenWhenTheAgentDoesNotAct) {
 	EXPECT_EQ(llmWorld("Sindicato")->getMemory(), "Private message from Ministerio: Podemos conversar?\nDecided: none\n");
 }
 
+TEST_F(AgentsTest, LLMResponseMustBeOneJSONObjectWithTheTextFieldsOfItsAction) {
+	const std::vector<std::string> invalid{
+		R"({"action": "publish", "text": "incomplete")",
+		R"({"action": "publish"})",
+		R"({"action": "publish", "text": 5})",
+		R"({"action": "send", "text": "hello"})",
+		R"({"text": "hello"})",
+		R"({"action": "dance"})",
+		R"(Sure: {"action": "none"})",
+		R"({"action": "none"} {"action": "none"})",
+		R"({"action": "publish", "text": "a\qb"})",
+		R"({"action": "send", "to": "Nobody", "text": "hello"})"};
+	std::string responses =
+		"Ministerio: " R"({"action": "publish", "text": "quotes \"inside\", backslash \\ and line\nbreak, ação 😀"})" "\n"
+		"Ministerio: " R"({"action": "send", "to": "Associacao", "text": "hello", "confidence": 0.9, "tags": ["a", {"b": null}], "final": true})" "\n";
+	for (const std::string& response : invalid) responses += "Ministerio: " + response + "\n";
+	LLMBehavior* behavior = consultation(responses);
+	AgentPerception perception;
+	perception.agent = agent("Ministerio");
+	perception.neighbors = {agent("Associacao"), agent("Sindicato")};
+	auto decide = [&]() { return behavior->decide(perception, llmWorld("Ministerio")); };
+	std::unique_ptr<AgentDecision> published = decide();
+	ASSERT_EQ(published->messages.size(), 1u);
+	EXPECT_EQ(published->messages[0]->show(), "quotes \"inside\", backslash \\ and line\nbreak, ação 😀");
+	std::unique_ptr<AgentDecision> sent = decide();
+	ASSERT_EQ(sent->messages.size(), 1u);
+	EXPECT_EQ(sent->messages[0]->getReceiver(), agent("Associacao"));
+	EXPECT_EQ(sent->messages[0]->show(), "hello");
+	for (const std::string& response : invalid) {
+		EXPECT_THROW(decide(), std::invalid_argument) << response;
+	}
+}
+
 TEST_F(AgentsTest, SaveAndLoadKeepPersonasLawTextAISupportAndSimulatedResponses) {
 	consultation(CONTROLLED_MODE);
 	flow(4);

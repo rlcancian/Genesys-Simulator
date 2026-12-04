@@ -10,9 +10,11 @@
 #include "plugins/data/AI/AISupport.h"
 
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <functional>
-#include <regex>
+#include <map>
+#include <optional>
 #include <stdexcept>
 
 #ifdef PLUGINCONNECT_DYNAMIC
@@ -22,16 +24,173 @@ extern "C" StaticGetPluginInformation GetPluginInformation() {
 #endif
 
 namespace {
-// Reads a string field of a JSON response, as AIAssistant does.
-bool jsonString(const std::string& json, const std::string& key, std::string& value) {
-	std::smatch match;
-	std::regex pattern("\\\"" + key + "\\\"\\s*:\\s*\\\"((?:\\\\.|[^\\\"])*)\\\"");
-	if (!std::regex_search(json, match, pattern)) {
-		return false;
+/*!
+ * Reads a response that must be one JSON object, with only spaces around it, and keeps its fields. The value of a
+ * field is kept only when it is a text, so that a required text of another type is told apart from a missing field.
+ */
+class JsonReader {
+public:
+	using Fields = std::map<std::string, std::optional<std::string>>;
+
+	static Fields Object(const std::string& text) {
+		JsonReader reader(text);
+		Fields fields;
+		reader._object(&fields);
+		reader._space();
+		if (reader._position != text.size()) {
+			reader._fail("text after the object");
+		}
+		return fields;
 	}
-	value = match[1].str();
-	return true;
-}
+
+private:
+	explicit JsonReader(const std::string& text) : _text(text) {}
+
+	[[noreturn]] void _fail(const std::string& reason) const {
+		throw std::invalid_argument("response is not one JSON object, " + reason + " at position " + std::to_string(_position) + ": " + _text);
+	}
+	char _peek() const { return _position < _text.size() ? _text[_position] : '\0'; }
+	void _space() {
+		while (std::isspace(static_cast<unsigned char>(_peek()))) _position++;
+	}
+	bool _next(char c) {
+		_space();
+		if (_peek() != c) return false;
+		_position++;
+		return true;
+	}
+	void _expect(char c) {
+		if (!_next(c)) _fail(std::string("expected '") + c + "'");
+	}
+	bool _literal(const std::string& word) {
+		if (_text.compare(_position, word.size(), word) != 0) return false;
+		_position += word.size();
+		return true;
+	}
+	// An object, whose fields are kept in \p fields when it is given.
+	void _object(Fields* fields) {
+		_expect('{');
+		if (_next('}')) return;
+		do {
+			_space();
+			const std::string name = _string();
+			_expect(':');
+			const std::optional<std::string> value = _value();
+			if (fields != nullptr) (*fields)[name] = value;
+		} while (_next(','));
+		_expect('}');
+	}
+	// A value of any type, returned only when it is a text.
+	std::optional<std::string> _value() {
+		_space();
+		if (_peek() == '"') return _string();
+		if (_peek() == '{') {
+			_object(nullptr);
+		} else if (_peek() == '[') {
+			_position++;
+			if (!_next(']')) {
+				do {
+					_value();
+				} while (_next(','));
+				_expect(']');
+			}
+		} else if (!_literal("true") && !_literal("false") && !_literal("null")) {
+			_number();
+		}
+		return std::nullopt;
+	}
+	void _number() {
+		auto digits = [this]() {
+			if (!std::isdigit(static_cast<unsigned char>(_peek()))) _fail("expected a value");
+			while (std::isdigit(static_cast<unsigned char>(_peek()))) _position++;
+		};
+		if (_peek() == '-') _position++;
+		if (_peek() == '0') {
+			_position++;
+		} else {
+			digits();
+		}
+		if (_peek() == '.') {
+			_position++;
+			digits();
+		}
+		if (_peek() == 'e' || _peek() == 'E') {
+			_position++;
+			if (_peek() == '+' || _peek() == '-') _position++;
+			digits();
+		}
+	}
+	std::string _string() {
+		if (_peek() != '"') _fail("expected a text");
+		_position++;
+		std::string result;
+		while (true) {
+			if (_position >= _text.size()) _fail("text without its closing quote");
+			const unsigned char c = _text[_position++];
+			if (c == '"') return result;
+			if (c < 0x20) _fail("control character in a text");
+			if (c != '\\') {
+				result += static_cast<char>(c);
+				continue;
+			}
+			const char escape = _peek();
+			_position++;
+			switch (escape) {
+				case '"': case '\\': case '/': result += escape; break;
+				case 'b': result += '\b'; break;
+				case 'f': result += '\f'; break;
+				case 'n': result += '\n'; break;
+				case 'r': result += '\r'; break;
+				case 't': result += '\t'; break;
+				case 'u': _utf8(_codePoint(), result); break;
+				default: _fail("invalid escape");
+			}
+		}
+	}
+	// Code point of a \u escape, joining a surrogate pair.
+	unsigned int _codePoint() {
+		unsigned int code = _hex();
+		if (code >= 0xD800 && code <= 0xDBFF) {
+			if (!_literal("\\u")) _fail("high surrogate without its pair");
+			const unsigned int low = _hex();
+			if (low < 0xDC00 || low > 0xDFFF) _fail("invalid surrogate pair");
+			code = 0x10000 + ((code - 0xD800) << 10) + (low - 0xDC00);
+		} else if (code >= 0xDC00 && code <= 0xDFFF) {
+			_fail("low surrogate without its pair");
+		}
+		return code;
+	}
+	unsigned int _hex() {
+		unsigned int code = 0;
+		for (int i = 0; i < 4; i++) {
+			const char c = _peek();
+			if (!std::isxdigit(static_cast<unsigned char>(c))) _fail("invalid \\u escape");
+			code = code * 16 + (std::isdigit(static_cast<unsigned char>(c)) ? c - '0' : std::tolower(static_cast<unsigned char>(c)) - 'a' + 10);
+			_position++;
+		}
+		return code;
+	}
+	static void _utf8(unsigned int code, std::string& text) {
+		if (code < 0x80) {
+			text += static_cast<char>(code);
+		} else if (code < 0x800) {
+			text += static_cast<char>(0xC0 | (code >> 6));
+			text += static_cast<char>(0x80 | (code & 0x3F));
+		} else if (code < 0x10000) {
+			text += static_cast<char>(0xE0 | (code >> 12));
+			text += static_cast<char>(0x80 | ((code >> 6) & 0x3F));
+			text += static_cast<char>(0x80 | (code & 0x3F));
+		} else {
+			text += static_cast<char>(0xF0 | (code >> 18));
+			text += static_cast<char>(0x80 | ((code >> 12) & 0x3F));
+			text += static_cast<char>(0x80 | ((code >> 6) & 0x3F));
+			text += static_cast<char>(0x80 | (code & 0x3F));
+		}
+	}
+
+	const std::string& _text;
+	std::size_t _position = 0;
+};
 
 // One line per message with its sender, as the agent reads it in the prompt.
 std::string lines(const std::vector<std::shared_ptr<AgentMessage>>& messages, const std::string& kind) {
@@ -106,16 +265,23 @@ std::unique_ptr<AgentDecision> LLMBehavior::decide(const AgentPerception& percep
 	}
 	decision->tokens = answer.inputTokens + answer.outputTokens;
 
-	std::string action, text, to;
-	if (!jsonString(answer.content, "action", action)) {
-		throw std::invalid_argument("response without action: " + answer.content);
-	}
-	jsonString(answer.content, "text", text);
+	// Each action requires its fields, all of them texts.
+	const JsonReader::Fields response = JsonReader::Object(answer.content);
+	auto field = [&](const std::string& name) {
+		auto it = response.find(name);
+		if (it == response.end() || !it->second.has_value()) {
+			throw std::invalid_argument("response without the text field \"" + name + "\": " + answer.content);
+		}
+		return *it->second;
+	};
+	const std::string action = field("action");
 	if (action == "publish") {
+		const std::string text = field("text");
 		decision->messages.push_back(std::make_shared<TextMessage>(perception.agent, nullptr, text));
 		decision->response = "publish: " + text;
 	} else if (action == "send") {
-		jsonString(answer.content, "to", to);
+		const std::string to = field("to");
+		const std::string text = field("text");
 		auto receiver = std::find_if(perception.neighbors.begin(), perception.neighbors.end(), [&](AgentNode* neighbor) { return neighbor->getName() == to; });
 		if (receiver == perception.neighbors.end()) {
 			throw std::invalid_argument("response sends to unknown agent \"" + to + "\"");
