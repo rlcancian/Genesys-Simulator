@@ -121,6 +121,15 @@
 #include "plugins/data/ModalModel/CPNTransition.h"
 #include "plugins/data/ModalModel/CPNArc.h"
 #include "plugins/data/ModalModel/ColoredPetriNetNetwork.h"
+#include "plugins/data/Agents/AgentNode.h"
+#include "plugins/data/Agents/AgentChannel.h"
+#include "plugins/data/Agents/AgentNetwork.h"
+#include "plugins/data/Agents/RuleBehavior.h"
+#include "plugins/data/Agents/RuleWorldModel.h"
+#include "plugins/data/Agents/RuleEnvironment.h"
+#include "plugins/data/Agents/LLMBehavior.h"
+#include "plugins/data/Agents/LLMWorldModel.h"
+#include "plugins/data/Agents/PublicConsultationEnvironment.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Failure.h"
 #include "plugins/data/DiscreteProcessing/Logic/File.h"
 #include "data/DiscreteProcessing/Logic/Formula.h"
@@ -214,6 +223,15 @@ List<std::string>* PluginConnectorDummyImpl1::find() {
     filenames->insert("cpntransition.so");
     filenames->insert("cpnarc.so");
     filenames->insert("coloredpetrinetnetwork.so");
+    filenames->insert("agentnode.so");
+    filenames->insert("agentchannel.so");
+    filenames->insert("agentnetwork.so");
+    filenames->insert("rulebehavior.so");
+    filenames->insert("ruleworldmodel.so");
+    filenames->insert("ruleenvironment.so");
+    filenames->insert("llmbehavior.so");
+    filenames->insert("llmworldmodel.so");
+    filenames->insert("publicconsultationenvironment.so");
     filenames->insert("formula.so");
     filenames->insert("groprogram.so");
     filenames->insert("bacteriasignalgrid.so");
@@ -415,6 +433,24 @@ Plugin* PluginConnectorDummyImpl1::connect(const std::string dynamicLibraryFilen
         GetInfo = &CPNArc::GetPluginInformation;
     else if (fn == "coloredpetrinetnetwork.so")
         GetInfo = &ColoredPetriNetNetwork::GetPluginInformation;
+    else if (fn == "agentnode.so")
+        GetInfo = &AgentNode::GetPluginInformation;
+    else if (fn == "agentchannel.so")
+        GetInfo = &AgentChannel::GetPluginInformation;
+    else if (fn == "agentnetwork.so")
+        GetInfo = &AgentNetwork::GetPluginInformation;
+    else if (fn == "rulebehavior.so")
+        GetInfo = &RuleBehavior::GetPluginInformation;
+    else if (fn == "ruleworldmodel.so")
+        GetInfo = &RuleWorldModel::GetPluginInformation;
+    else if (fn == "ruleenvironment.so")
+        GetInfo = &RuleEnvironment::GetPluginInformation;
+    else if (fn == "llmbehavior.so")
+        GetInfo = &LLMBehavior::GetPluginInformation;
+    else if (fn == "llmworldmodel.so")
+        GetInfo = &LLMWorldModel::GetPluginInformation;
+    else if (fn == "publicconsultationenvironment.so")
+        GetInfo = &PublicConsultationEnvironment::GetPluginInformation;
     else if (fn == "formula.so")
         GetInfo = &Formula::GetPluginInformation;
     else if (fn == "groprogram.so")
