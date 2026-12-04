@@ -31,9 +31,10 @@ model, compiled by a `CppCompiler` at the model check. `LLMBehavior`, `LLMWorldM
 1. Perceive. For each agent, sorted by name, the network gathers the messages the broker has for
    it, what it perceives of the environment and the agents its outgoing channels reach.
 2. Decide. The network calls `decide(perception, worldModel)`, which returns an `AgentDecision`
-   and must not change any state. Each message of the decision must have a channel from the
-   sender to the receiver that accepts its type or, with no receiver, an environment that accepts
-   it. An exception thrown by `decide` or an invalid message fails the decision.
+   and must not change any state. The type of each message of the decision must be produced by
+   the behavior of the sender and accepted by a channel from the sender to the receiver and by
+   the behavior of the receiver or, with no receiver, by the environment. An exception of any type
+   thrown by `decide`, a null decision or message, or an invalid message fails the decision.
 3. Apply. Failed decisions are counted. When the failure limit is reached the round is cancelled
    and the simulation stops. Otherwise the network calls `apply(decision, worldModel)` for every
    valid decision, gives the messages to the broker and to the environment, and redelivers the
@@ -41,6 +42,12 @@ model, compiled by a `CppCompiler` at the model check. `LLMBehavior`, `LLMWorldM
 4. Record. Each behavior gets `endRound(agents)` to record its measures, the network counts
    decisions, messages and failures, and the trace receives, at level `L5_event`, one line per
    agent with the replication, time, round, decision, messages and world model.
+
+The failure limit covers only failed decisions, which change no state. A failure in the
+initialization of a behavior or of the environment, in `perceive` or `apply` of the environment,
+or in `apply` or `endRound` of a behavior would leave the state inconsistent, so the network
+writes an error with the step, the replication and the round and stops the simulation, whatever
+the failure limit.
 
 Since every agent decides before any decision is applied, a message is perceived only in the next
 round, and what an agent perceives does not depend on the order of the agents.
