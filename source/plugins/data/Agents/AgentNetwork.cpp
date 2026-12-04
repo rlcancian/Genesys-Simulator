@@ -449,8 +449,7 @@ void AgentNetwork::_traceRound(AgentNode* agent, const AgentDecision* decision, 
 }
 
 void AgentNetwork::_stop(const std::string& step) {
-	// The tracer is called directly because traceError() of an element is hidden by a trace level specific to it.
-	_parentModel->getTracer()->traceError("AgentNetwork \"" + getName() + "\" stopped the simulation in replication "
+	traceError("AgentNetwork \"" + getName() + "\" stopped the simulation in replication "
 			+ std::to_string(_parentModel->getSimulation()->getCurrentReplicationNumber()) + ", round " + std::to_string(_round)
 			+ ": " + step + " failed: " + currentError() + ". The results from this point on are not valid.");
 	_parentModel->getSimulation()->stop();
