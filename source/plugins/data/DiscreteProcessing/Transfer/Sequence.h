@@ -51,7 +51,8 @@ private:
 	} DEFAULT;
 	Station* _station = nullptr;
 	LabelDefinition* _label = nullptr;
-	std::list<Assignment*>* _assignments = new std::list<Assignment*>();
+	// Every constructor either adopts the supplied list or creates exactly one list.
+	std::list<Assignment*>* _assignments = nullptr;
 private:
 	ModelDataManager* _modeldataManager = nullptr;
 };
