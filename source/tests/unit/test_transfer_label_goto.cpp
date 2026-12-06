@@ -41,7 +41,7 @@ struct TransferFixture : testing::Test {
     Simulator simulator;
     Model* model = nullptr;
     void SetUp() override {
-        simulator.getPluginManager()->autoInsertPlugins();
+        std::unique_ptr<List<Plugin*>> completed(simulator.getPluginManager()->autoInsertPlugins());
         model = simulator.getModelManager()->newModel();
         model->getSimulation()->setReplicationLength(100.0, Util::TimeUnit::second);
         model->getSimulation()->setReplicationReportBaseTimeUnit(Util::TimeUnit::second);
