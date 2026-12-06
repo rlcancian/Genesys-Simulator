@@ -985,3 +985,18 @@ A task moves to `done` only after required validation is green, evidence is revi
 - Acceptance: generated C++ executes because an entity reaches `CppForG`, uses real `Entity` APIs, and forwards to `Dispose`; failures, recompilation, repeat simulation, multiple instances, persistence, dependent `DiffEquations`, and resource ownership are tested; required presets and final-head CI pass.
 - Validation: 14 focused dynamic runtime/persistence tests; local full CTest 2,127 passed plus 4 disabled; smoke 3/3; GUI, shell, worker and Smart_CppForG build; ASan/UBSan and LSan focused tests passed; every final-head hosted check passed, including package lifecycle. Details: [`history/evidence/2026/11/VALIDATION_LEDGER.md`](history/evidence/2026/11/VALIDATION_LEDGER.md).
 - Security boundary: generated native code executes in-process and has no sandbox. Smart_CppForG was built but not launched because its startup writes a model file.
+
+## 13. Plugin registration and metadata lifetime
+
+### AUTO-MEM-001 — Diagnose and correct plugin registration and metadata lifetime leaks
+
+- Priority: P1 before stable promotion.
+- Status: `running` (bounded remote candidate preparation; local reproduction and validation still pending).
+- Authorization: maintainer's explicit 2026-12-06 request to investigate, verify and correct leaks before further branch merges. Registered as ready for remote source inspection/candidate preparation and claimed by this workstream; no release or validation waiver.
+- Tracking: [#597](https://github.com/rlcancian/Genesys-Simulator/issues/597).
+- Branch: `WiP20261206/plugin-registration-lifetime`; base `5487ee7de459e1dd94eeccad9367f8d57c93101e`.
+- Environment: GitHub connector for bounded candidate edits; Ubuntu/CMake/Ninja/CTest with ASan/LSan/UBSan or appropriate hosted CI for actual validation.
+- Scope: historical Buffer-template LSan finding; temporary plugin metadata instances not adopted by the model; explicitly owned result lists; SequenceStep allocation overwrite; rejected connected wrapper ownership. Correct only demonstrated in-scope causes with focused tests.
+- Non-goals: orphan pruning semantics, dynamic loading migration, broad ownership redesign, changes to simulation semantics, stable promotion, suppressions or paid calls.
+- Acceptance: reproducible current-base evidence, documented source root causes, focused current-head tests with leak detection enabled, applicable unit/kernel/smoke and required CI, preserved plugin metadata and model lifecycle; explicitly distinguish unresolved findings.
+- Stop gates: material ownership/ABI/persistence ambiguity, red indispensable tests, unavailable required execution environment, or a new architectural/security decision. Do not merge while mandatory evidence is incomplete.
