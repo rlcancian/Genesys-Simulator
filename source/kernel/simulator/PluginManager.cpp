@@ -383,7 +383,7 @@ bool PluginManager::_insert(Plugin* plugin, const PluginInsertionOptions& option
 			"",
 			PluginLoadIssue::Reason::InvalidPlugin,
 			"Connected plugin object is invalid or has no PluginInformation."));
-		delete plugin; //->~Plugin(); // destroy the invalid plugin
+		// The caller still owns a rejected wrapper, regardless of validity.
 		Util::DecIndent();
 		return false;
 	}
@@ -503,13 +503,12 @@ Plugin* PluginManager::insert(const std::string& dynamicLibraryFilename, const P
 
 		plugin = _pluginConnector->connect(dynamicLibraryFilename);
 		if (plugin != nullptr) {
-			const bool validBeforeInsert = plugin->isIsValidPlugin();
 			if (!_insert(plugin, options, dynamicLibraryFilename)) {
-				if (validBeforeInsert) {
-					// A connected but rejected plugin must be released by the connector.
-					_pluginConnector->disconnect(plugin);
-				}
+				// Disconnect connector resources, then destroy the rejected wrapper and
+				// its metadata. The connector does not own the wrapper (see remove()).
+				std::unique_ptr<Plugin> rejected(plugin);
 				plugin = nullptr;
+				_pluginConnector->disconnect(rejected.get());
 			}
 		} else {
 			_simulator->getTraceManager()->traceError("Plugin from file \"" + dynamicLibraryFilename + "\" could not be loaded.", TraceManager::Level::L3_errorRecover);
