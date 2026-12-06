@@ -134,6 +134,9 @@ List<Plugin*>* Simulator::_completePluginsFieldsAndTemplate() {
 				try {
 					if (info->isComponent()) {
 						comp = dynamic_cast<ModelComponent*> (plugin->loadNew(tempModel.get(), fields.get()));
+						if (comp == nullptr) {
+							continue;
+						}
 						comp->setName("name");
 						while (comp->getConnectionManager()->size() < info->getMinimumOutputs()) {
 							comp->getConnectionManager()->insert(comp);
@@ -142,6 +145,17 @@ List<Plugin*>* Simulator::_completePluginsFieldsAndTemplate() {
 						comp->SaveInstance(fields.get(), comp);
 					} else {
 						datum = plugin->loadNew(tempModel.get(), fields.get());
+						if (datum == nullptr) {
+							continue;
+						}
+						// Registered data definitions belong to the temporary Model. Nested-only
+						// plugin factories (e.g. agent world models/environments) return standalone
+						// probes without registering them; this caller owns those probes.
+						auto* registered = tempModel->getDataManager()->getDataDefinitionList(datum->getClassname());
+						std::unique_ptr<ModelDataDefinition> standaloneProbe;
+						if (registered->find(datum) == registered->list()->end()) {
+							standaloneProbe.reset(datum);
+						}
 						datum->setName("name");
 						fields->clear();
 						datum->SaveInstance(fields.get(), datum);
