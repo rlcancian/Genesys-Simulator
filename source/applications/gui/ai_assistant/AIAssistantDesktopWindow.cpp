@@ -68,6 +68,9 @@ void AIAssistantDesktopWindow::arrangeWorkspace() {
         QWidget* logPanel = executionLayout->itemAt(2)->widget();
         if (logPanel) {
             executionLayout->removeWidget(logPanel);
+            if (auto* group = qobject_cast<QGroupBox*>(logPanel)) {
+                group->setTitle(QString()); // The dock itself provides the title.
+            }
             _logDock = new QDockWidget(tr("Execution Log"), this);
             _logDock->setObjectName(QStringLiteral("aiExecutionLogDock"));
             _logDock->setAllowedAreas(Qt::BottomDockWidgetArea | Qt::TopDockWidgetArea);
@@ -108,6 +111,9 @@ void AIAssistantDesktopWindow::buildDesktopMenus() {
     }
     for (QToolBar* oldToolbar : findChildren<QToolBar*>(QString(),
                                                       Qt::FindDirectChildrenOnly)) {
+        if (oldToolbar->objectName().isEmpty()) {
+            oldToolbar->setObjectName(QStringLiteral("aiLegacyActionsToolbar"));
+        }
         oldToolbar->hide();
     }
 
