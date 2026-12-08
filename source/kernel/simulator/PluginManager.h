@@ -122,7 +122,10 @@ public:
 	std::string show();
 
 public:
-	/*! \brief Completes plugin metadata (fields/templates) after loading. */
+	/*! \brief Completes plugin metadata (fields/templates) after loading.
+	 * \return Caller-owned list container of non-owning Plugin pointers.
+	 * Delete the list, not its entries; use std::unique_ptr at call sites.
+	 */
 	List<Plugin*>* completePluginsFieldsAndTemplates();
 
 public:
@@ -157,16 +160,24 @@ public:
 	std::vector<std::string> getDataDefinitionPluginTypenamesAssignableTo(const std::string& baseTypeName) const;
 	/*! \brief Returns the source include path for a connected plugin type. */
 	std::string sourceIncludePathFor(const std::string& pluginTypeName);
-	/*! \brief Auto-loads plugins listed in file (or discovered automatically as fallback). */
+	/*! \brief Auto-loads plugins listed in file (or discovered automatically as fallback).
+	 * \return Caller-owned list container of non-owning Plugin pointers.
+	 */
 	List<Plugin*>* autoInsertPlugins(const std::string& pluginsListFilename,
 	                                 const bool lookForPluginsIfFilenameNotFound = true);
-	/*! \brief Auto-loads plugins listed in file using insertion policy hooks. */
+	/*! \brief Auto-loads plugins listed in file using insertion policy hooks.
+	 * \return Caller-owned list container of non-owning Plugin pointers.
+	 */
 	List<Plugin*>* autoInsertPlugins(const std::string& pluginsListFilename,
 	                                 const bool lookForPluginsIfFilenameNotFound,
 	                                 const PluginInsertionOptions& options);
-	/*! \brief Auto-loads plugins discovered automatically). */
+	/*! \brief Auto-loads plugins discovered automatically.
+	 * \return Caller-owned list container of non-owning Plugin pointers.
+	 */
 	List<Plugin*>* autoInsertPlugins();
-	/*! \brief Auto-loads plugins discovered automatically using insertion policy hooks. */
+	/*! \brief Auto-loads plugins discovered automatically using insertion policy hooks.
+	 * \return Caller-owned list container of non-owning Plugin pointers.
+	 */
 	List<Plugin*>* autoInsertPlugins(const PluginInsertionOptions& options);
 
 public:
