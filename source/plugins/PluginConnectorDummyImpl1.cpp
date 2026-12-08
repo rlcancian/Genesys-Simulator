@@ -33,54 +33,56 @@
 #include "plugins/components/BiochemicalSimulation/MetabolicFluxBalance.h"
 #include "plugins/components/WholeCellModeling/StochasticTranscription.h"
 #include "plugins/components/WholeCellModeling/StochasticTranslation.h"
-#include "plugins/components/Transfer/Access.h"
-#include "components/Logic/Assign.h"
-#include "plugins/components/Grouping/Batch.h"
-#include "plugins/components/DiscreteProcessing/Buffer.h"
+#include "plugins/components/DiscreteProcessing/Transportation/Access.h"
+#include "plugins/components/DiscreteProcessing/Logic/Assign.h"
+#include "plugins/components/DiscreteProcessing/Grouping/Batch.h"
+#include "plugins/components/DiscreteProcessing/Synchronization/Buffer.h"
 #include "plugins/components/ModalModel/CellularAutomataComp.h"
-#include "plugins/components/DiscreteProcessing/Clone.h"
+#include "plugins/components/DiscreteProcessing/Synchronization/Clone.h"
 #include "plugins/components/ExternalIntegration/CppForG.h"
 #include "plugins/components/ExternalIntegration/PythonForG.h"
 #include "plugins/components/AI/AIAssistant.h"
-#include "components/Logic/Create.h"
-#include "plugins/components/Decisions/Decide.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
+#include "plugins/components/DiscreteProcessing/Logic/Decide.h"
 #include "plugins/components/ModalModel/ModalModel.h"
-#include "plugins/components/DiscreteProcessing/Delay.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
 #include "plugins/components/Continuous/DiffEquations.h"
-#include "components/Logic/Dispose.h"
-#include "plugins/components/Decisions/DropOff.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
+#include "plugins/components/DiscreteProcessing/Decisions/DropOff.h"
 #include "plugins/components/Template/TemplateComponent.h"
-#include "plugins/components/Transfer/Enter.h"
-#include "plugins/components/Transfer/Exit.h"
-#include "plugins/components/Transfer/Leave.h"
-#include "plugins/components/Transfer/Label.h"
-#include "plugins/components/Transfer/Goto.h"
-#include "plugins/components/Transfer/Move.h"
-#include "plugins/components/Synchronization/Match.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Enter.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Exit.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Leave.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Label.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Goto.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Gosub.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Return.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Move.h"
+#include "plugins/components/DiscreteProcessing/Synchronization/Match.h"
 #include "plugins/components/AnalyticalModeling/MarkovChain.h"
 //#include "../../plugins/components/Octave.h"
-#include "components/Transfer/PickStation.h"
-#include "plugins/components/Decisions/PickUp.h"
-#include "plugins/components/DiscreteProcessing/Seize.h"
-#include "plugins/components/InputOutput/Read.h"
-#include "plugins/components/DiscreteProcessing/Release.h"
-#include "plugins/components/Decisions/Remove.h"
-#include "plugins/components/DiscreteProcessing/Process.h"
-#include "plugins/components/InputOutput/Record.h"
-#include "plugins/components/Transfer/Route.h"
+#include "plugins/components/DiscreteProcessing/Transfer/PickStation.h"
+#include "plugins/components/DiscreteProcessing/Decisions/PickUp.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Seize.h"
+#include "plugins/components/DiscreteProcessing/Logic/Read.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Release.h"
+#include "plugins/components/DiscreteProcessing/Decisions/Remove.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Process.h"
+#include "plugins/components/DiscreteProcessing/Logic/Record.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Route.h"
 #include "plugins/components/ExternalIntegration/RSimulator.h"
-#include "plugins/components/Transfer/Start.h"
-#include "plugins/components/Decisions/Search.h"
-#include "plugins/components/Synchronization/Signal.h"
+#include "plugins/components/DiscreteProcessing/Transportation/Start.h"
+#include "plugins/components/DiscreteProcessing/Decisions/Search.h"
+#include "plugins/components/DiscreteProcessing/Synchronization/Signal.h"
 #include "plugins/components/ElectronicsSimulation/SPICECircuit.h"
 #include "plugins/components/ElectronicsSimulation/SPICENode.h"
-#include "plugins/components/Transfer/Stop.h"
-#include "plugins/components/Transfer/Store.h"
-#include "plugins/components/Grouping/Separate.h"
-#include "components/ModalModel/Submodel.h"
-#include "plugins/components/Transfer/Unstore.h"
-#include "plugins/components/Synchronization/Wait.h"
-#include "plugins/components/InputOutput/Write.h"
+#include "plugins/components/DiscreteProcessing/Transportation/Stop.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Store.h"
+#include "plugins/components/DiscreteProcessing/Grouping/Separate.h"
+#include "plugins/components/DiscreteProcessing/Logic/Submodel.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Unstore.h"
+#include "plugins/components/DiscreteProcessing/Synchronization/Wait.h"
+#include "plugins/components/DiscreteProcessing/Logic/Write.h"
 #include "plugins/components/Continuous/LSODE.h"
 #include "plugins/components/Continuous/ContinuousSystemComponent.h"
 #include "plugins/components/Continuous/OLD_ODEelement.h"
@@ -106,7 +108,7 @@
 #include "plugins/data/AI/AISupport.h"
 #include "plugins/data/Continuous/ODESolver.h"
 #include "plugins/data/Template/TemplateDataDefinition.h"
-#include "plugins/data/Grouping/EntityGroup.h"
+#include "plugins/data/DiscreteProcessing/Grouping/EntityGroup.h"
 #include "plugins/data/ModalModel/DefaultNetwork.h"
 #include "plugins/data/ModalModel/EFSMNetwork.h"
 #include "plugins/data/ModalModel/GraphNode.h"
@@ -119,26 +121,35 @@
 #include "plugins/data/ModalModel/CPNTransition.h"
 #include "plugins/data/ModalModel/CPNArc.h"
 #include "plugins/data/ModalModel/ColoredPetriNetNetwork.h"
-#include "plugins/data/DiscreteProcessing/Failure.h"
-#include "plugins/data/InputOutput/File.h"
-#include "data/Logic/Formula.h"
+#include "plugins/data/Agents/AgentNode.h"
+#include "plugins/data/Agents/AgentChannel.h"
+#include "plugins/data/Agents/AgentNetwork.h"
+#include "plugins/data/Agents/RuleBehavior.h"
+#include "plugins/data/Agents/RuleWorldModel.h"
+#include "plugins/data/Agents/RuleEnvironment.h"
+#include "plugins/data/Agents/LLMBehavior.h"
+#include "plugins/data/Agents/LLMWorldModel.h"
+#include "plugins/data/Agents/PublicConsultationEnvironment.h"
+#include "plugins/data/DiscreteProcessing/Allocation/Failure.h"
+#include "plugins/data/DiscreteProcessing/Logic/File.h"
+#include "data/DiscreteProcessing/Logic/Formula.h"
 #include "plugins/data/BiochemicalSimulation/GroProgram.h"
 #include "plugins/data/BiochemicalSimulation/BacteriaSignalGrid.h"
-#include "data/Transfer/LabelDefinition.h"
+#include "data/DiscreteProcessing/Transfer/LabelDefinition.h"
 #include "plugins/data/DiscreteProcessing/Schedule.h"
-#include "plugins/data/Transfer/Distance.h"
-#include "plugins/data/Transfer/Conveyor.h"
-#include "plugins/data/Transfer/Sequence.h"
-#include "plugins/data/Transfer/Segment.h"
-#include "data/Logic/Set.h"
-#include "plugins/data/Synchronization/SignalData.h"
+#include "plugins/data/DiscreteProcessing/Transportation/Distance.h"
+#include "plugins/data/DiscreteProcessing/Transportation/Conveyor.h"
+#include "plugins/data/DiscreteProcessing/Transfer/Sequence.h"
+#include "plugins/data/DiscreteProcessing/Transportation/Segment.h"
+#include "data/DiscreteProcessing/Logic/Set.h"
+#include "plugins/data/DiscreteProcessing/Synchronization/SignalData.h"
 #include "data/ExternalIntegration/SPICERunner.h"
 #include "plugins/data/ExternalIntegration/RSimulatorRunner.h"
 #include "plugins/data/ExternalIntegration/OctaveRunner.h"
-#include "plugins/data/Transfer/Station.h"
-#include "plugins/data/Transfer/Storage.h"
-#include "plugins/data/Transfer/Transporter.h"
-#include "data/Logic/Variable.h"
+#include "plugins/data/DiscreteProcessing/Transfer/Station.h"
+#include "plugins/data/DiscreteProcessing/Transfer/Storage.h"
+#include "plugins/data/DiscreteProcessing/Transportation/Transporter.h"
+#include "data/DiscreteProcessing/Logic/Variable.h"
 //#include "../../plugins/data/Expression.h"
 //#include "../../plugins/data/Conveyor.h"
 //#include "../../plugins/data/Segment.h"
@@ -212,12 +223,23 @@ List<std::string>* PluginConnectorDummyImpl1::find() {
     filenames->insert("cpntransition.so");
     filenames->insert("cpnarc.so");
     filenames->insert("coloredpetrinetnetwork.so");
+    filenames->insert("agentnode.so");
+    filenames->insert("agentchannel.so");
+    filenames->insert("agentnetwork.so");
+    filenames->insert("rulebehavior.so");
+    filenames->insert("ruleworldmodel.so");
+    filenames->insert("ruleenvironment.so");
+    filenames->insert("llmbehavior.so");
+    filenames->insert("llmworldmodel.so");
+    filenames->insert("publicconsultationenvironment.so");
     filenames->insert("formula.so");
     filenames->insert("groprogram.so");
     filenames->insert("bacteriasignalgrid.so");
     filenames->insert("labeldefinition.so");
     filenames->insert("label.so");
     filenames->insert("goto.so");
+    filenames->insert("gosub.so");
+    filenames->insert("return.so");
     filenames->insert("queue.so");
     filenames->insert("resource.so");
     filenames->insert("variable.so");
@@ -411,6 +433,24 @@ Plugin* PluginConnectorDummyImpl1::connect(const std::string dynamicLibraryFilen
         GetInfo = &CPNArc::GetPluginInformation;
     else if (fn == "coloredpetrinetnetwork.so")
         GetInfo = &ColoredPetriNetNetwork::GetPluginInformation;
+    else if (fn == "agentnode.so")
+        GetInfo = &AgentNode::GetPluginInformation;
+    else if (fn == "agentchannel.so")
+        GetInfo = &AgentChannel::GetPluginInformation;
+    else if (fn == "agentnetwork.so")
+        GetInfo = &AgentNetwork::GetPluginInformation;
+    else if (fn == "rulebehavior.so")
+        GetInfo = &RuleBehavior::GetPluginInformation;
+    else if (fn == "ruleworldmodel.so")
+        GetInfo = &RuleWorldModel::GetPluginInformation;
+    else if (fn == "ruleenvironment.so")
+        GetInfo = &RuleEnvironment::GetPluginInformation;
+    else if (fn == "llmbehavior.so")
+        GetInfo = &LLMBehavior::GetPluginInformation;
+    else if (fn == "llmworldmodel.so")
+        GetInfo = &LLMWorldModel::GetPluginInformation;
+    else if (fn == "publicconsultationenvironment.so")
+        GetInfo = &PublicConsultationEnvironment::GetPluginInformation;
     else if (fn == "formula.so")
         GetInfo = &Formula::GetPluginInformation;
     else if (fn == "groprogram.so")
@@ -423,6 +463,10 @@ Plugin* PluginConnectorDummyImpl1::connect(const std::string dynamicLibraryFilen
         GetInfo = &Label::GetPluginInformation;
     else if (fn == "goto.so")
         GetInfo = &Goto::GetPluginInformation;
+    else if (fn == "gosub.so")
+        GetInfo = &Gosub::GetPluginInformation;
+    else if (fn == "return.so")
+        GetInfo = &Return::GetPluginInformation;
     else if (fn == "queue.so")
         GetInfo = &Queue::GetPluginInformation;
     else if (fn == "resource.so")
