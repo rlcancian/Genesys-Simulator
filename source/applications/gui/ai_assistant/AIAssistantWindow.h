@@ -30,6 +30,21 @@ public:
     std::string getVersionName() const { return _versionName; }
     unsigned int getVersionNumber() const { return _versionNumber; }
 
+    // Presentation-only access to existing controls. The legacy window owns
+    // all widgets/actions and retains responsibility for their behavior.
+    QTabWidget* pages() const noexcept { return _tabs; }
+    QPushButton* analyzePromptButton() const noexcept { return _analyzeBtn; }
+    QPushButton* createPlanButton() const noexcept { return _planBtn; }
+    QPushButton* buildModelButton() const noexcept { return _buildModelBtn; }
+    QPushButton* configureSimulationButton() const noexcept { return _configureSimBtn; }
+    QPushButton* runSimulationButton() const noexcept { return _runSimBtn; }
+    QPushButton* collectResultsButton() const noexcept { return _collectResultsBtn; }
+    QPushButton* fullPipelineButton() const noexcept { return _fullPipelineBtn; }
+    QPushButton* exportAuditButton() const noexcept { return _exportAuditBtn; }
+    QAction* applyConfigurationAction() const noexcept { return _applyConfigAction; }
+    QAction* clearExecutionLogAction() const noexcept { return _clearLogAction; }
+    QAction* refreshAuditAction() const noexcept { return _refreshAuditAction; }
+
 private:
     void buildMenus();
     void buildWorkspace();

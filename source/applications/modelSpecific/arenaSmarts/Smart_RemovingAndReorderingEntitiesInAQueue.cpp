@@ -12,17 +12,17 @@
 #include "kernel/simulator/Simulator.h"
 
 // Model Components
-#include "plugins/components/Logic/Assign.h"
-#include "plugins/components/Logic/Create.h"
-#include "plugins/components/Logic/Dispose.h"
-#include "plugins/components/DiscreteProcessing/Process.h"
-#include "plugins/components/Decisions/Remove.h"
-#include "plugins/components/Decisions/Search.h"
+#include "plugins/components/DiscreteProcessing/Logic/Assign.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Process.h"
+#include "plugins/components/DiscreteProcessing/Decisions/Remove.h"
+#include "plugins/components/DiscreteProcessing/Decisions/Search.h"
 
 
 #include "kernel/simulator/essentialPlugins/Attribute.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
-#include "plugins/data/DiscreteProcessing/Resource.h"
+#include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 
 Smart_RemovingAndReorderingEntitiesInAQueue::Smart_RemovingAndReorderingEntitiesInAQueue() {
 }

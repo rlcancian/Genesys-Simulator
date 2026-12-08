@@ -150,6 +150,39 @@
       }
     },
     {
+      "name": "terminal-smart-information-dissemination",
+      "displayName": "Application - Terminal Smart (Smart_InformationDissemination)",
+      "description": "Builds the terminal application directly as the Smart_InformationDissemination agent example, without LLM.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-information-dissemination",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_InformationDissemination.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
+      "name": "terminal-smart-schelling",
+      "displayName": "Application - Terminal Smart (Smart_Schelling)",
+      "description": "Builds the terminal application directly as the Smart_Schelling agent example, the Schelling segregation model with rule-based agents.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-schelling",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_Schelling.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
+      "name": "terminal-smart-public-consultation",
+      "displayName": "Application - Terminal Smart (Smart_PublicConsultation)",
+      "description": "Builds the terminal application directly as the Smart_PublicConsultation agent example, with LLM agents.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-public-consultation",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_PublicConsultation.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
       "name": "worker-app",
       "displayName": "Application - Worker",
       "inherits": "debug-base",
@@ -342,6 +375,27 @@
       ]
     },
     {
+      "name": "terminal-smart-information-dissemination",
+      "configurePreset": "terminal-smart-information-dissemination",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
+      "name": "terminal-smart-schelling",
+      "configurePreset": "terminal-smart-schelling",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
+      "name": "terminal-smart-public-consultation",
+      "configurePreset": "terminal-smart-public-consultation",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
       "name": "worker-app",
       "configurePreset": "worker-app",
       "targets": [
@@ -359,7 +413,7 @@
       "name": "gui-app",
       "configurePreset": "gui-app",
       "targets": [
-        "genesys_gui"
+        "genesys_gui_application"
       ]
     },
     {

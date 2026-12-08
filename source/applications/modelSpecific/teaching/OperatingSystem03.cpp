@@ -18,18 +18,18 @@
 #include "kernel/simulator/essentialPlugins/Attribute.h"
 
 #include "plugins/data/DiscreteProcessing/Queue.h"
-#include "plugins/data/DiscreteProcessing/Resource.h"
-#include "plugins/data/Transfer/Station.h"
+#include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
+#include "plugins/data/DiscreteProcessing/Transfer/Station.h"
 
-#include "plugins/components/Logic/Create.h"
-#include "plugins/components/DiscreteProcessing/Seize.h"
-#include "plugins/components/DiscreteProcessing/Delay.h"
-#include "plugins/components/DiscreteProcessing/Release.h"
-#include "plugins/components/Logic/Dispose.h"
-#include "plugins/components/Logic/Assign.h"
-#include "plugins/components/Decisions/Decide.h"
-#include "plugins/components/Transfer/Enter.h"
-#include "plugins/components/Transfer/Route.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Seize.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
+#include "plugins/components/DiscreteProcessing/Allocation/Release.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
+#include "plugins/components/DiscreteProcessing/Logic/Assign.h"
+#include "plugins/components/DiscreteProcessing/Logic/Decide.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Enter.h"
+#include "plugins/components/DiscreteProcessing/Transfer/Route.h"
 
 #include <iostream>
 
