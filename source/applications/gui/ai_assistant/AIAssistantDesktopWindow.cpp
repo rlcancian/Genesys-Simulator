@@ -99,7 +99,7 @@ void AIAssistantDesktopWindow::buildDesktopNavigation() {
     connect(_navigation, &QListWidget::currentRowChanged,
             pages(), &QTabWidget::setCurrentIndex);
     connect(pages(), &QTabWidget::currentChanged,
-            _navigation, &QListWidget::setCurrentRow);
+            _navigation, qOverload<int>(&QListWidget::setCurrentRow));
     _navigation->setCurrentRow(1);
 }
 
