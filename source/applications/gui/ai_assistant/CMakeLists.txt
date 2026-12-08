@@ -11,7 +11,9 @@ include(GNUInstallDirs)
 set(CMAKE_AUTOMOC ON)
 
 add_executable(genesys_ai_assistant_gui_application
-    main.cpp
+    desktop_main.cpp
+    AIAssistantDesktopWindow.cpp
+    AIAssistantDesktopWindow.h
     AIAssistantWindow.cpp
     AIAssistantWindow.h
 )
