@@ -28,6 +28,18 @@ public:
     std::string getVersionName() const { return _versionName; }
     unsigned int getVersionNumber() const { return _versionNumber; }
 
+protected:
+    // Presentation hooks for the standalone desktop specialization.
+    QTabWidget* workspaceTabs() const noexcept { return _workspaceTabs; }
+    QListWidget* analysisNavigator() const noexcept { return _analysisNavigator; }
+    QListWidget* datasetsList() const noexcept { return _datasetsList; }
+    QTableWidget* modelResponsesTable() const noexcept { return _modelResponsesTable; }
+    QAction* openDatasetAction() const noexcept { return _openDatasetAction; }
+    QAction* importResponsesAction() const noexcept { return _importSimulationResponsesAction; }
+    QAction* exportDatasetAction() const noexcept { return _exportDatasetAction; }
+    QAction* saveReportAction() const noexcept { return _saveReportAction; }
+    QAction* refreshResponsesAction() const noexcept { return _refreshModelResponsesAction; }
+
 private:
     const std::string _versionName = "inaiera";
     const unsigned int _versionNumber = 261115;

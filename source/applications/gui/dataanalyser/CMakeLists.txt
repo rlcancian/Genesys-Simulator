@@ -12,7 +12,9 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 
 add_executable(genesys_dataanalyser_gui_application
-    main.cpp
+    desktop_main.cpp
+    DataAnalyzerDesktopWindow.cpp
+    DataAnalyzerDesktopWindow.h
     ${CMAKE_SOURCE_DIR}/source/applications/gui/genesys/tools/dataanalyzer/DataAnalyzerWindow.cpp
 )
 
