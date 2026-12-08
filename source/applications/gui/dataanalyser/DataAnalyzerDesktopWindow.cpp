@@ -49,9 +49,11 @@ DataAnalyzerDesktopWindow::DataAnalyzerDesktopWindow(
         // All three original groups now belong to docks. Retain the empty
         // sidebar under its original owner and exclude it from geometry.
         sidebar->hide();
+        // Split before tabifying: splitting an already tabified dock would
+        // place the analysis navigator in the same tab group.
+        splitDockWidget(datasetsDock, analysisDock, Qt::Vertical);
         tabifyDockWidget(datasetsDock, responsesDock);
         datasetsDock->raise();
-        splitDockWidget(datasetsDock, analysisDock, Qt::Vertical);
         resizeDocks({datasetsDock}, {285}, Qt::Horizontal);
         auto* view = menuBar()->addMenu(tr("&View"));
         view->addAction(datasetsDock->toggleViewAction());
