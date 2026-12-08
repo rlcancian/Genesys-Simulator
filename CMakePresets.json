@@ -413,7 +413,7 @@
       "name": "gui-app",
       "configurePreset": "gui-app",
       "targets": [
-        "genesys_gui"
+        "genesys_gui_application"
       ]
     },
     {

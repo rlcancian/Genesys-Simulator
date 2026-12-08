@@ -16,11 +16,14 @@ GUI = ROOT / "source/applications/gui"
 MAIN = GUI / "genesys"
 TOOLS = {
     "DataAnalyzer": ("dataanalyser", "genesys_dataanalyser_gui_application",
-                     "genesys-dataanalyser-gui", "DataAnalyzerWindow", "DataAnalyzerWindow.cpp"),
+                     "genesys-dataanalyser-gui", "DataAnalyzerDesktopWindow",
+                     "DataAnalyzerWindow", "DataAnalyzerWindow.cpp"),
     "Optimizator": ("optimizer", "genesys_optimizer_gui_application",
-                    "genesys-optimizer-gui", "OptimizerWindow", "OptimizerWindow.cpp"),
+                    "genesys-optimizer-gui", "OptimizerDesktopWindow",
+                    "OptimizerWindow", "OptimizerWindow.cpp"),
     "AIAssistant": ("ai_assistant", "genesys_ai_assistant_gui_application",
-                    "genesys-ai-assistant-gui", "AIAssistantWindow", "AIAssistantWindow.cpp"),
+                    "genesys-ai-assistant-gui", "AIAssistantDesktopWindow",
+                    "AIAssistantWindow", "AIAssistantWindow.cpp"),
 }
 
 
@@ -50,20 +53,23 @@ def main() -> int:
     debian_manifest = (ROOT / "debian/genesys-gui.install").read_text().splitlines()
     portable_builder = (ROOT / "packaging/installer/build-portable.sh").read_text()
 
-    for action, (directory, target, exe, window, window_source) in TOOLS.items():
+    for action, (directory, target, exe, desktop_window, window_source_class, window_source) in TOOLS.items():
         require(f"actionTools{action}" in menu_actions, f"{action}: missing QAction")
-        main_cpp = (GUI / directory / "main.cpp").read_text()
+        entrypoint = GUI / directory / "desktop_main.cpp"
+        main_cpp = entrypoint.read_text()
         cmake = (GUI / directory / "CMakeLists.txt").read_text()
         for fragment in ("int main(", "QApplication app(", "Simulator simulator;",
-                         f"{window} window(", "window.show()", "app.exec()"):
-            require(fragment in main_cpp, f"{exe}: missing entrypoint invariant {fragment}")
+                         "window.show()", "app.exec()"):
+            require(fragment in main_cpp, f"{exe}: missing desktop entrypoint invariant {fragment}")
+        require(f"{desktop_window} window(" in main_cpp,
+                f"{exe}: desktop entrypoint does not construct {desktop_window}")
         require(f"add_executable({target}" in cmake, f"{exe}: missing CMake target")
         require(f"OUTPUT_NAME {exe}" in cmake, f"{exe}: wrong output name")
         require(f"RUNTIME DESTINATION ${{CMAKE_INSTALL_BINDIR}}" in cmake,
                 f"{exe}: install destination drift")
         require(f"/{window_source}" in cmake or window_source in cmake,
                 f"{exe}: window not in application target")
-        if window != "AIAssistantWindow":
+        if window_source_class != "AIAssistantWindow":
             escaped_window_source = window_source.replace(".", r"\\.")
             require(escaped_window_source in gui_cmake or window_source in gui_cmake,
                     f"{exe}: main GUI no longer excludes external window")
@@ -77,7 +83,7 @@ def main() -> int:
         handler = slot_body(controller, f"DialogUtilityController::onActionTools{action}Triggered")
         require("ToolLauncher::launchDetached(" in handler and f'"{exe}"' in handler,
                 f"{action}: action does not launch the standalone executable")
-        require("new " + window not in handler and "_simulator" not in handler,
+        require("new " + window_source_class not in handler and "_simulator" not in handler,
                 f"{action}: handler owns a window or depends on the active simulator")
         require(f"-DGENESYS_BUILD_GUI_{directory.upper()}=ON" in debian_rules,
                 f"{exe}: Debian build does not include standalone tool")

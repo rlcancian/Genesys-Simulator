@@ -11,7 +11,9 @@ include(GNUInstallDirs)
 set(CMAKE_AUTOMOC ON)
 
 add_executable(genesys_optimizer_gui_application
-    main.cpp
+    desktop_main.cpp
+    OptimizerDesktopWindow.cpp
+    OptimizerDesktopWindow.h
     ${CMAKE_SOURCE_DIR}/source/applications/gui/genesys/tools/optimizer/OptimizerWindow.cpp
 )
 
