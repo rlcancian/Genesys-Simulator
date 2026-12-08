@@ -13,6 +13,7 @@
 #include <QSettings>
 #include <QSplitter>
 #include <QStatusBar>
+#include <QStyle>
 #include <QTabBar>
 #include <QTabWidget>
 #include <QToolBar>
@@ -198,7 +199,24 @@ void AIAssistantDesktopWindow::buildDesktopMenus() {
     auto* toolbar = addToolBar(tr("Modeling Workflow"));
     toolbar->setObjectName(QStringLiteral("aiDesktopWorkflowToolbar"));
     toolbar->setMovable(false);
-    toolbar->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    // Native style icons keep the toolbar compact and theme-aware.
+    analyzeAction->setIcon(style()->standardIcon(QStyle::SP_FileDialogContentsView));
+    planAction->setIcon(style()->standardIcon(QStyle::SP_FileIcon));
+    buildAction->setIcon(style()->standardIcon(QStyle::SP_FileDialogNewFolder));
+    configSimAction->setIcon(style()->standardIcon(QStyle::SP_FileDialogDetailedView));
+    runAction->setIcon(style()->standardIcon(QStyle::SP_MediaPlay));
+    collectAction->setIcon(style()->standardIcon(QStyle::SP_DialogSaveButton));
+    pipelineAction->setIcon(style()->standardIcon(QStyle::SP_MediaSkipForward));
+    openConfig->setIcon(style()->standardIcon(QStyle::SP_ComputerIcon));
+    analyzeAction->setIconText(tr("Analyze"));
+    planAction->setIconText(tr("Plan"));
+    buildAction->setIconText(tr("Build"));
+    configSimAction->setIconText(tr("Configure"));
+    runAction->setIconText(tr("Run"));
+    collectAction->setIconText(tr("Results"));
+    pipelineAction->setIconText(tr("Full Pipeline"));
+    openConfig->setIconText(tr("AI Settings"));
+    toolbar->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     toolbar->addAction(analyzeAction);
     toolbar->addAction(planAction);
     toolbar->addSeparator();
