@@ -5,6 +5,7 @@
 
 #include <QList>
 #include <QMainWindow>
+#include <string>
 #include <QString>
 #include <QVector>
 
@@ -29,8 +30,25 @@ class SimulationResponse;
 class OptimizerWindow : public QMainWindow {
 public:
     explicit OptimizerWindow(Simulator* simulator, QWidget* parent = nullptr);
+    std::string getVersionName() const { return _versionName; }
+    unsigned int getVersionNumber() const { return _versionNumber; }
+
+protected:
+    // Non-owning presentation access; existing optimizer actions retain their callbacks.
+    QTabWidget* workspaceTabs() const noexcept { return _tabs; }
+    QLabel* runStatusLabel() const noexcept { return _runStatusLabel; }
+    QAction* refreshModelAction() const noexcept { return _refreshModelAction; }
+    QAction* configureTechniqueAction() const noexcept { return _configureTechniqueAction; }
+    QAction* checkAction() const noexcept { return _checkAction; }
+    QAction* startAction() const noexcept { return _startAction; }
+    QAction* stepAction() const noexcept { return _stepAction; }
+    QAction* pauseAction() const noexcept { return _pauseAction; }
+    QAction* resumeAction() const noexcept { return _resumeAction; }
+    QAction* stopAction() const noexcept { return _stopAction; }
 
 private:
+    const std::string _versionName = "inaiera";
+    const unsigned int _versionNumber = 261115;
     class ProgressPlot;
 
     void buildMenus();

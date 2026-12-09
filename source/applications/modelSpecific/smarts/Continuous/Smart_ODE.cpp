@@ -13,10 +13,10 @@
 #include "Smart_ODE.h"
 
 #include "kernel/simulator/Simulator.h"
-#include "plugins/components/Logic/Create.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/Continuous/LSODE.h"
-#include "plugins/components/Logic/Dispose.h"
-#include "plugins/data/Logic/Variable.h"
+#include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
+#include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 
 Smart_ODE::Smart_ODE() {
 }

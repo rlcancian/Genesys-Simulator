@@ -11,7 +11,11 @@ include(GNUInstallDirs)
 set(CMAKE_AUTOMOC ON)
 
 add_executable(genesys_httpworker_gui_application
-    main.cpp
+    desktop_main.cpp
+    WebWorkerDesktopWindow.cpp
+    WebWorkerDesktopWindow.h
+    WebWorkerPanel.cpp
+    WebWorkerPanel.h
     WebWorkerDialog.cpp
     WebWorkerDialog.h
 )

@@ -16,6 +16,8 @@
         "CMAKE_CXX_EXTENSIONS": "OFF",
         "GENESYS_BUILD_GUI_APPLICATION": "OFF",
         "GENESYS_BUILD_WORKER_APPLICATION": "OFF",
+        "GENESYS_BUILD_LAUNCHER_APPLICATION": "OFF",
+        "GENESYS_BUILD_LAUNCHER_TESTS": "OFF",
         "GENESYS_BUILD_PLUGINS": "ON",
         "GENESYS_BUILD_PARSER": "ON",
         "GENESYS_BUILD_KERNEL": "ON",
@@ -148,6 +150,39 @@
       }
     },
     {
+      "name": "terminal-smart-information-dissemination",
+      "displayName": "Application - Terminal Smart (Smart_InformationDissemination)",
+      "description": "Builds the terminal application directly as the Smart_InformationDissemination agent example, without LLM.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-information-dissemination",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_InformationDissemination.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
+      "name": "terminal-smart-schelling",
+      "displayName": "Application - Terminal Smart (Smart_Schelling)",
+      "description": "Builds the terminal application directly as the Smart_Schelling agent example, the Schelling segregation model with rule-based agents.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-schelling",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_Schelling.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
+      "name": "terminal-smart-public-consultation",
+      "displayName": "Application - Terminal Smart (Smart_PublicConsultation)",
+      "description": "Builds the terminal application directly as the Smart_PublicConsultation agent example, with LLM agents.",
+      "inherits": "terminal-model-specific",
+      "binaryDir": "${sourceDir}/build/terminal-smart-public-consultation",
+      "cacheVariables": {
+        "GENESYS_TERMINAL_EXAMPLE": "smarts/Agents/Smart_PublicConsultation.cpp",
+        "GENESYS_TERMINAL_EXAMPLE_CLASS": ""
+      }
+    },
+    {
       "name": "worker-app",
       "displayName": "Application - Worker",
       "inherits": "debug-base",
@@ -168,6 +203,7 @@
     {
       "name": "gui-app",
       "displayName": "Application - GUI",
+      "description": "Builds the main GenESyS Qt GUI application genesys_gui_application and its GUI-only dependencies.",
       "inherits": "debug-base",
       "binaryDir": "${sourceDir}/build/gui-app",
       "cacheVariables": {
@@ -238,6 +274,27 @@
       }
     },
     {
+      "name": "launcher-app",
+      "displayName": "Application - Launcher and Dispatcher",
+      "description": "Builds the isolated GenESyS launcher, dispatcher and focused launcher tests without kernel/parser/plugin applications.",
+      "inherits": "debug-base",
+      "binaryDir": "${sourceDir}/build/launcher-app",
+      "cacheVariables": {
+        "GENESYS_BUILD_TESTS": "OFF",
+        "GENESYS_BUILD_LAUNCHER_APPLICATION": "ON",
+        "GENESYS_BUILD_LAUNCHER_TESTS": "ON",
+        "GENESYS_BUILD_GUI_APPLICATION": "OFF",
+        "GENESYS_BUILD_WORKER_APPLICATION": "OFF",
+        "GENESYS_BUILD_TERMINAL_APPLICATION": "OFF",
+        "GENESYS_BUILD_TERMINAL_EXAMPLES": "OFF",
+        "GENESYS_BUILD_KERNEL": "OFF",
+        "GENESYS_BUILD_PARSER": "OFF",
+        "GENESYS_BUILD_PLUGINS": "OFF",
+        "GENESYS_BUILD_TOOLS": "OFF",
+        "GENESYS_ENABLE_PYTHON_INTEGRATION": "OFF"
+      }
+    },
+    {
       "name": "tests-smoke",
       "displayName": "Tests - Smoke",
       "inherits": "debug-base",
@@ -260,6 +317,7 @@
     },
     {
       "name": "tests-kernel-unit-run",
+      "hidden": true,
       "configurePreset": "tests-kernel-unit",
       "targets": [
         "genesys_kernel_unit_tests_run"
@@ -269,7 +327,9 @@
       "name": "tests-kernel-unit",
       "configurePreset": "tests-kernel-unit",
       "targets": [
-        "genesys_kernel_unit_tests_run"
+        "genesys_kernel_unit_tests_run",
+        "genesys_test_cppforg_dynamic",
+        "genesys_test_cppcompiler_dynamic"
       ]
     },
     {
@@ -315,6 +375,27 @@
       ]
     },
     {
+      "name": "terminal-smart-information-dissemination",
+      "configurePreset": "terminal-smart-information-dissemination",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
+      "name": "terminal-smart-schelling",
+      "configurePreset": "terminal-smart-schelling",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
+      "name": "terminal-smart-public-consultation",
+      "configurePreset": "terminal-smart-public-consultation",
+      "targets": [
+        "genesys_terminal_application"
+      ]
+    },
+    {
       "name": "worker-app",
       "configurePreset": "worker-app",
       "targets": [
@@ -332,7 +413,7 @@
       "name": "gui-app",
       "configurePreset": "gui-app",
       "targets": [
-        "genesys_gui"
+        "genesys_gui_application"
       ]
     },
     {
@@ -364,6 +445,15 @@
       ]
     },
     {
+      "name": "launcher-app",
+      "configurePreset": "launcher-app",
+      "targets": [
+        "genesys-launcher",
+        "genesys-dispatch",
+        "genesys_launcher_tests"
+      ]
+    },
+    {
       "name": "tests-smoke",
       "configurePreset": "tests-smoke",
       "targets": [
@@ -387,6 +477,18 @@
     {
       "name": "tests-kernel-unit",
       "configurePreset": "tests-kernel-unit",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "launcher-app",
+      "configurePreset": "launcher-app",
+      "filter": {
+        "include": {
+          "label": "launcher"
+        }
+      },
       "output": {
         "outputOnFailure": true
       }
