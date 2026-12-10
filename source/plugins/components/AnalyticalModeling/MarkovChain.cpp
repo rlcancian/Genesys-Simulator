@@ -36,17 +36,17 @@ bool isMarkovChainSupportedDefinition(const ModelDataDefinition* definition) {
 	       definition->getClassname() == Util::TypeOf<Attribute>();
 }
 
-const SparseValueStore* getDefinitionValueStore(const ModelDataDefinition* definition) {
+const GenesysKernel::SparseValueStore* getDefinitionValueStore(const ModelDataDefinition* definition) {
 	if (definition == nullptr) {
 		return nullptr;
 	}
 	if (definition->getClassname() == Util::TypeOf<Variable>()) {
 		const Variable* variable = static_cast<const Variable*>(definition);
-		const SparseValueStore* runtimeStore = const_cast<Variable*>(variable)->getValueStore();
+		const GenesysKernel::SparseValueStore* runtimeStore = const_cast<Variable*>(variable)->getValueStore();
 		if (runtimeStore != nullptr && !runtimeStore->values()->empty()) {
 			return runtimeStore;
 		}
-		const SparseValueStore* initialStore = const_cast<Variable*>(variable)->getInitialValueStore();
+		const GenesysKernel::SparseValueStore* initialStore = const_cast<Variable*>(variable)->getInitialValueStore();
 		if (initialStore != nullptr && !initialStore->values()->empty()) {
 			return initialStore;
 		}
@@ -62,12 +62,12 @@ const SparseValueStore* getDefinitionValueStore(const ModelDataDefinition* defin
 }
 
 const std::list<unsigned int>* getDefinitionDimensionSizes(const ModelDataDefinition* definition) {
-	const SparseValueStore* store = getDefinitionValueStore(definition);
+	const GenesysKernel::SparseValueStore* store = getDefinitionValueStore(definition);
 	return store != nullptr ? store->dimensionSizes() : nullptr;
 }
 
 double readDefinitionValue(const ModelDataDefinition* definition, const std::string& index) {
-	const SparseValueStore* store = getDefinitionValueStore(definition);
+	const GenesysKernel::SparseValueStore* store = getDefinitionValueStore(definition);
 	if (store == nullptr) {
 		throw std::invalid_argument("Unsupported MarkovChain data definition type.");
 	}

@@ -64,7 +64,7 @@ public:
 	/*! \brief Returns mutable current sparse values for compatibility with existing callers. */
 	std::map<std::string, double> *getValues() const;
 	/*! \brief Returns current value store used by this variable. */
-	SparseValueStore* getValueStore();
+	GenesysKernel::SparseValueStore* getValueStore();
 	ModelDataDefinition* get_scope();
 	void set_scope(ModelDataDefinition* const scope);
 
@@ -83,7 +83,7 @@ protected:
 
 private:
     //const struct DEFAULT_VALUES {	} DEFAULT;
-	SparseValueStore* _values = new SparseValueStore();
+	GenesysKernel::SparseValueStore* _values = new GenesysKernel::SparseValueStore();
 	ModelDataDefinition* scope = nullptr; // not used so far
 };
 

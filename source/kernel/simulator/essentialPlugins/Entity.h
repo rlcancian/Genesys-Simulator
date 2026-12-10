@@ -122,11 +122,11 @@ protected:
 	virtual bool _check(std::string& errorMessage) override;
 private:
 	/*! \brief Ensures the sparse store for an attribute rank exists and returns it. */
-	SparseValueStore* _ensureAttributeStore(unsigned int rank);
+	GenesysKernel::SparseValueStore* _ensureAttributeStore(unsigned int rank);
 
 	Util::identification _entityNumber;
 	EntityType* _entityType = nullptr;
-	List<SparseValueStore*>* _attributeValues = new List<SparseValueStore*>();
+	List<GenesysKernel::SparseValueStore*>* _attributeValues = new List<GenesysKernel::SparseValueStore*>();
 };
 //namespace\\}
 #endif /* ENTITY_H */

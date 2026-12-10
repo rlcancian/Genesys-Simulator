@@ -78,7 +78,7 @@ public:
 	/*! \brief Returns mutable initial sparse values for compatibility with existing callers. */
 	std::map<std::string, double>* getInitialValues() const;
 	/*! \brief Returns the sparse initial value store used by this attribute. */
-	SparseValueStore* getInitialValueStore();
+	GenesysKernel::SparseValueStore* getInitialValueStore();
 	/*! \brief Returns whether the last textual initial value is syntactically valid. */
 	bool isInitialValuesTextValid() const;
 protected: //! must be overriden by derived classes
@@ -88,7 +88,7 @@ protected: //! could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 private:
 	void _syncInitialValuesTextFromStore();
-	SparseValueStore* _initialValues = new SparseValueStore();
+	GenesysKernel::SparseValueStore* _initialValues = new GenesysKernel::SparseValueStore();
 	std::string _initialValuesText = "0";
 	bool _initialValuesTextValid = true;
 	std::string _initialValuesTextErrorMessage;

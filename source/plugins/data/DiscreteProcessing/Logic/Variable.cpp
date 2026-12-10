@@ -127,7 +127,7 @@ std::map<std::string, double> *Variable::getValues() const {
 	return _values->values();
 }
 
-SparseValueStore* Variable::getValueStore() {
+GenesysKernel::SparseValueStore* Variable::getValueStore() {
 	return _values;
 }
 

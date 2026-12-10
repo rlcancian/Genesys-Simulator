@@ -20,6 +20,8 @@
 #include <utility>
 #include <vector>
 
+namespace GenesysKernel {
+
 /*!
  * \brief Sparse N-dimensional numeric store using GenESyS textual index keys.
  *
@@ -512,5 +514,7 @@ inline std::string SparseValueStore::showValues() const {
 	text += "}";
 	return text;
 }
+
+} // namespace GenesysKernel
 
 #endif /* SPARSEVALUESTORE_H */
