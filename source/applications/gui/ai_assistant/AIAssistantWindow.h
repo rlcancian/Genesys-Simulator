@@ -20,7 +20,8 @@ class QSpinBox;
 class QTabWidget;
 class QTableWidget;
 class QTextBrowser;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 class AIAssistantWindow : public QMainWindow {
     Q_OBJECT

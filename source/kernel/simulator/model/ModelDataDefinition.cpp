@@ -20,7 +20,7 @@
 #include "Model.h"
 #include "../../TraitsKernel.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ModelDataDefinition::ModelDataDefinition(Model* model, std::string thistypename, std::string name,
                                          bool insertIntoModel) : _dataAssociations(this) {

@@ -17,7 +17,8 @@
 #include <string>
 
 //namespace GenesysKernel {
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 /*!
  LicenceManager just prints a licence agreement and checks for some resource limits.

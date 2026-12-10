@@ -20,7 +20,7 @@
 #include "../../util/List.h"
 #include "../Simulator.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 namespace {
 void traceModelManager(Simulator* simulator, const std::string& message) {

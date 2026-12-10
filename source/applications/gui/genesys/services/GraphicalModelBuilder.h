@@ -6,13 +6,16 @@
 
 #include <QColor>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class QTextEdit;
 class ModelGraphicsView;
 class ModelGraphicsScene;
-class ModelComponent;
+namespace GenesysKernel { class ModelComponent; }
+using GenesysKernel::ModelComponent;
 class GraphicalModelComponent;
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 class GraphicalModelDataDefinition;
 namespace GenesysKernel {
 template<typename T> class List;

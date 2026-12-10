@@ -8,7 +8,8 @@
 
 #include "kernel/simulator/model/ModelComponent.h"
 
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 class Read;
 class SimulationControl;
 

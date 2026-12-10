@@ -6,7 +6,8 @@
 #include <QString>
 #include <QVector>
 
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 /**
  * @brief GUI-only presentation layout for one EFSMNetwork diagram.

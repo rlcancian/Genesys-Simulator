@@ -23,7 +23,7 @@
 #include "../SimulationReporter_if.h"
 #include "../OnEventManager.h"
 //#include "Counter.h"
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 //#include "Model.h" // for friend functions
 class Model;
@@ -205,5 +205,8 @@ private:
 	ModelComponent* _justTriggeredBreakpointsOnComponent = nullptr;
 	Entity* _justTriggeredBreakpointsOnEntity = nullptr;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelSimulation;
 #endif /* MODELSIMULATION_H */

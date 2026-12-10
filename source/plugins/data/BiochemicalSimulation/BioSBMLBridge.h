@@ -4,7 +4,8 @@
 #include <string>
 #include <vector>
 
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 struct BioSBMLImportResult {
 	std::string networkName;

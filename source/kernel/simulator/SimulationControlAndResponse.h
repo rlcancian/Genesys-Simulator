@@ -14,7 +14,8 @@
 
 //namespace GenesysKernel {
 
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 
 class SourceCodeString {
 public:

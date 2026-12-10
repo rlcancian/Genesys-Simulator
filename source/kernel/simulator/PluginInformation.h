@@ -18,11 +18,11 @@
 #include <list>
 #include <string>
 
+namespace GenesysKernel {
 class ModelDataDefinition;
 class ModelComponent;
 class Model;
 class ModelDataManager;
-namespace GenesysKernel {
 class PersistenceRecord;
 
 class PluginInformation;

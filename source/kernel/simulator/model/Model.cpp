@@ -32,7 +32,7 @@
 #include "../essentialPlugins/StatisticsCollector.h"
 //#include "Access.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 bool EventCompare(const Event* a, const Event* b) {
     return a->getTime() < b->getTime();

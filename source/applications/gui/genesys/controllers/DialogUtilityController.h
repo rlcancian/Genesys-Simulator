@@ -4,7 +4,8 @@
 #include <functional>
 
 class MainWindow;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class ModelGraphicsView;
 class ModelGraphicsScene;
 class QString;

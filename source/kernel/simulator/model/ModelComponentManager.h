@@ -17,7 +17,7 @@
 #include "ModelComponent.h"
 #include "../SourceModelComponent.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 //class Model;
 
 /*!
@@ -118,5 +118,8 @@ private:
 	bool _hasChanged = false;
 	std::list<ModelComponent*>::iterator _componentIterator;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelComponentManager;
 #endif /* COMPONENTMANAGER_H */

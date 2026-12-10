@@ -3,7 +3,8 @@
 #include "../../../../kernel/simulator/model/ModelDataDefinition.h"
 #include "../../../../kernel/simulator/essentialPlugins/Entity.h"
 
-class ModelComponent;
+namespace GenesysKernel { class ModelComponent; }
+using GenesysKernel::ModelComponent;
 
 /**
  * Logical transfer destination. The model owns this definition; its receiver

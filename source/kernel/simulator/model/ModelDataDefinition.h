@@ -27,7 +27,7 @@
 #include "../SimulationControlAndResponse.h"
 #include "../TraceManager.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 class Model;
 
 
@@ -375,6 +375,9 @@ protected:
 	//PropertyListG* _propertiesG = new PropertyListG();
 };
 
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelDataDefinition;
 
 #endif /* MODELELEMENT_H */

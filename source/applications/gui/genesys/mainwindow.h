@@ -49,8 +49,12 @@ class QAction;
 class QMenu;
 class QTabWidget;
 class ModelGraphicsView;
+namespace GenesysKernel {
 class ModelComponent;
 class ModelDataDefinition;
+}
+using GenesysKernel::ModelComponent;
+using GenesysKernel::ModelDataDefinition;
 
 // Document MainWindow as composition root and incremental compatibility façade.
 /**

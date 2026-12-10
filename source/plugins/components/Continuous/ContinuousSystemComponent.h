@@ -14,6 +14,9 @@
 #include "kernel/simulator/model/ModelComponent.h"
 #include "plugins/data/Continuous/ODESolver.h"
 
+namespace GenesysKernel { class Event; }
+using GenesysKernel::Event;
+
 /*!
  * \brief Component that advances a continuous ODE system when entities arrive.
  *

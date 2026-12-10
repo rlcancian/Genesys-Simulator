@@ -7,7 +7,8 @@
 #include "kernel/simulator/PluginInformation.h"
 
 class Entity;
-class ModelComponent;
+namespace GenesysKernel { class ModelComponent; }
+using GenesysKernel::ModelComponent;
 
 class PythonRuntime : public ModelDataDefinition {
 public:

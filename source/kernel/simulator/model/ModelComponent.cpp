@@ -13,7 +13,7 @@
 #include "ModelComponent.h"
 #include "Model.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 
 //

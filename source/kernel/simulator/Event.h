@@ -21,7 +21,7 @@
 #include "essentialPlugins/Entity.h"
 #include "model/ModelComponent.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * An an instantaneaous event, triggered at a certain moment by an entity upon reaching a component. The simulated time advances in discrete points in time and that are the instants that an event is triggered.
@@ -123,5 +123,9 @@ private:
 	void* _object;
 };
 
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::Event;
+using GenesysKernel::InternalEvent;
 #endif /* EVENT_H */

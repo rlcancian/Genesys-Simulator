@@ -9,8 +9,10 @@
 
 namespace GenesysKernel { class Plugin; }
 using GenesysKernel::Plugin;
-class Simulator;
-class ModelDataDefinition;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 class QPlainTextEdit;
 class QPoint;
 class QString;

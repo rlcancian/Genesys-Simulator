@@ -17,6 +17,9 @@
 #include "graphicals/GraphicalModelItemRenderStrategy.h"
 #include "TraitsGUI.h"
 
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
+
 /**
  * @brief Visual representation of a model data definition in the scene.
  *

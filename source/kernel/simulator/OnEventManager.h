@@ -17,6 +17,8 @@
 #include "../util/List.h"
 #include "Event.h"
 
+namespace GenesysKernel { class ModelSimulation; }
+
 //namespace GenesysKernel {
 /* 
  * used to get and set values no matter the class (for process analyser)
@@ -159,7 +161,7 @@ private:
 
 	SimulationEvent() {
 	}
-	friend class ModelSimulation;
+	friend class GenesysKernel::ModelSimulation;
 private:
 	Entity* entityCreated = nullptr;
 	Event* currentEvent = nullptr;

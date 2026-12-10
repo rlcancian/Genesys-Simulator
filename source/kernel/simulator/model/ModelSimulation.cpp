@@ -24,7 +24,7 @@
 #include "../SourceModelComponent.h"
 #include "../../TraitsKernel.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ModelSimulation::ModelSimulation(Model* model) {
 	_model = model;

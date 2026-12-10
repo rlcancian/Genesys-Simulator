@@ -18,10 +18,15 @@
 #include "../util/Util.h"
 #include <functional>
 //namespace GenesysKernel {
+namespace GenesysKernel {
 class Model;
-class Entity;
 class ModelComponent;
 class Simulator;
+}
+using GenesysKernel::Model;
+using GenesysKernel::ModelComponent;
+using GenesysKernel::Simulator;
+class Entity;
 
 class TraceEvent;
 class TraceErrorEvent;

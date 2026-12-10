@@ -20,7 +20,8 @@
 
 //namespace GenesysKernel {
 
-class ModelComponent;
+namespace GenesysKernel { class ModelComponent; }
+using GenesysKernel::ModelComponent;
 
 //typedef unsigned int ConnectionPort; 
 /*!

@@ -31,7 +31,7 @@
 #include "ModelSimulation.h"
 #include "../SimulationControlAndResponse.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 class Simulator;
 
 /*!
@@ -318,5 +318,8 @@ private: // no public access (no gets / sets)
 	ModelChecker_if* _modelChecker;
 	Parser_if* _parser;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::Model;
 #endif /* SIMULATIONMODEL_H */

@@ -12,7 +12,8 @@
 #include <string>
 #include "kernel/util/List.h"
 
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 class SimulationControl;
 class SimulationResponse;
 

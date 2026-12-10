@@ -19,7 +19,8 @@ class SystemDependencyCheckResult;
 using GenesysKernel::PluginInformation;
 using GenesysKernel::PluginLoadIssue;
 using GenesysKernel::SystemDependencyCheckResult;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class QTableWidgetItem;
 class QTableWidget;
 

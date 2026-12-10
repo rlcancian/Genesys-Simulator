@@ -23,7 +23,8 @@ class QTableWidget;
 class QTableWidgetItem;
 class QTabWidget;
 class QTextBrowser;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class SimulationControl;
 class SimulationResponse;
 

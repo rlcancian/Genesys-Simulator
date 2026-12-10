@@ -21,7 +21,8 @@
 #include "SimulationExperiment.h"
 #include "../util/List.h"
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 /**
  * @brief Manages higher-level simulation experiments.

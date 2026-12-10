@@ -12,7 +12,8 @@ class SimulationControl;
 class DataComponentProperty;
 class DataComponentEditor;
 class ComboBoxEnum;
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 class QObject;
 
 // Document the property-editor controller and post-commit synchronization pipeline.

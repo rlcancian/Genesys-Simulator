@@ -19,7 +19,8 @@
 //#include "plugins/data/Template/TemplateDataDefinition.h"
 
 class DefaultNode;
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 class Entity;
 namespace GenesysKernel { class PluginInformation; }
 using GenesysKernel::PluginInformation;

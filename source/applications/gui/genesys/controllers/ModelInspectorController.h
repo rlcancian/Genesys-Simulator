@@ -3,9 +3,11 @@
 
 #include <QTreeWidget>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class ModelGraphicsView;
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 class GraphicalModelDataDefinition;
 
 // Document the controller boundary for model-inspection and tree/scene synchronization.

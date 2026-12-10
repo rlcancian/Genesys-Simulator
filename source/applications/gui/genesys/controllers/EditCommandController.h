@@ -5,7 +5,8 @@
 #include <QGraphicsItem>
 #include <functional>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class ModelGraphicsView;
 class GraphicalModelComponent;
 class GraphicalConnection;

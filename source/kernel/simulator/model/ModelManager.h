@@ -18,7 +18,7 @@
 #include "../TraceManager.h"
 #include <vector>
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * \brief The ModelManager class
@@ -150,5 +150,8 @@ private:
 private:
 	Simulator* _simulator;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelManager;
 #endif /* MODELMANAGER_H */

@@ -22,7 +22,7 @@
 #include "../essentialPlugins/Entity.h"
 #include "ModelDataDefinition.h"
 #include "../ConnectionManager.h"
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class Model;
 class Event;
@@ -180,5 +180,8 @@ private: //! attached DataElements (Agrregation)
 	// ...
 
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelComponent;
 #endif /* MODELCOMPONENT_H */
