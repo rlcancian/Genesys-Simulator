@@ -46,7 +46,7 @@
 
 #include <iostream>
 #include <string>
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class Util {
 public:
@@ -377,5 +377,9 @@ private:
 	virtual ~Util() = default;
 };
 
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::Util explicitly.
+using GenesysKernel::Util;
 #endif /* UTIL_H */
