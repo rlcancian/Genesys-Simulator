@@ -212,3 +212,45 @@ TEST(ListTest, NavigationHandlesListBoundaries) {
     EXPECT_EQ(values.last(), &second);
     EXPECT_EQ(values.previous(), &first);
 }
+
+// These fixtures deliberately use the same short name in distinct namespaces.
+struct GenesysTypeNameProbe {};
+namespace Plugins {
+struct GenesysTypeNameProbe {};
+namespace Nested {
+struct GenesysTypeNameProbe {};
+}
+}
+namespace Kernel {
+struct GenesysTypeNameProbe {};
+}
+namespace External {
+struct GenesysTypeNameProbe {};
+}
+template <typename T>
+struct GenesysTypeNameTemplateProbe {};
+
+TEST(UtilTest, TypeOfDemanglesAndPreservesLegacyPluginNames) {
+    EXPECT_EQ(Util::TypeOf<GenesysTypeNameProbe>(), "GenesysTypeNameProbe");
+    EXPECT_EQ(Util::TypeOf<Plugins::GenesysTypeNameProbe>(), "GenesysTypeNameProbe");
+    EXPECT_EQ(Util::TypeOf<Plugins::Nested::GenesysTypeNameProbe>(), "Nested::GenesysTypeNameProbe");
+    EXPECT_EQ(Util::TypeOf<Kernel::GenesysTypeNameProbe>(), "Kernel::GenesysTypeNameProbe");
+    EXPECT_EQ(Util::TypeOf<External::GenesysTypeNameProbe>(), "External::GenesysTypeNameProbe");
+    EXPECT_EQ(Util::TypeOf<Plugins::GenesysTypeNameProbe>(), "GenesysTypeNameProbe");
+}
+
+TEST(UtilTest, TypeOfDemanglesFundamentalAndTemplateTypes) {
+    EXPECT_EQ(Util::TypeOf<int>(), "int");
+    EXPECT_EQ(Util::TypeOf<double>(), "double");
+    EXPECT_EQ(Util::TypeOf<bool>(), "bool");
+    EXPECT_EQ(Util::TypeOf<GenesysTypeNameTemplateProbe<int>>(), "GenesysTypeNameTemplateProbe<int>");
+    EXPECT_EQ(Util::TypeOf<GenesysTypeNameTemplateProbe<Plugins::GenesysTypeNameProbe>>(),
+              "GenesysTypeNameTemplateProbe<Plugins::GenesysTypeNameProbe>");
+}
+
+TEST(UtilTest, TypeIdRetainsDistinctCppIdentitiesDespiteNormalizedNames) {
+    EXPECT_TRUE(Util::TypeId<GenesysTypeNameProbe>() == typeid(GenesysTypeNameProbe));
+    EXPECT_TRUE(Util::TypeId<Plugins::GenesysTypeNameProbe>() == typeid(Plugins::GenesysTypeNameProbe));
+    EXPECT_TRUE(Util::TypeId<GenesysTypeNameProbe>() != Util::TypeId<Plugins::GenesysTypeNameProbe>());
+    EXPECT_TRUE(Util::TypeId<Kernel::GenesysTypeNameProbe>() != Util::TypeId<External::GenesysTypeNameProbe>());
+}
