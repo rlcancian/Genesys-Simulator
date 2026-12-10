@@ -7,6 +7,8 @@
 #include "Serializer.h"
 #include "../model/Model.h"
 
+namespace GenesysKernel {
+
 class GenSerializer : public Serializer {
 public:
 	explicit GenSerializer(Model *model);
@@ -29,5 +31,11 @@ private:
 	{
 	};
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::GenSerializer explicitly.
+using GenesysKernel::GenSerializer;
 
 #endif // GENSERIALIZER_H

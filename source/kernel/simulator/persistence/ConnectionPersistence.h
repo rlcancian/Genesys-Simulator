@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+namespace GenesysKernel {
+
 inline std::vector<unsigned int> connectionOutputPorts(PersistenceRecord& record) {
     std::vector<unsigned int> ports;
     const std::string prefix = "nextId[";
@@ -23,3 +25,9 @@ inline std::vector<unsigned int> connectionOutputPorts(PersistenceRecord& record
     if (ports.empty() && record.find("nextId") != record.end()) ports.push_back(0);
     return ports;
 }
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::connectionOutputPorts explicitly.
+using GenesysKernel::connectionOutputPorts;

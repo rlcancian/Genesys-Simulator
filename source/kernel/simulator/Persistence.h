@@ -9,6 +9,8 @@
 #include "../util/Util.h"
 #include "persistence/Persistence_if.h"
 
+namespace GenesysKernel {
+
 
 /*!
  * @brief Serialization/Deserialization structure which behaves like an associative array.
@@ -113,5 +115,12 @@ protected:
 	 */
 	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues = false) = 0;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel-qualified persistence types explicitly.
+using GenesysKernel::PersistenceRecord;
+using GenesysKernel::PersistentObject_base;
 
 #endif /* PERSISTENCE_H */

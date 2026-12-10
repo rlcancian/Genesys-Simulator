@@ -7,6 +7,8 @@
 #include "../Persistence.h"
 #include "../../util/Util.h"
 
+namespace GenesysKernel {
+
 /*!
  * @brief Serialization/Deserialization interface for simulation models.
  * 
@@ -79,5 +81,11 @@ public:
 	 */
 	virtual int for_each(std::function<int(const std::string&) > delegate) = 0;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel-qualified serializer types explicitly.
+using GenesysKernel::Serializer;
 
 #endif // MODELSERIALIZER_H
