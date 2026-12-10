@@ -12,7 +12,9 @@
 #include <utility>
 
 class CppCompiler;
+namespace GenesysKernel {
 class Sampler_if;
+}
 class StatisticsCollector;
 
 /*!
@@ -82,7 +84,7 @@ private:
 	RuleLibrary _library;
 	Function _initialize = nullptr;
 	Function _decide = nullptr;
-	std::unique_ptr<Sampler_if> _sampler;
+	std::unique_ptr<GenesysKernel::Sampler_if> _sampler;
 	/*! \brief For each measured field, the collector of each agent value and the collector of the average over the agents. */
 	std::map<std::string, std::pair<StatisticsCollector*, StatisticsCollector*>> _collectors;
 };

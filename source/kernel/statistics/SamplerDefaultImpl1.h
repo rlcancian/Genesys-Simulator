@@ -17,7 +17,7 @@
 #include "Sampler_if.h"
 #include <stdint.h>
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * \brief Default pseudo-random sampler implementation used by the kernel.
@@ -97,6 +97,12 @@ private:
 	bool _normalflag;
 	double _lastnormal;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::SamplerDefaultImpl1 explicitly.
+using GenesysKernel::SamplerDefaultImpl1;
 
 
 /*

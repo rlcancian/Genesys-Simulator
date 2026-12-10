@@ -12,7 +12,9 @@
 
 class CppCompiler;
 class GenericMessage;
+namespace GenesysKernel {
 class Sampler_if;
+}
 
 /*!
  * \brief Environment whose state is a set of named fields, built and updated by C++ code written
@@ -70,7 +72,7 @@ private:
 	RuleLibrary _library;
 	Function _initialize = nullptr;
 	Function _update = nullptr;
-	std::unique_ptr<Sampler_if> _sampler;
+	std::unique_ptr<GenesysKernel::Sampler_if> _sampler;
 	rule::Fields _fields;
 	/*! \brief The fields as every agent perceives them, rebuilt when they change. */
 	std::shared_ptr<GenericMessage> _perceived;

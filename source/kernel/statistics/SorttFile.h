@@ -15,6 +15,8 @@
 
 #include <string>
 
+namespace GenesysKernel {
+
 /*!
  * \brief Utility class that sorts numeric values persisted in a data file.
  *
@@ -52,5 +54,11 @@ private:
 	std::string _filename;
 	double _numElements = 0;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::SortFile explicitly.
+using GenesysKernel::SortFile;
 
 #endif /* SORTTFILE_H */

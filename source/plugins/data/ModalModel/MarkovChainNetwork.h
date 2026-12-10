@@ -15,7 +15,9 @@
 #include <memory>
 #include <vector>
 
+namespace GenesysKernel {
 class Sampler_if;
+}
 
 /*!
  * \brief Finite time-homogeneous Discrete-Time Markov Chain network.
@@ -105,7 +107,7 @@ private:
 	MarkovState* _initialState = nullptr;
 	MarkovState* _currentState = nullptr;
 	MarkovTransition* _lastTransition = nullptr;
-	Sampler_if* _sampler = nullptr;
+	GenesysKernel::Sampler_if* _sampler = nullptr;
 	double _probabilityTolerance = 1e-9;
 };
 

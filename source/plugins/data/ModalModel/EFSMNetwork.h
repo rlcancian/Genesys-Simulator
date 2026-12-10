@@ -17,7 +17,9 @@
 #include <unordered_map>
 #include <unordered_set>
 
+namespace GenesysKernel {
 class Sampler_if;
+}
 
 /*!
  * \brief Extended finite-state-machine network specialization.
@@ -105,7 +107,7 @@ private:
 	FSMState* _currentState = nullptr;
 	EFSMTransition* _lastTransition = nullptr;
 	ConflictPolicy _conflictPolicy = ConflictPolicy::DETERMINISTIC_PRIORITY;
-	Sampler_if* _sampler = nullptr;
+	GenesysKernel::Sampler_if* _sampler = nullptr;
     unsigned int _maxImmediateTransitionsPerActivation = 64;
     bool _stateJustEntered = true;
     std::unordered_set<DefaultNetwork*> _initializedRefinements;

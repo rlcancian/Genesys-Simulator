@@ -15,7 +15,8 @@
 #define COLLECTORDEFAULTIMPL1_H
 
 #include "Collector_if.h"
-//namespace GenesysKernel {
+
+namespace GenesysKernel {
 
 /*!
  * \brief Default in-memory implementation of \c Collector_if.
@@ -48,5 +49,10 @@ private:
 	CollectorAddValueHandler _addValueHandler = nullptr;
 	CollectorClearHandler _clearHandler = nullptr;
 };
-//namespace\\}
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::CollectorDefaultImpl1 explicitly.
+using GenesysKernel::CollectorDefaultImpl1;
 #endif /* COLLECTORDEFAULTIMPL1_H */

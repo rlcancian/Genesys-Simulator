@@ -14,6 +14,8 @@
 #ifndef Sampler_IF_H
 #define Sampler_IF_H
 
+namespace GenesysKernel {
+
 /*!
  * \brief Abstraction for random-number generation and probability-distribution sampling.
  *
@@ -89,5 +91,11 @@ public:
 	/*! \brief Returns the current pseudo-random generator parameters. */
 	virtual RNG_Parameters* getRNGparameters() const = 0;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// GenesysKernel::Sampler_if explicitly.
+using GenesysKernel::Sampler_if;
 
 #endif /* Sampler_IF_H */
