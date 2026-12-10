@@ -14,7 +14,7 @@
 #include "TraceManager.h"
 #include "../TraitsKernel.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 std::string TraceManager::convertEnumToStr(TraceManager::Level level) {
 	switch (level) {

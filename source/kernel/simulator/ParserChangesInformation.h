@@ -17,6 +17,8 @@
 #include <string>
 #include <list>
 
+namespace GenesysKernel {
+
 class ParserChangesInformation {
 public:
 	ParserChangesInformation();
@@ -59,5 +61,9 @@ private:
 	std::string _functionProdutions = "";
 
 };
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ParserChangesInformation;
 
 #endif /* PARSERCHANGESINFORMATION_H */

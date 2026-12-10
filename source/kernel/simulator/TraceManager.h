@@ -17,7 +17,6 @@
 #include "../util/List.h"
 #include "../util/Util.h"
 #include <functional>
-//namespace GenesysKernel {
 namespace GenesysKernel {
 class Model;
 class ModelComponent;
@@ -27,6 +26,7 @@ using GenesysKernel::Model;
 using GenesysKernel::ModelComponent;
 using GenesysKernel::Simulator;
 class Entity;
+namespace GenesysKernel {
 
 class TraceEvent;
 class TraceErrorEvent;
@@ -288,5 +288,20 @@ public:
 };
 
 
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::TraceErrorEvent;
+using GenesysKernel::TraceEvent;
+using GenesysKernel::TraceManager;
+using GenesysKernel::TraceSimulationEvent;
+using GenesysKernel::TraceSimulationProcess;
+using GenesysKernel::traceErrorListener;
+using GenesysKernel::traceErrorListenerMethod;
+using GenesysKernel::traceListener;
+using GenesysKernel::traceListenerMethod;
+using GenesysKernel::traceSimulationListener;
+using GenesysKernel::traceSimulationListenerMethod;
+using GenesysKernel::traceSimulationProcessListener;
+using GenesysKernel::traceSimulationProcessListenerMethod;
 #endif /* TRACEMANAGER_H */

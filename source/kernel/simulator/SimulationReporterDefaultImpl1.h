@@ -18,7 +18,7 @@
 #include "model/ModelSimulation.h"
 #include "model/Model.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * Class that implements SimulationReporter_if interface and is responsible for building and showing replication and simulation reports
@@ -41,6 +41,9 @@ private:
 	const unsigned short _w = 9;
 	const unsigned short _nameW = 36;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::SimulationReporterDefaultImpl1;
 #endif /* SIMULATIONREPORTERDEFAULTIMPL1_H */
 

@@ -15,7 +15,7 @@
 #define PARSERDEFAULTIMPL1_H
 
 #include "Parser_if.h"
-//namespace GenesysKernel {
+namespace GenesysKernel {
 class Model;
 
 class ParserDefaultImpl1 : public Parser_if {
@@ -29,6 +29,9 @@ public:
 private:
 	Model* _model;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ParserDefaultImpl1;
 #endif /* PARSERDEFAULTIMPL1_H */
 

@@ -17,7 +17,7 @@
 
 #include <algorithm>
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 SourceModelComponent::SourceModelComponent(Model* model, std::string componentTypename, std::string name) : ModelComponent(model, componentTypename, name) {
 	std::string className = this->getClassname();

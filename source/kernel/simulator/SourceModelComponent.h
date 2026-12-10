@@ -17,7 +17,7 @@
 #include "model/ModelComponent.h"
 #include <string>
 #include <limits>
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * \brief Kernel base class for components that inject entities into the
@@ -150,5 +150,8 @@ protected: // get & set
 	Util::TimeUnit _timeBetweenCreationsTimeUnit = DEFAULT.timeBetweenCreationsTimeUnit;
 	unsigned int _entitiesCreatedSoFar = 0;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::SourceModelComponent;
 #endif /* SOURCEMODELCOMPONENT_H */
