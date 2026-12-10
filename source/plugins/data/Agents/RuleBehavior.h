@@ -15,7 +15,9 @@ class CppCompiler;
 namespace GenesysKernel {
 class Sampler_if;
 }
+namespace Plugins {
 class StatisticsCollector;
+}
 
 /*!
  * \brief Behavior of rule-based agents, whose decision rule is C++ code written by the modeler.
@@ -86,7 +88,7 @@ private:
 	Function _decide = nullptr;
 	std::unique_ptr<GenesysKernel::Sampler_if> _sampler;
 	/*! \brief For each measured field, the collector of each agent value and the collector of the average over the agents. */
-	std::map<std::string, std::pair<StatisticsCollector*, StatisticsCollector*>> _collectors;
+	std::map<std::string, std::pair<Plugins::StatisticsCollector*, Plugins::StatisticsCollector*>> _collectors;
 };
 
 #endif /* RULEBEHAVIOR_H */

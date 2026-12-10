@@ -14,7 +14,9 @@
 #include "kernel/util/List.h"
 #include "NetworkActivation.h"
 
+namespace Plugins {
 class Counter;
+}
 
 /*!
  * \brief Base class for a formalism-agnostic network model of computation
@@ -107,7 +109,7 @@ protected: // could be overriden by derived classes
 private:
 	List<std::string>* _inputPortNames = new List<std::string>();
 	List<std::string>* _outputPortNames = new List<std::string>();
-	Counter* _activationCounter = nullptr;
+	Plugins::Counter* _activationCounter = nullptr;
 };
 
 #endif /* DEFAULTNETWORK_H */

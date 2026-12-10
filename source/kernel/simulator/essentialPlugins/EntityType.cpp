@@ -12,6 +12,8 @@
  */
 
 #include "EntityType.h"
+
+using namespace Plugins;
 #include "../model/Model.h"
 
 //using namespace GenesysKernel;

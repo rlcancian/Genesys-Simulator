@@ -12,6 +12,8 @@
  */
 
 #include "Counter.h"
+
+using namespace Plugins;
 #include "../model/Model.h"
 
 //using namespace GenesysKernel;

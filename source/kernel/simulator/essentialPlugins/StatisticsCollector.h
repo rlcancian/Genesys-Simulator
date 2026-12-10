@@ -21,7 +21,7 @@
 
 #include <vector>
 
-//namespace GenesysKernel {
+namespace Plugins {
 
 /*!
  The StatisticsCollector is the ModelDataDefinition responsible for collecting data from the model (using the Collector) and simultaneouly keeping statistics updated (using the Statistics)
@@ -63,5 +63,10 @@ private:
 	Statistics_if* _statistics = nullptr;
 	std::vector<SimulationResponse*> _ownedResponses;
 };
-//namespace\}
+
+} // namespace Plugins
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// Plugins::StatisticsCollector explicitly.
+using Plugins::StatisticsCollector;
 #endif /* STATISTICSCOLLECTOR_H */

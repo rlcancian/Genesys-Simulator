@@ -74,8 +74,8 @@ private:
 	unsigned int _numberInStation = 0;
 	ModelComponent* _enterIntoStationComponent = nullptr;
 private: // inner elements
-	StatisticsCollector* _cstatNumberInStation = nullptr;
-	StatisticsCollector* _cstatTimeInStation = nullptr;
+	Plugins::StatisticsCollector* _cstatNumberInStation = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeInStation = nullptr;
 	friend class StationTestProbe;
 };
 

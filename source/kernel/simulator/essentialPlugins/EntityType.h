@@ -21,7 +21,7 @@
 #include "../Plugin.h"
 
 //#include "Model.h"
-//namespace GenesysKernel {
+namespace Plugins {
 
 /*!
  * \brief Data definition describing one class of entity that Create-family
@@ -96,5 +96,10 @@ private:
 private: //1:n
 	List<StatisticsCollector*>* _statisticsCollectors = new List<StatisticsCollector*>();
 };
-//namespace\\}
+
+} // namespace Plugins
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// Plugins::EntityType explicitly.
+using Plugins::EntityType;
 #endif /* ENTITYTYPE_H */

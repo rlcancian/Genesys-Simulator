@@ -7,7 +7,9 @@
 #include <string>
 
 class AISupport;
+namespace Plugins {
 class StatisticsCollector;
+}
 
 /*!
  * \brief Behavior of LLM agents, which decide by consulting an LLM through an AISupport.
@@ -60,8 +62,8 @@ private:
 			"or {\"action\": \"none\"} to do nothing.";
 	AISupport* _aiSupport = nullptr;
 	std::string _promptTemplate = DEFAULT_PROMPT_TEMPLATE;
-	StatisticsCollector* _tokens = nullptr;
-	StatisticsCollector* _latency = nullptr;
+	Plugins::StatisticsCollector* _tokens = nullptr;
+	Plugins::StatisticsCollector* _latency = nullptr;
 };
 
 #endif /* LLMBEHAVIOR_H */

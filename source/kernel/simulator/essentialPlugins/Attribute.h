@@ -24,7 +24,7 @@
 #include "../PluginInformation.h"
 #include "SparseValueStore.h"
 
-//namespace GenesysKernel {
+namespace Plugins {
 
 /*!
  * \brief Data definition declaring one named, per-entity attribute (its
@@ -93,5 +93,10 @@ private:
 	bool _initialValuesTextValid = true;
 	std::string _initialValuesTextErrorMessage;
 };
-//namespace\\}
+
+} // namespace Plugins
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// Plugins::Attribute explicitly.
+using Plugins::Attribute;
 #endif /* ATTRIBUTE_H */

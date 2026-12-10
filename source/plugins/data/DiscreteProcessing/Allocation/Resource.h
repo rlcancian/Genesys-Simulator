@@ -165,17 +165,17 @@ private: //1::n
 private: // attached elements
 	Schedule* _capacitySchedule = nullptr;
 private: // internal elements
-	StatisticsCollector* _cstatTimeSeized = nullptr;
-	StatisticsCollector* _cstatTimeFailed = nullptr;
-	StatisticsCollector* _cstatProportionSeized = nullptr;
-	StatisticsCollector* _cstatCapacityUtilization = nullptr;
-	Counter* _counterTotalTimeSeized = nullptr;
-	Counter* _counterTotalTimeFailed = nullptr;
-	Counter* _counterNumSeizes = nullptr;
-	Counter* _counterNumReleases = nullptr;
-	Counter* _counterTotalCostPerUse = nullptr;
-	Counter* _counterTotalCostBusy = nullptr;
-	Counter* _counterTotalCostIdle = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeSeized = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeFailed = nullptr;
+	Plugins::StatisticsCollector* _cstatProportionSeized = nullptr;
+	Plugins::StatisticsCollector* _cstatCapacityUtilization = nullptr;
+	Plugins::Counter* _counterTotalTimeSeized = nullptr;
+	Plugins::Counter* _counterTotalTimeFailed = nullptr;
+	Plugins::Counter* _counterNumSeizes = nullptr;
+	Plugins::Counter* _counterNumReleases = nullptr;
+	Plugins::Counter* _counterTotalCostPerUse = nullptr;
+	Plugins::Counter* _counterTotalCostBusy = nullptr;
+	Plugins::Counter* _counterTotalCostIdle = nullptr;
 };
 
 #endif /* RESOURCE_H */

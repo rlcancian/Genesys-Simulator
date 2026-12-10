@@ -12,6 +12,8 @@
  */
 
 #include "StatisticsCollector.h"
+
+using namespace Plugins;
 #include "../../TraitsKernel.h"
 
 //using namespace GenesysKernel;

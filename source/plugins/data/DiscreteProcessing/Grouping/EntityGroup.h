@@ -60,7 +60,7 @@ private: //1::n
 	std::map<unsigned int, List<Entity*>*>* _groupMap = new std::map<unsigned int, List<Entity*>*>();
 	std::list<List<Entity*>*> _detachedEmptyGroups;
 private: // child inner modeldatum
-	StatisticsCollector* _cstatNumberInGroup = nullptr;
+	Plugins::StatisticsCollector* _cstatNumberInGroup = nullptr;
 };
 
 #endif /* ENTITYGROUP_H */

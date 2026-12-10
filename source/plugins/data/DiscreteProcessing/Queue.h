@@ -154,8 +154,8 @@ private: //1::1
 	OrderRule _orderRule = DEFAULT.orderRule;
 	std::string _attributeName = DEFAULT.attributeName;
 private: // inner internal elements
-	StatisticsCollector* _cstatNumberInQueue = nullptr;
-	StatisticsCollector* _cstatTimeInQueue = nullptr;
+	Plugins::StatisticsCollector* _cstatNumberInQueue = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeInQueue = nullptr;
 };
 
 #endif /* QUEUE_H */

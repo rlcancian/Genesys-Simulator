@@ -17,7 +17,8 @@
 #include "../model/ModelDataDefinition.h"
 #include "../model/ModelDataManager.h"
 #include "../Plugin.h"
-//namespace GenesysKernel {
+
+namespace Plugins {
 
 /*!
  * \brief Model datum used to accumulate event counts (or weighted counts).
@@ -69,5 +70,10 @@ private:
 	double /*unsigned long*/ _count = 0;
 	SimulationResponse* _countValueResponse = nullptr;
 };
-//namespace\}
+
+} // namespace Plugins
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
+// Plugins::Counter explicitly.
+using Plugins::Counter;
 #endif /* COUNTERDEFAULTIMPL1_H */

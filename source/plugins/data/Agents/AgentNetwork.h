@@ -12,7 +12,9 @@
 #include <string>
 #include <vector>
 
+namespace Plugins {
 class Counter;
+}
 
 /*!
  * \brief Network of agents activated by a ModalModel: each activation runs one synchronous round.
@@ -77,10 +79,10 @@ private:
 	bool _failureLimitPerReplication = true;
 	unsigned int _replicationFailures = 0;
 	unsigned int _totalFailures = 0;
-	Counter* _decisionsCounter = nullptr;
-	Counter* _messagesCounter = nullptr;
-	Counter* _failuresCounter = nullptr;
-	Counter* _totalFailuresCounter = nullptr;
+	Plugins::Counter* _decisionsCounter = nullptr;
+	Plugins::Counter* _messagesCounter = nullptr;
+	Plugins::Counter* _failuresCounter = nullptr;
+	Plugins::Counter* _totalFailuresCounter = nullptr;
 };
 
 #endif /* AGENTNETWORK_H */

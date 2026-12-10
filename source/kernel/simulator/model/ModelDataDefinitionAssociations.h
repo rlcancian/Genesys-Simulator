@@ -18,7 +18,9 @@
 #include <string>
 #include <vector>
 
+namespace Plugins {
 class Attribute;
+}
 class Model;
 class ModelDataDefinition;
 

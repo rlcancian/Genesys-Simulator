@@ -12,6 +12,8 @@
  */
 
 #include "Attribute.h"
+
+using namespace Plugins;
 #include "../model/Model.h"
 
 #include <cctype>
