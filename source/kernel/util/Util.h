@@ -118,7 +118,6 @@ private:
 	static unsigned int _S_indentation;
 	static Util::identification _S_lastId;
 	static std::map<std::string, Util::identification> _S_lastIdOfType;
-	static std::map<std::string, std::string> _S_TypeOf;
 
 public: // indentation and string
 	/*!
