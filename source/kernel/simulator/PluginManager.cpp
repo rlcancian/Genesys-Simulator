@@ -25,7 +25,7 @@
 #include "essentialPlugins/StatisticsCollector.h"
 #include "model/Model.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 PluginLoadIssue::PluginLoadIssue(std::string filename,
                                  std::string pluginTypename,

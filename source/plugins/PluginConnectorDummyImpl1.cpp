@@ -14,6 +14,8 @@
 #include "PluginConnectorDummyImpl1.h"
 #include "kernel/simulator/Plugin.h"
 
+using namespace GenesysKernel;
+
 // Model Components
 
 #include "plugins/components/WholeCellModeling/CellDivisionEvent.h"

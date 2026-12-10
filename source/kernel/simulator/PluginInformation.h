@@ -24,12 +24,11 @@ class Model;
 class ModelDataManager;
 namespace GenesysKernel {
 class PersistenceRecord;
-}
 
-typedef ModelComponent* (*StaticLoaderComponentInstance)(Model*, GenesysKernel::PersistenceRecord*);
-typedef ModelDataDefinition* (*StaticLoaderDataDefinitionInstance)(Model*, GenesysKernel::PersistenceRecord*);
-typedef ModelDataDefinition* (*StaticConstructorDataDefinitionInstance)(Model*, std::string);
 class PluginInformation;
+typedef ModelComponent* (*StaticLoaderComponentInstance)(Model*, PersistenceRecord*);
+typedef ModelDataDefinition* (*StaticLoaderDataDefinitionInstance)(Model*, PersistenceRecord*);
+typedef ModelDataDefinition* (*StaticConstructorDataDefinitionInstance)(Model*, std::string);
 typedef PluginInformation* (*StaticGetPluginInformation)();
 
 class SystemDependency {
@@ -152,6 +151,14 @@ private:
 	StaticLoaderDataDefinitionInstance _elementloader;
 	StaticConstructorDataDefinitionInstance _elementConstructor;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::PluginInformation;
+using GenesysKernel::StaticConstructorDataDefinitionInstance;
+using GenesysKernel::StaticGetPluginInformation;
+using GenesysKernel::StaticLoaderComponentInstance;
+using GenesysKernel::StaticLoaderDataDefinitionInstance;
+using GenesysKernel::SystemDependency;
 
 #endif /* PLUGININFORMATION_H */

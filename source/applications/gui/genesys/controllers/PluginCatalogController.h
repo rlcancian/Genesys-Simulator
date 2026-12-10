@@ -7,7 +7,8 @@
 
 #include <QColor>
 
-class Plugin;
+namespace GenesysKernel { class Plugin; }
+using GenesysKernel::Plugin;
 class Simulator;
 class ModelDataDefinition;
 class QPlainTextEdit;

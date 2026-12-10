@@ -25,7 +25,8 @@ class ModelComponent;
 class GraphicalModelComponent;
 struct GraphicalModelItemRenderContext;
 class ObjectPropertyBrowser;
-class Plugin;
+namespace GenesysKernel { class Plugin; }
+using GenesysKernel::Plugin;
 
 using GuiDiagramLayouts = std::map<unsigned long, std::any>;
 using GuiDiagramLayoutsByExtension = std::unordered_map<std::string, GuiDiagramLayouts>;

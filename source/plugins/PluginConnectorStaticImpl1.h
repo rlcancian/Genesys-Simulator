@@ -3,6 +3,8 @@
 
 #include "kernel/simulator/PluginConnector_if.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Static plugin connector stub used by the kernel interface.
  *
@@ -44,5 +46,10 @@ public:
      */
     bool disconnect(Plugin* plugin) override;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::PluginConnectorStaticImpl1;
 
 #endif

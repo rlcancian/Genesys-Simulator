@@ -21,7 +21,8 @@
 class DefaultNode;
 class Model;
 class Entity;
-class PluginInformation;
+namespace GenesysKernel { class PluginInformation; }
+using GenesysKernel::PluginInformation;
 
 class DefaultNodeTransition {
 public:

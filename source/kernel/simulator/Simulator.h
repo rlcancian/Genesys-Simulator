@@ -28,7 +28,8 @@
 
 //namespace GenesysKernel {
 
-class PluginManager;
+namespace GenesysKernel { class PluginManager; }
+using GenesysKernel::PluginManager;
 
 /* https://www.doxygen.nl/manual/commands.html
  * Bried description \class \implements

@@ -18,7 +18,7 @@
 #include "Plugin.h"
 #include "../util/List.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * \brief Interface for dynamic discovery/loading/unloading of plugin libraries.
@@ -66,5 +66,8 @@ public:
 	/*! \brief Disconnects a previously connected plugin instance. */
 	virtual bool disconnect(Plugin* plugin) = 0;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::PluginConnector_if;
 #endif /* PLUGINCONNECTOR_IF_H */
