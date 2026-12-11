@@ -71,12 +71,12 @@ public: // g & s
 	 * \param entityType
 	 * \details Directly assigns the entity type pointer.
 	 */
-	void setEntityType(EntityType* entityType); //*!< direct access to EntityType
+	void setEntityType(Plugins::EntityType* entityType); //*!< direct access to EntityType
 	/*!
 	 * \brief getEntityType
 	 * \return Pointer to the associated entity type.
 	 */
-	EntityType* getEntityType() const;
+	Plugins::EntityType* getEntityType() const;
 public:
 	/*!
 	 * \brief getAttributeValue
@@ -91,7 +91,7 @@ public:
 	 * \param attributeID
 	 * \return Current attribute value for the provided id/index.
 	 */
-	double getAttributeValue(Util::identification attributeID, std::string index="");
+	double getAttributeValue(GenesysKernel::Util::identification attributeID, std::string index="");
 	/*!
 	 * \brief setAttributeValue
 	 * \param index
@@ -108,25 +108,25 @@ public:
 	 * \param value
 	 * \details Assigns an attribute value by attribute identifier.
 	 */
-	void setAttributeValue(Util::identification attributeID, double value, std::string index="");
+	void setAttributeValue(GenesysKernel::Util::identification attributeID, double value, std::string index="");
 	/*! \brief Copies all sparse values from one attribute to another for this entity. */
 	void copyAttributeValues(std::string destinationAttributeName, std::string sourceAttributeName);
 	/*!
 	 * \brief entityNumber
 	 * \return Unique runtime identifier for this entity instance.
 	 */
-	Util::identification entityNumber() const;
+	GenesysKernel::Util::identification entityNumber() const;
 protected:
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 private:
 	/*! \brief Ensures the sparse store for an attribute rank exists and returns it. */
-	SparseValueStore* _ensureAttributeStore(unsigned int rank);
+	GenesysKernel::SparseValueStore* _ensureAttributeStore(unsigned int rank);
 
-	Util::identification _entityNumber;
-	EntityType* _entityType = nullptr;
-	List<SparseValueStore*>* _attributeValues = new List<SparseValueStore*>();
+	GenesysKernel::Util::identification _entityNumber;
+	Plugins::EntityType* _entityType = nullptr;
+	GenesysKernel::List<GenesysKernel::SparseValueStore*>* _attributeValues = new GenesysKernel::List<GenesysKernel::SparseValueStore*>();
 };
 //namespace\\}
 #endif /* ENTITY_H */

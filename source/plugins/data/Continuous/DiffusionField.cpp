@@ -12,6 +12,8 @@
 #include "tools/Continuous/DiffusionMethodOfLinesSystem.h"
 #include "tools/Continuous/OdeSolverFactory.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -104,8 +106,8 @@ DiffusionField::DiffusionField(Model* model, std::string name)
 	_addSimulationControl(propLastErrorMessage);
 }
 
-PluginInformation* DiffusionField::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DiffusionField>(), &DiffusionField::LoadInstance, &DiffusionField::NewInstance);
+GenesysKernel::PluginInformation* DiffusionField::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DiffusionField>(), &DiffusionField::LoadInstance, &DiffusionField::NewInstance);
 	info->setCategory("Mathematical/PDE");
 	info->setDescriptionHelp("Solves the N-dimensional diffusion equation du/dt = D*Laplacian(u) with the Method of Lines: central differences in space turn it into a system of ODEs, solved in time by your choice of solver (RK4 or Dormand-Prince 5(4)). You can set the number of dimensions, grid size, domain length, diffusion coefficient, boundary condition (Dirichlet or Neumann) and initial condition.");
 	return info;

@@ -34,6 +34,9 @@
 #include "../../../../kernel/simulator/model/ModelDataDefinition.h"
 #include "kernel/util/List.h"
 
+using namespace GenesysKernel;
+
+
 dialogBreakpoint::dialogBreakpoint() {
 	widget.setupUi(this);
 }

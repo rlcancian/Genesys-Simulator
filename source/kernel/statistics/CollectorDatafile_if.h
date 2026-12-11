@@ -16,6 +16,8 @@
 
 #include "Collector_if.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Collector interface specialized in file-backed value storage.
  *
@@ -53,5 +55,7 @@ public:
 	/*! \brief Sets/updates the filename used to store collected data. */
 	virtual void setDataFilename(std::string filename) = 0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* COLLECTORDATAFILE_IF_H */

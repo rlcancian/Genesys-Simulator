@@ -21,23 +21,26 @@
 #include <memory>
 #include <set>
 
+using namespace GenesysKernel;
+
+
 namespace {
 void collectEditableReferencedDataDefinitionIds(
-    List<SimulationControl*>* controls,
+    List<GenesysKernel::SimulationControl*>* controls,
     QSet<Util::identification>& ids,
-    std::set<const SimulationControl*>& recursionPath,
+    std::set<const GenesysKernel::SimulationControl*>& recursionPath,
     int depth = 0
     ) {
     if (controls == nullptr || depth > 10) {
         return;
     }
 
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         if (control == nullptr || recursionPath.find(control) != recursionPath.end()) {
             continue;
         }
 
-        const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+        const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
         if (descriptor.isModelDataDefinitionReference && !descriptor.readOnly) {
             ModelDataDefinition* referenced = control->getReferencedModelDataDefinition();
             if (referenced != nullptr) {
@@ -74,7 +77,7 @@ QSet<Util::identification> editableDataDefinitionIds(Model* model) {
         return ids;
     }
 
-    std::set<const SimulationControl*> recursionPath;
+    std::set<const GenesysKernel::SimulationControl*> recursionPath;
     if (model->getComponentManager() != nullptr) {
         for (ModelComponent* component : *model->getComponentManager()->getAllComponents()) {
             if (component != nullptr) {

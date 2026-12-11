@@ -4,6 +4,8 @@
 #include "PersistenceDefaultImpl2.h"
 #include "../model/Model.h"
 
+namespace GenesysKernel {
+
 class PersistencePartialLoadImpl1 : public PersistenceDefaultImpl2 {
 public:
 	explicit PersistencePartialLoadImpl1(Model* model);
@@ -14,5 +16,7 @@ public:
 private:
 	Model* _model;
 };
+
+} // namespace GenesysKernel
 
 #endif /* MODELPERSISTENCEPARTIALLOADIMPL1_H */

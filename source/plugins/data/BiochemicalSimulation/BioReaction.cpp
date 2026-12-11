@@ -9,6 +9,8 @@
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 #include "tools/Biochemical/BioKineticLawExpression.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -92,8 +94,8 @@ BioReaction::BioReaction(Model* model, std::string name) : ModelDataDefinition(m
 	_addSimulationControl(propReversible);
 }
 
-PluginInformation* BioReaction::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioReaction>(), &BioReaction::LoadInstance, &BioReaction::NewInstance);
+GenesysKernel::PluginInformation* BioReaction::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioReaction>(), &BioReaction::LoadInstance, &BioReaction::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setDescriptionHelp("Biochemical reaction with reactants, products, modifiers, stoichiometry, forward/reverse mass-action rate constants, and optional kinetic-law expressions.");
 	return info;

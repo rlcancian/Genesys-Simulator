@@ -16,8 +16,10 @@
 
 #include <string>
 
-//namespace GenesysKernel {
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+
+namespace GenesysKernel {
 
 /*!
  LicenceManager just prints a licence agreement and checks for some resource limits.
@@ -45,6 +47,9 @@ private:
 	std::string _activationCode;
 	unsigned int _components, _datadefinitions, _entities, _hosts, _threads;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::LicenceManager;
 #endif /* LICENCEMANAGER_H */
 

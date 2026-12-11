@@ -10,6 +10,8 @@
 #include <memory>
 #include <unordered_map>
 
+using namespace GenesysKernel;
+
 namespace {
 std::string cpnAssociationKey(const char* kind, const ModelDataDefinition* definition) {
 	return std::string("ColoredPetriNetNetwork.") + kind + "." + std::to_string(definition != nullptr ? definition->getId() : 0);
@@ -38,8 +40,8 @@ ModelDataDefinition* ColoredPetriNetNetwork::NewInstance(Model* model, std::stri
 	return new ColoredPetriNetNetwork(model, name);
 }
 
-PluginInformation* ColoredPetriNetNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<ColoredPetriNetNetwork>(), &ColoredPetriNetNetwork::LoadInstance, &ColoredPetriNetNetwork::NewInstance);
+GenesysKernel::PluginInformation* ColoredPetriNetNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<ColoredPetriNetNetwork>(), &ColoredPetriNetNetwork::LoadInstance, &ColoredPetriNetNetwork::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DefaultNetwork>());
 	info->setDescriptionHelp("Fixed-inscription coloured Petri net network with bipartite topology and deterministic single firing.");

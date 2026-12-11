@@ -34,6 +34,7 @@
 
 #include <functional>
 #include "../../../../kernel/simulator/model/Model.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief One (destination, expression) pair used by Assign and by
@@ -63,14 +64,14 @@ public:
 	// TODO: don't have name
 	std::string getName() const;
 
-	List<SimulationControl*>* getSimulationControls() const;
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
 	void ensureSimulationControls(Model* model);
-    void _addSimulationControl(SimulationControl* control);
+    void _addSimulationControl(GenesysKernel::SimulationControl* control);
 
 	std::string getTypeDC() {return _typeDC;};
 public:
-	bool loadInstance(PersistenceRecord *fields, unsigned int parentIndex);
-	void saveInstance(PersistenceRecord *fields, unsigned int parentIndex, bool saveDefault);
+	bool loadInstance(GenesysKernel::PersistenceRecord *fields, unsigned int parentIndex);
+	void saveInstance(GenesysKernel::PersistenceRecord *fields, unsigned int parentIndex, bool saveDefault);
 private:
 	void _updateTypeDC();
 	std::string _destination = "";
@@ -79,7 +80,7 @@ private:
 	std::string _typeDC;
 	std::function<void(Assignment&)> _changeCallback = nullptr;
 
-	List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* _simulationControls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
 };
 
 

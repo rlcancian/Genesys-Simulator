@@ -17,6 +17,10 @@
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "../../../data/DiscreteProcessing/Grouping/EntityGroup.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -97,8 +101,8 @@ bool Separate::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Separate::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Separate>(), &Separate::LoadInstance, &Separate::NewInstance);
+GenesysKernel::PluginInformation* Separate::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Separate>(), &Separate::LoadInstance, &Separate::NewInstance);
 	info->setCategory("Arena/Grouping");
 	// ...
 	return info;

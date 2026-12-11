@@ -735,117 +735,117 @@ TEST(KernelSimulatorMethodInventory, Parser_if_146) {
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_147) {
-    // Persistence.h :: PersistenceRecord :: virtual ~PersistenceRecord();
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual ~GenesysKernel::PersistenceRecord();
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_148) {
-    // Persistence.h :: PersistenceRecord :: virtual PersistenceRecord* newInstance();
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual GenesysKernel::PersistenceRecord* newInstance();
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_149) {
-    // Persistence.h :: PersistenceRecord :: virtual std::string loadField(const std::string& key, const std::string& defaultValue = "");
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual std::string loadField(const std::string& key, const std::string& defaultValue = "");
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_150) {
-    // Persistence.h :: PersistenceRecord :: virtual double loadField(const std::string& key, double defaultValue);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual double loadField(const std::string& key, double defaultValue);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_151) {
-    // Persistence.h :: PersistenceRecord :: virtual unsigned int loadField(const std::string& key, unsigned int defaultValue);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual unsigned int loadField(const std::string& key, unsigned int defaultValue);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_152) {
-    // Persistence.h :: PersistenceRecord :: virtual int loadField(const std::string& key, int defaultValue);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual int loadField(const std::string& key, int defaultValue);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_153) {
-    // Persistence.h :: PersistenceRecord :: virtual Util::TimeUnit loadField(const std::string& key, Util::TimeUnit defaultValue);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual Util::TimeUnit loadField(const std::string& key, Util::TimeUnit defaultValue);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_154) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, const std::string& value, const std::string& defaultValue, const bool saveIfDefault = false);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, const std::string& value, const std::string& defaultValue, const bool saveIfDefault = false);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_155) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, const std::string& value);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, const std::string& value);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_156) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, double value, const double defaultValue, const bool saveIfDefault = false);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, double value, const double defaultValue, const bool saveIfDefault = false);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_157) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, unsigned int value, const unsigned int defaultValue, const bool saveIfDefault = false);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, unsigned int value, const unsigned int defaultValue, const bool saveIfDefault = false);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_158) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, unsigned int value);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, unsigned int value);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_159) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, int value, const int defaultValue, const bool saveIfDefault = false);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, int value, const int defaultValue, const bool saveIfDefault = false);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_160) {
-    // Persistence.h :: PersistenceRecord :: virtual void saveField(const std::string& key, Util::TimeUnit value, const Util::TimeUnit defaultValue, const bool saveIfDefault = false);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: virtual void saveField(const std::string& key, Util::TimeUnit value, const Util::TimeUnit defaultValue, const bool saveIfDefault = false);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_161) {
-    // Persistence.h :: PersistenceRecord :: explicit PersistenceRecord(Persistence_if& config);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: explicit GenesysKernel::PersistenceRecord(GenesysKernel::Persistence_if& config);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_162) {
-    // Persistence.h :: PersistenceRecord :: std::size_t size() const;
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: std::size_t size() const;
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_163) {
-    // Persistence.h :: PersistenceRecord :: void insert(Entry entry);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: void insert(Entry entry);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_164) {
-    // Persistence.h :: PersistenceRecord :: void insert(Iterator it, Iterator end);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: void insert(Iterator it, Iterator end);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_165) {
-    // Persistence.h :: PersistenceRecord :: void erase(const std::string& key);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: void erase(const std::string& key);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_166) {
-    // Persistence.h :: PersistenceRecord :: void clear();
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: void clear();
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_167) {
-    // Persistence.h :: PersistenceRecord :: Iterator find(const std::string& key);
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: Iterator find(const std::string& key);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_168) {
-    // Persistence.h :: PersistenceRecord :: Iterator begin();
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: Iterator begin();
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, PersistenceRecord_169) {
-    // Persistence.h :: PersistenceRecord :: Iterator end();
+    // Persistence.h :: GenesysKernel::PersistenceRecord :: Iterator end();
     SUCCEED();
 }
 
@@ -880,12 +880,12 @@ TEST(KernelSimulatorMethodInventory, Plugin_175) {
 }
 
 TEST(KernelSimulatorMethodInventory, Plugin_176) {
-    // Plugin.h :: Plugin :: ModelDataDefinition* loadNew(Model* model, PersistenceRecord *fields);
+    // Plugin.h :: Plugin :: ModelDataDefinition* loadNew(Model* model, GenesysKernel::PersistenceRecord *fields);
     SUCCEED();
 }
 
 TEST(KernelSimulatorMethodInventory, Plugin_177) {
-    // Plugin.h :: Plugin :: bool loadAndInsertNew(Model* model, PersistenceRecord *fields);
+    // Plugin.h :: Plugin :: bool loadAndInsertNew(Model* model, GenesysKernel::PersistenceRecord *fields);
     SUCCEED();
 }
 

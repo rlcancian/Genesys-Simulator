@@ -15,6 +15,8 @@
 
 #if GENESYS_HAS_PYTHON_INTEGRATION
 #include <Python.h>
+
+using namespace GenesysKernel;
 #endif
 
 #ifdef PLUGINCONNECT_DYNAMIC
@@ -28,13 +30,13 @@ namespace {
 
 struct PyGenesysSimulatorObject {
 	PyObject_HEAD
-	SimulatorFacade* facade = nullptr;
+	GenesysKernel::SimulatorFacade* facade = nullptr;
 	bool ownsFacade = false;
 };
 
 struct PyGenesysContextObject {
 	PyObject_HEAD
-	SimulatorFacade* facade = nullptr;
+	GenesysKernel::SimulatorFacade* facade = nullptr;
 	Model* model = nullptr;
 	ModelComponent* component = nullptr;
 	Entity* entity = nullptr;
@@ -123,8 +125,8 @@ void simulatorDealloc(PyObject* self) {
 	Py_TYPE(self)->tp_free(self);
 }
 
-PyObject* createSimulatorObject(SimulatorFacade* facade, bool ownsFacade = false);
-PyObject* createContextObject(SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity);
+PyObject* createSimulatorObject(GenesysKernel::SimulatorFacade* facade, bool ownsFacade = false);
+PyObject* createContextObject(GenesysKernel::SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity);
 PyObject* createEntityObject(Entity* entity);
 PyObject* createEventObject(Event* event);
 PyObject* createComponentObject(ModelComponent* component);
@@ -902,18 +904,18 @@ PyObject* simulatorModelGetFutureEvents(PyObject* self, PyObject*) {
 
 PyObject* simulatorModelGetControls(PyObject* self, PyObject*) {
 	auto* object = reinterpret_cast<PyGenesysSimulatorObject*>(self);
-	const List<SimulationControl*>* values = object->facade != nullptr ? object->facade->modelGetControls() : nullptr;
+	const List<GenesysKernel::SimulationControl*>* values = object->facade != nullptr ? object->facade->modelGetControls() : nullptr;
 	return createPythonListFromContainer(values != nullptr ? values->list() : nullptr,
-	                                    [](SimulationControl* control) {
+	                                    [](GenesysKernel::SimulationControl* control) {
 		                                    return PyUnicode_FromString(control != nullptr ? control->show().c_str() : "");
 	                                    });
 }
 
 PyObject* simulatorModelGetResponses(PyObject* self, PyObject*) {
 	auto* object = reinterpret_cast<PyGenesysSimulatorObject*>(self);
-	const List<SimulationResponse*>* values = object->facade != nullptr ? object->facade->modelGetResponses() : nullptr;
+	const List<GenesysKernel::SimulationResponse*>* values = object->facade != nullptr ? object->facade->modelGetResponses() : nullptr;
 	return createPythonListFromContainer(values != nullptr ? values->list() : nullptr,
-	                                    [](SimulationResponse* response) {
+	                                    [](GenesysKernel::SimulationResponse* response) {
 		                                    return PyUnicode_FromString(response != nullptr ? response->show().c_str() : "");
 	                                    });
 }
@@ -1696,7 +1698,7 @@ PyObject* allocateObject(PyTypeObject* type) {
 	return reinterpret_cast<PyObject*>(object);
 }
 
-PyObject* createSimulatorObject(SimulatorFacade* facade, bool ownsFacade) {
+PyObject* createSimulatorObject(GenesysKernel::SimulatorFacade* facade, bool ownsFacade) {
 	if (!ensurePythonTypesReady()) {
 		return nullptr;
 	}
@@ -1709,7 +1711,7 @@ PyObject* createSimulatorObject(SimulatorFacade* facade, bool ownsFacade) {
 	return reinterpret_cast<PyObject*>(object);
 }
 
-PyObject* createContextObject(SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity) {
+PyObject* createContextObject(GenesysKernel::SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity) {
 	if (!ensurePythonTypesReady()) {
 		return nullptr;
 	}
@@ -1976,8 +1978,8 @@ PythonRuntime::~PythonRuntime() {
 	_invalidatePreparedHooks();
 }
 
-PluginInformation* PythonRuntime::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PythonRuntime>(), &PythonRuntime::LoadInstance, &PythonRuntime::NewInstance);
+GenesysKernel::PluginInformation* PythonRuntime::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PythonRuntime>(), &PythonRuntime::LoadInstance, &PythonRuntime::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->setDescriptionHelp("Experimental embedded Python runtime for PythonForG. It validates hook syntax during model checking, executes init/on_dispatch hooks inside the simulator process, exposes the simulator facade as the global object 'simulator', and captures stdout/stderr when configured.");
 	info->setObservation("This integration is experimental, executes trusted model code in-process, and is not a security sandbox.");
@@ -2214,7 +2216,7 @@ bool PythonRuntime::_prepareHooks(ModelComponent* component,
 		return false;
 	}
 
-	PyObject* simulatorObject = createSimulatorObject(new SimulatorFacade(_parentModel->getParentSimulator()), true);
+	PyObject* simulatorObject = createSimulatorObject(new GenesysKernel::SimulatorFacade(_parentModel->getParentSimulator()), true);
 	if (simulatorObject == nullptr) {
 		Py_DECREF(globals);
 		errorMessage = formatPythonException();
@@ -2294,7 +2296,7 @@ bool PythonRuntime::executeInitHook(ModelComponent* component,
 		return false;
 	}
 
-	SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
+	GenesysKernel::SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
 	PyObject* contextObject = createContextObject(facade, _parentModel, component, nullptr);
 	PyObject* modelObject = createModelObject(_parentModel);
 	PyObject* componentObject = createComponentObject(component);
@@ -2350,7 +2352,7 @@ bool PythonRuntime::executeOnDispatchHook(ModelComponent* component,
 		return false;
 	}
 
-	SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
+	GenesysKernel::SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
 	PyObject* contextObject = createContextObject(facade, _parentModel, component, entity);
 	PyObject* modelObject = createModelObject(_parentModel);
 	PyObject* componentObject = createComponentObject(component);

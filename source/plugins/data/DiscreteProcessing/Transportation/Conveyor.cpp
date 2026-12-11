@@ -2,6 +2,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -116,8 +118,8 @@ double Conveyor::getDistanceBetween(const std::string& fromStationName, const st
 	return _segment != nullptr ? _segment->getDistanceBetween(fromStationName, toStationName) : -1.0;
 }
 
-PluginInformation* Conveyor::GetPluginInformation() {
-	auto* info = new PluginInformation(Util::TypeOf<Conveyor>(), &Conveyor::LoadInstance, &Conveyor::NewInstance);
+GenesysKernel::PluginInformation* Conveyor::GetPluginInformation() {
+	auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Conveyor>(), &Conveyor::LoadInstance, &Conveyor::NewInstance);
 	info->setCategory("Arena/Transportation");
 	info->insertDynamicLibFileDependence("segment.so");
 	info->setDescriptionHelp("Defines one minimal conveyor path backed by a Segment, with active state, velocity and simplified concurrent allocation capacity.");

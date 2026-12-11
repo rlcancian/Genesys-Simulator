@@ -18,6 +18,8 @@
 #include <map>
 
 
+namespace GenesysKernel {
+
 // forward decl
 class PersistenceRecord;
 
@@ -55,5 +57,7 @@ public:
 	/*! \brief Formats a set of fields as text according to the persistence format. */
 	virtual std::string getFormatedField(PersistenceRecord *fields) = 0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* MODELPERSISTENCE_IF_H */

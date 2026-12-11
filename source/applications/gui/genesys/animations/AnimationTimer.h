@@ -24,7 +24,7 @@ public:
     unsigned int getHours();
     unsigned int getMinutes();
     unsigned int getSeconds();
-    Util::TimeFormat getTimeFormat();
+    GenesysKernel::Util::TimeFormat getTimeFormat();
 
     // Setters
     void setTime(double value);
@@ -35,7 +35,7 @@ public:
     void setHours(unsigned int hours);
     void setMinutes(unsigned int minutes);
     void setSeconds(unsigned int seconds);
-    void setTimeFormat(Util::TimeFormat timeFormat);
+    void setTimeFormat(GenesysKernel::Util::TimeFormat timeFormat);
 
     // Outros
     void startDrawing(QGraphicsSceneMouseEvent* event); // Inicia o desenho da tela
@@ -58,7 +58,7 @@ private:
     unsigned int _minutes = 0;
     unsigned int _seconds = 0;
     unsigned int _microsseconds = 0;
-    Util::TimeFormat _timeFormat = Util::TimeFormat(24);
+    GenesysKernel::Util::TimeFormat _timeFormat = GenesysKernel::Util::TimeFormat(24);
     bool _showMicrosseconds = true;
     bool _isResizing = false;
     bool _isDrawingInicialized = false;

@@ -19,6 +19,8 @@
 #include "PropertyGenesys.h"
 #include "TraceManager.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Interface that coordinates execution of scenario-based simulation experiments.
  *
@@ -30,10 +32,10 @@ public:
 	virtual ~ExperimentManager_if() = default;
 	/*! \brief Returns the list of scenarios that compose the experiment. */
 	virtual List<SimulationScenario*>* getScenarios() const = 0;
-	//virtual List<SimulationControl*>* getControls() const = 0;
-	//virtual List<SimulationResponse*>* getResponses() const = 0;
-	//virtual List<SimulationControl*>* extractControlsFromModel(std::string modelFilename) const = 0;
-	//virtual List<SimulationResponse*>* extractResponsesFromModel(std::string modelFilename) const = 0;
+	//virtual List<GenesysKernel::SimulationControl*>* getControls() const = 0;
+	//virtual List<GenesysKernel::SimulationResponse*>* getResponses() const = 0;
+	//virtual List<GenesysKernel::SimulationControl*>* extractControlsFromModel(std::string modelFilename) const = 0;
+	//virtual List<GenesysKernel::SimulationResponse*>* extractResponsesFromModel(std::string modelFilename) const = 0;
 	/*! \brief Starts simulation for a specific scenario. */
 	virtual void startSimulationOfScenario(SimulationScenario* scenario) = 0;
 	/*! \brief Starts full experiment execution (all enabled scenarios). */
@@ -43,5 +45,10 @@ public:
 	/*! \brief Registers a callback to receive simulation progress traces for the experiment. */
 	virtual void addTraceSimulationHandler(traceSimulationProcessListener traceSimulationProcessListener) = 0;
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::ExperimentManager_if;
 
 #endif /* EXPERIMENTMANAGER_IF_H */

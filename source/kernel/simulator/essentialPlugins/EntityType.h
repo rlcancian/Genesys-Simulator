@@ -21,7 +21,7 @@
 #include "../Plugin.h"
 
 //#include "Model.h"
-//namespace GenesysKernel {
+namespace Plugins {
 
 /*!
  * \brief Data definition describing one class of entity that Create-family
@@ -50,8 +50,8 @@ public:
 public:
 	virtual std::string show() override;
 public: //static
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: //get & set
 	// @ToDo: (importante): Change categories Waiting, Others, Transfer, etc to customizable ones
@@ -74,8 +74,8 @@ public: //get
 	StatisticsCollector* addGetStatisticsCollector(std::string name);
 
 protected: // must be overriden 
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be ovveriden
 	//virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
@@ -94,7 +94,9 @@ private:
 	double _initialOtherCost = DEFAULT.initialCost;
 	double _initialWaitingCost = DEFAULT.initialCost;
 private: //1:n
-	List<StatisticsCollector*>* _statisticsCollectors = new List<StatisticsCollector*>();
+	GenesysKernel::List<StatisticsCollector*>* _statisticsCollectors = new GenesysKernel::List<StatisticsCollector*>();
 };
-//namespace\\}
+
+} // namespace Plugins
+
 #endif /* ENTITYTYPE_H */

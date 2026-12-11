@@ -39,6 +39,9 @@
 #include <unordered_set>
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 constexpr auto kGraphExtensionId = "modal.graph.gui";

@@ -14,7 +14,7 @@
 #include "ModelDataManager.h"
 #include "Model.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ModelDataManager::ModelDataManager(Model* model) {
 	_parentModel = model;

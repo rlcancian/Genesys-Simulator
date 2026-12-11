@@ -36,6 +36,8 @@
 
 //namespace GenesysKernel {
 
+namespace GenesysKernel {
+
 template <typename T>
 struct TraitsKernel {
 };
@@ -52,7 +54,7 @@ struct TraitsKernel<Simulator> {
 template <>
 struct TraitsKernel<SimulationReporter_if> {
 	typedef SimulationReporterDefaultImpl1 Implementation;
-	typedef Counter CounterImplementation;
+	typedef Plugins::Counter CounterImplementation;
 	static const TraceManager::Level traceLevel = TraceManager::Level::L2_results;
 };
 
@@ -134,6 +136,6 @@ struct TraitsKernel<Collector_if> {
 	// @ToDo: (importante): not used yet. Change all classes that collect statistics to this type (so classes that deal with erros and bit limits can be assigned to it
 };
 
-//namespace\\}
+} // namespace GenesysKernel
 
 #endif /* TRAITSKERNEL_H */

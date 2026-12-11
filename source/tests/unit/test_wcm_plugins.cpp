@@ -369,7 +369,7 @@ TEST_F(WcmMolecularSpecies, NameIsPreserved) {
 // ---------------------------------------------------------------------------
 
 TEST(WcmPluginInformation, StochasticReactionRuleReturnsValidPluginInfo) {
-    PluginInformation* info = StochasticReactionRule::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = StochasticReactionRule::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_FALSE(info->getPluginTypename().empty());
     EXPECT_FALSE(info->getCategory().empty());
@@ -377,28 +377,28 @@ TEST(WcmPluginInformation, StochasticReactionRuleReturnsValidPluginInfo) {
 }
 
 TEST(WcmPluginInformation, WholeCellStateReturnsValidPluginInfo) {
-    PluginInformation* info = WholeCellState::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = WholeCellState::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_FALSE(info->getPluginTypename().empty());
     delete info;
 }
 
 TEST(WcmPluginInformation, BioCompartmentReturnsValidPluginInfo) {
-    PluginInformation* info = BioCompartment::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = BioCompartment::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_FALSE(info->getPluginTypename().empty());
     delete info;
 }
 
 TEST(WcmPluginInformation, MolecularSpeciesReturnsValidPluginInfo) {
-    PluginInformation* info = MolecularSpecies::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = MolecularSpecies::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_FALSE(info->getPluginTypename().empty());
     delete info;
 }
 
 TEST(WcmPluginInformation, StochasticReactionComponentReturnsValidPluginInfo) {
-    PluginInformation* info = StochasticReactionComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = StochasticReactionComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(),  1u);
     EXPECT_EQ(info->getMaximumInputs(),  1u);
@@ -408,7 +408,7 @@ TEST(WcmPluginInformation, StochasticReactionComponentReturnsValidPluginInfo) {
 }
 
 TEST(WcmPluginInformation, CellDivisionEventHasTwoOutputPorts) {
-    PluginInformation* info = CellDivisionEvent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = CellDivisionEvent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumOutputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 2u);
@@ -416,7 +416,7 @@ TEST(WcmPluginInformation, CellDivisionEventHasTwoOutputPorts) {
 }
 
 TEST(WcmPluginInformation, CellCycleCheckpointComponentReturnsValidPluginInfo) {
-    PluginInformation* info = CellCycleCheckpointComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = CellCycleCheckpointComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 1u);
@@ -424,7 +424,7 @@ TEST(WcmPluginInformation, CellCycleCheckpointComponentReturnsValidPluginInfo) {
 }
 
 TEST(WcmPluginInformation, CellFateDecisionComponentReturnsValidPluginInfo) {
-    PluginInformation* info = CellFateDecisionComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = CellFateDecisionComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 4u);
@@ -432,7 +432,7 @@ TEST(WcmPluginInformation, CellFateDecisionComponentReturnsValidPluginInfo) {
 }
 
 TEST(WcmPluginInformation, CompartmentExchangeComponentReturnsValidPluginInfo) {
-    PluginInformation* info = CompartmentExchangeComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = CompartmentExchangeComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 1u);
@@ -440,7 +440,7 @@ TEST(WcmPluginInformation, CompartmentExchangeComponentReturnsValidPluginInfo) {
 }
 
 TEST(WcmPluginInformation, EukaryoticCellCycleComponentReturnsValidPluginInfo) {
-    PluginInformation* info = EukaryoticCellCycleComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = EukaryoticCellCycleComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 1u);
@@ -448,7 +448,7 @@ TEST(WcmPluginInformation, EukaryoticCellCycleComponentReturnsValidPluginInfo) {
 }
 
 TEST(WcmPluginInformation, PathwayStressResponseComponentReturnsValidPluginInfo) {
-    PluginInformation* info = PathwayStressResponseComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = PathwayStressResponseComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 1u);
@@ -456,7 +456,7 @@ TEST(WcmPluginInformation, PathwayStressResponseComponentReturnsValidPluginInfo)
 }
 
 TEST(WcmPluginInformation, MetabolicStateProjectionComponentReturnsValidPluginInfo) {
-    PluginInformation* info = MetabolicStateProjectionComponent::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = MetabolicStateProjectionComponent::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getMinimumInputs(), 1u);
     EXPECT_EQ(info->getMaximumOutputs(), 1u);
@@ -464,14 +464,14 @@ TEST(WcmPluginInformation, MetabolicStateProjectionComponentReturnsValidPluginIn
 }
 
 TEST(WcmPluginInformation, StochasticTranscriptionReturnsValidPluginInfo) {
-    PluginInformation* info = StochasticTranscription::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = StochasticTranscription::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_FALSE(info->getPluginTypename().empty());
     delete info;
 }
 
 TEST(WcmPluginInformation, StochasticTranslationReturnsValidPluginInfo) {
-    PluginInformation* info = StochasticTranslation::GetPluginInformation();
+    GenesysKernel::PluginInformation* info = StochasticTranslation::GetPluginInformation();
     ASSERT_NE(info, nullptr);
     EXPECT_FALSE(info->getPluginTypename().empty());
     delete info;

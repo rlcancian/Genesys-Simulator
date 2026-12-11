@@ -26,9 +26,10 @@
 #include "ParserManager.h"
 #include "ExperimentManager.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel { class PluginManager; }
+using GenesysKernel::PluginManager;
 
-class PluginManager;
+namespace GenesysKernel {
 
 /* https://www.doxygen.nl/manual/commands.html
  * Bried description \class \implements
@@ -110,8 +111,11 @@ private: // attributes 1:1 native
     const std::string _versionName = "inaiera";
     const unsigned int _versionNumber = 261112;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::Simulator;
 
 // passing a "C" class factory function which instantiates the class. 
-typedef /*GenesysKernel::*/Simulator* GenesysSimulator;
+typedef GenesysKernel::Simulator* GenesysSimulator;
 #endif /* GENESYS_H */

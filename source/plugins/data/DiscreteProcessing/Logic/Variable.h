@@ -38,15 +38,15 @@
  * Recordset, File Read Time); a Variable's runtime values are only reset
  * through \c _initBetweenReplications().
  */
-class Variable : public Attribute {
+class Variable : public Plugins::Attribute {
 public:
     Variable(Model* model, std::string name = "");
     virtual ~Variable() override;
 public:
     virtual std::string show() override;
 public: //static
-    static PluginInformation* GetPluginInformation();
-    static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+    static GenesysKernel::PluginInformation* GetPluginInformation();
+    static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	/*! \brief Reads the current sparse value, returning 0.0 when the index is absent. */
@@ -64,13 +64,13 @@ public:
 	/*! \brief Returns mutable current sparse values for compatibility with existing callers. */
 	std::map<std::string, double> *getValues() const;
 	/*! \brief Returns current value store used by this variable. */
-	SparseValueStore* getValueStore();
+	GenesysKernel::SparseValueStore* getValueStore();
 	ModelDataDefinition* get_scope();
 	void set_scope(ModelDataDefinition* const scope);
 
 protected:
-    virtual bool _loadInstance(PersistenceRecord *fields) override;
-    virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+    virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+    virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
     virtual bool _check(std::string& errorMessage) override;
     virtual void _initBetweenReplications() override;
 
@@ -83,7 +83,7 @@ protected:
 
 private:
     //const struct DEFAULT_VALUES {	} DEFAULT;
-	SparseValueStore* _values = new SparseValueStore();
+	GenesysKernel::SparseValueStore* _values = new GenesysKernel::SparseValueStore();
 	ModelDataDefinition* scope = nullptr; // not used so far
 };
 

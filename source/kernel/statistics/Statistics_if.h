@@ -17,6 +17,8 @@
 #include <string>
 #include "Collector_if.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Interface for statistical synthesis over values provided by a \c Collector_if.
  *
@@ -99,5 +101,7 @@ public:
 	/*! \brief Sets the confidence level used in inferential calculations. */
 	virtual void setConfidenceLevel(double confidencelevel) = 0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* STATISTICS_IF_H */

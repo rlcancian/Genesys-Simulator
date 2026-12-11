@@ -22,7 +22,7 @@
 #include "../essentialPlugins/Entity.h"
 #include "ModelDataDefinition.h"
 #include "../ConnectionManager.h"
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class Model;
 class Event;
@@ -155,7 +155,7 @@ protected: //! virtual protected methods that could be overriden by derived clas
 	/*! Legacy compatibility hook. Prefer the granular create* methods and the composed association manager. */
 	// virtual void _createInternalAndAttachedData(); /* legacy combined lifecycle hook */
 	/*! This method is not used yet. It should be usefull for new UIs */
-	// virtual void _addSimulationControl(SimulationControl* property);
+	// virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 
 protected: // new protected attributes for all ModelComponents
 	ConnectionManager* _connections = new ConnectionManager();
@@ -180,5 +180,6 @@ private: //! attached DataElements (Agrregation)
 	// ...
 
 };
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* MODELCOMPONENT_H */

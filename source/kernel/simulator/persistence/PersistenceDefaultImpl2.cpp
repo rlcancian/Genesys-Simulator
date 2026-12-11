@@ -1,4 +1,6 @@
 #include "PersistenceDefaultImpl2.h"
+
+using namespace GenesysKernel;
 #include "ConnectionPersistence.h"
 
 #include <cassert>
@@ -21,6 +23,8 @@
 #include "JsonSerializer.h"
 #include "CppSerializer.h"
 #include <unordered_set>
+
+using namespace Plugins;
 
 PersistenceDefaultImpl2::PersistenceDefaultImpl2(Model* model) :
 	_model(model) {

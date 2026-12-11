@@ -36,6 +36,9 @@
 #include <cmath>
 #include <limits>
 
+using namespace GenesysKernel;
+
+
 class OptimizerWindow::ProgressPlot : public QWidget {
 public:
     explicit ProgressPlot(QWidget* parent = nullptr)
@@ -389,12 +392,12 @@ void OptimizerWindow::refreshFromCurrentModel() {
     _controls.clear();
     _responses.clear();
     if (_optimizer.getAvailableControls() != nullptr) {
-        for (SimulationControl* control : *_optimizer.getAvailableControls()->list()) {
+        for (GenesysKernel::SimulationControl* control : *_optimizer.getAvailableControls()->list()) {
             _controls.push_back(control);
         }
     }
     if (_optimizer.getAvailableResponses() != nullptr) {
-        for (SimulationResponse* response : *_optimizer.getAvailableResponses()->list()) {
+        for (GenesysKernel::SimulationResponse* response : *_optimizer.getAvailableResponses()->list()) {
             _responses.push_back(response);
         }
     }
@@ -422,7 +425,7 @@ void OptimizerWindow::refreshFromCurrentModel() {
 
 void OptimizerWindow::refreshControlsTable() {
     _controlsTable->setRowCount(0);
-    for (SimulationControl* control : _controls) {
+    for (GenesysKernel::SimulationControl* control : _controls) {
         if (control == nullptr) {
             continue;
         }
@@ -446,7 +449,7 @@ void OptimizerWindow::refreshControlsTable() {
 
 void OptimizerWindow::refreshResponsesTable() {
     _responsesTable->setRowCount(0);
-    for (SimulationResponse* response : _responses) {
+    for (GenesysKernel::SimulationResponse* response : _responses) {
         if (response == nullptr) {
             continue;
         }
@@ -480,7 +483,7 @@ void OptimizerWindow::refreshReport() {
 }
 
 void OptimizerWindow::applyConfigurationToBackend() {
-    List<SimulationControl*> selectedControls;
+    List<GenesysKernel::SimulationControl*> selectedControls;
     for (int row = 0; row < _controlsTable->rowCount() && row < static_cast<int>(_controls.size()); ++row) {
         QTableWidgetItem* useItem = _controlsTable->item(row, 0);
         if (useItem != nullptr && useItem->checkState() == Qt::Checked) {
@@ -489,7 +492,7 @@ void OptimizerWindow::applyConfigurationToBackend() {
     }
     _optimizer.setSelectedControls(&selectedControls);
 
-    List<SimulationResponse*> selectedResponses;
+    List<GenesysKernel::SimulationResponse*> selectedResponses;
     for (int row = 0; row < _responsesTable->rowCount() && row < static_cast<int>(_responses.size()); ++row) {
         QTableWidgetItem* useItem = _responsesTable->item(row, 0);
         if (useItem != nullptr && useItem->checkState() == Qt::Checked) {

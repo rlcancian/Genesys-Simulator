@@ -33,16 +33,16 @@ public:
 public:
 	virtual std::string show() override;
 public:
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void insertElement(unsigned int idKey, Entity* modeldatum);
 	void removeElement(unsigned int idKey, Entity* modeldatum);
-	List<Entity*>* getGroup(unsigned int idKey);
+	GenesysKernel::List<Entity*>* getGroup(unsigned int idKey);
 protected:
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 	// virtual void _createInternalAndAttachedData() override;
@@ -57,10 +57,10 @@ private:
 	void _clearGroups();
 	void _initCStats();
 private: //1::n
-	std::map<unsigned int, List<Entity*>*>* _groupMap = new std::map<unsigned int, List<Entity*>*>();
-	std::list<List<Entity*>*> _detachedEmptyGroups;
+	std::map<unsigned int, GenesysKernel::List<Entity*>*>* _groupMap = new std::map<unsigned int, GenesysKernel::List<Entity*>*>();
+	std::list<GenesysKernel::List<Entity*>*> _detachedEmptyGroups;
 private: // child inner modeldatum
-	StatisticsCollector* _cstatNumberInGroup = nullptr;
+	Plugins::StatisticsCollector* _cstatNumberInGroup = nullptr;
 };
 
 #endif /* ENTITYGROUP_H */

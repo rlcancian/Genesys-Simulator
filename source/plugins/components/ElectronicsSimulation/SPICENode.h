@@ -32,14 +32,14 @@ public: /// virtual public methods
 	virtual std::string show() override;
 
 public: /// static public methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 	operator std::string() const;
 
 protected: /// virtual protected method that must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override; ///< This method is only for ModelComponents, not ModelDataElements
 
 
@@ -57,7 +57,7 @@ protected: /// virtual protected methods that could be overriden by derived clas
 	/*! This method is called by ModelChecker and is necessary only for those components that instantiate internal elements that must exist before simulation starts and even before model checking. That's the case of components that have internal StatisticsCollectors, since others components may refer to them as expressions (as in "TVAG(ThisCSTAT)") and therefore the modeldatum must exist before checking such expression */
 	// virtual void _createInternalAndAttachedData(); /*< A ModelDataDefinition or ModelComponent that includes (internal) ou refers to (attach) other ModelDataDefinition must register them inside this method. */
 	/*! This method is not used yet. It should be usefull for new UIs */
-	// virtual void _addSimulationControl(SimulationControl* property);
+	// virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 
 
 protected:

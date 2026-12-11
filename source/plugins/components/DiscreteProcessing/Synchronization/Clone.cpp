@@ -19,6 +19,10 @@
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include "kernel/simulator/PluginManager.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -68,8 +72,8 @@ ModelComponent* Clone::LoadInstance(Model* model, PersistenceRecord *fields) {
 	return newComponent;
 }
 
-PluginInformation* Clone::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Clone>(), &Clone::LoadInstance, &Clone::NewInstance);
+GenesysKernel::PluginInformation* Clone::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Clone>(), &Clone::LoadInstance, &Clone::NewInstance);
 	info->setDescriptionHelp("//@TODO");
 	info->setMinimumOutputs(2); // port 0: original ; port 1: clones
 	info->setMaximumOutputs(2);

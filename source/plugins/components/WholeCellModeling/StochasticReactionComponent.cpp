@@ -9,6 +9,8 @@
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 #include "plugins/data/WholeCellModeling/MolecularSpecies.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &StochasticReactionComponent::GetPluginInformation;
@@ -62,8 +64,8 @@ StochasticReactionComponent::StochasticReactionComponent(Model* model, std::stri
 	_addSimulationControl(propLastSimulatedTime);
 }
 
-PluginInformation* StochasticReactionComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<StochasticReactionComponent>(), &StochasticReactionComponent::LoadInstance, &StochasticReactionComponent::NewInstance);
+GenesysKernel::PluginInformation* StochasticReactionComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<StochasticReactionComponent>(), &StochasticReactionComponent::LoadInstance, &StochasticReactionComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

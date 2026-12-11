@@ -18,6 +18,7 @@
 #include "kernel/simulator/SimulatorFacade.h"
 #include "kernel/simulator/Simulator.h"
 #include "kernel/util/List.h"
+#include "kernel/util/Util.h"
 #include <memory>
 #include <regex>
 #include <fstream>
@@ -90,7 +91,7 @@ public: // commands
 	//void cmdModelSetInfos();
 private:
 	void defineCommands();
-	void run(List<std::string>* arguments);
+	void run(GenesysKernel::List<std::string>* arguments);
 	void Trace(std::string message);
 	//void tryExecuteCommand(std::string inputText, const char* shortPrefix, const char* longPrefix, std::string separator);
 	void tryExecuteCommand(std::string inputText);
@@ -102,17 +103,17 @@ private:
 	bool parseInt(const std::string& text, int& value) const;
 	bool parseDouble(const std::string& text, double& value) const;
 	bool parseBool(const std::string& text, bool& value) const;
-	bool parseTraceLevel(const std::string& text, TraceManager::Level& level) const;
-	bool parseTimeUnit(const std::string& text, Util::TimeUnit& timeUnit) const;
+	bool parseTraceLevel(const std::string& text, GenesysKernel::TraceManager::Level& level) const;
+	bool parseTimeUnit(const std::string& text, GenesysKernel::Util::TimeUnit& timeUnit) const;
 private:
 	const std::string _versionName = "inaiera";
 	const unsigned int _versionNumber = 261115;
 	std::unique_ptr<Simulator> simulator;
-	SimulatorFacade facade;
+	GenesysKernel::SimulatorFacade facade;
 	Model* model = nullptr;
 	std::vector<std::string> *_typedWords = new std::vector<std::string>();
 	std::vector<std::string> *_history = new std::vector<std::string>();
-	List<ShellCommand*>* _commands = new List<ShellCommand*>();
+	GenesysKernel::List<ShellCommand*>* _commands = new GenesysKernel::List<ShellCommand*>();
 	std::string _prompt = "$genesys> ";
 	bool _exitRequested = false;
 };

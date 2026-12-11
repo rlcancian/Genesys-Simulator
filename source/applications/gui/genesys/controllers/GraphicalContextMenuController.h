@@ -9,7 +9,8 @@ class QMenu;
 class QAction;
 class ModelGraphicsView;
 class ModelGraphicsScene;
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 
 namespace Ui {
 class MainWindow;

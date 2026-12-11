@@ -25,7 +25,8 @@
 #include "essentialPlugins/StatisticsCollector.h"
 #include "model/Model.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
+using namespace Plugins;
 
 PluginLoadIssue::PluginLoadIssue(std::string filename,
                                  std::string pluginTypename,
@@ -108,7 +109,7 @@ PluginManager::PluginManager(Simulator* simulator) {
 	_simulator = simulator;
 	_plugins = new List<Plugin*>();
 	_pluginLoadIssues = new List<PluginLoadIssue>();
-	_pluginConnector = new TraitsKernel<PluginConnector_if>::Implementation();
+	_pluginConnector = new GenesysKernel::TraitsKernel<GenesysKernel::PluginConnector_if>::Implementation();
 	_systemCommandExecutor = new SystemShellCommandExecutor();
 	_insertDefaultKernelElements();
 }

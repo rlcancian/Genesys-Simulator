@@ -14,9 +14,13 @@
 #ifndef SCENARIOEXPERIMENT_IF_H
 #define SCENARIOEXPERIMENT_IF_H
 
+namespace GenesysKernel {
+
 class ScenarioExperiment_if {
 public:
 	virtual ~ScenarioExperiment_if() = default;
 };
+
+} // namespace GenesysKernel
 
 #endif /* SCENARIOEXPERIMENT_IF_H */

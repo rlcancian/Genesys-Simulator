@@ -14,6 +14,7 @@
 #include "../../../kernel/simulator/model/ModelComponent.h"
 #include "kernel/simulator/Plugin.h"
 #include "plugins/data/ExternalIntegration/RSimulatorRunner.h"
+#include "../../../kernel/util/List.h"
 
 /*!
  * \brief Component that sends configured R commands to an internal RSimulatorRunner.
@@ -47,7 +48,7 @@ public:
 	/*! \brief Replaces the command list with the provided commands. */
 	void setCommands(std::list<std::string> commands);
 	/*! \brief Returns the command list used when entities arrive. */
-	List<std::string>* getCommands() const;
+	GenesysKernel::List<std::string>* getCommands() const;
 	/*! \brief Replaces the command list using one command per non-empty line. */
 	void setCommandList(std::string commandList);
 	/*! \brief Returns commands serialized as one command per line for GUI editing. */
@@ -59,9 +60,9 @@ public:
 
 public:
 	/*! \brief Returns plugin metadata for the RSimulator component. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*! \brief Loads an RSimulator component from persistence. */
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/*! \brief Creates a new RSimulator component instance. */
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
@@ -69,9 +70,9 @@ protected:
 	/*! \brief Executes R commands for the arriving entity and forwards it. */
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
 	/*! \brief Loads persisted RSimulator configuration. */
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
 	/*! \brief Saves RSimulator configuration. */
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	/*! \brief Validates the executable, working directory and command list. */
 	virtual bool _check(std::string& errorMessage) override;
 	/*! \brief Creates or updates the internal RSimulatorRunner. */
@@ -102,7 +103,7 @@ private:
 	std::string _rExecutable = DEFAULT.rExecutable;
 	std::string _workingDirectory = DEFAULT.workingDirectory;
 	std::string _preludeScript = DEFAULT.preludeScript;
-	List<std::string>* _commands = new List<std::string>();
+	GenesysKernel::List<std::string>* _commands = new GenesysKernel::List<std::string>();
 	RSimulatorRunner* _runner = nullptr;
 };
 

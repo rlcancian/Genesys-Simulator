@@ -19,6 +19,7 @@
 #include "../../../data/DiscreteProcessing/Transfer/Station.h"
 #include "../../../data/DiscreteProcessing/Transfer/Sequence.h"
 #include "../../../data/DiscreteProcessing/Transfer/LabelDefinition.h"
+#include "../../../../kernel/util/Util.h"
 
 /*!
 Route module
@@ -66,8 +67,8 @@ public:
 public:
 	virtual std::string show() override;
 public:
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void setStationName(std::string stationName);
@@ -76,18 +77,18 @@ public:
 	void setStationExpression(std::string _stationExpression);
 	std::string getStationExpression() const;
 	void setRouteTimeExpression(std::string _routeTimeExpression);
-	void setRouteTimeExpression(std::string _routeTimeExpression, Util::TimeUnit _routeTimeTimeUnit);
+	void setRouteTimeExpression(std::string _routeTimeExpression, GenesysKernel::Util::TimeUnit _routeTimeTimeUnit);
 	std::string getRouteTimeExpression() const;
-	void setRouteTimeTimeUnit(Util::TimeUnit _routeTimeTimeUnit);
-	Util::TimeUnit getRouteTimeTimeUnit() const;
+	void setRouteTimeTimeUnit(GenesysKernel::Util::TimeUnit _routeTimeTimeUnit);
+	GenesysKernel::Util::TimeUnit getRouteTimeTimeUnit() const;
 	void setRouteDestinationType(DestinationType _routeDestinationType);
 	Route::DestinationType getRouteDestinationType() const;
 	void setLabel(LabelDefinition* _label);
 	LabelDefinition* getLabel() const;
 protected:
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected:
 	//virtual void _initBetweenReplications();
 	virtual bool _check(std::string& errorMessage) override;
@@ -106,18 +107,18 @@ private:
 	const struct DEFAULT_VALUES {
 		const std::string routeTimeExpression = "0.0";
 		const std::string stationExpression = "";
-		const Util::TimeUnit routeTimeTimeUnit = Util::TimeUnit::second;
+		const GenesysKernel::Util::TimeUnit routeTimeTimeUnit = GenesysKernel::Util::TimeUnit::second;
 		const Route::DestinationType routeDestinationType = DestinationType::Station;
 	} DEFAULT;
 	std::string _routeTimeExpression = DEFAULT.routeTimeExpression;
 	std::string _stationExpression = DEFAULT.stationExpression;
-	Util::TimeUnit _routeTimeTimeUnit = DEFAULT.routeTimeTimeUnit;
+	GenesysKernel::Util::TimeUnit _routeTimeTimeUnit = DEFAULT.routeTimeTimeUnit;
 	Route::DestinationType _routeDestinationType = DEFAULT.routeDestinationType;
 private: // association
 	Station* _station = nullptr;
 	LabelDefinition* _label = nullptr;
 private: // internal elements
-	Counter* _numberIn = nullptr;
+        Plugins::Counter* _numberIn = nullptr;
 };
 
 #endif /* ROUTE_H */

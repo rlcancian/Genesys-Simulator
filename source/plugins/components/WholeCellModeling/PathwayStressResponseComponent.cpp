@@ -6,6 +6,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/ConnectionManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &PathwayStressResponseComponent::GetPluginInformation;
@@ -89,8 +91,8 @@ PathwayStressResponseComponent::PathwayStressResponseComponent(Model* model, std
 	_addSimulationControl(propLastActivity);
 }
 
-PluginInformation* PathwayStressResponseComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PathwayStressResponseComponent>(), &PathwayStressResponseComponent::LoadInstance, &PathwayStressResponseComponent::NewInstance);
+GenesysKernel::PluginInformation* PathwayStressResponseComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PathwayStressResponseComponent>(), &PathwayStressResponseComponent::LoadInstance, &PathwayStressResponseComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

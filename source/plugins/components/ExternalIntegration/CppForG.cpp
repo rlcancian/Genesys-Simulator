@@ -24,6 +24,8 @@
 #include <cstdlib>
 #include <unistd.h>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -55,13 +57,13 @@ CppForG::CppForG(Model* model, std::string name, bool createOwnedCompiler)
 	}
 
 	SimulationControlSourceCodeString* propDispatchEvent = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getOnDispatchEventCode()); }, [this](SourceCodeString value) { setOnDispatchEventCode(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getOnDispatchEventCode()); }, [this](GenesysKernel::SourceCodeString value) { setOnDispatchEventCode(value.str()); },
 									Util::TypeOf<CppForG>(), getName(), "OnDispatchEventCode", "");
 	SimulationControlSourceCodeString* propBetweenRep = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getInitBetweenReplicationCode()); }, [this](SourceCodeString value) { setInitBetweenReplicationCode(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getInitBetweenReplicationCode()); }, [this](GenesysKernel::SourceCodeString value) { setInitBetweenReplicationCode(value.str()); },
 									Util::TypeOf<CppForG>(), getName(), "InitBetweenReplicationCode", "");
 	SimulationControlSourceCodeString* propIncludes = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getIncludesCode()); }, [this](SourceCodeString value) { setIncludesCode(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getIncludesCode()); }, [this](GenesysKernel::SourceCodeString value) { setIncludesCode(value.str()); },
 									Util::TypeOf<CppForG>(), getName(), "IncludesCode", "");
 	SimulationControlGenericClass<CppCompiler*, Model*, CppCompiler>* propCppCompiler = new SimulationControlGenericClass<CppCompiler*, Model*, CppCompiler>(
 									_parentModel,
@@ -194,6 +196,8 @@ bool CppForG::_check(std::string& errorMessage) {
 #include "kernel/simulator/essentialPlugins/Entity.h"
 #include "kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
+
+using namespace GenesysKernel;
 #else
 class Simulator;
 class Model;
@@ -350,8 +354,8 @@ void CppForG::_initBetweenReplications() {
 
 //void CppForG::_createAttachedAttributes() {}
 
-PluginInformation* CppForG::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CppForG>(), &CppForG::LoadInstance, &CppForG::NewInstance);
+GenesysKernel::PluginInformation* CppForG::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CppForG>(), &CppForG::LoadInstance, &CppForG::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->insertDynamicLibFileDependence("cppcompiler.so");
 	info->setDescriptionHelp("//@TODO");

@@ -4,6 +4,8 @@
 #include "plugins/data/ModalModel/CPNTransition.h"
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &CPNArc::GetPluginInformation;
@@ -26,8 +28,8 @@ CPNArc::~CPNArc() {
 	delete _inscriptions;
 }
 
-PluginInformation* CPNArc::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CPNArc>(), &CPNArc::LoadInstance, &CPNArc::NewInstance);
+GenesysKernel::PluginInformation* CPNArc::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CPNArc>(), &CPNArc::LoadInstance, &CPNArc::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Directed bipartite fixed-inscription arc used by ColoredPetriNetNetwork.");
 	return info;

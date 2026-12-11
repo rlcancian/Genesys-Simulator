@@ -1,4 +1,6 @@
 #include "PersistencePartialLoadImpl1.h"
+
+using namespace GenesysKernel;
 #include "LegacyPluginTypeAliases.h"
 #include "ConnectionPersistence.h"
 

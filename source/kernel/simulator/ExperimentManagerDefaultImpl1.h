@@ -17,22 +17,29 @@
 #include "ExperimetManager_if.h"
 #include "SimulationScenario.h"
 
+namespace GenesysKernel {
+
 class ExperimentManagerDefaultImpl1 : public ExperimentManager_if {
 public:
 	ExperimentManagerDefaultImpl1();
 	virtual ~ExperimentManagerDefaultImpl1() = default;
 public:
 	virtual List<SimulationScenario*>* getScenarios() const override;
-	//virtual List<SimulationControl*>* getControls() const;
-	//virtual List<SimulationResponse*>* getResponses() const;
-	//virtual List<SimulationControl*>* extractControlsFromModel(std::string modelFilename) const;
-	//virtual List<SimulationResponse*>* extractResponsesFromModel(std::string modelFilename) const;
+	//virtual List<GenesysKernel::SimulationControl*>* getControls() const;
+	//virtual List<GenesysKernel::SimulationResponse*>* getResponses() const;
+	//virtual List<GenesysKernel::SimulationControl*>* extractControlsFromModel(std::string modelFilename) const;
+	//virtual List<GenesysKernel::SimulationResponse*>* extractResponsesFromModel(std::string modelFilename) const;
 	virtual void startSimulationOfScenario(SimulationScenario* scenario) override;
 	virtual void startExperiment() override;
 	virtual void stopExperiment() override;
 	virtual void addTraceSimulationHandler(traceSimulationProcessListener traceSimulationProcessListener) override;
 private:
-	//List<SimulationControl*>* _controls = new List<SimulationControl*>();
+	//List<GenesysKernel::SimulationControl*>* _controls = new List<GenesysKernel::SimulationControl*>();
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::ExperimentManagerDefaultImpl1;
 
 #endif /* PROCESSANALYSERDEFAULTIMPL1_H */

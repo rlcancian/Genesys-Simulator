@@ -22,6 +22,8 @@
 #include <functional>
 #include <algorithm>
 
+namespace GenesysKernel {
+
 
 /*!
  * \brief Lightweight wrapper around \c std::list with convenience helpers used by the kernel.
@@ -320,5 +322,7 @@ template<class Compare>
 void List<T>::sort(Compare comp) {
 	_list->sort(comp);
 }
+
+} // namespace GenesysKernel
 
 #endif

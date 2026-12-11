@@ -22,6 +22,8 @@
 #include <sstream>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -329,8 +331,8 @@ std::string BacteriaColony::show() {
 	       ",divisionThresholdVolume=" + Util::StrTruncIfInt(std::to_string(_divisionThresholdVolume));
 }
 
-PluginInformation* BacteriaColony::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BacteriaColony>(),
+GenesysKernel::PluginInformation* BacteriaColony::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BacteriaColony>(),
 	                                                &BacteriaColony::LoadInstance,
 	                                                &BacteriaColony::NewInstance);
 	info->setCategory("Biologic/Biochemical");

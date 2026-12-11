@@ -42,10 +42,10 @@ public:
     // Group callback dependencies to keep constructor explicit and narrow.
     struct Callbacks {
         std::function<void()> actualizeActions;
-        std::function<void(SimulationEvent*)> actualizeSimulationEvents;
+        std::function<void(GenesysKernel::SimulationEvent*)> actualizeSimulationEvents;
         std::function<void(bool)> actualizeDebugEntities;
         std::function<void(bool)> actualizeDebugVariables;
-        std::function<void(SimulationEvent*)> actualizeGraphicalModel;
+        std::function<void(GenesysKernel::SimulationEvent*)> actualizeGraphicalModel;
     };
 
     /** @brief Creates the simulation-event bridge used by MainWindow compatibility handlers. */
@@ -67,29 +67,29 @@ public:
                               Callbacks callbacks);
 
     /** @brief Handles model-check success and updates delegated GUI state. */
-    void onModelCheckSuccessHandler(ModelEvent* re) const;
+    void onModelCheckSuccessHandler(GenesysKernel::ModelEvent* re) const;
     /** @brief Handles replication-start event and updates simulation/report panes. */
-    void onReplicationStartHandler(SimulationEvent* re) const;
+    void onReplicationStartHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles simulation-start event and resets run-scoped UI state. */
-    void onSimulationStartHandler(SimulationEvent* re) const;
+    void onSimulationStartHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles simulation pause event and refreshes action availability. */
-    void onSimulationPausedHandler(SimulationEvent* re) const;
+    void onSimulationPausedHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles simulation resume event and resumes graphical simulation synchronization. */
-    void onSimulationResumeHandler(SimulationEvent* re) const;
+    void onSimulationResumeHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles simulation end event and performs delegated cleanup/refresh. */
-    void onSimulationEndHandler(SimulationEvent* re) const;
+    void onSimulationEndHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles replication end event and forces progress display completion. */
-    void onReplicationEndHandler(SimulationEvent* re) const;
+    void onReplicationEndHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles process-event updates for progress tables and scene refresh hooks. */
-    void onProcessEventHandler(SimulationEvent* re) const;
+    void onProcessEventHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles entity-create events for compatibility callback wiring. */
-    void onEntityCreateHandler(SimulationEvent* re) const;
+    void onEntityCreateHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles entity-remove events for compatibility callback wiring. */
-    void onEntityRemoveHandler(SimulationEvent* re) const;
+    void onEntityRemoveHandler(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles entity-move event updates used by graphical simulation animation. */
-    void onMoveEntityEvent(SimulationEvent* re) const;
+    void onMoveEntityEvent(GenesysKernel::SimulationEvent* re) const;
     /** @brief Handles after-process event updates used by animation/frame synchronization. */
-    void onAfterProcessEvent(SimulationEvent* re) const;
+    void onAfterProcessEvent(GenesysKernel::SimulationEvent* re) const;
     /** @brief Registers kernel on-event callbacks through MainWindow compatibility façade wrappers. */
     void setOnEventHandlers(MainWindow* owner) const;
 

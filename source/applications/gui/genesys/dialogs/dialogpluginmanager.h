@@ -7,11 +7,20 @@
 #include <string>
 #include <vector>
 
+namespace GenesysKernel {
 class Plugin;
+}
+using GenesysKernel::Plugin;
+namespace GenesysKernel {
 class PluginInformation;
 class PluginLoadIssue;
 class SystemDependencyCheckResult;
-class Simulator;
+}
+using GenesysKernel::PluginInformation;
+using GenesysKernel::PluginLoadIssue;
+using GenesysKernel::SystemDependencyCheckResult;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class QTableWidgetItem;
 class QTableWidget;
 

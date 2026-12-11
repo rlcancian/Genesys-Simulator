@@ -2,6 +2,8 @@
 
 #include <exception>
 
+using namespace GenesysKernel;
+
 namespace {
 
 static std::vector<std::string> _copyStringList(List<std::string>* list) {
@@ -18,13 +20,13 @@ static std::vector<std::string> _copyStringList(List<std::string>* list) {
     return result;
 }
 
-static std::vector<SimulationControl*> _copyControlList(List<SimulationControl*>* list) {
-    std::vector<SimulationControl*> result;
+static std::vector<GenesysKernel::SimulationControl*> _copyControlList(List<GenesysKernel::SimulationControl*>* list) {
+    std::vector<GenesysKernel::SimulationControl*> result;
     if (list == nullptr) {
         return result;
     }
 
-    for (SimulationControl* control : *list->list()) {
+    for (GenesysKernel::SimulationControl* control : *list->list()) {
         result.push_back(control);
     }
 
@@ -33,7 +35,7 @@ static std::vector<SimulationControl*> _copyControlList(List<SimulationControl*>
 
 } // unnamed namespace
 
-GenesysPropertyKind GenesysPropertyIntrospection::deduceKind(const SimulationControl* control) {
+GenesysPropertyKind GenesysPropertyIntrospection::deduceKind(const GenesysKernel::SimulationControl* control) {
     if (control == nullptr) {
         return GenesysPropertyKind::Unknown;
     }
@@ -68,14 +70,14 @@ GenesysPropertyKind GenesysPropertyIntrospection::deduceKind(const SimulationCon
     if (typeName == Util::TypeOf<double>()) {
         return GenesysPropertyKind::Double;
     }
-    if (typeName == Util::TypeOf<std::string>() || typeName == Util::TypeOf<SourceCodeString>()) {
+    if (typeName == Util::TypeOf<std::string>() || typeName == Util::TypeOf<GenesysKernel::SourceCodeString>()) {
         return GenesysPropertyKind::String;
     }
 
     return GenesysPropertyKind::Unknown;
 }
 
-GenesysPropertyDescriptor GenesysPropertyIntrospection::describe(SimulationControl* control) {
+GenesysPropertyDescriptor GenesysPropertyIntrospection::describe(GenesysKernel::SimulationControl* control) {
     GenesysPropertyDescriptor desc;
     if (control == nullptr) {
         return desc;
@@ -123,27 +125,27 @@ GenesysPropertyDescriptor GenesysPropertyIntrospection::describe(SimulationContr
     return desc;
 }
 
-std::vector<GenesysPropertyDescriptor> GenesysPropertyIntrospection::describe(List<SimulationControl*>* controls) {
+std::vector<GenesysPropertyDescriptor> GenesysPropertyIntrospection::describe(List<GenesysKernel::SimulationControl*>* controls) {
     std::vector<GenesysPropertyDescriptor> result;
     if (controls == nullptr) {
         return result;
     }
 
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         result.push_back(describe(control));
     }
     return result;
 }
 
 bool GenesysPropertyIntrospection::setValue(
-    SimulationControl* control,
+    GenesysKernel::SimulationControl* control,
     const std::string& value,
     bool remove,
     std::string* errorMessage
     ) {
     if (control == nullptr) {
         if (errorMessage != nullptr) {
-            *errorMessage = "SimulationControl nulo";
+            *errorMessage = "GenesysKernel::SimulationControl nulo";
         }
         return false;
     }
@@ -164,8 +166,8 @@ bool GenesysPropertyIntrospection::setValue(
     }
 }
 
-std::vector<SimulationControl*> GenesysPropertyIntrospection::children(
-    SimulationControl* control,
+std::vector<GenesysKernel::SimulationControl*> GenesysPropertyIntrospection::children(
+    GenesysKernel::SimulationControl* control,
     int index
     ) {
     if (control == nullptr) {

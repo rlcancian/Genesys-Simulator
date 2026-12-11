@@ -23,6 +23,8 @@
  * Reporter implementations define how replication/simulation summaries, responses
  * and controls are presented to users or external consumers.
  */
+namespace GenesysKernel {
+
 class SimulationReporter_if {
 public:
 	virtual ~SimulationReporter_if() = default;
@@ -48,5 +50,7 @@ public:
 	virtual void showSimulationControls() = 0;
 	//virtual void setFormat(std::string format)=0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* SIMULATIONREPORTER_IF_H */

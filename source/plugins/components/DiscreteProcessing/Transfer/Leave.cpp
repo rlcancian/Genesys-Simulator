@@ -15,6 +15,10 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -103,8 +107,8 @@ void Leave::_saveInstance(PersistenceRecord *fields, bool saveDefaultValues) {
 	fields->saveField("station", text, "", saveDefaultValues);
 }
 
-PluginInformation* Leave::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Leave>(), &Leave::LoadInstance, &Leave::NewInstance);
+GenesysKernel::PluginInformation* Leave::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Leave>(), &Leave::LoadInstance, &Leave::NewInstance);
 	info->insertDynamicLibFileDependence("station.so");
 	info->setCategory("Arena/Transfer");
 	return info;

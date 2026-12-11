@@ -28,6 +28,8 @@
 #include <unistd.h>    // mkstemp, write, close, unlink
 #include <sys/stat.h>  // fchmod
 
+using namespace GenesysKernel;
+
 // ---------------------------------------------------------------------------
 // Module-level helpers
 // ---------------------------------------------------------------------------
@@ -1446,7 +1448,7 @@ AIAssistantResponse AIAssistantDefaultImpl::collectResults(const AIAssistantRequ
         _audit(r); return r;
     }
 
-    List<SimulationResponse*>* responses = _simulatorFacade->modelGetResponses();
+    List<GenesysKernel::SimulationResponse*>* responses = _simulatorFacade->modelGetResponses();
     const unsigned int count = (responses != nullptr) ? responses->size() : 0u;
 
     // ------------------------------------------------------------------
@@ -1472,7 +1474,7 @@ AIAssistantResponse AIAssistantDefaultImpl::collectResults(const AIAssistantRequ
         md << "| Metric | Value |\n";
         md << "|--------|-------|\n";
 
-        SimulationResponse* resp = responses->front();
+        GenesysKernel::SimulationResponse* resp = responses->front();
         while (resp != nullptr) {
             md << "| " << resp->getName()
                << " | " << resp->getValue() << " |\n";

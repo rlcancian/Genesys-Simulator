@@ -1,5 +1,7 @@
 #include "XmlSerializer.h"
 
+using namespace GenesysKernel;
+
 #include <cassert>
 #include <regex>
 #include <sstream>

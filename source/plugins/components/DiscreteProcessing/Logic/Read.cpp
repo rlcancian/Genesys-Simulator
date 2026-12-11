@@ -16,6 +16,9 @@
 #include <sstream>
 #include <utility>
 
+using namespace Plugins;
+using namespace GenesysKernel;
+
 #if defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>
 #endif
@@ -108,7 +111,7 @@ ReadDestination::ReadDestination(std::string destination, bool attributeNotVaria
 
 ReadDestination::~ReadDestination() {
     _unregisterSimulationControls();
-    for (SimulationControl* control : *_controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *_controls->list()) {
         delete control;
     }
     delete _controls;
@@ -116,7 +119,7 @@ ReadDestination::~ReadDestination() {
 
 void ReadDestination::_unregisterSimulationControls() {
     if (_ownerModel == nullptr || !_controlsRegistered) return;
-    for (SimulationControl* control : *_controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *_controls->list()) {
         _ownerModel->getControls()->remove(control);
     }
     // Retain the controls for a possibly active GUI binding, but remove all
@@ -138,7 +141,7 @@ void ReadDestination::setAttributeNotVariable(bool value) {
 void ReadDestination::setChangeCallback(std::function<void()> callback) {
     _onChange = std::move(callback);
 }
-List<SimulationControl*>* ReadDestination::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* ReadDestination::getSimulationControls() const {
     return _controls;
 }
 void ReadDestination::ensureSimulationControls(Model* model) {
@@ -148,7 +151,7 @@ void ReadDestination::ensureSimulationControls(Model* model) {
             throw std::invalid_argument("ReadDestination cannot move between models");
         }
         if (!_controlsRegistered) {
-            for (SimulationControl* control : *_controls->list()) {
+            for (GenesysKernel::SimulationControl* control : *_controls->list()) {
                 model->getControls()->insert(control);
             }
             _controlsRegistered = true;
@@ -190,9 +193,9 @@ Read::Read(Model* model, std::string name)
         std::bind(&Read::setReadFromType, this, std::placeholders::_1),
         Util::TypeOf<Read>(), getName(), "ReadFromType", "FILE or KEYBOARD.");
     auto* destinationsControl = new ReadDestinationsControl(this, _parentModel);
-    for (SimulationControl* control : {static_cast<SimulationControl*>(filenameControl),
-                                       static_cast<SimulationControl*>(sourceControl),
-                                       static_cast<SimulationControl*>(destinationsControl)}) {
+    for (GenesysKernel::SimulationControl* control : {static_cast<GenesysKernel::SimulationControl*>(filenameControl),
+                                       static_cast<GenesysKernel::SimulationControl*>(sourceControl),
+                                       static_cast<GenesysKernel::SimulationControl*>(destinationsControl)}) {
         _parentModel->getControls()->insert(control);
         _addSimulationControl(control);
     }
@@ -255,8 +258,8 @@ void Read::setKeyboardInputProvider(KeyboardInputProvider provider) {
     _keyboardInput = std::move(provider);
 }
 
-PluginInformation* Read::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<Read>(), &Read::LoadInstance, &Read::NewInstance);
+GenesysKernel::PluginInformation* Read::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Read>(), &Read::LoadInstance, &Read::NewInstance);
     info->setCategory("Arena/Logic");
     info->setMinimumInputs(1);
     info->setMaximumInputs(1);

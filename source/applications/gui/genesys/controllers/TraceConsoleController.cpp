@@ -8,6 +8,8 @@
 #include <string>
 #include <utility>
 
+using namespace GenesysKernel;
+
 // Build the trace controller with narrow widget dependencies.
 TraceConsoleController::TraceConsoleController(QTextEdit* console,
                                                QTextEdit* simulationText,

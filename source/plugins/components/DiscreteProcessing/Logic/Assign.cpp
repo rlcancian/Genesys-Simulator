@@ -21,6 +21,10 @@
 #include "../../../data/DiscreteProcessing/Logic/Variable.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 namespace {
 std::string _trimCopy(std::string value) {
 	value.erase(value.begin(), std::find_if(value.begin(), value.end(), [](unsigned char ch) { return !std::isspace(ch); }));
@@ -95,8 +99,8 @@ void Assign::removeAssignment(Assignment* assignment) {
 	_createEditableDataDefinitions();
 }
 
-PluginInformation* Assign::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Assign>(), &Assign::LoadInstance, &Assign::NewInstance);
+GenesysKernel::PluginInformation* Assign::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Assign>(), &Assign::LoadInstance, &Assign::NewInstance);
 	//info->insertDynamicLibFileDependence("attribute.so");
 	info->insertDynamicLibFileDependence("variable.so");
 	info->setCategory("Arena/Logic");

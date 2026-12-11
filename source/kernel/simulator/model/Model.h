@@ -31,7 +31,7 @@
 #include "ModelSimulation.h"
 #include "../SimulationControlAndResponse.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 class Simulator;
 
 /*!
@@ -246,7 +246,7 @@ public: // only gets
 	 * experimental design.
 	 * \return List of writable simulation controls.
 	 */
-	List<SimulationControl*>* getControls() const;
+	List<GenesysKernel::SimulationControl*>* getControls() const;
 	/*!
 	 * \brief Returns the simulation responses exposed by the model.
 	 * \details These are the exits or simulation results that can be read
@@ -254,7 +254,7 @@ public: // only gets
 	 * experimental design.
 	 * \return List of readable simulation responses.
 	 */
-	List<SimulationResponse*>* getResponses() const;
+	List<GenesysKernel::SimulationResponse*>* getResponses() const;
 
 public: // gets and sets
 	/*!
@@ -311,12 +311,15 @@ private: // read only public access (gets)
 	//List<ModelComponent*>* _components;
 	List<Event*>* _futureEvents; //!< This is the calendar of future events, chronologically sorted, from where events are taken to be processed. This is one of the most important structures in Event driven simulation system
 	// for process analyser
-	List<SimulationResponse*>* _responses;
-	List<SimulationControl*>* _controls;
+	List<GenesysKernel::SimulationResponse*>* _responses;
+	List<GenesysKernel::SimulationControl*>* _controls;
 
 private: // no public access (no gets / sets)
 	ModelChecker_if* _modelChecker;
 	Parser_if* _parser;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::Model;
 #endif /* SIMULATIONMODEL_H */

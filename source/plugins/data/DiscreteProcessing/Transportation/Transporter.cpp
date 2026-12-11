@@ -2,6 +2,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -133,8 +135,8 @@ void Transporter::handleTravelCompletion(void* parameter) {
 	delete completion;
 }
 
-PluginInformation* Transporter::GetPluginInformation() {
-	auto* info = new PluginInformation(Util::TypeOf<Transporter>(), &Transporter::LoadInstance, &Transporter::NewInstance);
+GenesysKernel::PluginInformation* Transporter::GetPluginInformation() {
+	auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Transporter>(), &Transporter::LoadInstance, &Transporter::NewInstance);
 	info->setCategory("Arena/Transportation");
 	info->insertDynamicLibFileDependence("distance.so");
 	info->insertDynamicLibFileDependence("station.so");

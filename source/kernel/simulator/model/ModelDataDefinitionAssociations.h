@@ -18,7 +18,10 @@
 #include <string>
 #include <vector>
 
+namespace Plugins {
 class Attribute;
+}
+namespace GenesysKernel {
 class Model;
 class ModelDataDefinition;
 
@@ -96,5 +99,10 @@ private:
 	std::map<std::string, ModelDataDefinition*> _mandatoryNonEditableDataDefinitions;
 	std::map<std::string, ModelDataDefinition*> _optionalNonEditableDataDefinitions;
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelDataDefinitionAssociations;
 
 #endif /* MODELDATADEFINITIONASSOCIATIONS_H */

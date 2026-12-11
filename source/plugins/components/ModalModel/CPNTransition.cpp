@@ -2,6 +2,8 @@
 
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &CPNTransition::GetPluginInformation;
@@ -34,8 +36,8 @@ std::string CPNTransition::show() {
 	       ", priority=" + std::to_string(_priority);
 }
 
-PluginInformation* CPNTransition::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CPNTransition>(), &CPNTransition::LoadInstance, &CPNTransition::NewInstance);
+GenesysKernel::PluginInformation* CPNTransition::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CPNTransition>(), &CPNTransition::LoadInstance, &CPNTransition::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Transition node used by ColoredPetriNetNetwork bipartite CPN topology.");
 	return info;

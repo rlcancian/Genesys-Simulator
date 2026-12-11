@@ -13,7 +13,7 @@
 
 #include "OnEventManager.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 OnEventManager::OnEventManager() {
 }

@@ -14,6 +14,8 @@
 #include "plugins/components/ElectronicsSimulation/SPICENode.h"
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 
 
 /// Externalize function GetPluginInformation to be accessible throught dynamic linked library
@@ -64,8 +66,8 @@ std::string SPICENode::show() {
 // public: /// static methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
 //
 
-PluginInformation* SPICENode::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<SPICENode>(), &SPICENode::LoadInstance, &SPICENode::NewInstance);
+GenesysKernel::PluginInformation* SPICENode::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<SPICENode>(), &SPICENode::LoadInstance, &SPICENode::NewInstance);
 	info->setCategory("Eletric");
 	return info;
 }

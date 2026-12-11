@@ -16,6 +16,7 @@
 
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "../../../../kernel/simulator/essentialPlugins/Counter.h"
+#include "../../../../kernel/util/List.h"
 #include <deque>
 #include <utility>
 
@@ -53,7 +54,7 @@ public:
 	Decide(Model* model, std::string name = "");
 	virtual ~Decide() override;
 public:
-	List<std::string>* getConditions() const;
+	GenesysKernel::List<std::string>* getConditions() const;
 	void addConditions(std::string newCondition);
 	void insertConditionAt(unsigned int index, std::string condition);
 	void replaceConditionAt(unsigned int index, std::string condition);
@@ -70,13 +71,13 @@ public:
 public:
 	virtual std::string show() override;
 public:
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 protected:
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected:
 	//virtual void _initBetweenReplications();
 	virtual bool _check(std::string& errorMessage) override;
@@ -89,8 +90,8 @@ protected:
 protected:
 
 private:
-	List<std::string>* _conditions = new List<std::string>();
-	List<Counter*>* _numberOuts = nullptr;
+	GenesysKernel::List<std::string>* _conditions = new GenesysKernel::List<std::string>();
+        GenesysKernel::List<Plugins::Counter*>* _numberOuts = nullptr;
 	std::deque<std::pair<unsigned int, bool>> _pendingConditionPortEdits;
 	std::deque<ConditionEdit> _pendingConditionEdits;
 private:

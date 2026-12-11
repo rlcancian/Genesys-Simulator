@@ -4,6 +4,8 @@
 
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &PythonForG::GetPluginInformation;
@@ -63,8 +65,8 @@ PythonForG::PythonForG(Model* model, std::string name, bool createOwnedRuntime)
 	_addSimulationControl(propForwardOnError);
 }
 
-PluginInformation* PythonForG::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PythonForG>(), &PythonForG::LoadInstance, &PythonForG::NewInstance);
+GenesysKernel::PluginInformation* PythonForG::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PythonForG>(), &PythonForG::LoadInstance, &PythonForG::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->insertDynamicLibFileDependence("pythonruntime.so");
 	info->setDescriptionHelp("Experimental component that executes embedded Python code when an entity arrives. It mirrors CppForG with two hooks: InitBetweenReplicationCode and OnDispatchEventCode. The global Python object 'simulator' exposes the current SimulatorFacade.");
@@ -101,12 +103,12 @@ std::string PythonForG::getInitBetweenReplicationCode() const {
 	return _initBetweenReplicationCode;
 }
 
-void PythonForG::setInitBetweenReplicationCodeProperty(SourceCodeString initBetweenReplicationCode) {
+void PythonForG::setInitBetweenReplicationCodeProperty(GenesysKernel::SourceCodeString initBetweenReplicationCode) {
 	setInitBetweenReplicationCode(initBetweenReplicationCode.str());
 }
 
-SourceCodeString PythonForG::getInitBetweenReplicationCodeProperty() const {
-	return SourceCodeString(_initBetweenReplicationCode);
+GenesysKernel::SourceCodeString PythonForG::getInitBetweenReplicationCodeProperty() const {
+	return GenesysKernel::SourceCodeString(_initBetweenReplicationCode);
 }
 
 void PythonForG::setOnDispatchEventCode(std::string onDispatchEventCode) {
@@ -120,12 +122,12 @@ std::string PythonForG::getOnDispatchEventCode() const {
 	return _onDispatchEventCode;
 }
 
-void PythonForG::setOnDispatchEventCodeProperty(SourceCodeString onDispatchEventCode) {
+void PythonForG::setOnDispatchEventCodeProperty(GenesysKernel::SourceCodeString onDispatchEventCode) {
 	setOnDispatchEventCode(onDispatchEventCode.str());
 }
 
-SourceCodeString PythonForG::getOnDispatchEventCodeProperty() const {
-	return SourceCodeString(_onDispatchEventCode);
+GenesysKernel::SourceCodeString PythonForG::getOnDispatchEventCodeProperty() const {
+	return GenesysKernel::SourceCodeString(_onDispatchEventCode);
 }
 
 void PythonForG::setForwardEntityOnError(bool forwardEntityOnError) {

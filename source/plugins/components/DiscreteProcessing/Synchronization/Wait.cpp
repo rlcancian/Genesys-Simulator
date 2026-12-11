@@ -17,6 +17,8 @@
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -151,8 +153,8 @@ ModelComponent* Wait::LoadInstance(Model* model, PersistenceRecord *fields) {
 	return newComponent;
 }
 
-PluginInformation* Wait::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Wait>(), &Wait::LoadInstance, &Wait::NewInstance);
+GenesysKernel::PluginInformation* Wait::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Wait>(), &Wait::LoadInstance, &Wait::NewInstance);
 	info->setCategory("Arena/Synchronization");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("signal.so");

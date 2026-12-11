@@ -28,6 +28,9 @@
 #include "kernel/simulator/essentialPlugins/EntityType.h"
 #include "kernel/simulator/TraceManager.h"
 
+using namespace GenesysKernel;
+
+
 struct Sample {
 	double t;
 	double x;
@@ -111,7 +114,7 @@ int main() {
 	}
 
 	// Criar EntityType
-	EntityType* entityType = pluginManager->newInstance<EntityType>(model, "entitytype");
+	Plugins::EntityType* entityType = pluginManager->newInstance<Plugins::EntityType>(model, "entitytype");
 
 	// Criar componentes usando o PluginManager
 	Create* create = pluginManager->newInstance<Create>(model, "Create_1");

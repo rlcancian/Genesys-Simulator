@@ -17,6 +17,8 @@
 #include <fstream>
 #include <ios>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -46,8 +48,8 @@ ModelDataDefinition* ODESolver::LoadInstance(Model* model, PersistenceRecord *fi
 	return newElement;
 }
 
-PluginInformation* ODESolver::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<ODESolver>(), &ODESolver::LoadInstance, &ODESolver::NewInstance);
+GenesysKernel::PluginInformation* ODESolver::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<ODESolver>(), &ODESolver::LoadInstance, &ODESolver::NewInstance);
 	info->setCategory("Continuous");
 	info->setDescriptionHelp("ODE System Solver - Integrates systems of ordinary differential equations using Runge-Kutta 4th order method.");
 	return info;

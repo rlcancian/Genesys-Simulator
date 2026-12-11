@@ -16,7 +16,7 @@
 
 #include "kernel/simulator/PluginConnector_if.h"
 #include "kernel/util/List.h"
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * \brief In-memory plugin connector that resolves built-in plugin metadata.
@@ -61,5 +61,6 @@ public:
 private:
 	void _connect(List<Plugin*>* plugins, Plugin* plugin);
 };
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* PLUGINCONNECTORDUMMYIMPL1_H */

@@ -20,7 +20,8 @@ namespace Ui {
 class ExpressionBuilder;
 }
 
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 struct ExpressionParameter {
     QString name;

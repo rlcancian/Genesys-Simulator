@@ -13,6 +13,8 @@
 
 #include "SimulationExperiment.h"
 
+using namespace GenesysKernel;
+
 SimulationExperiment::SimulationExperiment() {
 	// @ToDo: (importante): Implement higher-level experiment composition and scenario orchestration here.
 }

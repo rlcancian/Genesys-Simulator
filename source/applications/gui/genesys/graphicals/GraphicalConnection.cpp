@@ -11,8 +11,8 @@ GraphicalConnection::GraphicalConnection(GraphicalComponentPort* sourceGraphical
 	 */
 	_sourceGraphicalPort = sourceGraphicalPort;
     _destinationGraphicalPort = destinationGraphicalPort;
-    _sourceConnection = new Connection({sourceGraphicalPort->graphicalComponent()->getComponent(), {sourceGraphicalPort->portNum()}});
-    _destinationConnection = new Connection({destinationGraphicalPort->graphicalComponent()->getComponent(), {destinationGraphicalPort->portNum()}});
+    _sourceConnection = new GenesysKernel::Connection({sourceGraphicalPort->graphicalComponent()->getComponent(), {sourceGraphicalPort->portNum()}});
+    _destinationConnection = new GenesysKernel::Connection({destinationGraphicalPort->graphicalComponent()->getComponent(), {destinationGraphicalPort->portNum()}});
     _portSourceConnection = portSourceConnection;
     _portDestinationConnection = portDestinationConnection;
     _color = color;
@@ -42,8 +42,8 @@ GraphicalConnection::GraphicalConnection(const GraphicalConnection& orig) {
 }
 
 GraphicalConnection::~GraphicalConnection() {
-	Connection* sourceConnection = _sourceConnection;
-	Connection* destinationConnection = _destinationConnection;
+	GenesysKernel::Connection* sourceConnection = _sourceConnection;
+	GenesysKernel::Connection* destinationConnection = _destinationConnection;
 	GraphicalComponentPort* sourceGraphicalPort = _sourceGraphicalPort.data();
 	GraphicalComponentPort* destinationGraphicalPort = _destinationGraphicalPort.data();
 
@@ -277,11 +277,11 @@ QPainterPath GraphicalConnection::animationPathForImage(qreal imageWidth, qreal 
 	return mapToScene(connectionPath()).translated(-imageWidth / 2.0, -imageHeight / 2.0);
 }
 
-Connection* GraphicalConnection::getSource() const {
+GenesysKernel::Connection* GraphicalConnection::getSource() const {
 	return _sourceConnection;
 }
 
-Connection* GraphicalConnection::getDestination() const {
+GenesysKernel::Connection* GraphicalConnection::getDestination() const {
 	return _destinationConnection;
 }
 

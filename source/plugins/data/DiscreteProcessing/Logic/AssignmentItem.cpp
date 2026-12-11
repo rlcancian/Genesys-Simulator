@@ -30,8 +30,12 @@
  */
 
 #include "plugins/data/DiscreteProcessing/Logic/AssignmentItem.h"
+
+using namespace Plugins;
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "Variable.h"
+
+using namespace GenesysKernel;
 
 Assignment::Assignment(Model* model, std::string destination, std::string expression, bool isAttributeNotVariable) {
 	this->_destination = destination;
@@ -134,11 +138,11 @@ void Assignment::setChangeCallback(std::function<void(Assignment&)> callback) {
 	_changeCallback = callback;
 }
 
-void Assignment::_addSimulationControl(SimulationControl* control) {
+void Assignment::_addSimulationControl(GenesysKernel::SimulationControl* control) {
     _simulationControls->insert(control);
 }
 
-List<SimulationControl*>* Assignment::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* Assignment::getSimulationControls() const {
     return _simulationControls;
 }
 

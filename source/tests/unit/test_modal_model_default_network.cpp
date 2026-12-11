@@ -20,17 +20,20 @@
 #include <unistd.h>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class TestNetwork final : public DefaultNetwork {
@@ -81,11 +84,11 @@ public:
 		return _check(errorMessage);
 	}
 
-	bool loadProbe(PersistenceRecord* fields) {
+	bool loadProbe(GenesysKernel::PersistenceRecord* fields) {
 		return _loadInstance(fields);
 	}
 
-	void saveProbe(PersistenceRecord* fields, bool saveDefaultValues = true) {
+	void saveProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) {
 		_saveInstance(fields, saveDefaultValues);
 	}
 };
@@ -130,7 +133,7 @@ TEST(ModalModelNetworkTest, ActivatesAttachedNetworkFromArrivingInputPort) {
 	network.addInputPort("Trigger");
 	network.addOutputPort("Result");
 	network.setOutput(0, true, 42.0);
-	Attribute resultAttribute(model, "ResultValue");
+	Plugins::Attribute resultAttribute(model, "ResultValue");
 
 	ModalModelProbe modal(model, "ModalBridge");
 	CollectorSinkComponentProbe sink(model, "Sink");
@@ -186,8 +189,8 @@ TEST(ModalModelNetworkTest, MultiplePresentOutputsCloneBeforeOutputSpecificMutat
 	network.addOutputPort("OutB");
 	network.setOutput(0, true, 10.0);
 	network.setOutput(1, true, 20.0);
-	Attribute outA(model, "OutAValue");
-	Attribute outB(model, "OutBValue");
+	Plugins::Attribute outA(model, "OutAValue");
+	Plugins::Attribute outB(model, "OutBValue");
 
 	ModalModelProbe modal(model, "SplitModal");
 	CollectorSinkComponentProbe sinkA(model, "SinkA");
@@ -229,7 +232,7 @@ TEST(ModalModelNetworkTest, PersistenceRoundTripPreservesNetworkReferenceAndBind
 	source.setOutputBinding(0, "PersistedResult");
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.saveProbe(&fields);
 
 	ModalModelProbe loaded(model, "LoadedModal");
@@ -295,7 +298,7 @@ TEST(ModalModelNetworkTest, ModelFileRoundTripPreservesAttachedNetworkBinding) {
 	ASSERT_TRUE(ModelDataDefinition::Check(loadedNetwork, loadedError)) << loadedError;
 	ASSERT_TRUE(ModelComponent::Check(loadedModal)) << loadedError;
 
-	Attribute resultAttribute(loadedModel, "BoundResult");
+	Plugins::Attribute resultAttribute(loadedModel, "BoundResult");
 	(void)resultAttribute;
 
 	// Dispose internals may be incomplete in unit-test load paths; route the
@@ -330,7 +333,7 @@ TEST(ModalModelNetworkTest, TwoModalModelsCanShareOneNetworkInstance) {
 	network.addInputPort("Trigger");
 	network.addOutputPort("Result");
 	network.setOutput(0, true, 5.0);
-	Attribute resultAttribute(model, "SharedResult");
+	Plugins::Attribute resultAttribute(model, "SharedResult");
 
 	ModalModelProbe modalA(model, "ModalA");
 	ModalModelProbe modalB(model, "ModalB");

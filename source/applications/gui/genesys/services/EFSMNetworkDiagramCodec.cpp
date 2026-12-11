@@ -17,6 +17,9 @@
 
 #include <cmath>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 QString encodeToken(const QString& text) {

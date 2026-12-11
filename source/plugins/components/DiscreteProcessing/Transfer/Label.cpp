@@ -6,6 +6,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include <algorithm>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
     return &Label::GetPluginInformation;
@@ -79,8 +81,8 @@ Label::~Label() {
     // ModelDataDefinitionAssociations deletes our internal definition once.
 }
 
-PluginInformation* Label::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<Label>(), &Label::LoadInstance, &Label::NewInstance);
+GenesysKernel::PluginInformation* Label::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Label>(), &Label::LoadInstance, &Label::NewInstance);
     info->setCategory("Arena/Transfer");
     info->setReceiveTransfer(true);
     info->setMinimumInputs(0);

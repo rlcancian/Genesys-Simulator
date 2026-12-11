@@ -1,6 +1,8 @@
 #include "PluginConnectorStaticImpl1.h"
 #include "kernel/util/List.h"
 
+using namespace GenesysKernel;
+
 Plugin* PluginConnectorStaticImpl1::check(const std::string dynamicLibraryFilename) {
     (void) dynamicLibraryFilename;
     return nullptr;

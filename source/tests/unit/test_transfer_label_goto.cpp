@@ -15,6 +15,8 @@
 #include "kernel/simulator/model/ModelComponentManager.h"
 #include "kernel/simulator/model/ModelDataManager.h"
 #include "kernel/simulator/essentialPlugins/EntityType.h"
+
+using namespace Plugins;
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/DiscreteProcessing/Transfer/Label.h"
@@ -22,6 +24,9 @@
 #include "plugins/components/DiscreteProcessing/Transfer/Route.h"
 #include "plugins/data/DiscreteProcessing/Transfer/Sequence.h"
 #include "plugins/data/DiscreteProcessing/Transfer/LabelDefinition.h"
+
+using namespace GenesysKernel;
+
 
 namespace {
 struct GotoProbe : Goto {
@@ -56,9 +61,9 @@ struct TransferFixture : testing::Test {
 } // namespace
 
 TEST_F(TransferFixture, PluginMetadataAndUniqueIdentities) {
-    std::unique_ptr<PluginInformation> defInfo(LabelDefinition::GetPluginInformation());
-    std::unique_ptr<PluginInformation> labelInfo(Label::GetPluginInformation());
-    std::unique_ptr<PluginInformation> gotoInfo(Goto::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> defInfo(LabelDefinition::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> labelInfo(Label::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> gotoInfo(Goto::GetPluginInformation());
     ASSERT_NE(defInfo, nullptr);
     ASSERT_NE(labelInfo, nullptr);
     ASSERT_NE(gotoInfo, nullptr);

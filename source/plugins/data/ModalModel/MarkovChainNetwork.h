@@ -15,7 +15,9 @@
 #include <memory>
 #include <vector>
 
+namespace GenesysKernel {
 class Sampler_if;
+}
 
 /*!
  * \brief Finite time-homogeneous Discrete-Time Markov Chain network.
@@ -58,19 +60,19 @@ public:
 	virtual ~MarkovChainNetwork() override;
 
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
 	void addState(MarkovState* state);
 	void removeState(MarkovState* state);
-	List<MarkovState*>* getStates() const;
+	GenesysKernel::List<MarkovState*>* getStates() const;
 	void addTransition(MarkovTransition* transition);
 	void removeTransition(MarkovTransition* transition);
 	std::unique_ptr<MarkovTransition> detachTransition(MarkovTransition* transition, unsigned int* ordinal = nullptr);
 	bool restoreTransition(MarkovTransition* transition, unsigned int ordinal);
-	List<MarkovTransition*>* getTransitions() const;
+	GenesysKernel::List<MarkovTransition*>* getTransitions() const;
 	std::vector<MarkovTransition*> getOutgoingTransitions(MarkovState* state) const;
 	void setInitialState(MarkovState* state);
 	MarkovState* getInitialState() const;
@@ -87,8 +89,8 @@ public:
 	virtual std::string show() override;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 	virtual NetworkActivationResult _activate(const NetworkActivationFrame& frame) override;
@@ -100,12 +102,12 @@ private:
 	bool _hasState(MarkovState* state) const;
 
 private:
-	List<MarkovState*>* _states = new List<MarkovState*>();
-	List<MarkovTransition*>* _transitions = new List<MarkovTransition*>();
+	GenesysKernel::List<MarkovState*>* _states = new GenesysKernel::List<MarkovState*>();
+	GenesysKernel::List<MarkovTransition*>* _transitions = new GenesysKernel::List<MarkovTransition*>();
 	MarkovState* _initialState = nullptr;
 	MarkovState* _currentState = nullptr;
 	MarkovTransition* _lastTransition = nullptr;
-	Sampler_if* _sampler = nullptr;
+	GenesysKernel::Sampler_if* _sampler = nullptr;
 	double _probabilityTolerance = 1e-9;
 };
 

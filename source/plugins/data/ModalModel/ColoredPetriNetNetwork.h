@@ -37,21 +37,21 @@ public:
 	virtual ~ColoredPetriNetNetwork() override;
 
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
 	void addPlace(PetriPlace* place);
 	void removePlace(PetriPlace* place);
-	List<PetriPlace*>* getPlaces() const;
+	GenesysKernel::List<PetriPlace*>* getPlaces() const;
 	void addTransition(CPNTransition* transition);
 	void removeTransition(CPNTransition* transition);
-	List<CPNTransition*>* getTransitions() const;
+	GenesysKernel::List<CPNTransition*>* getTransitions() const;
 	bool addArc(CPNArc* arc);
 	void removeArc(CPNArc* arc);
 	bool restoreArc(CPNArc* arc, unsigned int ordinal);
-	List<CPNArc*>* getArcs() const;
+	GenesysKernel::List<CPNArc*>* getArcs() const;
 	std::vector<CPNArc*> getInputArcs(CPNTransition* transition) const;
 	std::vector<CPNArc*> getOutputArcs(CPNTransition* transition) const;
 	bool isEnabled(CPNTransition* transition) const;
@@ -70,8 +70,8 @@ public:
 	virtual std::string show() override;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 	virtual NetworkActivationResult _activate(const NetworkActivationFrame& frame) override;
@@ -85,9 +85,9 @@ private:
 	void _removeIncidentArcs(CPNTransition* transition);
 
 private:
-	List<PetriPlace*>* _places = new List<PetriPlace*>();
-	List<CPNTransition*>* _transitions = new List<CPNTransition*>();
-	List<CPNArc*>* _arcs = new List<CPNArc*>();
+	GenesysKernel::List<PetriPlace*>* _places = new GenesysKernel::List<PetriPlace*>();
+	GenesysKernel::List<CPNTransition*>* _transitions = new GenesysKernel::List<CPNTransition*>();
+	GenesysKernel::List<CPNArc*>* _arcs = new GenesysKernel::List<CPNArc*>();
 	std::map<PetriPlace*, std::map<std::string, unsigned int>> _initialMarking;
 	FiringMode _firingMode = FiringMode::SingleDeterministic;
 	CPNTransition* _lastFiredTransition = nullptr;

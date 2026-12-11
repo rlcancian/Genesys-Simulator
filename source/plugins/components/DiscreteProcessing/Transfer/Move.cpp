@@ -2,6 +2,10 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -220,8 +224,8 @@ void Move::_createAttachedAttributes() {
 	_attachedAttributesInsert({"Entity.TotalTransferTime", "Entity.Station"});
 }
 
-PluginInformation* Move::GetPluginInformation() {
-	auto* info = new PluginInformation(Util::TypeOf<Move>(), &Move::LoadInstance, &Move::NewInstance);
+GenesysKernel::PluginInformation* Move::GetPluginInformation() {
+	auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Move>(), &Move::LoadInstance, &Move::NewInstance);
 	info->setCategory("Arena/Transfer");
 	info->setSendTransfer(true);
 	info->insertDynamicLibFileDependence("transporter.so");

@@ -28,6 +28,10 @@
 #include <utility>
 #include <vector>
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 namespace {
 
 bool isMarkovChainSupportedDefinition(const ModelDataDefinition* definition) {
@@ -36,17 +40,17 @@ bool isMarkovChainSupportedDefinition(const ModelDataDefinition* definition) {
 	       definition->getClassname() == Util::TypeOf<Attribute>();
 }
 
-const SparseValueStore* getDefinitionValueStore(const ModelDataDefinition* definition) {
+const GenesysKernel::SparseValueStore* getDefinitionValueStore(const ModelDataDefinition* definition) {
 	if (definition == nullptr) {
 		return nullptr;
 	}
 	if (definition->getClassname() == Util::TypeOf<Variable>()) {
 		const Variable* variable = static_cast<const Variable*>(definition);
-		const SparseValueStore* runtimeStore = const_cast<Variable*>(variable)->getValueStore();
+		const GenesysKernel::SparseValueStore* runtimeStore = const_cast<Variable*>(variable)->getValueStore();
 		if (runtimeStore != nullptr && !runtimeStore->values()->empty()) {
 			return runtimeStore;
 		}
-		const SparseValueStore* initialStore = const_cast<Variable*>(variable)->getInitialValueStore();
+		const GenesysKernel::SparseValueStore* initialStore = const_cast<Variable*>(variable)->getInitialValueStore();
 		if (initialStore != nullptr && !initialStore->values()->empty()) {
 			return initialStore;
 		}
@@ -62,12 +66,12 @@ const SparseValueStore* getDefinitionValueStore(const ModelDataDefinition* defin
 }
 
 const std::list<unsigned int>* getDefinitionDimensionSizes(const ModelDataDefinition* definition) {
-	const SparseValueStore* store = getDefinitionValueStore(definition);
+	const GenesysKernel::SparseValueStore* store = getDefinitionValueStore(definition);
 	return store != nullptr ? store->dimensionSizes() : nullptr;
 }
 
 double readDefinitionValue(const ModelDataDefinition* definition, const std::string& index) {
-	const SparseValueStore* store = getDefinitionValueStore(definition);
+	const GenesysKernel::SparseValueStore* store = getDefinitionValueStore(definition);
 	if (store == nullptr) {
 		throw std::invalid_argument("Unsupported MarkovChain data definition type.");
 	}
@@ -201,7 +205,7 @@ ModelDataDefinition* resolveDefinitionReference(Model* model, const std::string&
 	return model->getDataManager()->getDataDefinition(Util::TypeOf<Attribute>(), parsed.second);
 }
 
-class MarkovChainDataDefinitionReferenceControl : public SimulationControl {
+class MarkovChainDataDefinitionReferenceControl : public GenesysKernel::SimulationControl {
 public:
 	MarkovChainDataDefinitionReferenceControl(Model* model,
 	                                          GetterGeneric<ModelDataDefinition*> getter,
@@ -210,7 +214,7 @@ public:
 	                                          const std::string& elementName,
 	                                          const std::string& propertyName,
 	                                          const std::string& whatsThis = "")
-	    : SimulationControl(className, elementName, propertyName, whatsThis, false, true, false),
+	    : GenesysKernel::SimulationControl(className, elementName, propertyName, whatsThis, false, true, false),
 	      _model(model),
 	      _getter(std::move(getter)),
 	      _setter(std::move(setter)) {
@@ -305,7 +309,7 @@ public:
 		_setter(definition);
 		return hasObjectInstance();
 	}
-	List<SimulationControl*>* getChildSimulationControls(int index = 0) override {
+	List<GenesysKernel::SimulationControl*>* getChildSimulationControls(int index = 0) override {
 		(void)index;
 		ModelDataDefinition* definition = getReferencedModelDataDefinition();
 		return definition != nullptr ? definition->getSimulationControls() : nullptr;
@@ -409,7 +413,7 @@ ModelDataDefinition* MarkovChain::NewInstance(Model* model, std::string name) {
 }
 
 MarkovChain::MarkovChain(Model* model, std::string name) : ModelComponent(model, Util::TypeOf<MarkovChain>(), name) {
-	_sampler = new TraitsKernel<Sampler_if>::Implementation();
+	_sampler = new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation();
 
 	MarkovChainDataDefinitionReferenceControl* propTransitionMatrix = new MarkovChainDataDefinitionReferenceControl(
 			_parentModel,
@@ -581,8 +585,8 @@ bool MarkovChain::_check(std::string& errorMessage) {
 }
 
 
-PluginInformation* MarkovChain::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MarkovChain>(), &MarkovChain::LoadInstance, &MarkovChain::NewInstance);
+GenesysKernel::PluginInformation* MarkovChain::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MarkovChain>(), &MarkovChain::LoadInstance, &MarkovChain::NewInstance);
 	info->setCategory("AnalyticalModeling");
 	return info;
 }

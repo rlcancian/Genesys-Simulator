@@ -19,7 +19,8 @@
 #include <list>
 #include "essentialPlugins/Counter.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
+using namespace Plugins;
 
 namespace {
 using GroupedStats = std::map<std::string, std::map<std::string, std::list<ModelDataDefinition*> > >;
@@ -50,7 +51,7 @@ void SimulationReporterDefaultImpl1::showSimulationControls() {
 	_model->getTracer()->traceReport("Simulation Controls:");
 	Util::IncIndent();
  	{
- 		for (SimulationControl* control : *_model->getControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *_model->getControls()->list()) {
  			_model->getTracer()->traceReport(control->getClassname() + "." +control->getName() + ": " + control->getValue());
  			_model->getTracer()->traceReport("("+control->getClassname() + ") "+ control->getElementName()+"." +control->getName() + ": " + control->getValue());
  		}
@@ -139,7 +140,7 @@ void SimulationReporterDefaultImpl1::showSimulationResponses() {
 	_model->getTracer()->traceReport("Simulation Responses:");
 	Util::IncIndent();
 	{
-		for (SimulationResponse* response : *_model->getResponses()->list()) {
+		for (GenesysKernel::SimulationResponse* response : *_model->getResponses()->list()) {
 			_model->getTracer()->traceReport("("+response->getClassname() + ") "+ response->getElementName()+"." +response->getName() + ": " + response->getValue());
 		}
 	}

@@ -21,14 +21,16 @@
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "plugins/data/DiscreteProcessing/Transfer/Station.h"
 
+using namespace GenesysKernel;
+
 namespace {
 
 // Saves `component` (built against `savingModel`, where the referenced data
-// definitions exist) into a fresh PersistenceRecord, mirroring the real
+// definitions exist) into a fresh GenesysKernel::PersistenceRecord, mirroring the real
 // save/load round trip without requiring an actual file on disk.
-std::unique_ptr<PersistenceRecord> saveComponent(Model* savingModel, ModelComponent* component) {
+std::unique_ptr<GenesysKernel::PersistenceRecord> saveComponent(Model* savingModel, ModelComponent* component) {
 	GenSerializer serializer(savingModel);
-	auto fields = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
+	auto fields = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
 	ModelComponent::SaveInstance(fields.get(), component);
 	return fields;
 }

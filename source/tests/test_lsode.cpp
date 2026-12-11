@@ -22,6 +22,9 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 
+using namespace GenesysKernel;
+
+
 struct LSODESample {
 	double t;
 	double x;
@@ -100,7 +103,7 @@ int main() {
 	Variable* time = pluginManager->newInstance<Variable>(model, "t");
 	model->getDataManager()->insert(time);
 
-	EntityType* entityType = pluginManager->newInstance<EntityType>(model, "entitytype");
+	Plugins::EntityType* entityType = pluginManager->newInstance<Plugins::EntityType>(model, "entitytype");
 
 	Create* create = pluginManager->newInstance<Create>(model, "Create_1");
 	create->setTimeBetweenCreationsExpression(eventIntervalExpression.str());

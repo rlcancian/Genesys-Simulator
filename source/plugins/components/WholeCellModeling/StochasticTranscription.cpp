@@ -7,6 +7,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/ConnectionManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &StochasticTranscription::GetPluginInformation;
@@ -78,8 +80,8 @@ StochasticTranscription::StochasticTranscription(Model* model, std::string name)
 	_addSimulationControl(propLastSynth);
 }
 
-PluginInformation* StochasticTranscription::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<StochasticTranscription>(), &StochasticTranscription::LoadInstance, &StochasticTranscription::NewInstance);
+GenesysKernel::PluginInformation* StochasticTranscription::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<StochasticTranscription>(), &StochasticTranscription::LoadInstance, &StochasticTranscription::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

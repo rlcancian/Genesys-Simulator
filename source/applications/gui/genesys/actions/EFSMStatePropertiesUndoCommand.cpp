@@ -9,6 +9,9 @@
 
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 EFSMStatePropertiesUndoCommand::EFSMStatePropertiesUndoCommand(
         EFSMNetwork* network, FSMState* state, Properties updated, QUndoCommand* parent)
     : QUndoCommand(parent), _network(network), _state(state), _before(_read(state)),

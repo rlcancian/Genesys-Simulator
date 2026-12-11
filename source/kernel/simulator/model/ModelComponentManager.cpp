@@ -16,7 +16,7 @@
 #include "Model.h"
 #include "../Simulator.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ModelComponentManager::ModelComponentManager(Model* model) {
 	_parentModel = model;

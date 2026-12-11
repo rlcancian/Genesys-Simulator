@@ -13,6 +13,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -73,8 +75,8 @@ DiffusionSimulate::DiffusionSimulate(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* DiffusionSimulate::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DiffusionSimulate>(), &DiffusionSimulate::LoadInstance, &DiffusionSimulate::NewInstance);
+GenesysKernel::PluginInformation* DiffusionSimulate::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DiffusionSimulate>(), &DiffusionSimulate::LoadInstance, &DiffusionSimulate::NewInstance);
 	info->setCategory("Mathematical/PDE");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

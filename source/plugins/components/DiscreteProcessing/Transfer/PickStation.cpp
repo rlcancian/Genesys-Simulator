@@ -16,6 +16,8 @@
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/PluginManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -159,8 +161,8 @@ ModelComponent* PickStation::LoadInstance(Model* model, PersistenceRecord *field
 	return newComponent;
 }
 
-PluginInformation* PickStation::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PickStation>(), &PickStation::LoadInstance, &PickStation::NewInstance);
+GenesysKernel::PluginInformation* PickStation::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PickStation>(), &PickStation::LoadInstance, &PickStation::NewInstance);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("station.so");
 	info->insertDynamicLibFileDependence("resource.so");
@@ -339,7 +341,7 @@ void PickStation::_initBetweenReplications() {
 
 // void PickStation::_createAttachedAttributes() { }
 
-void PickStation::_addSimulationControl(SimulationControl* property) {
+void PickStation::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 	ModelDataDefinition::_addSimulationControl(property);
 }
 

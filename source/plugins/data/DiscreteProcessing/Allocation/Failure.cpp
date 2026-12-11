@@ -15,6 +15,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -201,8 +203,8 @@ Failure::FailureRule Failure::getFailureRule() const {
 	return _failureRule;
 }
 
-PluginInformation* Failure::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Failure>(), &Failure::LoadInstance, &Failure::NewInstance);
+GenesysKernel::PluginInformation* Failure::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Failure>(), &Failure::LoadInstance, &Failure::NewInstance);
 	//info->insertDynamicLibFileDependence("resource.so"); -- Circular dependence!! Do not add it
 	info->setDescriptionHelp("Defines failure behavior (time-based or count-based) that can be attached to one or more Resources.");
 	info->setCategory("Arena/Allocation");

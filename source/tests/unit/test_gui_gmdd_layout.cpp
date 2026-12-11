@@ -1,4 +1,7 @@
 #include "graphicals/GraphicalModelComponent.h"
+
+using namespace GenesysKernel;
+using namespace Plugins;
 #include "graphicals/GraphicalConnection.h"
 #include "graphicals/GraphicalModelDataDefinition.h"
 #include "graphicals/ModelGraphicsScene.h"
@@ -708,12 +711,12 @@ GraphicalModelComponent* findGraphicalComponentByName(ModelGraphicsScene& scene,
     return nullptr;
 }
 
-SimulationControl* findSimulationControlByName(List<SimulationControl*>* controls, const std::string& name) {
+GenesysKernel::SimulationControl* findSimulationControlByName(List<GenesysKernel::SimulationControl*>* controls, const std::string& name) {
     if (controls == nullptr) {
         return nullptr;
     }
 
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         if (control != nullptr && control->getName() == name) {
             return control;
         }
@@ -967,9 +970,9 @@ TEST(GuiGmddLayout, PropertyEditorSelectionKeepsAttachedEditableDataDefinitionsE
 
     ObjectPropertyBrowser propertyBrowser;
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     PropertyEditorController controller(
         &propertyBrowser,
         &graphicsView,
@@ -1016,9 +1019,9 @@ TEST(GuiGmddLayout, AssignVariableInitialValueIsEditableThroughPropertyEditorAnd
 
     ObjectPropertyBrowser browser;
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     PropertyEditorController controller(&browser, &graphicsView, &propertyEditor,
         &propertyList, &propertyEditorUi, &propertyCombo, {}, {}, {}, {}, {}, {});
     graphicalVariable->setSelected(true);
@@ -1098,9 +1101,9 @@ TEST(GuiGmddLayout, EFSMNetworkMemberSelectionEnablesStatePropertiesByIdentity) 
 
     ObjectPropertyBrowser propertyBrowser;
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     PropertyEditorController controller(
         &propertyBrowser, &graphicsView, &propertyEditor, &propertyList,
         &propertyEditorUi, &propertyCombo, {}, {}, {}, {}, {}, {});
@@ -1148,8 +1151,8 @@ TEST(GuiGmddLayout, ComponentLoadRestoresEditableAuxiliaryItemControlsAndResourc
     ModelDataDefinition::CreateInternalData(savingRelease);
 
     GenSerializer savingSerializer(savingModel);
-    auto seizeFields = std::unique_ptr<PersistenceRecord>(savingSerializer.newPersistenceRecord());
-    auto releaseFields = std::unique_ptr<PersistenceRecord>(savingSerializer.newPersistenceRecord());
+    auto seizeFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(savingSerializer.newPersistenceRecord());
+    auto releaseFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(savingSerializer.newPersistenceRecord());
     ModelComponent::SaveInstance(seizeFields.get(), savingSeize);
     ModelComponent::SaveInstance(releaseFields.get(), savingRelease);
 
@@ -1180,9 +1183,9 @@ TEST(GuiGmddLayout, ComponentLoadRestoresEditableAuxiliaryItemControlsAndResourc
     EXPECT_GT(loadedSeize->getSeizeRequests()->list()->front()->getSimulationControls()->size(), 0u);
     EXPECT_GT(loadedRelease->getReleaseRequests()->list()->front()->getSimulationControls()->size(), 0u);
 
-    SimulationControl* queueableControl = findSimulationControlByName(loadedSeize->getSimulationControls(), "QueueableItem");
-    SimulationControl* requestsControl = findSimulationControlByName(loadedSeize->getSimulationControls(), "Requests");
-    SimulationControl* releaseRequestsControl = findSimulationControlByName(loadedRelease->getSimulationControls(), "ReleaseRequests");
+    GenesysKernel::SimulationControl* queueableControl = findSimulationControlByName(loadedSeize->getSimulationControls(), "QueueableItem");
+    GenesysKernel::SimulationControl* requestsControl = findSimulationControlByName(loadedSeize->getSimulationControls(), "Requests");
+    GenesysKernel::SimulationControl* releaseRequestsControl = findSimulationControlByName(loadedRelease->getSimulationControls(), "ReleaseRequests");
     ASSERT_NE(queueableControl, nullptr);
     ASSERT_NE(requestsControl, nullptr);
     ASSERT_NE(releaseRequestsControl, nullptr);
@@ -1203,9 +1206,9 @@ TEST(GuiGmddLayout, ComponentLoadRestoresEditableAuxiliaryItemControlsAndResourc
     scene->setShowRecursiveDataDefinitions(false);
 
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     scene->setPropertyEditor(&propertyEditor);
     scene->setPropertyList(&propertyList);
     scene->setPropertyEditorUI(&propertyEditorUi);
@@ -1384,9 +1387,9 @@ TEST(GuiGmddLayout, SerializerRoundTripRestoresComponentColorAndDataDefinitionPo
     scene->setShowSharedDataDefinitions(true);
     scene->setShowRecursiveDataDefinitions(false);
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     scene->setPropertyEditor(&propertyEditor);
     scene->setPropertyList(&propertyList);
     scene->setPropertyEditorUI(&propertyEditorUi);
@@ -1653,9 +1656,9 @@ TEST(GuiGmddLayout, SerializerRoundTripRestoresConnectedComponentsAndSharedRefer
     scene->setShowSharedDataDefinitions(true);
     scene->setShowRecursiveDataDefinitions(true);
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     scene->setPropertyEditor(&propertyEditor);
     scene->setPropertyList(&propertyList);
     scene->setPropertyEditorUI(&propertyEditorUi);
@@ -1863,9 +1866,9 @@ TEST(GuiGmddLayout, SerializerRoundTripRestoresViewStateGeometriesAndGroups) {
     scene->setShowSharedDataDefinitions(true);
     scene->setShowRecursiveDataDefinitions(true);
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     scene->setPropertyEditor(&propertyEditor);
     scene->setPropertyList(&propertyList);
     scene->setPropertyEditorUI(&propertyEditorUi);
@@ -2466,9 +2469,9 @@ TEST(GuiGmddLayout, BuilderPreservesConvergentEdgesCyclesAndMultipleSources) {
         QUndoStack undo;
         scene->setUndoStack(&undo);
         PropertyEditorGenesys editor;
-        std::map<SimulationControl*, DataComponentProperty*> properties;
-        std::map<SimulationControl*, DataComponentEditor*> editors;
-        std::map<SimulationControl*, ComboBoxEnum*> combos;
+        std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> properties;
+        std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> editors;
+        std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> combos;
         scene->setPropertyEditor(&editor); scene->setPropertyList(&properties);
         scene->setPropertyEditorUI(&editors); scene->setComboBox(&combos);
         QTextEdit console;

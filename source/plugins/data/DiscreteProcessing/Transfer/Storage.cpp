@@ -14,6 +14,8 @@
 #include "Storage.h"
 #include "../../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -99,8 +101,8 @@ bool Storage::unstore(unsigned int quantity) {
 	return true;
 }
 
-PluginInformation* Storage::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Storage>(), &Storage::LoadInstance, &Storage::NewInstance);
+GenesysKernel::PluginInformation* Storage::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Storage>(), &Storage::LoadInstance, &Storage::NewInstance);
 	info->setCategory("Arena/Transfer");
 	return info;
 }

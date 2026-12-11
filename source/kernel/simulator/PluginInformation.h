@@ -18,17 +18,17 @@
 #include <list>
 #include <string>
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 class ModelDataDefinition;
 class ModelComponent;
 class Model;
 class ModelDataManager;
 class PersistenceRecord;
 
+class PluginInformation;
 typedef ModelComponent* (*StaticLoaderComponentInstance)(Model*, PersistenceRecord*);
 typedef ModelDataDefinition* (*StaticLoaderDataDefinitionInstance)(Model*, PersistenceRecord*);
 typedef ModelDataDefinition* (*StaticConstructorDataDefinitionInstance)(Model*, std::string);
-class PluginInformation;
 typedef PluginInformation* (*StaticGetPluginInformation)();
 
 class SystemDependency {
@@ -151,6 +151,6 @@ private:
 	StaticLoaderDataDefinitionInstance _elementloader;
 	StaticConstructorDataDefinitionInstance _elementConstructor;
 };
-//namespace\\}
+} // namespace GenesysKernel
 
 #endif /* PLUGININFORMATION_H */

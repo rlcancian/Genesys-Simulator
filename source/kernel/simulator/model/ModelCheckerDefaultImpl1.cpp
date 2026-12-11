@@ -20,7 +20,7 @@
 #include <assert.h>
 #include <unordered_set>
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ModelCheckerDefaultImpl1::ModelCheckerDefaultImpl1(Model* model) {
 	_model = model;

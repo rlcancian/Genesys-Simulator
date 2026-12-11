@@ -4,6 +4,8 @@
 #include "Persistence_if.h"
 #include "../model/Model.h"
 
+namespace GenesysKernel {
+
 class PersistenceDefaultImpl2 : public Persistence_if {
 public:
 	PersistenceDefaultImpl2(Model* model);
@@ -22,5 +24,7 @@ private:
 	unsigned short _options{0};
 	bool _dirty{false};
 };
+
+} // namespace GenesysKernel
 
 #endif /* MODELPERSISTENCEDEFAULTIMPL_H */

@@ -14,11 +14,15 @@
 #include "plugins/components/DiscreteProcessing/Allocation/Seize.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include <assert.h>
 #include <cmath>
 #include "plugins/components/DiscreteProcessing/auxiliar/ResourceSetSelection.h"
+
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 
@@ -158,8 +162,8 @@ std::string Seize::getPriorityExpression() const {
 
 // public static
 
-PluginInformation* Seize::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Seize>(), &Seize::LoadInstance, &Seize::NewInstance);
+GenesysKernel::PluginInformation* Seize::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Seize>(), &Seize::LoadInstance, &Seize::NewInstance);
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("resource.so");
 	std::string help = "The Seize module allocates units of one or more resources to an entity.";

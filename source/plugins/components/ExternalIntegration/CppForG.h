@@ -29,8 +29,8 @@ public: // constructors
 public: // virtual
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void setCppCompiler(CppCompiler* _cppCompiler);
@@ -42,8 +42,8 @@ public:
 	void setIncludesCode(std::string _includesCode);
 	std::string getIncludesCode() const;
 protected: // must be overriden 
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
@@ -52,7 +52,7 @@ protected: // could be overriden by derived classes
 	virtual void _initBetweenReplications() override;
 	/*! This method is necessary only for those components that instantiate internal elements that must exist before simulation starts and even before model checking. That's the case of components that have internal StatisticsCollectors, since others components may refer to them as expressions (as in "TVAG(ThisCSTAT)") and therefore the modeldatum must exist before checking such expression */
 	// virtual void _createInternalAndAttachedData() override;
-	//virtual void _addSimulationControl(SimulationControl* property);
+	//virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 protected:
 	// virtual void _createInternalStatisticReporters() override;
 	virtual void _createNonEditableDataDefinitions() override;

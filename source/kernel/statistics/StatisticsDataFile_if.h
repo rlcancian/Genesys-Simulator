@@ -17,6 +17,8 @@
 #include "CollectorDatafile_if.h"
 #include "Statistics_if.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Extension of \c Statistics_if for metrics that require full data access.
  *
@@ -90,5 +92,7 @@ public:
 	virtual unsigned int histogramClassFrequency(unsigned short classNum) = 0;
 
 };
+
+} // namespace GenesysKernel
 
 #endif /* STATISTICSDATAFILE_IF_H */

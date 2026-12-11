@@ -20,25 +20,28 @@
 #include <unistd.h>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class GraphNetworkProbe : public GraphNetwork {
 public:
 	GraphNetworkProbe(Model* model, const std::string& name = "") : GraphNetwork(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 	void InitBetweenReplicationsProbe() { _initBetweenReplications(); }
 };
 
@@ -46,8 +49,8 @@ class DirectedGraphNetworkProbe : public DirectedGraphNetwork {
 public:
 	DirectedGraphNetworkProbe(Model* model, const std::string& name = "") : DirectedGraphNetwork(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 	void InitBetweenReplicationsProbe() { _initBetweenReplications(); }
 };
 
@@ -55,8 +58,8 @@ class DirectedAcyclicGraphNetworkProbe : public DirectedAcyclicGraphNetwork {
 public:
 	DirectedAcyclicGraphNetworkProbe(Model* model, const std::string& name = "") : DirectedAcyclicGraphNetwork(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 };
 
 std::vector<std::string> names(const std::vector<GraphNode*>& nodes) {
@@ -452,7 +455,7 @@ TEST(GraphNetworkTest, PersistenceRoundTripPreservesDirectedWeightedMultigraph) 
 	}
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	DirectedGraphNetworkProbe loaded(model, "LoadedDigraph");
@@ -598,9 +601,9 @@ TEST(GraphNetworkTest, PluginRegistrationCreatesGraphNetworkDataDefinitions) {
 	ASSERT_NE(plugins->insert("directedgraphnetwork.so"), nullptr);
 	ASSERT_NE(plugins->insert("directedacyclicgraphnetwork.so"), nullptr);
 
-	std::unique_ptr<PluginInformation> graphInfo(GraphNetwork::GetPluginInformation());
-	std::unique_ptr<PluginInformation> directedInfo(DirectedGraphNetwork::GetPluginInformation());
-	std::unique_ptr<PluginInformation> dagInfo(DirectedAcyclicGraphNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> graphInfo(GraphNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> directedInfo(DirectedGraphNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> dagInfo(DirectedAcyclicGraphNetwork::GetPluginInformation());
 
 	EXPECT_FALSE(graphInfo->isComponent());
 	EXPECT_FALSE(directedInfo->isComponent());

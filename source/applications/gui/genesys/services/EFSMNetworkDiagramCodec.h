@@ -7,8 +7,10 @@
 #include <QStringList>
 
 class QTextStream;
-class Simulator;
-class Model;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 /**
  * @brief Encodes/decodes the "Graphical EFSM Network Diagrams" `.gui` overlay section.

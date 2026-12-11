@@ -7,6 +7,8 @@
 
 #include "SystemDependencyResolver.h"
 
+using namespace GenesysKernel;
+
 #include <array>
 #include <cstdio>
 #include <sstream>

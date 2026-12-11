@@ -21,8 +21,8 @@ public:
 public:
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void setTransporter(Transporter* transporter);
@@ -33,8 +33,8 @@ public:
 	std::string getStationExpression() const;
 protected:
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _createInternalStatisticReporters() override;
 	virtual void _createEditableDataDefinitions() override;
@@ -49,7 +49,7 @@ private:
 	Transporter* _transporter = nullptr;
 	Station* _station = nullptr;
 	std::string _stationExpression = DEFAULT.stationExpression;
-	Counter* _numberIn = nullptr;
+        Plugins::Counter* _numberIn = nullptr;
 };
 
 #endif /* MOVE_H */

@@ -6,15 +6,20 @@
 
 #include <QColor>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class QTextEdit;
 class ModelGraphicsView;
 class ModelGraphicsScene;
-class ModelComponent;
+namespace GenesysKernel { class ModelComponent; }
+using GenesysKernel::ModelComponent;
 class GraphicalModelComponent;
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 class GraphicalModelDataDefinition;
+namespace GenesysKernel {
 template<typename T> class List;
+}
 
 // Document the service that rebuilds graphical scene artifacts from kernel models.
 /**
@@ -57,7 +62,7 @@ public:
      * @brief Recursively rebuilds graphical items and links from one model-component branch.
      */
     void recursivalyGenerateGraphicalModelFromModel(ModelComponent* component,
-                                                    List<ModelComponent*>* visited,
+                                                    GenesysKernel::List<ModelComponent*>* visited,
                                                     std::map<ModelComponent*, GraphicalModelComponent*>* map,
                                                     int* x,
                                                     int* y,

@@ -2,6 +2,8 @@
 
 #include <string>
 
+namespace GenesysKernel {
+
 /**
  * @brief Maps persisted plugin IDs retired by source-level class renames.
  *
@@ -15,3 +17,5 @@ inline std::string currentPluginTypeForPersistedType(const std::string& type) {
 	if (type == "ModalModelDefault") return "ModalModel";
 	return type;
 }
+
+} // namespace GenesysKernel

@@ -12,14 +12,16 @@
  */
 
 #include "StatisticsDataFileDefaultImpl.h"
+
+using namespace GenesysKernel;
 #include "../TraitsKernel.h"
 #include <math.h>
 #include <cmath>
 #include <limits>
 
 StatisticsDatafileDefaultImpl1::StatisticsDatafileDefaultImpl1() {
-	_collector = new TraitsKernel<StatisticsDatafile_if>::CollectorImplementation();
-	_collectorSorted = new TraitsKernel<StatisticsDatafile_if>::CollectorImplementation();
+	_collector = new GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::CollectorImplementation();
+	_collectorSorted = new GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::CollectorImplementation();
 	_z.insert(std::make_pair(0.50, 0));
 	_z.insert(std::make_pair(0.80, 1.282));
 	_z.insert(std::make_pair(0.90, 1.645));

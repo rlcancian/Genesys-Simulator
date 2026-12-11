@@ -2,6 +2,8 @@
 
 #include "kernel/simulator/ParserManager.h"
 
+using namespace GenesysKernel;
+
 TEST(SupportParserManagerClassTest, ResultDefaultsToFailureAndEmptyArtifacts) {
     ParserManager::GenerateNewParserResult result;
 

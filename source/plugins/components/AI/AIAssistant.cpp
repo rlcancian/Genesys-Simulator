@@ -13,6 +13,8 @@
 #include <sstream>
 #include <utility>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() { return &AIAssistant::GetPluginInformation; }
 #endif
@@ -67,12 +69,12 @@ AIAssistant::AIAssistant(Model* model, std::string name)
     auto* errorPort = new SimulationControlDouble([this]() { return static_cast<double>(getErrorOutputPort()); }, [this](double v) { setErrorOutputPort(static_cast<unsigned int>(std::max(0.0, v))); }, Util::TypeOf<AIAssistant>(), getName(), "ErrorOutputPort");
     auto* confidence = new SimulationControlDouble(std::bind(&AIAssistant::getMinimumConfidence, this), std::bind(&AIAssistant::setMinimumConfidence, this, std::placeholders::_1), Util::TypeOf<AIAssistant>(), getName(), "MinimumConfidence");
     auto* directPort = new SimulationControlBool(std::bind(&AIAssistant::isAllowDirectOutputPort, this), std::bind(&AIAssistant::setAllowDirectOutputPort, this, std::placeholders::_1), Util::TypeOf<AIAssistant>(), getName(), "AllowDirectOutputPort");
-    SimulationControl* controls[] = {defaultPort, errorPort, confidence, directPort};
-    for (SimulationControl* control : controls) { _parentModel->getControls()->insert(control); _addSimulationControl(control); }
+    GenesysKernel::SimulationControl* controls[] = {defaultPort, errorPort, confidence, directPort};
+    for (GenesysKernel::SimulationControl* control : controls) { _parentModel->getControls()->insert(control); _addSimulationControl(control); }
 }
 
-PluginInformation* AIAssistant::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<AIAssistant>(), &AIAssistant::LoadInstance, &AIAssistant::NewInstance);
+GenesysKernel::PluginInformation* AIAssistant::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<AIAssistant>(), &AIAssistant::LoadInstance, &AIAssistant::NewInstance);
     info->setCategory("AI"); info->setMinimumInputs(1); info->setMaximumInputs(1);
     info->setMinimumOutputs(1); info->setMaximumOutputs(999);
     info->insertDynamicLibFileDependence("aisupport.so");

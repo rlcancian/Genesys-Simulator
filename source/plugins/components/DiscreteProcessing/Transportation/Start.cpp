@@ -15,6 +15,8 @@
 
 #include "../../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -120,8 +122,8 @@ bool Start::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Start::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Start>(), &Start::LoadInstance, &Start::NewInstance);
+GenesysKernel::PluginInformation* Start::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Start>(), &Start::LoadInstance, &Start::NewInstance);
 	info->setCategory("Arena/Transportation");
 	info->insertDynamicLibFileDependence("conveyor.so");
 	info->setDescriptionHelp("Activates a Conveyor and optionally updates its velocity before forwarding the entity.");

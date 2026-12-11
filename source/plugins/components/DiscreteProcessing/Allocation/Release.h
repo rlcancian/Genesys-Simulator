@@ -20,6 +20,7 @@
 #include "kernel/simulator/Plugin.h"
 #include "plugins/components/DiscreteProcessing/auxiliar/SeizableItem.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Gives up control of one or more previously seized resources,
@@ -44,22 +45,22 @@ public:
 public:
 	virtual std::string show() override;
 public: //static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // get & set
 	void setPriority(unsigned short _priority);
 	unsigned short priority() const;
 public: // gets
-	List<SeizableItem*>* getReleaseRequests() const;
+	GenesysKernel::List<SeizableItem*>* getReleaseRequests() const;
 	void addReleaseRequests(SeizableItem* newRequest);
 	void removeReleaseRequests(SeizableItem* request);
 
 protected:
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
 	virtual void _initBetweenReplications() override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	// virtual void _createInternalAndAttachedData() override;
 
@@ -78,7 +79,7 @@ private:
 		const unsigned int releaseRequestSize = 1;
 	} DEFAULT;
 	unsigned short _priority = DEFAULT.priority;
-	List<SeizableItem*>* _releaseRequests = new List<SeizableItem*>();
+	GenesysKernel::List<SeizableItem*>* _releaseRequests = new GenesysKernel::List<SeizableItem*>();
 };
 
 #endif /* RELEASE_H */

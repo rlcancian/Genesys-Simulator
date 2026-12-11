@@ -14,14 +14,15 @@
 #pragma once
 
 #include "../../../kernel/simulator/model/ModelDataDefinition.h"
+#include "../../../kernel/util/List.h"
 #include <functional>
 #include <string>
 //#include "plugins/data/Template/TemplateDataDefinition.h"
 
 class DefaultNode;
-class Model;
+namespace GenesysKernel { class Model; }
 class Entity;
-class PluginInformation;
+namespace GenesysKernel { class PluginInformation; }
 
 class DefaultNodeTransition {
 public:
@@ -52,8 +53,8 @@ public:
 	TransitionKind getTransitionKind() const;
 
 public:
-	virtual bool canFire(Model* model, Entity* entity) const;
-	virtual void execute(Model* model, Entity* entity) const;
+	virtual bool canFire(GenesysKernel::Model* model, Entity* entity) const;
+	virtual void execute(GenesysKernel::Model* model, Entity* entity) const;
 
 
 protected:
@@ -75,14 +76,14 @@ private:
  */
 class DefaultNode : public ModelDataDefinition {
 public: /// constructors
-    DefaultNode(Model* model, std::string componentTypename, std::string name);
-    DefaultNode(Model* model, std::string name = "");
+    DefaultNode(GenesysKernel::Model* model, std::string componentTypename, std::string name);
+    DefaultNode(GenesysKernel::Model* model, std::string name = "");
     virtual ~DefaultNode() override;
 
 public: /// new public user methods for this component
 	void addTransition(DefaultNodeTransition* transition);
 	void removeTransition(DefaultNodeTransition* transition);
-	List<DefaultNodeTransition*>* getTransitions() const;
+	GenesysKernel::List<DefaultNodeTransition*>* getTransitions() const;
 	void setInitialNode(bool initialNode);
 	bool isInitialNode() const;
 	void setFinalNode(bool finalNode);
@@ -92,13 +93,13 @@ public: /// virtual public methods
 	virtual std::string show() override;
 
 public: /// static public methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(GenesysKernel::Model* model, GenesysKernel::PersistenceRecord *fields);
+	static ModelDataDefinition* NewInstance(GenesysKernel::Model* model, std::string name = "");
 
 protected: /// virtual protected method that must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: /// virtual protected methods that could be overriden by derived classes, if needed
 	/*! This method is called by ModelChecker during model check. The component should check itself to verify if user parameters are ok (ex: correct syntax for the parser) and everithing in its parameters allow the model too run without errors in this component */
 	// virtual bool _check(std::string& errorMessage);
@@ -113,7 +114,7 @@ protected: /// virtual protected methods that could be overriden by derived clas
 	/*! This method is called by ModelChecker and is necessary only for those components that instantiate internal elements that must exist before simulation starts and even before model checking. That's the case of components that have internal StatisticsCollectors, since others components may refer to them as expressions (as in "TVAG(ThisCSTAT)") and therefore the modeldatum must exist before checking such expression */
 	// virtual void _createInternalAndAttachedData(); /*< A ModelDataDefinition or ModelComponent that includes (internal) ou refers to (attach) other ModelDataDefinition must register them inside this method. */
 	/*! This method is not used yet. It should be usefull for new UIs */
-	// virtual void _addSimulationControl(SimulationControl* property);
+	// virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 
 private: /// new private user methods
 	// ...
@@ -127,7 +128,7 @@ private: /// Attributes that should be loaded or saved with this component (Pers
 	} DEFAULT;
 	bool _initialNode = DEFAULT.initialNode;
 	bool _finalNode = DEFAULT.finalNode;
-	List<DefaultNodeTransition*>* _transitions = new List<DefaultNodeTransition*>();
+	GenesysKernel::List<DefaultNodeTransition*>* _transitions = new GenesysKernel::List<DefaultNodeTransition*>();
 
 private: /// internal DataElements (Composition)
     //TemplateDataDefinition* _internalDataDefinition = nullptr;

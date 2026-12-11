@@ -32,6 +32,9 @@
 #include <QTimer>
 #include <QTemporaryDir>
 
+using namespace GenesysKernel;
+
+
 TEST(ExpressionBuilderCatalogTest, OnlyAdvertisesImplementedGrammarEntries) {
     const auto entries = parserFunctionCatalog();
     ASSERT_FALSE(entries.isEmpty());
@@ -186,7 +189,7 @@ TEST(ExpressionBuilderPropertyTest, DelayIsTaggedAsParserExpression) {
     ASSERT_NE(model, nullptr);
     Delay delay(model, "ExpressionHintDelay");
     bool found = false;
-    for (SimulationControl* control : *delay.getSimulationControls()->list()) {
+    for (GenesysKernel::SimulationControl* control : *delay.getSimulationControls()->list()) {
         if (control->getName() == "DelayExpression") {
             EXPECT_EQ(control->preferredEditorHint(), SimulationControlEditorHint::ParserExpression);
             found = true;

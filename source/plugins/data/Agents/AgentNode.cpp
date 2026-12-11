@@ -4,6 +4,8 @@
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &AgentNode::GetPluginInformation;
@@ -30,8 +32,8 @@ AgentNode::~AgentNode() {
 	delete _worldModel;
 }
 
-PluginInformation* AgentNode::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<AgentNode>(), &AgentNode::LoadInstance, &AgentNode::NewInstance);
+GenesysKernel::PluginInformation* AgentNode::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<AgentNode>(), &AgentNode::LoadInstance, &AgentNode::NewInstance);
 	info->setCategory("Agents");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<GraphNode>());
 	info->setDescriptionHelp("Agent of an AgentNetwork, with a behavior and its own world model.");

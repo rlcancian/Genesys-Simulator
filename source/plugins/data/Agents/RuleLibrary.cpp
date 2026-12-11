@@ -12,6 +12,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+using namespace GenesysKernel;
+
 #ifndef GENESYS_CPPFORG_INSTALL_INCLUDE_ROOT
 // The same place where CppForG finds the headers of an installed GenESyS.
 #define GENESYS_CPPFORG_INSTALL_INCLUDE_ROOT "share/genesys/source"

@@ -17,7 +17,9 @@
 #include "../util/List.h"
 #include "Event.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel { class ModelSimulation; }
+
+namespace GenesysKernel {
 /* 
  * used to get and set values no matter the class (for process analyser)
  * should be a wait to invoke a getter or setter no matter the class (a pointer to a member function without specifying the class 
@@ -159,7 +161,7 @@ private:
 
 	SimulationEvent() {
 	}
-	friend class ModelSimulation;
+	friend class GenesysKernel::ModelSimulation;
 private:
 	Entity* entityCreated = nullptr;
 	Event* currentEvent = nullptr;
@@ -410,5 +412,6 @@ Private Function ModelLogic_UserRule(ByVal entityID As Long, ByVal ruleID As Lon
 Private Sub VBA_Block_1_Fire()
  */
 
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* ONEVENTMANAGER_H */

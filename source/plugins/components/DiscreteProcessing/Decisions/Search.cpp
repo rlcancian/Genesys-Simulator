@@ -15,6 +15,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "kernel/simulator/Event.h"
 #include "../../../data/DiscreteProcessing/Grouping/EntityGroup.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
@@ -22,6 +24,8 @@
 #include <algorithm>
 #include <cstdlib>
 #include <stdexcept>
+
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 
@@ -361,8 +365,8 @@ bool Search::_check(std::string& errorMessage) {
 
 // void Search::_createAttachedAttributes() { }
 
-PluginInformation* Search::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Search>(), &Search::LoadInstance, &Search::NewInstance);
+GenesysKernel::PluginInformation* Search::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Search>(), &Search::LoadInstance, &Search::NewInstance);
 	info->setCategory("Arena/Decisions");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("entitygroup.so");

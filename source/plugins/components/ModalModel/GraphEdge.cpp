@@ -5,6 +5,8 @@
 
 #include <cmath>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &GraphEdge::GetPluginInformation;
@@ -24,8 +26,8 @@ GraphEdge::GraphEdge(Model* model, GraphNode* source, GraphNode* destination, st
 	_syncEndpointNames();
 }
 
-PluginInformation* GraphEdge::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GraphEdge>(), &GraphEdge::LoadInstance, &GraphEdge::NewInstance);
+GenesysKernel::PluginInformation* GraphEdge::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GraphEdge>(), &GraphEdge::LoadInstance, &GraphEdge::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Mathematical graph edge; not a GenESyS process Connection.");
 	return info;

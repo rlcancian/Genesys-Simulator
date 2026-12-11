@@ -15,6 +15,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 
 
 /// Externalize function GetPluginInformation to be accessible throught dynamic linked library
@@ -188,14 +190,14 @@ std::string SPICECircuit::show() {
 // public: /// static methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
 //
 
-PluginInformation* SPICECircuit::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<SPICECircuit>(), &SPICECircuit::LoadInstance, &SPICECircuit::NewInstance);
+GenesysKernel::PluginInformation* SPICECircuit::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<SPICECircuit>(), &SPICECircuit::LoadInstance, &SPICECircuit::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
 
-PluginInformation* Resistor::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Resistor>(), &Resistor::LoadInstance, &Resistor::NewInstance);
+GenesysKernel::PluginInformation* Resistor::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Resistor>(), &Resistor::LoadInstance, &Resistor::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
@@ -239,8 +241,8 @@ void Resistor::Build() {
 	SPICECircuit::BuildCircuit("R a b", id, {uc(resistance)});
 }
 
-PluginInformation* Vsource::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Vsource>(), &Vsource::LoadInstance, &Vsource::NewInstance);
+GenesysKernel::PluginInformation* Vsource::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Vsource>(), &Vsource::LoadInstance, &Vsource::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
@@ -284,8 +286,8 @@ void Vsource::Build() {
 	SPICECircuit::BuildCircuit("Vd a b", id, {uc(voltage)});
 }
 
-PluginInformation* Vpulse::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Vpulse>(), &Vpulse::LoadInstance, &Vpulse::NewInstance);
+GenesysKernel::PluginInformation* Vpulse::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Vpulse>(), &Vpulse::LoadInstance, &Vpulse::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
@@ -340,8 +342,8 @@ void Vpulse::Build() {
 	SPICECircuit::BuildCircuit("Vp a b", id, {"PULSE (0 "+uc(voltage)+uc(freq/2)+uc(slope)+uc(slope)+uc(freq/2)+uc(freq)+")"});
 }
 
-PluginInformation* Vsine::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Vsine>(), &Vsine::LoadInstance, &Vsine::NewInstance);
+GenesysKernel::PluginInformation* Vsine::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Vsine>(), &Vsine::LoadInstance, &Vsine::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
@@ -390,8 +392,8 @@ void Vsine::Build() {
 	SPICECircuit::BuildCircuit("Vs a b", id, {"sin(0 "+uc(voltage)+uc(freq)+")"});
 }
 
-PluginInformation* Capacitor::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Capacitor>(), &Capacitor::LoadInstance, &Capacitor::NewInstance);
+GenesysKernel::PluginInformation* Capacitor::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Capacitor>(), &Capacitor::LoadInstance, &Capacitor::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
@@ -434,8 +436,8 @@ void Capacitor::Build() {
 	SPICECircuit::BuildCircuit("C a b", id, {uc(capacitance)});
 }
 
-PluginInformation* Diode::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Diode>(), &Diode::LoadInstance, &Diode::NewInstance);
+GenesysKernel::PluginInformation* Diode::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Diode>(), &Diode::LoadInstance, &Diode::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	return info;
 }
@@ -478,8 +480,8 @@ void Diode::Build() {
 	SPICECircuit::BuildCircuit("D a b", id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* PMOS::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PMOS>(), &PMOS::LoadInstance, &PMOS::NewInstance);
+GenesysKernel::PluginInformation* PMOS::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PMOS>(), &PMOS::LoadInstance, &PMOS::NewInstance);
 	info->setCategory("Eletric/Microelectronic");
 	return info;
 }
@@ -534,8 +536,8 @@ void PMOS::Build() {
 	SPICECircuit::BuildCircuit("Mp source gate drain bulk", id, {"w="+uc(width),"l="+uc(length)}, "pmos"+electricalModel, electricalModel);
 }
 
-PluginInformation* NMOS::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<NMOS>(), &NMOS::LoadInstance, &NMOS::NewInstance);
+GenesysKernel::PluginInformation* NMOS::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<NMOS>(), &NMOS::LoadInstance, &NMOS::NewInstance);
 	info->setCategory("Eletric/Microelectronic");
 	return info;
 }
@@ -590,8 +592,8 @@ void NMOS::Build() {
 	SPICECircuit::BuildCircuit("Mn source gate drain bulk", id, {"w="+uc(width),"l="+uc(length)}, "nmos"+electricalModel, electricalModel);
 }
 
-PluginInformation* NOT::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<NOT>(), &NOT::LoadInstance, &NOT::NewInstance);
+GenesysKernel::PluginInformation* NOT::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<NOT>(), &NOT::LoadInstance, &NOT::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }
@@ -662,8 +664,8 @@ void NOT::Build() {
 				id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* NAND::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<NAND>(), &NAND::LoadInstance, &NAND::NewInstance);
+GenesysKernel::PluginInformation* NAND::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<NAND>(), &NAND::LoadInstance, &NAND::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }
@@ -737,8 +739,8 @@ void NAND::Build() {
 				id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* AND::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<AND>(), &AND::LoadInstance, &AND::NewInstance);
+GenesysKernel::PluginInformation* AND::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<AND>(), &AND::LoadInstance, &AND::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }
@@ -814,8 +816,8 @@ void AND::Build() {
 				id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* NOR::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<NOR>(), &NOR::LoadInstance, &NOR::NewInstance);
+GenesysKernel::PluginInformation* NOR::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<NOR>(), &NOR::LoadInstance, &NOR::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }
@@ -889,8 +891,8 @@ void NOR::Build() {
 				id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* OR::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<OR>(), &OR::LoadInstance, &OR::NewInstance);
+GenesysKernel::PluginInformation* OR::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<OR>(), &OR::LoadInstance, &OR::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }
@@ -966,8 +968,8 @@ void OR::Build() {
 				id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* XOR::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<XOR>(), &XOR::LoadInstance, &XOR::NewInstance);
+GenesysKernel::PluginInformation* XOR::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<XOR>(), &XOR::LoadInstance, &XOR::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }
@@ -1051,8 +1053,8 @@ void XOR::Build() {
 				id, {}, electricalModel, electricalModel);
 }
 
-PluginInformation* XNOR::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<XNOR>(), &XNOR::LoadInstance, &XNOR::NewInstance);
+GenesysKernel::PluginInformation* XNOR::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<XNOR>(), &XNOR::LoadInstance, &XNOR::NewInstance);
 	info->setCategory("Eletric/Electronic/Digital");
 	return info;
 }

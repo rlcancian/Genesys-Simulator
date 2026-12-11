@@ -19,6 +19,8 @@
 
 #include "CollectorDatafile_if.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Default file-backed implementation of \c CollectorDatafile_if.
  *
@@ -62,5 +64,7 @@ private:
 	unsigned int _numElements = 0;
 	unsigned int _nextReadIndex = 0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* COLLECTORDATAFILEDEFAULTIMPL1_H */

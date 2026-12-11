@@ -86,14 +86,14 @@ public: // statics
 	 * \brief Returns plugin metadata for this formula type.
 	 * \return Plugin information block.
 	 */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*!
 	 * \brief Loads a formula from serialized fields.
 	 * \param model Parent model.
 	 * \param fields Serialized fields.
 	 * \return Newly created formula instance.
 	 */
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/*!
 	 * \brief Creates a new empty formula instance.
 	 * \param model Parent model.
@@ -102,11 +102,11 @@ public: // statics
 	 */
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 protected: // must be overriden by derived classes
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
-	//virtual void _addSimulationControl(SimulationControl* property);
+	//virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 	/*! This method returns all changes in the parser that are needed by plugins of this ModelDatas. When connecting a new plugin, ParserChangesInformation are used to change parser source code, whch is after compiled and dinamically linked to to simulator kernel to reflect the changes */
 	//virtual ParserChangesInformation* _getParserChangesInformation();
 	//virtual void _initBetweenReplications();

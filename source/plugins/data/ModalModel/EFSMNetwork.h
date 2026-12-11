@@ -17,7 +17,9 @@
 #include <unordered_map>
 #include <unordered_set>
 
+namespace GenesysKernel {
 class Sampler_if;
+}
 
 /*!
  * \brief Extended finite-state-machine network specialization.
@@ -49,14 +51,14 @@ public:
 	virtual ~EFSMNetwork() override;
 
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
 	void addState(FSMState* state);
 	void removeState(FSMState* state);
-	List<FSMState*>* getStates() const;
+	GenesysKernel::List<FSMState*>* getStates() const;
 	void addTransition(EFSMTransition* transition);
 	void removeTransition(EFSMTransition* transition);
 	/**
@@ -69,7 +71,7 @@ public:
 	 * transfers to the network only when this returns true.
 	 */
 	bool restoreTransition(EFSMTransition* transition, unsigned int ordinal);
-	List<EFSMTransition*>* getTransitions() const;
+	GenesysKernel::List<EFSMTransition*>* getTransitions() const;
 	void setInitialState(FSMState* state);
 	FSMState* getInitialState() const;
 	FSMState* getCurrentState() const;
@@ -88,8 +90,8 @@ public:
 	virtual std::string show() override;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 	virtual NetworkActivationResult _activate(const NetworkActivationFrame& frame) override;
@@ -99,13 +101,13 @@ private:
 	void _destroyOwnedTransitions();
 
 private:
-	List<FSMState*>* _states = new List<FSMState*>();
-	List<EFSMTransition*>* _transitions = new List<EFSMTransition*>();
+	GenesysKernel::List<FSMState*>* _states = new GenesysKernel::List<FSMState*>();
+	GenesysKernel::List<EFSMTransition*>* _transitions = new GenesysKernel::List<EFSMTransition*>();
 	FSMState* _initialState = nullptr;
 	FSMState* _currentState = nullptr;
 	EFSMTransition* _lastTransition = nullptr;
 	ConflictPolicy _conflictPolicy = ConflictPolicy::DETERMINISTIC_PRIORITY;
-	Sampler_if* _sampler = nullptr;
+	GenesysKernel::Sampler_if* _sampler = nullptr;
     unsigned int _maxImmediateTransitionsPerActivation = 64;
     bool _stateJustEntered = true;
     std::unordered_set<DefaultNetwork*> _initializedRefinements;

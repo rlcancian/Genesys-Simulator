@@ -23,6 +23,9 @@
 #include <string>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 QString boolAsText(bool value) {

@@ -46,10 +46,10 @@ public:
         ModelDataDefinition* mdd = nullptr,
         const QSet<QString>& graphicallyRepresentedModelObjects = {},
         const QSet<QString>& editableModelObjects = {},
-        PropertyEditorGenesys* peg = nullptr,
-        std::map<SimulationControl*, DataComponentProperty*>* pl = nullptr,
-        std::map<SimulationControl*, DataComponentEditor*>* peUI = nullptr,
-        std::map<SimulationControl*, ComboBoxEnum*>* pb = nullptr
+        GenesysKernel::PropertyEditorGenesys* peg = nullptr,
+        std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* pl = nullptr,
+        std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* peUI = nullptr,
+        std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* pb = nullptr
         );
     void setActiveGraphicsItem(QGraphicsItem* item);
 
@@ -76,8 +76,8 @@ private:
     struct Binding {
         BindingKind kind = BindingKind::Kernel;
         ModelDataDefinition* owner = nullptr;
-        SimulationControl* control = nullptr;
-        GenesysPropertyDescriptor descriptor;
+        GenesysKernel::SimulationControl* control = nullptr;
+        GenesysKernel::GenesysPropertyDescriptor descriptor;
         bool isObjectSelector = false;
         bool isModelObjectAction = false;
         bool isObjectListAction = false;
@@ -135,27 +135,27 @@ private:
     void _populateGraphicsProperties(QGraphicsItem* item);
     void _appendDescriptorRecursively(
         QtProperty* parent,
-        SimulationControl* control,
-        std::set<const SimulationControl*>& recursionPath,
+        GenesysKernel::SimulationControl* control,
+        std::set<const GenesysKernel::SimulationControl*>& recursionPath,
         int depth = 0
         );
 
-    QtProperty* _createLeafProperty(const GenesysPropertyDescriptor& desc);
+    QtProperty* _createLeafProperty(const GenesysKernel::GenesysPropertyDescriptor& desc);
     QtProperty* _createObjectListProperty(
-        SimulationControl* control,
-        const GenesysPropertyDescriptor& desc,
-        std::set<const SimulationControl*>& recursionPath,
+        GenesysKernel::SimulationControl* control,
+        const GenesysKernel::GenesysPropertyDescriptor& desc,
+        std::set<const GenesysKernel::SimulationControl*>& recursionPath,
         int depth
         );
-    QtProperty* _createModelObjectActionProperty(const GenesysPropertyDescriptor& desc);
-    bool _isObjectListProperty(const GenesysPropertyDescriptor& desc) const;
-    bool _isKernelEditingEnabled(const GenesysPropertyDescriptor& desc) const;
-    bool _hasGraphicalRepresentation(const GenesysPropertyDescriptor& desc) const;
-    bool _isModelObjectActionProperty(const GenesysPropertyDescriptor& desc, SimulationControl* control) const;
+    QtProperty* _createModelObjectActionProperty(const GenesysKernel::GenesysPropertyDescriptor& desc);
+    bool _isObjectListProperty(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
+    bool _isKernelEditingEnabled(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
+    bool _hasGraphicalRepresentation(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
+    bool _isModelObjectActionProperty(const GenesysKernel::GenesysPropertyDescriptor& desc, GenesysKernel::SimulationControl* control) const;
     ModelObjectRelation _relationForDataDefinition(ModelDataDefinition* dataDefinition) const;
     ModelDataDefinition* _referencedModelDataDefinition(const Binding& binding) const;
-    QString _modelObjectTypeName(const GenesysPropertyDescriptor& desc) const;
-    QString _defaultModelObjectName(const GenesysPropertyDescriptor& desc, const std::string& concreteTypeName = "") const;
+    QString _modelObjectTypeName(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
+    QString _defaultModelObjectName(const GenesysKernel::GenesysPropertyDescriptor& desc, const std::string& concreteTypeName = "") const;
     bool _isRegisteredModelDataDefinition(ModelDataDefinition* dataDefinition) const;
     void _materializeAffectedModelDataDefinitions(ModelDataDefinition* referencedDataDefinition = nullptr) const;
     bool _createNewListElementForProperty(QtProperty* property, const std::string& typeName = "");
@@ -190,12 +190,12 @@ private:
     void _appendPenProperties(QtProperty* group, const QPen& pen, std::function<void(const QPen&)> setter);
     void _appendBrushProperties(QtProperty* group, const QBrush& brush, std::function<void(const QBrush&)> setter);
     void _notifyGraphicsChangeApplied(QGraphicsItem* item);
-    QVariant _toVariant(const GenesysPropertyDescriptor& desc) const;
-    std::string _fromVariant(const GenesysPropertyDescriptor& desc, const QVariant& value) const;
-    int _enumIndexFor(const GenesysPropertyDescriptor& desc) const;
+    QVariant _toVariant(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
+    std::string _fromVariant(const GenesysKernel::GenesysPropertyDescriptor& desc, const QVariant& value) const;
+    int _enumIndexFor(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
     QStringList _toQStringList(const std::vector<std::string>& values) const;
-    bool _hasSpecializedEditor(const GenesysPropertyDescriptor& desc) const;
-    QString _specializedEditorActionText(const GenesysPropertyDescriptor& desc) const;
+    bool _hasSpecializedEditor(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
+    QString _specializedEditorActionText(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
 
     bool _openSpecializedEditorForCurrentItem();
     bool _openSpecializedEditor(QtProperty* property);
@@ -244,11 +244,11 @@ private:
     QSet<QString> _graphicallyRepresentedModelObjects;
     QSet<QString> _editableModelObjects;
     bool _activeKernelObjectReadOnly = false;
-    PropertyEditorGenesys* _propertyEditor = nullptr;
+    GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
 
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
 
     QtVariantPropertyManager* _variantManager = nullptr;
     QtGroupPropertyManager* _groupManager = nullptr;
@@ -262,7 +262,7 @@ private:
     QMap<QtProperty*, Binding> _bindings;
     QMap<QtProperty*, QStringList> _enumNames;
     QMap<QtProperty*, std::vector<ObjectListAction>> _objectListActions;
-    SimulationControl* _pendingListSelection = nullptr;
+    GenesysKernel::SimulationControl* _pendingListSelection = nullptr;
     int _pendingListSelectionIndex = -1;
     QMap<QtProperty*, std::vector<ModelObjectAction>> _modelObjectActions;
     ModelChangedCallback _modelChangedCallback;

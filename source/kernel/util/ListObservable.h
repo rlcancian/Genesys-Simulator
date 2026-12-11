@@ -25,6 +25,8 @@
 
 #include "List.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Observable-oriented list variant used by kernel structures.
  *
@@ -237,5 +239,7 @@ template<class Compare>
 void ListObservable<T>::sort(Compare comp) {
 	_list->sort(comp);
 }
+
+} // namespace GenesysKernel
 
 #endif /* LISTOBSERVABLE_H */
