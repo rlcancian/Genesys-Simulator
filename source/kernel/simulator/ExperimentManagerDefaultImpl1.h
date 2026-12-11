@@ -17,6 +17,8 @@
 #include "ExperimetManager_if.h"
 #include "SimulationScenario.h"
 
+namespace GenesysKernel {
+
 class ExperimentManagerDefaultImpl1 : public ExperimentManager_if {
 public:
 	ExperimentManagerDefaultImpl1();
@@ -34,5 +36,10 @@ public:
 private:
 	//List<SimulationControl*>* _controls = new List<SimulationControl*>();
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::ExperimentManagerDefaultImpl1;
 
 #endif /* PROCESSANALYSERDEFAULTIMPL1_H */

@@ -13,7 +13,7 @@
 
 #include "LicenceManager.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 LicenceManager::LicenceManager(Simulator* simulator) {
 	_simulator = simulator;

@@ -8,7 +8,8 @@
 class ObjectPropertyBrowser;
 class ModelGraphicsView;
 class PropertyEditorGenesys;
-class SimulationControl;
+namespace GenesysKernel { class SimulationControl; }
+using GenesysKernel::SimulationControl;
 class DataComponentProperty;
 class DataComponentEditor;
 class ComboBoxEnum;

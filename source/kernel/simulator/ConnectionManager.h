@@ -18,10 +18,9 @@
 #include <map>
 #include "../util/List.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
-namespace GenesysKernel { class ModelComponent; }
-using GenesysKernel::ModelComponent;
+class ModelComponent;
 
 //typedef unsigned int ConnectionPort; 
 /*!
@@ -170,5 +169,11 @@ private:
 	unsigned int _minOutputConnections = 0;
 	unsigned int _maxOutputConnections = 0;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// Temporary compatibility bridges during the namespace migration.
+using GenesysKernel::ModelComponent;
+using GenesysKernel::ConnectionChannel;
+using GenesysKernel::Connection;
+using GenesysKernel::ConnectionManager;
 #endif /* CONNECTIONMANAGER_H */

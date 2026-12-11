@@ -19,7 +19,7 @@
 
 namespace GenesysKernel { class ModelSimulation; }
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 /* 
  * used to get and set values no matter the class (for process analyser)
  * should be a wait to invoke a getter or setter no matter the class (a pointer to a member function without specifying the class 
@@ -412,5 +412,14 @@ Private Function ModelLogic_UserRule(ByVal entityID As Long, ByVal ruleID As Lon
 Private Sub VBA_Block_1_Fire()
  */
 
-//namespace\\}
+} // namespace GenesysKernel
+
+// Temporary compatibility bridges during the namespace migration.
+using GenesysKernel::ModelEvent;
+using GenesysKernel::modelEventHandler;
+using GenesysKernel::modelEventHandlerMethod;
+using GenesysKernel::SimulationEvent;
+using GenesysKernel::simulationEventHandler;
+using GenesysKernel::simulationEventHandlerMethod;
+using GenesysKernel::OnEventManager;
 #endif /* ONEVENTMANAGER_H */

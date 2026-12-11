@@ -19,6 +19,8 @@
 #include "PropertyGenesys.h"
 #include "TraceManager.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief Interface that coordinates execution of scenario-based simulation experiments.
  *
@@ -43,5 +45,10 @@ public:
 	/*! \brief Registers a callback to receive simulation progress traces for the experiment. */
 	virtual void addTraceSimulationHandler(traceSimulationProcessListener traceSimulationProcessListener) = 0;
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::ExperimentManager_if;
 
 #endif /* EXPERIMENTMANAGER_IF_H */

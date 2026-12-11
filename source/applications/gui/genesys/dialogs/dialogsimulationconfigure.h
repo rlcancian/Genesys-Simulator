@@ -6,8 +6,12 @@
 #include <string>
 
 class QComboBox;
+namespace GenesysKernel {
 class ExperimentManager;
 class SimulationReporter_if;
+}
+using GenesysKernel::ExperimentManager;
+using GenesysKernel::SimulationReporter_if;
 
 namespace Ui {
 	class DialogSimulationConfigure;

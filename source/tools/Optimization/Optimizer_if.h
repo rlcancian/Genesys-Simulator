@@ -14,8 +14,12 @@
 
 namespace GenesysKernel { class Model; }
 using GenesysKernel::Model;
+namespace GenesysKernel {
 class SimulationControl;
 class SimulationResponse;
+}
+using GenesysKernel::SimulationControl;
+using GenesysKernel::SimulationResponse;
 
 /**
  * @brief Interface for simulation-based optimization engines (OptQuest-like).

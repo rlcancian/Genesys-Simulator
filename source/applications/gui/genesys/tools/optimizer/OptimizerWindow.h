@@ -25,8 +25,12 @@ class QTabWidget;
 class QTextBrowser;
 namespace GenesysKernel { class Simulator; }
 using GenesysKernel::Simulator;
+namespace GenesysKernel {
 class SimulationControl;
 class SimulationResponse;
+}
+using GenesysKernel::SimulationControl;
+using GenesysKernel::SimulationResponse;
 
 class OptimizerWindow : public QMainWindow {
 public:

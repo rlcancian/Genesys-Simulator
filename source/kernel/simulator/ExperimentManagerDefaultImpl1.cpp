@@ -13,6 +13,8 @@
 
 #include "ExperimentManagerDefaultImpl1.h"
 
+using namespace GenesysKernel;
+
 ExperimentManagerDefaultImpl1::ExperimentManagerDefaultImpl1() {
 }
 
