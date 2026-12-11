@@ -19,6 +19,8 @@
 
 class genesyspp_driver;
 
+namespace GenesysKernel {
+
 /*!
  * \brief Interface for evaluating model expressions and stochastic functions.
  *
@@ -77,5 +79,10 @@ public:
 	/*! \brief Exposes the internal parser driver for advanced integration scenarios. */
 	virtual genesyspp_driver getParser() const = 0;
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::Parser_if;
 
 #endif /* PARSER_IF_H */

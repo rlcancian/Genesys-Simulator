@@ -2,6 +2,8 @@
 
 #include <exception>
 
+using namespace GenesysKernel;
+
 namespace {
 
 static std::vector<std::string> _copyStringList(List<std::string>* list) {

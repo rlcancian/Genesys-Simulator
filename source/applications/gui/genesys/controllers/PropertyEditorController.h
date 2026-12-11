@@ -7,7 +7,8 @@
 
 class ObjectPropertyBrowser;
 class ModelGraphicsView;
-class PropertyEditorGenesys;
+namespace GenesysKernel { class PropertyEditorGenesys; }
+using GenesysKernel::PropertyEditorGenesys;
 namespace GenesysKernel { class SimulationControl; }
 using GenesysKernel::SimulationControl;
 class DataComponentProperty;

@@ -36,6 +36,8 @@
 
 //namespace GenesysKernel {
 
+namespace GenesysKernel {
+
 template <typename T>
 struct TraitsKernel {
 };
@@ -134,6 +136,9 @@ struct TraitsKernel<Collector_if> {
 	// @ToDo: (importante): not used yet. Change all classes that collect statistics to this type (so classes that deal with erros and bit limits can be assigned to it
 };
 
-//namespace\\}
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::TraitsKernel;
 
 #endif /* TRAITSKERNEL_H */

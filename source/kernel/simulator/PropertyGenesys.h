@@ -4,6 +4,8 @@
 #include "SimulationControlAndResponse.h"
 #include "model/ModelComponent.h"
 
+namespace GenesysKernel {
+
 class PropertyEditorGenesys {
 public:
     PropertyEditorGenesys() = default;
@@ -51,5 +53,10 @@ public:
 private:
     std::list<ModelComponent*> _elements;
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::PropertyEditorGenesys;
 
 #endif

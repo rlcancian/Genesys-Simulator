@@ -14,6 +14,8 @@
 #ifndef SIMULATIONEXPERIMENT_H
 #define SIMULATIONEXPERIMENT_H
 
+namespace GenesysKernel {
+
 /**
  * @brief Represents a higher-level simulation experiment definition.
  *
@@ -34,6 +36,11 @@ public:
 private:
 
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::SimulationExperiment;
 
 #endif /* SIMULATIONEXPERIMENT_H */
 

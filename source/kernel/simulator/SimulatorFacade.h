@@ -50,6 +50,8 @@
 #include "model/ModelComponent.h"
 #include "model/ModelDataDefinition.h"
 
+namespace GenesysKernel {
+
 /*!
  * \brief High-level non-owning facade over Simulator and its main composed services.
  *
@@ -1515,5 +1517,10 @@ private:
         return model != nullptr ? model->getOnEventManager() : nullptr;
     }
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::SimulatorFacade;
 
 #endif /* SIMULATORFACADE_H */

@@ -6,6 +6,8 @@
 #include "SimulationControlAndResponse.h"
 #include "../util/Util.h"
 
+namespace GenesysKernel {
+
 enum class GenesysPropertyKind {
     Unknown,
     Boolean,
@@ -80,3 +82,10 @@ public:
         int index = 0
         );
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridges during the namespace migration.
+using GenesysKernel::GenesysPropertyKind;
+using GenesysKernel::GenesysPropertyDescriptor;
+using GenesysKernel::GenesysPropertyIntrospection;

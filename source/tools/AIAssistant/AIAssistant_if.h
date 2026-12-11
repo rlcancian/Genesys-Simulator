@@ -15,7 +15,8 @@
 
 // Non-owning handles to kernel objects.
 // Implementation files that call facade methods must include the full headers.
-class SimulatorFacade;
+namespace GenesysKernel { class SimulatorFacade; }
+using GenesysKernel::SimulatorFacade;
 class AIProviderClient_if;
 
 // ---------------------------------------------------------------------------
