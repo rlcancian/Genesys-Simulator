@@ -57,11 +57,11 @@ protected:
 
 private:
 	void _initStaticsAndCollector();
-	void _addOwnedResponse(SimulationResponse* response);
+	void _addOwnedResponse(GenesysKernel::SimulationResponse* response);
 private:
 	ModelDataDefinition* _parent;
 	GenesysKernel::Statistics_if* _statistics = nullptr;
-	std::vector<SimulationResponse*> _ownedResponses;
+	std::vector<GenesysKernel::SimulationResponse*> _ownedResponses;
 };
 
 } // namespace Plugins

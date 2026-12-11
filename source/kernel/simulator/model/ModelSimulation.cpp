@@ -35,37 +35,37 @@ ModelSimulation::ModelSimulation(Model* model) {
 	});
 	_simulationReporter = new GenesysKernel::TraitsKernel<GenesysKernel::SimulationReporter_if>::Implementation(this, model, this->_cstatsAndCountersSimulation);
 	// Create and register the base simulation controls while tracking their ownership locally.
-	SimulationControl* replicationBaseTimeUnit = new SimulationControlTimeUnit(
+	GenesysKernel::SimulationControl* replicationBaseTimeUnit = new SimulationControlTimeUnit(
 			 std::bind(&ModelSimulation::getReplicationBaseTimeUnit, this),
 			 std::bind(&ModelSimulation::setReplicationReportBaseTimeUnit, this, std::placeholders::_1),
 			 Util::TypeOf<ModelSimulation>(), "ModelSimulation", "ReplicationBaseTimeUnit");
 	_model->getControls()->insert(replicationBaseTimeUnit);
 	_ownedControls->insert(replicationBaseTimeUnit);
-	SimulationControl* replicationLengthTimeUnit = new SimulationControlTimeUnit(
+	GenesysKernel::SimulationControl* replicationLengthTimeUnit = new SimulationControlTimeUnit(
 			 std::bind(&ModelSimulation::getReplicationLengthTimeUnit, this),
 			 std::bind(&ModelSimulation::setReplicationLengthTimeUnit, this, std::placeholders::_1),
 			 Util::TypeOf<ModelSimulation>(), "ModelSimulation", "ReplicationLengthTimeUnit");
 	_model->getControls()->insert(replicationLengthTimeUnit);
 	_ownedControls->insert(replicationLengthTimeUnit);
-	SimulationControl* warmUpPeriodTimeUnit = new SimulationControlTimeUnit(
+	GenesysKernel::SimulationControl* warmUpPeriodTimeUnit = new SimulationControlTimeUnit(
 			 std::bind(&ModelSimulation::getWarmUpPeriodTimeUnit, this),
 			 std::bind(&ModelSimulation::setWarmUpPeriodTimeUnit, this, std::placeholders::_1),
 			 Util::TypeOf<ModelSimulation>(), "ModelSimulation", "WarmUpPeriodTimeUnit");
 	_model->getControls()->insert(warmUpPeriodTimeUnit);
 	_ownedControls->insert(warmUpPeriodTimeUnit);
-	SimulationControl* warmUpPeriod = new SimulationControlDouble(
+	GenesysKernel::SimulationControl* warmUpPeriod = new SimulationControlDouble(
 			 std::bind(&ModelSimulation::getWarmUpPeriod, this),
 			 std::bind(&ModelSimulation::setWarmUpPeriod, this, std::placeholders::_1, Util::TimeUnit::unknown),
 			 Util::TypeOf<ModelSimulation>(), "ModelSimulation", "WarmUpPeriod");
 	_model->getControls()->insert(warmUpPeriod);
 	_ownedControls->insert(warmUpPeriod);
-	SimulationControl* numberOfReplications = new SimulationControlUInt(
+	GenesysKernel::SimulationControl* numberOfReplications = new SimulationControlUInt(
 			 std::bind(&ModelSimulation::getNumberOfReplications, this),
 			 std::bind(&ModelSimulation::setNumberOfReplications, this, std::placeholders::_1),
 			 Util::TypeOf<ModelSimulation>(), "ModelSimulation", "NumberOfReplications");
 	_model->getControls()->insert(numberOfReplications);
 	_ownedControls->insert(numberOfReplications);
-	SimulationControl* terminatingCondition = new SimulationControlString(
+	GenesysKernel::SimulationControl* terminatingCondition = new SimulationControlString(
 			 std::bind(&ModelSimulation::getTerminatingCondition, this),
 			 std::bind(&ModelSimulation::setTerminatingCondition, this, std::placeholders::_1),
 			 Util::TypeOf<ModelSimulation>(), "ModelSimulation", "TerminatingCondition");
@@ -76,7 +76,7 @@ ModelSimulation::ModelSimulation(Model* model) {
 ModelSimulation::~ModelSimulation() {
 	// Remove and destroy only the base controls explicitly created by this simulation object.
 	if (_ownedControls != nullptr) {
-		for (SimulationControl* control : *_ownedControls->list()) {
+		for (GenesysKernel::SimulationControl* control : *_ownedControls->list()) {
 			_model->getControls()->remove(control);
 			delete control;
 		}
@@ -321,14 +321,14 @@ void ModelSimulation::_showSimulationHeader() {
 	//tm->traceReport(TraceManager::Level::simulation, "");
 //    // model controls and responses
 //    std::string controls;
-//    for (SimulationControl* control : * _model->getControls()->list()) {
+//    for (GenesysKernel::SimulationControl* control : * _model->getControls()->list()) {
 //        // @ToDo: (importante): IMPORTANT CONTROLS AND RESPONSES MUST WORK NO MATTER THE PROPERTIES PProperties
 //        controls += control->getName()+"("+control->getClassname()+")="+control->getValue()+", ";
 //    }
 //    controls = controls.substr(0, controls.length()-2);
 //    tm->traceReport("> Simulation controls: "+controls);
 	std::string responses;
-	for (SimulationResponse* pg : *_model->getResponses()->list()) {
+	for (GenesysKernel::SimulationResponse* pg : *_model->getResponses()->list()) {
 		responses += pg->getName()+"("+pg->getClassname()+"), ";
 	}
 	responses = responses.substr(0, responses.length()-2);

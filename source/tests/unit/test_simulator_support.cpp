@@ -86,10 +86,10 @@ GenesysKernel::PluginInformation* ThrowingPluginInformationFactory() {
 }
 
 
-class TestSimulationResponse : public SimulationResponse {
+class TestSimulationResponse : public GenesysKernel::SimulationResponse {
 public:
     explicit TestSimulationResponse(std::function<std::string()> getter, bool isEnum = false)
-        : SimulationResponse("TestClass", "TestElement", "TestResponse", "", false, false, isEnum),
+        : GenesysKernel::SimulationResponse("TestClass", "TestElement", "TestResponse", "", false, false, isEnum),
           _getter(std::move(getter)) {
     }
 
@@ -101,10 +101,10 @@ private:
     std::function<std::string()> _getter;
 };
 
-class TestSimulationControl : public SimulationControl {
+class TestSimulationControl : public GenesysKernel::SimulationControl {
 public:
     TestSimulationControl(std::function<std::string()> getter, std::function<void(std::string)> setter)
-        : SimulationControl("TestClass", "TestElement", "TestControl"),
+        : GenesysKernel::SimulationControl("TestClass", "TestElement", "TestControl"),
           _getter(std::move(getter)),
           _setter(std::move(setter)) {
         _readonly = !_setter;
@@ -728,19 +728,19 @@ TEST(SimulatorSupportTest, DefineSimulationGetterAndSetterBindKernelMethods) {
 
 TEST(SimulatorSupportTest, ModelDataDefinitionGetPropertiesNowReturnsSimulationControlList) {
     using ReturnType = decltype(std::declval<const ModelDataDefinition*>()->getSimulationControls());
-    constexpr bool is_expected = std::is_same_v<ReturnType, List<SimulationControl*>*>;
+    constexpr bool is_expected = std::is_same_v<ReturnType, List<GenesysKernel::SimulationControl*>*>;
     EXPECT_TRUE(is_expected);
 }
 
 TEST(SimulatorSupportTest, ModelGetResponsesNowReturnsSimulationResponseList) {
     using ReturnType = decltype(std::declval<const Model*>()->getResponses());
-    constexpr bool is_expected = std::is_same_v<ReturnType, List<SimulationResponse*>*>;
+    constexpr bool is_expected = std::is_same_v<ReturnType, List<GenesysKernel::SimulationResponse*>*>;
     EXPECT_TRUE(is_expected);
 }
 
 TEST(SimulatorSupportTest, ModelGetControlsStillReturnSimulationControlList) {
     using ReturnType = decltype(std::declval<const Model*>()->getControls());
-    constexpr bool is_expected = std::is_same_v<ReturnType, List<SimulationControl*>*>;
+    constexpr bool is_expected = std::is_same_v<ReturnType, List<GenesysKernel::SimulationControl*>*>;
     EXPECT_TRUE(is_expected);
 }
 
@@ -755,6 +755,6 @@ TEST(SimulatorSupportTest, SimulationResponseDoubleIsNotAWritableControl) {
 
     EXPECT_EQ(response.getValue(), std::to_string(2.5));
 
-    SimulationResponse* base = &response;
-    EXPECT_EQ(dynamic_cast<SimulationControl*>(base), nullptr);
+    GenesysKernel::SimulationResponse* base = &response;
+    EXPECT_EQ(dynamic_cast<GenesysKernel::SimulationControl*>(base), nullptr);
 }

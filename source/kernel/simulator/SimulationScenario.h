@@ -23,7 +23,7 @@ using GenesysKernel::Simulator;
 namespace GenesysKernel {
 
 /*!
- * Represents a scenario where a specific model (defined my ModelFilename) will be simulated. To each scenario will be associated a set of SimulationControl and SimulationResponse, and their values are set to the scenario by the ProcessAnalyser.
+ * Represents a scenario where a specific model (defined my ModelFilename) will be simulated. To each scenario will be associated a set of GenesysKernel::SimulationControl and GenesysKernel::SimulationResponse, and their values are set to the scenario by the ProcessAnalyser.
  */
 /**
  * @brief Represents a candidate simulation scenario within the unfinished experiment layer.

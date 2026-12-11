@@ -38,7 +38,7 @@ public:
 	void setNetwork(DefaultNetwork* network);
 	int getDynamicInputPortCount() const override;
 	int getDynamicOutputPortCount() const override;
-	const std::vector<SimulationControl*>& getNetworkBindingControls() const;
+	const std::vector<GenesysKernel::SimulationControl*>& getNetworkBindingControls() const;
 	std::string getNetworkName() const;
 	void setNetworkName(const std::string& networkName);
 	void setInputBinding(unsigned int port, const std::string& expression);
@@ -94,7 +94,7 @@ private:
 	std::vector<std::string> _outputBindings;
 	std::vector<std::string> _inputBindingPortNames;
 	std::vector<std::string> _outputBindingPortNames;
-	std::vector<SimulationControl*> _networkBindingControls;
-	std::vector<SimulationControl*> _inputBindingControls;
-	std::vector<SimulationControl*> _outputBindingControls;
+	std::vector<GenesysKernel::SimulationControl*> _networkBindingControls;
+	std::vector<GenesysKernel::SimulationControl*> _inputBindingControls;
+	std::vector<GenesysKernel::SimulationControl*> _outputBindingControls;
 };

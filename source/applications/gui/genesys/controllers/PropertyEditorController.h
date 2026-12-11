@@ -41,9 +41,9 @@ public:
     PropertyEditorController(ObjectPropertyBrowser* propertyBrowser,
                              ModelGraphicsView* graphicsView,
                              GenesysKernel::PropertyEditorGenesys* propertyGenesys,
-                             std::map<SimulationControl*, DataComponentProperty*>* propertyList,
-                             std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI,
-                             std::map<SimulationControl*, ComboBoxEnum*>* propertyBox,
+                             std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propertyList,
+                             std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propertyEditorUI,
+                             std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propertyBox,
                              std::function<void()> markModelChanged,
                              std::function<void(bool)> actualizeModelComponents,
                              std::function<void(bool)> actualizeModelDataDefinitions,
@@ -69,9 +69,9 @@ private:
     ModelGraphicsView* _graphicsView;
     // Keep direct access to property-editor dependencies required for activation.
     GenesysKernel::PropertyEditorGenesys* _propertyGenesys;
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox;
 
     // Keep narrow callbacks for MainWindow-owned update methods.
     std::function<void()> _markModelChanged;

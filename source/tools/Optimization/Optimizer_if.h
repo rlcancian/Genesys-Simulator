@@ -23,8 +23,8 @@ class SimulationResponse;
  *
  * This contract defines how an optimization tool can be attached to a model,
  * configured, and executed while managing:
- * - decision variables (selected SimulationControl objects),
- * - observed KPIs (selected SimulationResponse objects),
+ * - decision variables (selected GenesysKernel::SimulationControl objects),
+ * - observed KPIs (selected GenesysKernel::SimulationResponse objects),
  * - objectives (minimize/maximize expressions), and
  * - constraints (boolean expressions evaluated as false==0 and true!=0).
  *

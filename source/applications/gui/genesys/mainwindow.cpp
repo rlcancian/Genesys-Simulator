@@ -407,9 +407,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     simulator->getTraceManager()->addTraceSimulationHandler<MainWindow>(this, &MainWindow::_simulatorTraceSimulationHandler);
 
 	propertyGenesys = new GenesysKernel::PropertyEditorGenesys();
-    propertyList = new std::map<SimulationControl*, DataComponentProperty*>();
-    propertyEditorUI = new std::map<SimulationControl*, DataComponentEditor*>();
-    propertyBox = new std::map<SimulationControl*, ComboBoxEnum*>();
+    propertyList = new std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>();
+    propertyEditorUI = new std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>();
+    propertyBox = new std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>();
 
     //
     // Docks //@TODO how place them in a specified rank?

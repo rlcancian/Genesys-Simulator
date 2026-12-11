@@ -341,7 +341,7 @@ void PickStation::_initBetweenReplications() {
 
 // void PickStation::_createAttachedAttributes() { }
 
-void PickStation::_addSimulationControl(SimulationControl* property) {
+void PickStation::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 	ModelDataDefinition::_addSimulationControl(property);
 }
 

@@ -15,7 +15,7 @@ public:
 
     ComboBoxEnum(
         GenesysKernel::PropertyEditorGenesys* editor,
-        SimulationControl* property,
+        GenesysKernel::SimulationControl* property,
         AfterChange afterChange = {}
         );
 
@@ -23,7 +23,7 @@ public:
 
 public:
     void open_box();
-    void configure_options(SimulationControl* property);
+    void configure_options(GenesysKernel::SimulationControl* property);
 
 private Q_SLOTS:
     void changeValue();
@@ -33,7 +33,7 @@ private:
     QComboBox* _comboBox = nullptr;
 
     GenesysKernel::PropertyEditorGenesys* _editor = nullptr;
-    SimulationControl* _property = nullptr;
+    GenesysKernel::SimulationControl* _property = nullptr;
     AfterChange _afterChange;
 };
 

@@ -597,9 +597,9 @@ private: // interface and model main elements to join
     // Keeps runtime GUI extension contributions isolated from core static menus/toolbars.
     std::unique_ptr<GuiExtensionManager> _guiExtensionManager;
 	GenesysKernel::PropertyEditorGenesys* propertyGenesys;
-    std::map<SimulationControl*, DataComponentProperty*>* propertyList;
-    std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI;
-    std::map<SimulationControl*, ComboBoxEnum*>* propertyBox;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propertyEditorUI;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propertyBox;
 private: // attributes to be saved and loaded withing the graphical model
 	int _zoomValue; // todo should be set for each open graphical model, such as view rect, etc
 private: // misc useful

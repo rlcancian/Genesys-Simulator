@@ -224,7 +224,7 @@ ParserChangesInformation* Schedule::_getParserChangesInformation() {
 	return changes;
 }
 
-void Schedule::_addSimulationControl(SimulationControl* property) {
+void Schedule::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 	/*!
 	 * \brief Keep local control registration aligned with the base model-data contract.
 	 */

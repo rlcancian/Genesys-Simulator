@@ -20,10 +20,10 @@ RuleEnvironment::RuleEnvironment(Model* model, std::string name)
 	: AgentEnvironment(model, Util::TypeOf<RuleEnvironment>(), name), _sampler(new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation()) {
 	auto code = [this](const std::string& property, std::string RuleEnvironment::*field, const std::string& help) {
 		return new SimulationControlSourceCodeString(
-			[this, field]() { return SourceCodeString(this->*field); }, [this, field](SourceCodeString value) { this->*field = value.str(); },
+			[this, field]() { return GenesysKernel::SourceCodeString(this->*field); }, [this, field](GenesysKernel::SourceCodeString value) { this->*field = value.str(); },
 			Util::TypeOf<RuleEnvironment>(), getName(), property, help);
 	};
-	std::vector<SimulationControl*> controls{
+	std::vector<GenesysKernel::SimulationControl*> controls{
 		code("InitializationCode", &RuleEnvironment::_initializationCode, "C++ code that sets the fields of the environment at each replication, with set(field, value)."),
 		code("UpdateCode", &RuleEnvironment::_updateCode, "C++ code that changes the fields with the messages received in the round, with received, get, set and random."),
 		code("Includes", &RuleEnvironment::_includes, "Includes and declarations used by the code, such as the types of the objects kept in fields."),
@@ -31,7 +31,7 @@ RuleEnvironment::RuleEnvironment(Model* model, std::string name)
 			[this]() { return _cppCompiler != nullptr ? _cppCompiler->getName() : std::string(""); },
 			[this](std::string name) { setCppCompiler(_findCppCompiler(_parentModel, name)); },
 			Util::TypeOf<RuleEnvironment>(), getName(), "CppCompiler", "CppCompiler that compiles the code at the model check.")};
-	for (SimulationControl* control : controls) {
+	for (GenesysKernel::SimulationControl* control : controls) {
 		_parentModel->getControls()->insert(control);
 		_addSimulationControl(control);
 	}

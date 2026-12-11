@@ -97,9 +97,9 @@ public: // trying to get infos about ModelDataElements refered in expressions (s
 	void clearReferedDataElements();
 	void addRefered(std::pair<std::string,std::string> referedElement);
 
-public: // SimulationResponse / SimulationControl helpers for parser semantics
-	SimulationResponse* findSimulationResponse(const std::string& name) const;
-	SimulationControl* findSimulationControl(const std::string& name) const;
+public: // GenesysKernel::SimulationResponse / GenesysKernel::SimulationControl helpers for parser semantics
+	GenesysKernel::SimulationResponse* findSimulationResponse(const std::string& name) const;
+	GenesysKernel::SimulationControl* findSimulationControl(const std::string& name) const;
 	double getSimulationResponseValueAsDouble(const std::string& name) const;
 	double getSimulationControlValueAsDouble(const std::string& name) const;
 	double stringToDoubleOrWarn(const std::string& sourceType, const std::string& symbolName, const std::string& valueText) const;

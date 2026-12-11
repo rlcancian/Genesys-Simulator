@@ -615,8 +615,8 @@ TEST_F(AgentsTest, PropertiesAreEditableInThePropertyEditor) {
 	agents({"A", "B"}, [](const AgentPerception&, const TestWorldModel*, TestDecision*) {});
 	channel("A", "B");
 	environment();
-	auto control = [](ModelDataDefinition* element, const std::string& name) -> SimulationControl* {
-		for (SimulationControl* control : *element->getSimulationControls()->list()) {
+	auto control = [](ModelDataDefinition* element, const std::string& name) -> GenesysKernel::SimulationControl* {
+		for (GenesysKernel::SimulationControl* control : *element->getSimulationControls()->list()) {
 			if (control->getName() == name) return control;
 		}
 		return nullptr;
@@ -625,7 +625,7 @@ TEST_F(AgentsTest, PropertiesAreEditableInThePropertyEditor) {
 	control(agent("A"), "Behavior")->setValue(other->getName());
 	EXPECT_EQ(agent("A")->getBehavior(), other);
 	EXPECT_EQ(control(agent("A"), "Behavior")->getValue(), other->getName());
-	SimulationControl* worldModel = control(agent("A"), "WorldModel");
+	GenesysKernel::SimulationControl* worldModel = control(agent("A"), "WorldModel");
 	EXPECT_TRUE(worldModel->isInlineObjectProperty());
 	EXPECT_TRUE(worldModel->isReadOnly());
 	EXPECT_EQ(worldModel->getChildSimulationControls(), world("A")->getSimulationControls());
@@ -1084,8 +1084,8 @@ TEST_F(AgentsTest, TokensAndLatencyGetOneValuePerValidDecision) {
 
 TEST_F(AgentsTest, LLMPropertiesAreEditableInThePropertyEditor) {
 	consultation("");
-	auto control = [](ModelDataDefinition* element, const std::string& name) -> SimulationControl* {
-		for (SimulationControl* control : *element->getSimulationControls()->list()) {
+	auto control = [](ModelDataDefinition* element, const std::string& name) -> GenesysKernel::SimulationControl* {
+		for (GenesysKernel::SimulationControl* control : *element->getSimulationControls()->list()) {
 			if (control->getName() == name) return control;
 		}
 		return nullptr;

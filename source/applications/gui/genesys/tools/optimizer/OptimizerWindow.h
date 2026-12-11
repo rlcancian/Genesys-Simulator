@@ -29,8 +29,6 @@ namespace GenesysKernel {
 class SimulationControl;
 class SimulationResponse;
 }
-using GenesysKernel::SimulationControl;
-using GenesysKernel::SimulationResponse;
 
 class OptimizerWindow : public QMainWindow {
 public:
@@ -89,8 +87,8 @@ private:
 private:
     Simulator* _simulator = nullptr;
     OptimizerDefaultImpl1 _optimizer;
-    std::vector<SimulationControl*> _controls;
-    std::vector<SimulationResponse*> _responses;
+    std::vector<GenesysKernel::SimulationControl*> _controls;
+    std::vector<GenesysKernel::SimulationResponse*> _responses;
     QVector<double> _progressValues;
 
     QAction* _refreshModelAction = nullptr;

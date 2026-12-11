@@ -566,7 +566,7 @@ void DiffEquations::_initBetweenReplications() {
 
 
 /*
-void DiffEquations::_addSimulationControl(SimulationControl* property) {
+void DiffEquations::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 }
 */
 

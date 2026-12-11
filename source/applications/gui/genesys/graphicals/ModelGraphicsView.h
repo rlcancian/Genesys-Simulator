@@ -88,11 +88,11 @@ public:
     /** @brief Injects the property editor dependency used by scene callbacks. */
     void setPropertyEditor(GenesysKernel::PropertyEditorGenesys* propEditor);
     /** @brief Injects the property list map used by scene/editor synchronization. */
-    void setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList);
+    void setPropertyList(std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propList);
     /** @brief Injects the property-editor widget map used by scene/editor synchronization. */
-    void setPropertyEditorUI(std::map<SimulationControl*, DataComponentEditor*>* propEditorUI);
+    void setPropertyEditorUI(std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propEditorUI);
     /** @brief Injects the enum combo-box map used by scene/editor synchronization. */
-    void setComboBox(std::map<SimulationControl*, ComboBoxEnum*>* propBox);
+    void setComboBox(std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propBox);
     /** @brief Enables or disables interaction while keeping the scene wiring intact. */
     void setEnabled(bool enabled);
     /** @brief Returns the current selected items from the underlying scene. */
@@ -193,9 +193,9 @@ private:
     contextMenuEventHandlerMethod _contextMenuEventHandler;
     Simulator* _simulator = nullptr;
     GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
     QWidget* _parentWidget;
     bool _notifyGraphicalModelEventHandlers = true;
     bool _ruleVisible = false;

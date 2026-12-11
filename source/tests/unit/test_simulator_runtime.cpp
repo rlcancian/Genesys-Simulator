@@ -272,10 +272,10 @@ static unsigned int g_countingWaitingProbeDestructorCount = 0;
 static unsigned int g_countingSequenceStepProbeDestructorCount = 0;
 
 // Tracks owned-property deletion through ModelDataDefinition teardown.
-class CountingSimulationControlProbe : public SimulationControl {
+class CountingSimulationControlProbe : public GenesysKernel::SimulationControl {
 public:
     CountingSimulationControlProbe(const std::string& elementName, const std::string& propertyName)
-        : SimulationControl("CountingSimulationControlProbe", elementName, propertyName, "") {}
+        : GenesysKernel::SimulationControl("CountingSimulationControlProbe", elementName, propertyName, "") {}
 
     ~CountingSimulationControlProbe() override {
         ++g_countingControlProbeDestructorCount;
@@ -301,7 +301,7 @@ public:
         _internalDataInsert(key, child);
     }
 
-    void AttachOwnedProperty(SimulationControl* property) {
+    void AttachOwnedProperty(GenesysKernel::SimulationControl* property) {
         _addSimulationControl(property);
     }
 
@@ -2328,8 +2328,8 @@ TEST(SimulatorRuntimeTest, AttributeInitialValuePropertyUsesMultiLineTextEditorH
 
     Attribute attribute(model, "AttributeMatrixEditorHint");
 
-    SimulationControl* initialValueControl = nullptr;
-    for (SimulationControl* control : *model->getControls()->list()) {
+    GenesysKernel::SimulationControl* initialValueControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *model->getControls()->list()) {
         if (control == nullptr) {
             continue;
         }
@@ -2541,7 +2541,7 @@ TEST(SimulatorRuntimeTest, ModelDataDefinitionDestructorRemovesOwnedPropertyAlso
     auto* ownedProperty = new CountingSimulationControlProbe(owner->getName(), "OwnedControlAndResponse");
     // Registers the same owned property in controls and responses so destructor cleanup must remove both references.
     model->getControls()->insert(ownedProperty);
-    model->getResponses()->insert(static_cast<SimulationResponse*>(ownedProperty));
+    model->getResponses()->insert(static_cast<GenesysKernel::SimulationResponse*>(ownedProperty));
     owner->AttachOwnedProperty(ownedProperty);
 
     EXPECT_EQ(model->getControls()->size(), controlsAfterOwnerConstruction + 1);
@@ -3902,8 +3902,8 @@ TEST(SimulatorRuntimeTest, SetSimulationControlExposesTypedListContract) {
     SetProbe set(model, "SetControlTyped");
     set.setAllowedElementTypes({Util::TypeOf<Resource>(), Util::TypeOf<Queue>()});
 
-    SimulationControl* elementSetControl = nullptr;
-    for (SimulationControl* control : *set.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* elementSetControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *set.getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "ElementSet") {
             elementSetControl = control;
             break;
@@ -4140,7 +4140,7 @@ TEST(SimulatorRuntimeTest, StorageRegistersMainControlsAsOwnedProperties) {
     bool hasCapacity = false;
     bool hasTotalArea = false;
     bool hasUnitsPerArea = false;
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         ASSERT_NE(control, nullptr);
         hasCapacity = hasCapacity || control->getName() == "Capacity";
         hasTotalArea = hasTotalArea || control->getName() == "TotalArea";
@@ -4659,7 +4659,7 @@ TEST(SimulatorRuntimeTest, TemplateDataDefinitionRegistersMainControlsAsOwnedPro
 
     bool hasSomeString = false;
     bool hasSomeUint = false;
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         ASSERT_NE(control, nullptr);
         hasSomeString = hasSomeString || control->getName() == "SomeString";
         hasSomeUint = hasSomeUint || control->getName() == "SomeUint";
@@ -5209,7 +5209,7 @@ TEST(SimulatorRuntimeTest, BufferExposesAllSimulationControlsAsProperties) {
 
     BufferProbe buffer(model, "BufferProperties");
     std::vector<std::string> propertyNames;
-    for (SimulationControl* control : *buffer.getSimulationControls()->list()) {
+    for (GenesysKernel::SimulationControl* control : *buffer.getSimulationControls()->list()) {
         propertyNames.push_back(control->getName());
     }
 
@@ -5494,8 +5494,8 @@ TEST(SimulatorRuntimeTest, EnterStationReferenceCanBeSelectedAndRemovedThroughSi
 
     Station station(model, "EnterReferenceStation");
     EnterProbe enter(model, "EnterReference");
-    SimulationControl* stationControl = nullptr;
-    for (SimulationControl* control : *enter.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* stationControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *enter.getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "Station") {
             stationControl = control;
             break;
@@ -6872,8 +6872,8 @@ TEST(SimulatorRuntimeTest, AssignmentBooleanControlAcceptsTextAndNumericValuesWi
     Simulator simulator;
     Model* model = simulator.getModelManager()->newModel();
     Assignment assignment(model, "Entity.boolDestination", "1", true);
-    SimulationControl* destinationType = nullptr;
-    for (SimulationControl* control : *assignment.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* destinationType = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assignment.getSimulationControls()->list()) {
         if (control->getName() == "DestinationIsAttribute") destinationType = control;
     }
     ASSERT_NE(destinationType, nullptr);
@@ -6929,8 +6929,8 @@ TEST(SimulatorRuntimeTest, AssignListEditorCreationExposesAssignmentChildPropert
 
     AssignProbe assign(model, "AssignListEditorCreation");
 
-    SimulationControl* assignmentsControl = nullptr;
-    for (SimulationControl* control : *assign.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* assignmentsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assign.getSimulationControls()->list()) {
         if (control->getName() == "Assignments") {
             assignmentsControl = control;
             break;
@@ -6942,12 +6942,12 @@ TEST(SimulatorRuntimeTest, AssignListEditorCreationExposesAssignmentChildPropert
     ASSERT_TRUE(assignmentsControl->createNewListElement());
     ASSERT_EQ(assign.getAssignments()->size(), 1u);
 
-    List<SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControls, nullptr);
     EXPECT_EQ(childControls->size(), 3u);
 
     std::vector<std::string> childNames;
-    for (SimulationControl* child : *childControls->list()) {
+    for (GenesysKernel::SimulationControl* child : *childControls->list()) {
         childNames.push_back(child->getName());
     }
 
@@ -6979,8 +6979,8 @@ TEST(SimulatorRuntimeTest, AssignDirectListInsertMaterializesChildPropertiesOnDe
     AssignProbe assign(model, "AssignDirectInsertMaterializes");
     assign.getAssignments()->insert(new Assignment("Entity.attrDirectInsert", "99", true));
 
-    SimulationControl* assignmentsControl = nullptr;
-    for (SimulationControl* control : *assign.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* assignmentsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assign.getSimulationControls()->list()) {
         if (control->getName() == "Assignments") {
             assignmentsControl = control;
             break;
@@ -6989,11 +6989,11 @@ TEST(SimulatorRuntimeTest, AssignDirectListInsertMaterializesChildPropertiesOnDe
 
     ASSERT_NE(assignmentsControl, nullptr);
 
-    List<SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControls, nullptr);
     EXPECT_EQ(childControls->size(), 3u);
 
-    List<SimulationControl*>* childControlsSecondLookup = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControlsSecondLookup = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControlsSecondLookup, nullptr);
     EXPECT_EQ(childControlsSecondLookup->size(), 3u);
 }
@@ -7088,8 +7088,8 @@ TEST(SimulatorRuntimeTest, AssignGuiDestinationEditCreatesAndAttachesDestination
 
     AssignProbe assign(model, "AssignGuiEditCreatesDestination");
 
-    SimulationControl* assignmentsControl = nullptr;
-    for (SimulationControl* control : *assign.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* assignmentsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assign.getSimulationControls()->list()) {
         if (control->getName() == "Assignments") {
             assignmentsControl = control;
             break;
@@ -7099,12 +7099,12 @@ TEST(SimulatorRuntimeTest, AssignGuiDestinationEditCreatesAndAttachesDestination
     ASSERT_NE(assignmentsControl, nullptr);
     ASSERT_TRUE(assignmentsControl->createNewListElement());
 
-    List<SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControls, nullptr);
 
-    SimulationControl* destinationControl = nullptr;
-    SimulationControl* attributeNotVariableControl = nullptr;
-    for (SimulationControl* child : *childControls->list()) {
+    GenesysKernel::SimulationControl* destinationControl = nullptr;
+    GenesysKernel::SimulationControl* attributeNotVariableControl = nullptr;
+    for (GenesysKernel::SimulationControl* child : *childControls->list()) {
         if (child->getName() == "Destination") {
             destinationControl = child;
         } else if (child->getName() == "DestinationIsAttribute") {
@@ -12303,8 +12303,8 @@ TEST(SimulatorRuntimeTest, VariableInitialValuePropertyUsesTextEditorHint) {
 
     Variable variable(model, "MatrixVariableEditorHint");
 
-    SimulationControl* initialValueControl = nullptr;
-    for (SimulationControl* control : *model->getControls()->list()) {
+    GenesysKernel::SimulationControl* initialValueControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *model->getControls()->list()) {
         if (control == nullptr) {
             continue;
         }
@@ -12331,8 +12331,8 @@ TEST(SimulatorRuntimeTest, GroProgramSourceCodePropertyUsesCodeEditorHint) {
 
     GroProgram groProgram(model, "GroProgramEditorHint");
 
-    SimulationControl* sourceCodeControl = nullptr;
-    for (SimulationControl* control : *model->getControls()->list()) {
+    GenesysKernel::SimulationControl* sourceCodeControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *model->getControls()->list()) {
         if (control == nullptr) {
             continue;
         }

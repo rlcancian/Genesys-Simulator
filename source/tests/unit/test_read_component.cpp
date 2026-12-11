@@ -106,8 +106,8 @@ TEST(ReadPluginIntrospectionRegression, EmptyRecordTemplateCompletionIsNotReport
 
 TEST_F(ReadFixture, PropertyEditorCreatesNamedDestinationsAndExposesChildControls) {
     auto* read = reader();
-    SimulationControl* destinationsControl = nullptr;
-    for (SimulationControl* control : *read->getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* destinationsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *read->getSimulationControls()->list()) {
         if (control->getName() == "Destinations") {
             destinationsControl = control;
             break;
@@ -130,8 +130,8 @@ TEST_F(ReadFixture, PropertyEditorCreatesNamedDestinationsAndExposesChildControl
 
 TEST_F(ReadFixture, PropertyEditorDefaultCreationAllowsChildNamingAndReordering) {
     auto* read = reader();
-    SimulationControl* destinationsControl = nullptr;
-    for (SimulationControl* control : *read->getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* destinationsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *read->getSimulationControls()->list()) {
         if (control->getName() == "Destinations") {
             destinationsControl = control;
             break;
@@ -144,8 +144,8 @@ TEST_F(ReadFixture, PropertyEditorDefaultCreationAllowsChildNamingAndReordering)
     EXPECT_TRUE(read->getDestinations()->getAtRank(0)->getDestination().empty());
     auto* firstControls = destinationsControl->getChildSimulationControls(0);
     ASSERT_NE(firstControls, nullptr);
-    SimulationControl* firstDestination = nullptr;
-    for (SimulationControl* control : *firstControls->list()) {
+    GenesysKernel::SimulationControl* firstDestination = nullptr;
+    for (GenesysKernel::SimulationControl* control : *firstControls->list()) {
         if (control->getName() == "Destination") firstDestination = control;
     }
     ASSERT_NE(firstDestination, nullptr);
@@ -155,7 +155,7 @@ TEST_F(ReadFixture, PropertyEditorDefaultCreationAllowsChildNamingAndReordering)
     ASSERT_TRUE(destinationsControl->createNewListElement());
     auto* secondControls = destinationsControl->getChildSimulationControls(1);
     ASSERT_NE(secondControls, nullptr);
-    for (SimulationControl* control : *secondControls->list()) {
+    for (GenesysKernel::SimulationControl* control : *secondControls->list()) {
         if (control->getName() == "Destination") control->setValue("SecondInput");
     }
     ASSERT_EQ(read->getDestinations()->size(), 2u);
@@ -179,8 +179,8 @@ TEST_F(ReadFixture, DestinationKindAcceptsQtBooleanTextInBothDirections) {
     ASSERT_EQ(read->getDestinations()->size(), 1u);
     auto* destination = read->getDestinations()->getAtRank(0);
     ASSERT_NE(destination, nullptr);
-    SimulationControl* kind = nullptr;
-    for (SimulationControl* control : *destination->getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* kind = nullptr;
+    for (GenesysKernel::SimulationControl* control : *destination->getSimulationControls()->list()) {
         if (control->getName() == "AttributeNotVariable") kind = control;
     }
     ASSERT_NE(kind, nullptr);
@@ -484,8 +484,8 @@ TEST(ReadDestinationOwnership, DisallowsShallowCopiesOfOwnedSimulationControls) 
 
 TEST_F(ReadFixture, SourceEnumControlMatchesPropertyEditorIndexEncoding) {
     auto* read = reader();
-    SimulationControl* source = nullptr;
-    for (SimulationControl* control : *read->getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* source = nullptr;
+    for (GenesysKernel::SimulationControl* control : *read->getSimulationControls()->list()) {
         if (control->getName() == "ReadFromType") source = control;
     }
     ASSERT_NE(source, nullptr);

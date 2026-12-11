@@ -114,8 +114,8 @@ TEST(SearchRemoveRuntimeTest, ClearingOneSharedQueueReferenceKeepsTheQueueAndOth
     RemoveProbe remove(model, "SharedRemove");
     search.setSearchIn(&queue);
     remove.setRemoveFrom(&queue);
-    SimulationControl* searchReference = nullptr;
-    SimulationControl* removeReference = nullptr;
+    GenesysKernel::SimulationControl* searchReference = nullptr;
+    GenesysKernel::SimulationControl* removeReference = nullptr;
     for (auto* control : *search.getSimulationControls()->list())
         if (control->getName() == "SearchIn") searchReference = control;
     for (auto* control : *remove.getSimulationControls()->list())

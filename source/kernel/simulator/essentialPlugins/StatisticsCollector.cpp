@@ -51,7 +51,7 @@ StatisticsCollector::StatisticsCollector(Model* model, std::string name, ModelDa
 }
 
 StatisticsCollector::~StatisticsCollector() {
-	for (SimulationResponse* response : _ownedResponses) {
+	for (GenesysKernel::SimulationResponse* response : _ownedResponses) {
 		if (response == nullptr) {
 			continue;
 		}
@@ -66,7 +66,7 @@ StatisticsCollector::~StatisticsCollector() {
 	delete collector;
 }
 
-void StatisticsCollector::_addOwnedResponse(SimulationResponse* response) {
+void StatisticsCollector::_addOwnedResponse(GenesysKernel::SimulationResponse* response) {
 	if (response == nullptr) {
 		return;
 	}

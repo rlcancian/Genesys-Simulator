@@ -47,9 +47,9 @@ public:
         const QSet<QString>& graphicallyRepresentedModelObjects = {},
         const QSet<QString>& editableModelObjects = {},
         GenesysKernel::PropertyEditorGenesys* peg = nullptr,
-        std::map<SimulationControl*, DataComponentProperty*>* pl = nullptr,
-        std::map<SimulationControl*, DataComponentEditor*>* peUI = nullptr,
-        std::map<SimulationControl*, ComboBoxEnum*>* pb = nullptr
+        std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* pl = nullptr,
+        std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* peUI = nullptr,
+        std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* pb = nullptr
         );
     void setActiveGraphicsItem(QGraphicsItem* item);
 
@@ -76,7 +76,7 @@ private:
     struct Binding {
         BindingKind kind = BindingKind::Kernel;
         ModelDataDefinition* owner = nullptr;
-        SimulationControl* control = nullptr;
+        GenesysKernel::SimulationControl* control = nullptr;
         GenesysKernel::GenesysPropertyDescriptor descriptor;
         bool isObjectSelector = false;
         bool isModelObjectAction = false;
@@ -135,23 +135,23 @@ private:
     void _populateGraphicsProperties(QGraphicsItem* item);
     void _appendDescriptorRecursively(
         QtProperty* parent,
-        SimulationControl* control,
-        std::set<const SimulationControl*>& recursionPath,
+        GenesysKernel::SimulationControl* control,
+        std::set<const GenesysKernel::SimulationControl*>& recursionPath,
         int depth = 0
         );
 
     QtProperty* _createLeafProperty(const GenesysKernel::GenesysPropertyDescriptor& desc);
     QtProperty* _createObjectListProperty(
-        SimulationControl* control,
+        GenesysKernel::SimulationControl* control,
         const GenesysKernel::GenesysPropertyDescriptor& desc,
-        std::set<const SimulationControl*>& recursionPath,
+        std::set<const GenesysKernel::SimulationControl*>& recursionPath,
         int depth
         );
     QtProperty* _createModelObjectActionProperty(const GenesysKernel::GenesysPropertyDescriptor& desc);
     bool _isObjectListProperty(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
     bool _isKernelEditingEnabled(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
     bool _hasGraphicalRepresentation(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
-    bool _isModelObjectActionProperty(const GenesysKernel::GenesysPropertyDescriptor& desc, SimulationControl* control) const;
+    bool _isModelObjectActionProperty(const GenesysKernel::GenesysPropertyDescriptor& desc, GenesysKernel::SimulationControl* control) const;
     ModelObjectRelation _relationForDataDefinition(ModelDataDefinition* dataDefinition) const;
     ModelDataDefinition* _referencedModelDataDefinition(const Binding& binding) const;
     QString _modelObjectTypeName(const GenesysKernel::GenesysPropertyDescriptor& desc) const;
@@ -246,9 +246,9 @@ private:
     bool _activeKernelObjectReadOnly = false;
     GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
 
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
 
     QtVariantPropertyManager* _variantManager = nullptr;
     QtGroupPropertyManager* _groupManager = nullptr;
@@ -262,7 +262,7 @@ private:
     QMap<QtProperty*, Binding> _bindings;
     QMap<QtProperty*, QStringList> _enumNames;
     QMap<QtProperty*, std::vector<ObjectListAction>> _objectListActions;
-    SimulationControl* _pendingListSelection = nullptr;
+    GenesysKernel::SimulationControl* _pendingListSelection = nullptr;
     int _pendingListSelectionIndex = -1;
     QMap<QtProperty*, std::vector<ModelObjectAction>> _modelObjectActions;
     ModelChangedCallback _modelChangedCallback;

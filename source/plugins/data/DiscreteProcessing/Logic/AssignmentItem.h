@@ -64,9 +64,9 @@ public:
 	// TODO: don't have name
 	std::string getName() const;
 
-	GenesysKernel::List<SimulationControl*>* getSimulationControls() const;
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
 	void ensureSimulationControls(Model* model);
-    void _addSimulationControl(SimulationControl* control);
+    void _addSimulationControl(GenesysKernel::SimulationControl* control);
 
 	std::string getTypeDC() {return _typeDC;};
 public:
@@ -80,7 +80,7 @@ private:
 	std::string _typeDC;
 	std::function<void(Assignment&)> _changeCallback = nullptr;
 
-	GenesysKernel::List<SimulationControl*>* _simulationControls = new GenesysKernel::List<SimulationControl*>();
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* _simulationControls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
 };
 
 

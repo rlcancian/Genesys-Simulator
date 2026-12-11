@@ -40,7 +40,7 @@ public:
     void setStation(Station* _station);
 
     std::string getName();
-    void _addSimulationControl(SimulationControl* control);
+    void _addSimulationControl(GenesysKernel::SimulationControl* control);
     GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
 
     std::string getTypeDC() {return _typeDC;};

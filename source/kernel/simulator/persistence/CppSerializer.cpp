@@ -88,7 +88,7 @@ static std::string cppStringLiteral(const std::string& text) {
     return "\"" + escaped + "\"";
 }
 
-static bool shouldEmitSimulationControl(SimulationControl* control) {
+static bool shouldEmitSimulationControl(GenesysKernel::SimulationControl* control) {
     if (control == nullptr || control->isReadOnly()) {
         return false;
     }
@@ -172,7 +172,7 @@ bool CppSerializer::dump(std::ostream& output) {
     output << indent(1) << "if (element == nullptr) {\n";
     output << indent(2) << "throw std::runtime_error(\"Cannot set property on null model element\");\n";
     output << indent(1) << "}\n";
-    output << indent(1) << "for (SimulationControl* control : *element->getSimulationControls()->list()) {\n";
+    output << indent(1) << "for (GenesysKernel::SimulationControl* control : *element->getSimulationControls()->list()) {\n";
     output << indent(2) << "if (control == nullptr || control->getName() != propertyName) {\n";
     output << indent(3) << "continue;\n";
     output << indent(2) << "}\n";
@@ -192,7 +192,7 @@ bool CppSerializer::dump(std::ostream& output) {
     output << indent(2) << "control->setValue(value);\n";
     output << indent(2) << "return;\n";
     output << indent(1) << "}\n";
-    output << indent(1) << "throw std::runtime_error(\"SimulationControl not found: \" + propertyName);\n";
+    output << indent(1) << "throw std::runtime_error(\"GenesysKernel::SimulationControl not found: \" + propertyName);\n";
     output << indent(0) << "}\n";
     output << indent(0) << "\n";
 
@@ -242,7 +242,7 @@ bool CppSerializer::dump(std::ostream& output) {
         if (element == nullptr || element->getSimulationControls() == nullptr) {
             continue;
         }
-        for (SimulationControl* control : *element->getSimulationControls()->list()) {
+        for (GenesysKernel::SimulationControl* control : *element->getSimulationControls()->list()) {
             if (!shouldEmitSimulationControl(control)) {
                 continue;
             }

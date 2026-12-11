@@ -1417,12 +1417,12 @@ void GenesysShell::cmdModel() {
 		return;
 	}
 	if (action == "controls") {
-		List<SimulationControl*>* controls = facade.modelGetControls();
+		List<GenesysKernel::SimulationControl*>* controls = facade.modelGetControls();
 		if (controls == nullptr || controls->size() == 0) {
 			cout << "No simulation controls" << endl;
 			return;
 		}
-		for (SimulationControl* control : *controls->list()) {
+		for (GenesysKernel::SimulationControl* control : *controls->list()) {
 			if (control != nullptr) {
 				cout << control->show() << endl;
 			}
@@ -1430,12 +1430,12 @@ void GenesysShell::cmdModel() {
 		return;
 	}
 	if (action == "responses") {
-		List<SimulationResponse*>* responses = facade.modelGetResponses();
+		List<GenesysKernel::SimulationResponse*>* responses = facade.modelGetResponses();
 		if (responses == nullptr || responses->size() == 0) {
 			cout << "No simulation responses" << endl;
 			return;
 		}
-		for (SimulationResponse* response : *responses->list()) {
+		for (GenesysKernel::SimulationResponse* response : *responses->list()) {
 			if (response != nullptr) {
 				cout << response->show() << endl;
 			}

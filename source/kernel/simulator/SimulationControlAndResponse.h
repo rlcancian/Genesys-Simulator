@@ -13,7 +13,6 @@
 #include "../util/List.h"
 
 namespace GenesysKernel { class ModelDataDefinition; }
-using GenesysKernel::ModelDataDefinition;
 
 namespace GenesysKernel {
 
@@ -1408,49 +1407,3 @@ private:
 };
 
 } // namespace GenesysKernel
-
-// Temporary compatibility bridges during the namespace migration.
-using GenesysKernel::SourceCodeString;
-using GenesysKernel::PropertyGenesysBase;
-using GenesysKernel::PropertyGenesys;
-using GenesysKernel::SimulationResponse;
-using GenesysKernel::SimulationControlEditorHint;
-using GenesysKernel::SimulationControl;
-using GenesysKernel::GetterString;
-using GenesysKernel::SetterString;
-using GenesysKernel::ValidatorString;
-using GenesysKernel::SimulationControlString;
-using GenesysKernel::GetterSourceCodeString;
-using GenesysKernel::SetterSourceCodeString;
-using GenesysKernel::SimulationControlSourceCodeString;
-using GenesysKernel::GetterDouble;
-using GenesysKernel::SetterDouble;
-using GenesysKernel::SimulationResponseDouble;
-using GenesysKernel::SimulationControlDouble;
-using GenesysKernel::GetterBool;
-using GenesysKernel::SetterBool;
-using GenesysKernel::SimulationControlBool;
-using GenesysKernel::GetterUInt;
-using GenesysKernel::SetterUInt;
-using GenesysKernel::SimulationControlUInt;
-using GenesysKernel::GetterUShort;
-using GenesysKernel::SetterUShort;
-using GenesysKernel::SimulationControlUShort;
-using GenesysKernel::GetterInt;
-using GenesysKernel::SetterInt;
-using GenesysKernel::SimulationControlInt;
-using GenesysKernel::GetterTimeUnit;
-using GenesysKernel::SetterTimeUnit;
-using GenesysKernel::SimulationControlTimeUnit;
-using GenesysKernel::GetterGeneric;
-using GenesysKernel::SetterGeneric;
-using GenesysKernel::AdderGeneric;
-using GenesysKernel::RemoverGeneric;
-using GenesysKernel::DefineSimulationGetter;
-using GenesysKernel::DefineSimulationSetter;
-using GenesysKernel::SimulationControlGeneric;
-using GenesysKernel::SimulationControlGenericEnum;
-using GenesysKernel::SimulationControlGenericClass;
-using GenesysKernel::SimulationControlGenericClassNotDC;
-using GenesysKernel::SimulationControlGenericList;
-using GenesysKernel::SimulationControlGenericListPointer;

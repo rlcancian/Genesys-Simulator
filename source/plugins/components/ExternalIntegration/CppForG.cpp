@@ -57,13 +57,13 @@ CppForG::CppForG(Model* model, std::string name, bool createOwnedCompiler)
 	}
 
 	SimulationControlSourceCodeString* propDispatchEvent = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getOnDispatchEventCode()); }, [this](SourceCodeString value) { setOnDispatchEventCode(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getOnDispatchEventCode()); }, [this](GenesysKernel::SourceCodeString value) { setOnDispatchEventCode(value.str()); },
 									Util::TypeOf<CppForG>(), getName(), "OnDispatchEventCode", "");
 	SimulationControlSourceCodeString* propBetweenRep = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getInitBetweenReplicationCode()); }, [this](SourceCodeString value) { setInitBetweenReplicationCode(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getInitBetweenReplicationCode()); }, [this](GenesysKernel::SourceCodeString value) { setInitBetweenReplicationCode(value.str()); },
 									Util::TypeOf<CppForG>(), getName(), "InitBetweenReplicationCode", "");
 	SimulationControlSourceCodeString* propIncludes = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getIncludesCode()); }, [this](SourceCodeString value) { setIncludesCode(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getIncludesCode()); }, [this](GenesysKernel::SourceCodeString value) { setIncludesCode(value.str()); },
 									Util::TypeOf<CppForG>(), getName(), "IncludesCode", "");
 	SimulationControlGenericClass<CppCompiler*, Model*, CppCompiler>* propCppCompiler = new SimulationControlGenericClass<CppCompiler*, Model*, CppCompiler>(
 									_parentModel,

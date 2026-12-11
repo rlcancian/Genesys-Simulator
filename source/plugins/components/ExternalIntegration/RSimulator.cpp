@@ -55,11 +55,11 @@ RSimulator::RSimulator(Model* model, std::string name)
 			std::bind(&RSimulator::getWorkingDirectory, this), std::bind(&RSimulator::setWorkingDirectory, this, std::placeholders::_1),
 			Util::TypeOf<RSimulator>(), getName(), "WorkingDirectory", "");
 	SimulationControlSourceCodeString* propPreludeScript = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getPreludeScript()); }, [this](SourceCodeString value) { setPreludeScript(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getPreludeScript()); }, [this](GenesysKernel::SourceCodeString value) { setPreludeScript(value.str()); },
 			Util::TypeOf<RSimulator>(), getName(), "PreludeScript", "");
 	SimulationControlSourceCodeString* propCommandList = new SimulationControlSourceCodeString(
-			[this]() { return SourceCodeString(getCommandList()); },
-			[this](SourceCodeString value) { setCommandList(value.str()); },
+			[this]() { return GenesysKernel::SourceCodeString(getCommandList()); },
+			[this](GenesysKernel::SourceCodeString value) { setCommandList(value.str()); },
 			Util::TypeOf<RSimulator>(), getName(), "CommandList", "");
 
 	_parentModel->getControls()->insert(propRExecutable);

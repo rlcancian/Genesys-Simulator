@@ -241,9 +241,9 @@ namespace {
         links->append(link);
     }
 
-    void collectEditableReferencedDataDefinitions(List<SimulationControl*>* controls,
+    void collectEditableReferencedDataDefinitions(List<GenesysKernel::SimulationControl*>* controls,
                                                   QSet<ModelDataDefinition*>* editableDefinitions,
-                                                  std::set<const SimulationControl*>* recursionPath,
+                                                  std::set<const GenesysKernel::SimulationControl*>* recursionPath,
                                                   bool hasModelLevelFilter,
                                                   unsigned int modelLevelFilter,
                                                   int depth = 0) {
@@ -251,7 +251,7 @@ namespace {
             return;
         }
 
-        for (SimulationControl* control : *controls->list()) {
+        for (GenesysKernel::SimulationControl* control : *controls->list()) {
             if (control == nullptr || recursionPath->find(control) != recursionPath->end()) {
                 continue;
             }
@@ -347,7 +347,7 @@ namespace {
             return;
         }
 
-        for (SimulationControl* control : *component->getSimulationControls()->list()) {
+        for (GenesysKernel::SimulationControl* control : *component->getSimulationControls()->list()) {
             const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
             for (const auto& attachedData : *component->getAttachedData()) {
                 ModelDataDefinition* dataDefinition = attachedData.second;
@@ -382,7 +382,7 @@ namespace {
             return editableDefinitions;
         }
 
-        std::set<const SimulationControl*> recursionPath;
+        std::set<const GenesysKernel::SimulationControl*> recursionPath;
         if (model->getComponentManager() != nullptr) {
             for (ModelComponent* component : *model->getComponentManager()->getAllComponents()) {
                 if (belongsToModelLevel(component, hasModelLevelFilter, modelLevelFilter)) {
@@ -440,12 +440,12 @@ namespace {
     }
 
     void collectVisibleReferencedDataDefinitions(
-        List<SimulationControl*>* controls,
+        List<GenesysKernel::SimulationControl*>* controls,
         ModelGraphicsScene* scene,
         const QSet<ModelDataDefinition*>& editableDefinitions,
         QSet<ModelDataDefinition*>* visibleDataDefinitions,
         std::map<ModelDataDefinition*, DataDefinitionDisplayCategory>* visibleCategories,
-        std::set<const SimulationControl*>* recursionPath,
+        std::set<const GenesysKernel::SimulationControl*>* recursionPath,
         bool hasModelLevelFilter,
         unsigned int modelLevelFilter,
         int depth = 0
@@ -466,7 +466,7 @@ namespace {
             registerVisibleDataDefinition(child, category, visibleDataDefinitions, visibleCategories);
         };
 
-        for (SimulationControl* control : *controls->list()) {
+        for (GenesysKernel::SimulationControl* control : *controls->list()) {
             if (control == nullptr || recursionPath->find(control) != recursionPath->end()) {
                 continue;
             }
@@ -511,13 +511,13 @@ namespace {
     }
 
     void collectPropertyReferencedLayoutLinks(
-        List<SimulationControl*>* controls,
+        List<GenesysKernel::SimulationControl*>* controls,
         const std::map<ModelDataDefinition*, GraphicalModelDataDefinition*>& dataDefinitionMap,
         const std::map<ModelDataDefinition*, DataDefinitionDisplayCategory>& visibleCategories,
         QList<DataDefinitionLayoutLink>* upperLinks,
         QList<DataDefinitionLayoutLink>* lowerStatisticsLinks,
         QList<DataDefinitionLayoutLink>* lowerSharedLinks,
-        std::set<const SimulationControl*>* recursionPath,
+        std::set<const GenesysKernel::SimulationControl*>* recursionPath,
         int depth = 0
         ) {
         if (controls == nullptr || upperLinks == nullptr || lowerStatisticsLinks == nullptr
@@ -550,7 +550,7 @@ namespace {
             }
         };
 
-        for (SimulationControl* control : *controls->list()) {
+        for (GenesysKernel::SimulationControl* control : *controls->list()) {
             if (control == nullptr || recursionPath->find(control) != recursionPath->end()) {
                 continue;
             }
@@ -922,7 +922,7 @@ void GraphicalModelBuilder::synchronizeGraphicalDataDefinitionsLayer(Simulator* 
     QSet<ModelDataDefinition*> visibleDataDefinitions;
     QSet<ModelDataDefinition*> expandedDataDefinitions;
     std::map<ModelDataDefinition*, DataDefinitionDisplayCategory> visibleCategories;
-    std::set<const SimulationControl*> recursivePropertyRecursionPath;
+    std::set<const GenesysKernel::SimulationControl*> recursivePropertyRecursionPath;
 
     std::function<void(ModelDataDefinition*)> expandVisibleDataDefinition =
         [&](ModelDataDefinition* owner) {
@@ -1011,7 +1011,7 @@ void GraphicalModelBuilder::synchronizeGraphicalDataDefinitionsLayer(Simulator* 
             expandVisibleDataDefinition(dataDefinition);
         }
 
-        std::set<const SimulationControl*> componentPropertyRecursionPath;
+        std::set<const GenesysKernel::SimulationControl*> componentPropertyRecursionPath;
         collectVisibleReferencedDataDefinitions(component->getSimulationControls(),
                                                scene,
                                                editablePropertyDataDefinitions,
@@ -1233,7 +1233,7 @@ void GraphicalModelBuilder::synchronizeGraphicalDataDefinitionsLayer(Simulator* 
             }
         }
 
-        std::set<const SimulationControl*> propertyRecursionPath;
+        std::set<const GenesysKernel::SimulationControl*> propertyRecursionPath;
         collectPropertyReferencedLayoutLinks(component->getSimulationControls(),
                                             dataDefinitionMap,
                                             visibleCategories,
@@ -1331,7 +1331,7 @@ void GraphicalModelBuilder::synchronizeGraphicalDataDefinitionsLayer(Simulator* 
             }
         }
 
-        std::set<const SimulationControl*> propertyRecursionPath;
+        std::set<const GenesysKernel::SimulationControl*> propertyRecursionPath;
         collectPropertyReferencedLayoutLinks(parentDefinition->getSimulationControls(),
                                             dataDefinitionMap,
                                             visibleCategories,

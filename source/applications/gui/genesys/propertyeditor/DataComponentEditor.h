@@ -23,7 +23,7 @@ public:
 
     DataComponentEditor(
         GenesysKernel::PropertyEditorGenesys* editor,
-        SimulationControl* property,
+        GenesysKernel::SimulationControl* property,
         AfterChange afterChange = {}
         );
 
@@ -36,16 +36,16 @@ public:
     ~DataComponentEditor() override = default;
 
 public:
-    void open_window(SimulationControl* property);
+    void open_window(GenesysKernel::SimulationControl* property);
     void open_window(GenesysKernel::List<GenesysKernel::SimulationControl*>* properties);
 
-    void configure_properties(SimulationControl* property);
+    void configure_properties(GenesysKernel::SimulationControl* property);
     void configure_properties(GenesysKernel::List<GenesysKernel::SimulationControl*>* properties);
 
 private:
     void _notifyChanged();
 
-    void editProperty(SimulationControl* property);
+    void editProperty(GenesysKernel::SimulationControl* property);
     void editProperty(GenesysKernel::List<GenesysKernel::SimulationControl*>* properties);
 
 private:

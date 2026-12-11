@@ -609,9 +609,9 @@ TEST(GuiExtensionManager, ProcessSubmodelStillAcceptsProcessComponentDrops) {
     QUndoStack undoStack;
     scene.setUndoStack(&undoStack);
     PropertyEditorGenesys propertyEditor;
-    std::map<SimulationControl*, DataComponentProperty*> propertyList;
-    std::map<SimulationControl*, DataComponentEditor*> propertyEditorUi;
-    std::map<SimulationControl*, ComboBoxEnum*> propertyCombo;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*> propertyEditorUi;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*> propertyCombo;
     scene.setPropertyEditor(&propertyEditor);
     scene.setPropertyList(&propertyList);
     scene.setPropertyEditorUI(&propertyEditorUi);

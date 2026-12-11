@@ -62,7 +62,7 @@ protected: //! virtual protected methods that could be overriden by derived clas
 	/*! This method is called by ModelSimulation when initianting the replication. The model should set all value for a new replication (Ex: setting back to 0 any internal counter, clearing lists, etc. */
 	//virtual void _initBetweenReplications();
 	/*! This method is not used yet. It should be usefull for new UIs */
-	// virtual void _addSimulationControl(SimulationControl* property);
+	// virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 protected:
 	// virtual void _createInternalStatisticReporters() override;
 	// virtual void _createNonEditableDataDefinitions() override;

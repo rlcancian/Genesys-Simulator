@@ -112,10 +112,10 @@ void PickableStationItem::setStation(Station* _station) {
     this->_station = _station;
 }
 
-void PickableStationItem::_addSimulationControl(SimulationControl* control) {
+void PickableStationItem::_addSimulationControl(GenesysKernel::SimulationControl* control) {
     _simulationControls->insert(control);
 }
 
-List<SimulationControl*>* PickableStationItem::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* PickableStationItem::getSimulationControls() const {
     return _simulationControls;
 }

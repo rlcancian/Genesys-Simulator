@@ -904,18 +904,18 @@ PyObject* simulatorModelGetFutureEvents(PyObject* self, PyObject*) {
 
 PyObject* simulatorModelGetControls(PyObject* self, PyObject*) {
 	auto* object = reinterpret_cast<PyGenesysSimulatorObject*>(self);
-	const List<SimulationControl*>* values = object->facade != nullptr ? object->facade->modelGetControls() : nullptr;
+	const List<GenesysKernel::SimulationControl*>* values = object->facade != nullptr ? object->facade->modelGetControls() : nullptr;
 	return createPythonListFromContainer(values != nullptr ? values->list() : nullptr,
-	                                    [](SimulationControl* control) {
+	                                    [](GenesysKernel::SimulationControl* control) {
 		                                    return PyUnicode_FromString(control != nullptr ? control->show().c_str() : "");
 	                                    });
 }
 
 PyObject* simulatorModelGetResponses(PyObject* self, PyObject*) {
 	auto* object = reinterpret_cast<PyGenesysSimulatorObject*>(self);
-	const List<SimulationResponse*>* values = object->facade != nullptr ? object->facade->modelGetResponses() : nullptr;
+	const List<GenesysKernel::SimulationResponse*>* values = object->facade != nullptr ? object->facade->modelGetResponses() : nullptr;
 	return createPythonListFromContainer(values != nullptr ? values->list() : nullptr,
-	                                    [](SimulationResponse* response) {
+	                                    [](GenesysKernel::SimulationResponse* response) {
 		                                    return PyUnicode_FromString(response != nullptr ? response->show().c_str() : "");
 	                                    });
 }

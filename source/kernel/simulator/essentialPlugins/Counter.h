@@ -68,7 +68,7 @@ protected: //! could be overriden by derived classes
 private:
 	ModelDataDefinition* _parent;
 	double /*unsigned long*/ _count = 0;
-	SimulationResponse* _countValueResponse = nullptr;
+	GenesysKernel::SimulationResponse* _countValueResponse = nullptr;
 };
 
 } // namespace Plugins

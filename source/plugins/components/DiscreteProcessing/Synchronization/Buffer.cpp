@@ -253,7 +253,7 @@ unsigned int Buffer::_handlerForSignalDataEvent(SignalData* signalData) {
 
 // void Buffer::_createAttachedAttributes() { }
 
-void Buffer::_addSimulationControl(SimulationControl* property) {
+void Buffer::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 	ModelDataDefinition::_addSimulationControl(property);
 }
 

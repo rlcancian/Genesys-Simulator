@@ -138,11 +138,11 @@ void Assignment::setChangeCallback(std::function<void(Assignment&)> callback) {
 	_changeCallback = callback;
 }
 
-void Assignment::_addSimulationControl(SimulationControl* control) {
+void Assignment::_addSimulationControl(GenesysKernel::SimulationControl* control) {
     _simulationControls->insert(control);
 }
 
-List<SimulationControl*>* Assignment::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* Assignment::getSimulationControls() const {
     return _simulationControls;
 }
 

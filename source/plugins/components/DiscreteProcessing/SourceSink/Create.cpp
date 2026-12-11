@@ -68,7 +68,7 @@ Create::Create(Model* model, std::string name) : SourceModelComponent(model, Uti
 
 	// Configure the inherited SourceModelComponent property without touching
 	// controls belonging to other model objects with the same property name.
-	for (SimulationControl* control : *getSimulationControls()->list()) {
+	for (GenesysKernel::SimulationControl* control : *getSimulationControls()->list()) {
 		if (control != nullptr && control->getName() == "TimeBetweenArrivals") {
 			control->setDynamicEnabled([this]() -> bool {
 				return this->getTimeBetweenCreationsFormula() == nullptr

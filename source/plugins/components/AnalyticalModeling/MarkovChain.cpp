@@ -205,7 +205,7 @@ ModelDataDefinition* resolveDefinitionReference(Model* model, const std::string&
 	return model->getDataManager()->getDataDefinition(Util::TypeOf<Attribute>(), parsed.second);
 }
 
-class MarkovChainDataDefinitionReferenceControl : public SimulationControl {
+class MarkovChainDataDefinitionReferenceControl : public GenesysKernel::SimulationControl {
 public:
 	MarkovChainDataDefinitionReferenceControl(Model* model,
 	                                          GetterGeneric<ModelDataDefinition*> getter,
@@ -214,7 +214,7 @@ public:
 	                                          const std::string& elementName,
 	                                          const std::string& propertyName,
 	                                          const std::string& whatsThis = "")
-	    : SimulationControl(className, elementName, propertyName, whatsThis, false, true, false),
+	    : GenesysKernel::SimulationControl(className, elementName, propertyName, whatsThis, false, true, false),
 	      _model(model),
 	      _getter(std::move(getter)),
 	      _setter(std::move(setter)) {
@@ -309,7 +309,7 @@ public:
 		_setter(definition);
 		return hasObjectInstance();
 	}
-	List<SimulationControl*>* getChildSimulationControls(int index = 0) override {
+	List<GenesysKernel::SimulationControl*>* getChildSimulationControls(int index = 0) override {
 		(void)index;
 		ModelDataDefinition* definition = getReferencedModelDataDefinition();
 		return definition != nullptr ? definition->getSimulationControls() : nullptr;

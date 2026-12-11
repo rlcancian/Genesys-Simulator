@@ -378,9 +378,9 @@ TEST(EFSMNetworkLifecycle, RefinementRuntimeControlsExposeBoundAndReadOnlyError)
     Model* model = simulator.getModelManager()->newModel();
     ASSERT_NE(model, nullptr);
     EFSMNetwork network(model, "RuntimeControls");
-    SimulationControl* limit = nullptr;
-    SimulationControl* error = nullptr;
-    for (SimulationControl* control : *network.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* limit = nullptr;
+    GenesysKernel::SimulationControl* error = nullptr;
+    for (GenesysKernel::SimulationControl* control : *network.getSimulationControls()->list()) {
         if (control == nullptr) continue;
         if (control->getName() == "Max Immediate Transitions Per Activation") limit = control;
         if (control->getName() == "Last Refinement Error") error = control;
@@ -532,8 +532,8 @@ TEST(EFSMNetworkLifecycle, RefinementReferenceControlSelectsAndRemovesWithoutCre
     ASSERT_NE(model, nullptr);
     FSMState state(model, "State");
     EFSMNetwork refinement(model, "ExistingEFSM");
-    SimulationControl* reference = nullptr;
-    for (SimulationControl* control : *state.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* reference = nullptr;
+    for (GenesysKernel::SimulationControl* control : *state.getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "Refinement Network") {
             reference = control;
             break;

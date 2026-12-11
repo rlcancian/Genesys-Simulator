@@ -289,11 +289,11 @@ public:
     /** @brief Sets the property editor dependency used by scene logic. */
     void setPropertyEditor(GenesysKernel::PropertyEditorGenesys *propEditor);
     /** @brief Sets the property list dependency used by scene logic. */
-    void setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList);
+    void setPropertyList(std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propList);
     /** @brief Sets the property-editor widget map used by scene logic. */
-    void setPropertyEditorUI(std::map<SimulationControl*, DataComponentEditor*>* propEditorUI);
+    void setPropertyEditorUI(std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propEditorUI);
     /** @brief Sets the enum combo-box map used by scene logic. */
-    void setComboBox(std::map<SimulationControl*, ComboBoxEnum*>* propCombo);
+    void setComboBox(std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propCombo);
     /** @brief Records which tree item is currently being dragged into the scene. */
     void setObjectBeingDragged(QTreeWidgetItem* objectBeingDragged);
     /** @brief Marks whether the scene is restoring persisted GUI layout. */
@@ -528,9 +528,9 @@ private:
     GRID _grid;
     Simulator* _simulator = nullptr;
     GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
     QTreeWidgetItem* _objectBeingDragged = nullptr;
     // Initialize the parent widget pointer to a known null state.
     QWidget* _parentWidget = nullptr;

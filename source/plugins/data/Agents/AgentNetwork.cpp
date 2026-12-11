@@ -51,7 +51,7 @@ AgentNetwork::AgentNetwork(Model* model, std::string name)
 	auto* perReplication = new SimulationControlBool(
 		std::bind(&AgentNetwork::isFailureLimitPerReplication, this), std::bind(&AgentNetwork::setFailureLimitPerReplication, this, std::placeholders::_1),
 		Util::TypeOf<AgentNetwork>(), getName(), "FailureLimitPerReplication", "Counts failures per replication or over all replications.");
-	for (SimulationControl* control : std::vector<SimulationControl*>{environment, limit, perReplication}) {
+	for (GenesysKernel::SimulationControl* control : std::vector<GenesysKernel::SimulationControl*>{environment, limit, perReplication}) {
 		_parentModel->getControls()->insert(control);
 		_addSimulationControl(control);
 	}

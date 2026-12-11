@@ -700,8 +700,8 @@ TEST(PropertyEditorLists, WriteElementsAreExposedAsEditableSimulationControl) {
     ASSERT_NE(model, nullptr);
 
     Write write(model, "WriteElementsProperty");
-    SimulationControl* elementsControl = nullptr;
-    for (SimulationControl* control : *write.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* elementsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *write.getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "WriteElements") {
             elementsControl = control;
             break;
@@ -2383,8 +2383,8 @@ TEST(PropertyEditorModelDataReference, WaitAndSignalSelectTheSameSignalData) {
         selector->setCurrentIndex(sharedIndex);
         drainGuiEvents();
 
-        SimulationControl* signalDataControl = nullptr;
-        for (SimulationControl* control : *component->getSimulationControls()->list()) {
+        GenesysKernel::SimulationControl* signalDataControl = nullptr;
+        for (GenesysKernel::SimulationControl* control : *component->getSimulationControls()->list()) {
             if (control != nullptr && control->getName() == "SignalData") {
                 signalDataControl = control;
                 break;
@@ -2575,8 +2575,8 @@ TEST(PropertyEditorDoubleCommit, BacteriaSignalGridSetterAndSimulationControlPre
     grid->setDiffusionRate(0.37);
     EXPECT_DOUBLE_EQ(grid->getDiffusionRate(), 0.37);
 
-    SimulationControl* diffusionControl = nullptr;
-    for (SimulationControl* control : *grid->getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* diffusionControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *grid->getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "DiffusionRate") {
             diffusionControl = control;
             break;

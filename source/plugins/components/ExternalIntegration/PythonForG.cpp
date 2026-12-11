@@ -103,12 +103,12 @@ std::string PythonForG::getInitBetweenReplicationCode() const {
 	return _initBetweenReplicationCode;
 }
 
-void PythonForG::setInitBetweenReplicationCodeProperty(SourceCodeString initBetweenReplicationCode) {
+void PythonForG::setInitBetweenReplicationCodeProperty(GenesysKernel::SourceCodeString initBetweenReplicationCode) {
 	setInitBetweenReplicationCode(initBetweenReplicationCode.str());
 }
 
-SourceCodeString PythonForG::getInitBetweenReplicationCodeProperty() const {
-	return SourceCodeString(_initBetweenReplicationCode);
+GenesysKernel::SourceCodeString PythonForG::getInitBetweenReplicationCodeProperty() const {
+	return GenesysKernel::SourceCodeString(_initBetweenReplicationCode);
 }
 
 void PythonForG::setOnDispatchEventCode(std::string onDispatchEventCode) {
@@ -122,12 +122,12 @@ std::string PythonForG::getOnDispatchEventCode() const {
 	return _onDispatchEventCode;
 }
 
-void PythonForG::setOnDispatchEventCodeProperty(SourceCodeString onDispatchEventCode) {
+void PythonForG::setOnDispatchEventCodeProperty(GenesysKernel::SourceCodeString onDispatchEventCode) {
 	setOnDispatchEventCode(onDispatchEventCode.str());
 }
 
-SourceCodeString PythonForG::getOnDispatchEventCodeProperty() const {
-	return SourceCodeString(_onDispatchEventCode);
+GenesysKernel::SourceCodeString PythonForG::getOnDispatchEventCodeProperty() const {
+	return GenesysKernel::SourceCodeString(_onDispatchEventCode);
 }
 
 void PythonForG::setForwardEntityOnError(bool forwardEntityOnError) {

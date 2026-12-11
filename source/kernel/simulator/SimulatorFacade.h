@@ -677,12 +677,12 @@ public:
         return model != nullptr ? model->getFutureEvents() : nullptr;
     }
 
-    List<SimulationControl*>* modelGetControls() const {
+    List<GenesysKernel::SimulationControl*>* modelGetControls() const {
         Model* model = currentModel_();
         return model != nullptr ? model->getControls() : nullptr;
     }
 
-    List<SimulationResponse*>* modelGetResponses() const {
+    List<GenesysKernel::SimulationResponse*>* modelGetResponses() const {
         Model* model = currentModel_();
         return model != nullptr ? model->getResponses() : nullptr;
     }

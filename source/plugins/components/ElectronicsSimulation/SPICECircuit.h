@@ -62,7 +62,7 @@ protected: /// virtual protected methods that could be overriden by derived clas
 	virtual void _createEditableDataDefinitions() override;
 	// virtual void _createAttachedAttributes() override;
 	/*! This method is not used yet. It should be usefull for new UIs */
-	// virtual void _addSimulationControl(SimulationControl* property);
+	// virtual void _addSimulationControl(GenesysKernel::SimulationControl* property);
 protected:
 
 private: /// new private user methods

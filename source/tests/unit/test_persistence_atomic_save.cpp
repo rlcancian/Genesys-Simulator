@@ -142,8 +142,8 @@ TEST(DecideConditionsEditorTest, SupportsOrderedDuplicateConditionsAndPositional
 	simulator.getPluginManager()->autoInsertPlugins();
 	Model* model = simulator.getModelManager()->newModel();
 	auto* decide = new Decide(model, "OrderedDecide");
-	SimulationControl* conditions = nullptr;
-	for (SimulationControl* control : *decide->getSimulationControls()->list()) {
+	GenesysKernel::SimulationControl* conditions = nullptr;
+	for (GenesysKernel::SimulationControl* control : *decide->getSimulationControls()->list()) {
 		if (control->getName() == "Conditions") conditions = control;
 	}
 	ASSERT_NE(conditions, nullptr);
@@ -265,7 +265,7 @@ TEST(DecideConditionsEditorTest, MovedListsAndConnectionsSurviveSaveAndLoad) {
 	assign->addAssignment(new Assignment("Entity.first", "1"));
 	assign->addAssignment(new Assignment("Entity.second", "2"));
 	for (ModelComponent* component : {static_cast<ModelComponent*>(lsode), static_cast<ModelComponent*>(assign)}) {
-		for (SimulationControl* control : *component->getSimulationControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *component->getSimulationControls()->list()) {
 			if (control->getName() == "DiffEquations" || control->getName() == "Assignments") control->moveListElement(0, 1);
 		}
 	}
@@ -346,7 +346,7 @@ TEST(DecideConditionsEditorTest, MovedNonOwningResourceListsSurviveSaveAndLoad) 
 	failure->addResource(first);
 	failure->addResource(second);
 	for (ModelDataDefinition* owner : {static_cast<ModelDataDefinition*>(resourceSet), static_cast<ModelDataDefinition*>(failure)}) {
-		for (SimulationControl* control : *owner->getSimulationControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *owner->getSimulationControls()->list()) {
 			if (control->getName() == "ElementSet" || control->getName() == "FalingResources") control->moveListElement(0, 1);
 		}
 	}
@@ -390,7 +390,7 @@ TEST(DecideConditionsEditorTest, MovedObjectListsSurviveSaveAndLoad) {
 	pick->addPickableStationItem(new PickableStationItem(secondStation, std::string("2")));
 	for (ModelComponent* component : {static_cast<ModelComponent*>(seize), static_cast<ModelComponent*>(release),
 			static_cast<ModelComponent*>(process), static_cast<ModelComponent*>(pick)}) {
-		for (SimulationControl* control : *component->getSimulationControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *component->getSimulationControls()->list()) {
 			if (control->getName() == "Requests" || control->getName() == "ReleaseRequests"
 				|| control->getName() == "SeizeRequests" || control->getName() == "PickableStationItens") {
 				control->moveListElement(0, 1);
@@ -481,15 +481,15 @@ TEST(SourceCodePropertyTest, PythonAndRCodeFieldsUseTheExistingCodeEditorContrac
 	auto* rSimulator = new RSimulator(model, "RSource");
 	auto* runner = new RSimulatorRunner(model, "RRunnerSource");
 	auto findControl = [](ModelDataDefinition* object, const std::string& property) {
-		for (SimulationControl* control : *object->getSimulationControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *object->getSimulationControls()->list()) {
 			if (control->getName() == property) return control;
 		}
-		return static_cast<SimulationControl*>(nullptr);
+		return static_cast<GenesysKernel::SimulationControl*>(nullptr);
 	};
 	for (const auto& [object, property] : std::vector<std::pair<ModelDataDefinition*, std::string>>{
 			{python, "OnDispatchEventCode"}, {rSimulator, "PreludeScript"}, {rSimulator, "CommandList"},
 			{runner, "PreludeScript"}, {runner, "Command"}}) {
-		SimulationControl* control = findControl(object, property);
+		GenesysKernel::SimulationControl* control = findControl(object, property);
 		ASSERT_NE(control, nullptr) << property;
 		EXPECT_EQ(control->preferredEditorHint(), SimulationControlEditorHint::CodeEditor) << property;
 		control->setValue("# λ\nprint(\"text\")");
@@ -507,13 +507,13 @@ TEST(SourceCodePropertyTest, OctaveRunnerCodeFieldsUseEditorAndRoundTripWithoutE
 	runner->setPreludeScript(prelude);
 	runner->setCommand(command);
 	auto findControl = [runner](const std::string& property) {
-		for (SimulationControl* control : *runner->getSimulationControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *runner->getSimulationControls()->list()) {
 			if (control->getName() == property) return control;
 		}
-		return static_cast<SimulationControl*>(nullptr);
+		return static_cast<GenesysKernel::SimulationControl*>(nullptr);
 	};
 	for (const char* property : {"PreludeScript", "Command"}) {
-		SimulationControl* control = findControl(property);
+		GenesysKernel::SimulationControl* control = findControl(property);
 		ASSERT_NE(control, nullptr) << property;
 		EXPECT_EQ(control->preferredEditorHint(), SimulationControlEditorHint::CodeEditor) << property;
 	}

@@ -270,11 +270,11 @@ std::string SeizableItem::show() {
     return "resourceType=" + std::to_string(static_cast<int> (_seizableType)) + ",resource=\"" + (_resourceOrSet != nullptr ? _resourceOrSet->getName() : "") + "\",quantityExpression=\"" + _quantityExpression + "\", selectionRule=" + std::to_string(static_cast<int> (_selectionRule)) + ", _saveAttribute=\"" + _saveAttribute + "\",index=\"" + _index + "\"";
 }
 
-void SeizableItem::_addSimulationControl(SimulationControl* control) {
+void SeizableItem::_addSimulationControl(GenesysKernel::SimulationControl* control) {
     _simulationControls->insert(control);
 }
 
-List<SimulationControl*>* SeizableItem::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* SeizableItem::getSimulationControls() const {
     return _simulationControls;
 }
 

@@ -76,8 +76,8 @@ public:
 	void setLastPreferedOrder(unsigned int lastPreferedOrder);
 	unsigned int getLastPreferedOrder() const;
 	//void setComponentManager(ModelComponentManager* _componentManager);
-	GenesysKernel::List<SimulationControl*>* getSimulationControls() const;
-	void _addSimulationControl(SimulationControl* control);
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
+	void _addSimulationControl(GenesysKernel::SimulationControl* control);
 
 	std::string getTypeDC() { return _typeDC; };
 
@@ -106,7 +106,7 @@ private:
 
 private:
 	ModelDataManager* _modeldataManager;
-	GenesysKernel::List<SimulationControl*>* _simulationControls = new GenesysKernel::List<SimulationControl*>();
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* _simulationControls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
 };
 
 #endif /* SEIZABLEITEM_H */

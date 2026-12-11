@@ -52,8 +52,8 @@ public:
 	ModelDataDefinition* getQueueable() const;
 	void setElementManager(ModelDataManager* _modeldataManager);
 	//void setComponentManager(ModelComponentManager* _componentManager);
-	GenesysKernel::List<SimulationControl*>* getSimulationControls() const;
-	void _addSimulationControl(SimulationControl* control);
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
+	void _addSimulationControl(GenesysKernel::SimulationControl* control);
 
 	std::string getTypeDC() {return _typeDC;};
 private:
@@ -76,7 +76,7 @@ private:
 private:
 	//ModelComponentManager* _componentManager;
 	ModelDataManager* _modeldataManager = nullptr;
-	GenesysKernel::List<SimulationControl*>* _simulationControls = new GenesysKernel::List<SimulationControl*>();
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* _simulationControls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
 };
 
 

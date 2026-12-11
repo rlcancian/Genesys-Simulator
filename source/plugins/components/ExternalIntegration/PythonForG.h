@@ -18,12 +18,12 @@ public:
 public:
 	void setInitBetweenReplicationCode(std::string initBetweenReplicationCode);
 	std::string getInitBetweenReplicationCode() const;
-	void setInitBetweenReplicationCodeProperty(SourceCodeString initBetweenReplicationCode);
-	SourceCodeString getInitBetweenReplicationCodeProperty() const;
+	void setInitBetweenReplicationCodeProperty(GenesysKernel::SourceCodeString initBetweenReplicationCode);
+	GenesysKernel::SourceCodeString getInitBetweenReplicationCodeProperty() const;
 	void setOnDispatchEventCode(std::string onDispatchEventCode);
 	std::string getOnDispatchEventCode() const;
-	void setOnDispatchEventCodeProperty(SourceCodeString onDispatchEventCode);
-	SourceCodeString getOnDispatchEventCodeProperty() const;
+	void setOnDispatchEventCodeProperty(GenesysKernel::SourceCodeString onDispatchEventCode);
+	GenesysKernel::SourceCodeString getOnDispatchEventCodeProperty() const;
 	void setForwardEntityOnError(bool forwardEntityOnError);
 	bool isForwardEntityOnError() const;
 	PythonRuntime* getPythonRuntime() const;

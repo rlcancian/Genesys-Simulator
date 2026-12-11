@@ -49,10 +49,10 @@ Resource::Resource(Model* model, std::string name) : ModelDataDefinition(model, 
     // OLD
     //GetterMemberDouble getter = DefineGetterMember<Resource>(this, &Resource::getCapacity);
     //SetterMemberDouble setter = DefineSetterMember<Resource>(this, &Resource::setCapacity);
-    //model->getControls()->insert(new SimulationControl(Util::TypeOf<Resource>(), getName() + ".Capacity", getter, setter));
+    //model->getControls()->insert(new GenesysKernel::SimulationControl(Util::TypeOf<Resource>(), getName() + ".Capacity", getter, setter));
     //GetterMemberDouble getter2 = DefineGetterMember<Resource>(this, &Resource::getCostPerUse);
     //SetterMemberDouble setter2 = DefineSetterMember<Resource>(this, &Resource::setCostPerUse);
-    //model->getControls()->insert(new SimulationControl(Util::TypeOf<Resource>(), getName() + ".CostPerUse", getter2, setter2));
+    //model->getControls()->insert(new GenesysKernel::SimulationControl(Util::TypeOf<Resource>(), getName() + ".CostPerUse", getter2, setter2));
     // ...
     //	PropertyT<unsigned int>* prop1 = new PropertyT<unsigned int>(Util::TypeOf<Resource>(), "Capacity",
     //			DefineGetter<Resource, unsigned int>(this, &Resource::getCapacity),

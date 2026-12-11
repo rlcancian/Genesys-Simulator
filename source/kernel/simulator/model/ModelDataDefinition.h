@@ -153,7 +153,7 @@ public:
 	 * definition.
 	 * \return Writable control list managed by the definition.
 	 */
-	List<SimulationControl*>* getSimulationControls() const;
+	List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
 	/*!
 	 * \brief Returns the trace level that applies specifically to this definition.
 	 * \return Explicit trace level for this instance.
@@ -275,8 +275,8 @@ protected: //! could be overriden by derived classes
 	virtual ParserChangesInformation* _getParserChangesInformation();
 	virtual void _initBetweenReplications();
 	/*< A ModelDataDefinition or ModelComponent that includes (internal) ou refers to (attach) other ModelDataDefinition must register them inside this method. */
-	virtual void _addSimulationControl(SimulationControl* control);
-	//virtual void _addSimulationResponse(SimulationControl* response);
+	virtual void _addSimulationControl(GenesysKernel::SimulationControl* control);
+	//virtual void _addSimulationResponse(GenesysKernel::SimulationControl* response);
 
 /*@Todo: Fix this mess about diffent kind of internal and attached data related to report statistics,
  * mandatory and optional editable internal or attached dataelements that are properties,
@@ -368,8 +368,8 @@ protected: //! not just an easy access to trace manager, but wrappers to check i
 	void traceSimulation(void* thisobject, TraceManager::Level level, const std::string& text);
 
 protected:
-	//List<SimulationControl*>* _simulationResponses = new List<SimulationControl*>();
-	List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+	//List<GenesysKernel::SimulationControl*>* _simulationResponses = new List<GenesysKernel::SimulationControl*>();
+	List<GenesysKernel::SimulationControl*>* _simulationControls = new List<GenesysKernel::SimulationControl*>();
 	TraceManager::Level _traceLevelSpecific;
 	bool _traceLevelSpecificEnabled = false;
 	//PropertyListG* _propertiesG = new PropertyListG();

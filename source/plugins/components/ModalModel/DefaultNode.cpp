@@ -278,7 +278,7 @@ void DefaultNode::_initBetweenReplications() {
 */
 
 /*
-void DefaultNode::_addSimulationControl(SimulationControl* property) {
+void DefaultNode::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 }
 */
 

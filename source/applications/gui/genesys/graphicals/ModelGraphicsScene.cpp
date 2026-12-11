@@ -3764,15 +3764,15 @@ void ModelGraphicsScene::setPropertyEditor(GenesysKernel::PropertyEditorGenesys*
     _propertyEditor = propEditor;
 }
 
-void ModelGraphicsScene::setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList) {
+void ModelGraphicsScene::setPropertyList(std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propList) {
     _propertyList = propList;
 }
 
-void ModelGraphicsScene::setPropertyEditorUI(std::map<SimulationControl*, DataComponentEditor*>* propEditorUI) {
+void ModelGraphicsScene::setPropertyEditorUI(std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propEditorUI) {
     _propertyEditorUI = propEditorUI;
 }
 
-void ModelGraphicsScene::setComboBox(std::map<SimulationControl*, ComboBoxEnum*>* propCombo) {
+void ModelGraphicsScene::setComboBox(std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propCombo) {
     _propertyBox = propCombo;
 }
 

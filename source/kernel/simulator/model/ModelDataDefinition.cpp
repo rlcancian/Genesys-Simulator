@@ -93,14 +93,14 @@ ModelDataDefinition::~ModelDataDefinition() {
 	_dataAssociations.clearAll();
 	// Keep model registry consistent by removing this modeldata from the manager first.
 	_parentModel->getDataManager()->remove(this);
-	// Detach and destroy owned SimulationControl entries tracked by this model element.
+	// Detach and destroy owned GenesysKernel::SimulationControl entries tracked by this model element.
 	if (_simulationControls != nullptr) {
-		for (SimulationControl* control : *_simulationControls->list()) {
+		for (GenesysKernel::SimulationControl* control : *_simulationControls->list()) {
 			if (control == nullptr) {
 				continue;
 			}
 			_parentModel->getControls()->remove(control);
-			SimulationResponse* response = dynamic_cast<SimulationResponse*>(control);
+			GenesysKernel::SimulationResponse* response = dynamic_cast<GenesysKernel::SimulationResponse*>(control);
 			if (response != nullptr) {
 				_parentModel->getResponses()->remove(response);
 			}
@@ -382,7 +382,7 @@ void ModelDataDefinition::setName(const std::string& name) {
 			}
 		}
 
-		for (SimulationControl* control : *_parentModel->getControls()->list()) {
+		for (GenesysKernel::SimulationControl* control : *_parentModel->getControls()->list()) {
 			stuffName = control->getName();
 			pos = stuffName.find(_name);
 			if (pos != std::string::npos) {
@@ -391,7 +391,7 @@ void ModelDataDefinition::setName(const std::string& name) {
 			}
 		}
 
-		for (SimulationResponse* response : *_parentModel->getResponses()->list()) {
+		for (GenesysKernel::SimulationResponse* response : *_parentModel->getResponses()->list()) {
 			stuffName = response->getName();
 			pos = stuffName.find(_name);
 			if (pos != std::string::npos) {
@@ -509,11 +509,11 @@ void ModelDataDefinition::_createInternalAndAttachedData() {
 	_dataAssociations.createInternalAndAttachedData();
 }
 
-void ModelDataDefinition::_addSimulationControl(SimulationControl* control) {
+void ModelDataDefinition::_addSimulationControl(GenesysKernel::SimulationControl* control) {
 	_simulationControls->insert(control);
 }
 
-List<SimulationControl*>* ModelDataDefinition::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* ModelDataDefinition::getSimulationControls() const {
 	return _simulationControls;
 }
 

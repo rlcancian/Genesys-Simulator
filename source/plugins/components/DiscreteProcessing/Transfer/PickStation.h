@@ -115,7 +115,7 @@ protected: // could be overriden by derived classes
 	virtual void _initBetweenReplications() override;
 	/*! This method is necessary only for those components that instantiate internal elements that must exist before simulation starts and even before model checking. That's the case of components that have internal StatisticsCollectors, since others components may refer to them as expressions (as in "TVAG(ThisCSTAT)") and therefore the modeldatum must exist before checking such expression */
 	// virtual void _createInternalAndAttachedData() override;
-	virtual void _addSimulationControl(SimulationControl* property) override;
+	virtual void _addSimulationControl(GenesysKernel::SimulationControl* property) override;
 
 
 protected:

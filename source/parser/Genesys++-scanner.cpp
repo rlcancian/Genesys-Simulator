@@ -6159,13 +6159,13 @@ YY_RULE_SETUP
         }
 
 		// check SIMULATION RESPONSE (not a ModelDataDefinition)
-		SimulationResponse* simResponse = driver.findSimulationResponse(std::string(yytext));
+		GenesysKernel::SimulationResponse* simResponse = driver.findSimulationResponse(std::string(yytext));
 		if (simResponse != nullptr) {
 			return yy::genesyspp_parser::make_SIMRESP(obj_t(0, std::string(yytext)), loc);
 		}
 
 		// check SIMULATION CONTROL (not a ModelDataDefinition)
-		SimulationControl* simControl = driver.findSimulationControl(std::string(yytext));
+		GenesysKernel::SimulationControl* simControl = driver.findSimulationControl(std::string(yytext));
 		if (simControl != nullptr) {
 			return yy::genesyspp_parser::make_SIMCTRL(obj_t(0, std::string(yytext)), loc);
 		}

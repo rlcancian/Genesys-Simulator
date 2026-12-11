@@ -148,11 +148,11 @@ std::string QueueableItem::show() {
 	return "queueType=" + std::to_string(static_cast<int> (_queueableType)) + ",queue=\"" + (_queueOrSet != nullptr ? _queueOrSet->getName() : "") + "\",index=\"" + _index + "\"";
 }
 
-void QueueableItem::_addSimulationControl(SimulationControl* control) {
+void QueueableItem::_addSimulationControl(GenesysKernel::SimulationControl* control) {
 	_simulationControls->insert(control);
 }
 
-List<SimulationControl*>* QueueableItem::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* QueueableItem::getSimulationControls() const {
 	return _simulationControls;
 }
 

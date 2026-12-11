@@ -43,10 +43,10 @@ RuleBehavior::RuleBehavior(Model* model, std::string name)
 	: AgentBehavior(model, Util::TypeOf<RuleBehavior>(), name), _sampler(new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation()) {
 	auto code = [this](const std::string& property, std::string RuleBehavior::*field, const std::string& help) {
 		return new SimulationControlSourceCodeString(
-			[this, field]() { return SourceCodeString(this->*field); }, [this, field](SourceCodeString value) { this->*field = value.str(); },
+			[this, field]() { return GenesysKernel::SourceCodeString(this->*field); }, [this, field](GenesysKernel::SourceCodeString value) { this->*field = value.str(); },
 			Util::TypeOf<RuleBehavior>(), getName(), property, help);
 	};
-	std::vector<SimulationControl*> controls{
+	std::vector<GenesysKernel::SimulationControl*> controls{
 		code("InitializationCode", &RuleBehavior::_initializationCode, "C++ code that sets the fields common to the agents at each replication, with set(field, value)."),
 		code("DecisionCode", &RuleBehavior::_decisionCode, "C++ code of the decision of one agent, with name, round, get, set, received, neighbors, send, environment and random."),
 		code("Includes", &RuleBehavior::_includes, "Includes and declarations used by the code, such as the types of the objects kept in fields."),
@@ -57,7 +57,7 @@ RuleBehavior::RuleBehavior(Model* model, std::string name)
 		new SimulationControlString(
 			std::bind(&RuleBehavior::getMeasuredFields, this), std::bind(&RuleBehavior::setMeasuredFields, this, std::placeholders::_1),
 			Util::TypeOf<RuleBehavior>(), getName(), "MeasuredFields", "Numeric fields measured at each round, for each agent and on average over the agents.")};
-	for (SimulationControl* control : controls) {
+	for (GenesysKernel::SimulationControl* control : controls) {
 		_parentModel->getControls()->insert(control);
 		_addSimulationControl(control);
 	}

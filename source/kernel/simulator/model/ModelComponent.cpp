@@ -225,6 +225,6 @@ void ModelComponent::_createInternalAndAttachedData() {
 */
 
 /*
-void ModelComponent::_addSimulationControl(SimulationControl* property) {
+void ModelComponent::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 }
 */
