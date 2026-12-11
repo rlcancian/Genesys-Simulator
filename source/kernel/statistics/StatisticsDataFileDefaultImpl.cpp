@@ -12,6 +12,8 @@
  */
 
 #include "StatisticsDataFileDefaultImpl.h"
+
+using namespace GenesysKernel;
 #include "../TraitsKernel.h"
 #include <math.h>
 #include <cmath>

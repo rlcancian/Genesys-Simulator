@@ -9,6 +9,8 @@
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 #include "plugins/data/WholeCellModeling/MolecularSpecies.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &StochasticReactionComponent::GetPluginInformation;

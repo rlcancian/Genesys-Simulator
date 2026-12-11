@@ -293,6 +293,9 @@ TEST(GuiClassroomLifecycle, PropertyCommitMarksDirtyBeforeDeferredRefresh) {
 #include "plugins/data/DiscreteProcessing/Queue.h"
 #include "kernel/simulator/essentialPlugins/Counter.h"
 
+using namespace GenesysKernel;
+
+
 class GuiClassroomRoundTrip : public ::testing::TestWithParam<int> {};
 TEST_P(GuiClassroomRoundTrip, SaveCloseOpenAndExecuteThroughMainWindow) {
     MainWindow window;

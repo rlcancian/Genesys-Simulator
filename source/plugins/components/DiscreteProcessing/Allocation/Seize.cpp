@@ -22,6 +22,8 @@ using namespace Plugins;
 #include <cmath>
 #include "plugins/components/DiscreteProcessing/auxiliar/ResourceSetSelection.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

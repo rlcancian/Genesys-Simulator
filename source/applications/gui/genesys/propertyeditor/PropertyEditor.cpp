@@ -2,6 +2,9 @@
 #include "../../../../kernel/simulator/model/ModelDataDefinition.h"
 #include <QLineEdit>
 
+using namespace GenesysKernel;
+
+
 PropertyEditor::PropertyEditor(QWidget *parent)
 : QTreeWidget(parent) {
 	setColumnCount(2);

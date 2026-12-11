@@ -19,6 +19,8 @@
 #include "../../../data/DiscreteProcessing/Transfer/Sequence.h"
 #include "../../../data/DiscreteProcessing/Transfer/LabelDefinition.h"
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

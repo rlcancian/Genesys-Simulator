@@ -18,6 +18,8 @@
 
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

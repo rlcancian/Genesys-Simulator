@@ -13,6 +13,8 @@
 #include <sstream>
 #include <utility>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() { return &AIAssistant::GetPluginInformation; }
 #endif

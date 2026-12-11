@@ -9,6 +9,8 @@
 
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 OptimizerDefaultImpl1::OptimizerDefaultImpl1() {
 	_availableControls = new List<SimulationControl*>();
 	_availableResponses = new List<SimulationResponse*>();

@@ -14,6 +14,8 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "../../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

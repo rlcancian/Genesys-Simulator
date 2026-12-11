@@ -17,6 +17,8 @@
 #include "kernel/simulator/Simulator.h"
 #include <cassert>
 
+using namespace GenesysKernel;
+
 
 std::string SeizableItem::convertEnumToStr(SeizableType type) {
     switch (static_cast<int> (type)) {

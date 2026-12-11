@@ -95,9 +95,9 @@ public:
 	/*! \brief Returns the number of colony steps processed before forwarding one entity. */
 	unsigned int getNumSteps() const;
 	/*! \brief Sets the time unit used by the colony time-related attributes. */
-	void setColonyTimeUnit(Util::TimeUnit colonyTimeUnit);
+	void setColonyTimeUnit(GenesysKernel::Util::TimeUnit colonyTimeUnit);
 	/*! \brief Returns the time unit used by the colony time-related attributes. */
-	Util::TimeUnit getColonyTimeUnit() const;
+	GenesysKernel::Util::TimeUnit getColonyTimeUnit() const;
 	/*! \brief Returns the current colony time from the enclosing ModelSimulation. */
 	double getColonyTime() const;
 	/*! \brief Sets the initial bacteria population summary for each replication. */
@@ -207,7 +207,7 @@ private:
 		const std::string signalGridName = "";
 		const double simulationStep = 0.01;
 		const unsigned int numSteps = 100;
-		const Util::TimeUnit colonyTimeUnit = Util::TimeUnit::second;
+		const GenesysKernel::Util::TimeUnit colonyTimeUnit = GenesysKernel::Util::TimeUnit::second;
 		const unsigned int initialPopulation = 1;
 		const unsigned int gridWidth = 1;
 		const unsigned int gridHeight = 1;
@@ -221,7 +221,7 @@ private:
 	double _simulationStep = DEFAULT.simulationStep;
 	unsigned int _currentStep = 0;
 	unsigned int _numSteps = DEFAULT.numSteps;
-	Util::TimeUnit _colonyTimeUnit = DEFAULT.colonyTimeUnit;
+	GenesysKernel::Util::TimeUnit _colonyTimeUnit = DEFAULT.colonyTimeUnit;
 	unsigned int _initialPopulation = DEFAULT.initialPopulation;
 	unsigned int _populationSize = DEFAULT.initialPopulation;
 	unsigned int _gridWidth = DEFAULT.gridWidth;

@@ -76,7 +76,7 @@ public:
 	void addAllowedElementType(const std::string& allowedElementType);
 	/*! \brief Returns the currently accepted concrete member types for GUI and tooling contracts. */
 	std::vector<std::string> getAllowedElementTypes() const;
-	List<ModelDataDefinition*>* getElementSet() const;
+	GenesysKernel::List<ModelDataDefinition*>* getElementSet() const;
 
 	void addElementSet(ModelDataDefinition* newElement);
 	void removeElementSet(ModelDataDefinition* element);
@@ -109,7 +109,7 @@ private:
 		const unsigned int membersSize = 0;
 		const std::string setOfType = "";
 	} DEFAULT;
-	List<ModelDataDefinition*>* _elementSet = new List<ModelDataDefinition*>();
+	GenesysKernel::List<ModelDataDefinition*>* _elementSet = new GenesysKernel::List<ModelDataDefinition*>();
 	std::string _setOfType = DEFAULT.setOfType;
 	std::vector<std::string> _allowedElementTypes;
 };

@@ -2,6 +2,8 @@
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 PetriPlace::PetriPlace(Model* model, std::string name) : DefaultNode(model, Util::TypeOf<PetriPlace>(), name) {
 }
 

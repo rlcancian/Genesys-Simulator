@@ -21,6 +21,8 @@
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "plugins/data/DiscreteProcessing/Transfer/Station.h"
 
+using namespace GenesysKernel;
+
 namespace {
 
 // Saves `component` (built against `savingModel`, where the referenced data

@@ -7,6 +7,8 @@
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 namespace {
 constexpr const char* kRefinementAssociation = "FSMState.RefinementNetwork";
 using RefinementControlBase = SimulationControlGenericClass<DefaultNetwork*, Model*, DefaultNetwork>;

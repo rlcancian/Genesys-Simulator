@@ -19,6 +19,7 @@
 #include "../../../data/DiscreteProcessing/Transfer/Station.h"
 #include "../../../data/DiscreteProcessing/Transfer/Sequence.h"
 #include "../../../data/DiscreteProcessing/Transfer/LabelDefinition.h"
+#include "../../../../kernel/util/Util.h"
 
 /*!
 Route module
@@ -76,10 +77,10 @@ public:
 	void setStationExpression(std::string _stationExpression);
 	std::string getStationExpression() const;
 	void setRouteTimeExpression(std::string _routeTimeExpression);
-	void setRouteTimeExpression(std::string _routeTimeExpression, Util::TimeUnit _routeTimeTimeUnit);
+	void setRouteTimeExpression(std::string _routeTimeExpression, GenesysKernel::Util::TimeUnit _routeTimeTimeUnit);
 	std::string getRouteTimeExpression() const;
-	void setRouteTimeTimeUnit(Util::TimeUnit _routeTimeTimeUnit);
-	Util::TimeUnit getRouteTimeTimeUnit() const;
+	void setRouteTimeTimeUnit(GenesysKernel::Util::TimeUnit _routeTimeTimeUnit);
+	GenesysKernel::Util::TimeUnit getRouteTimeTimeUnit() const;
 	void setRouteDestinationType(DestinationType _routeDestinationType);
 	Route::DestinationType getRouteDestinationType() const;
 	void setLabel(LabelDefinition* _label);
@@ -106,12 +107,12 @@ private:
 	const struct DEFAULT_VALUES {
 		const std::string routeTimeExpression = "0.0";
 		const std::string stationExpression = "";
-		const Util::TimeUnit routeTimeTimeUnit = Util::TimeUnit::second;
+		const GenesysKernel::Util::TimeUnit routeTimeTimeUnit = GenesysKernel::Util::TimeUnit::second;
 		const Route::DestinationType routeDestinationType = DestinationType::Station;
 	} DEFAULT;
 	std::string _routeTimeExpression = DEFAULT.routeTimeExpression;
 	std::string _stationExpression = DEFAULT.stationExpression;
-	Util::TimeUnit _routeTimeTimeUnit = DEFAULT.routeTimeTimeUnit;
+	GenesysKernel::Util::TimeUnit _routeTimeTimeUnit = DEFAULT.routeTimeTimeUnit;
 	Route::DestinationType _routeDestinationType = DEFAULT.routeDestinationType;
 private: // association
 	Station* _station = nullptr;

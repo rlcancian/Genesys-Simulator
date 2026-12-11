@@ -55,7 +55,7 @@ public: // static
 public: // virtual
 	virtual std::string show() override;
 public:
-	List<SegmentStep*>* getSteps() const;
+	GenesysKernel::List<SegmentStep*>* getSteps() const;
 	void insertStep(SegmentStep* step);
 	/*! \brief Sums lengthToNext from fromStationName up to (not including) toStationName; returns -1 when either station is absent or out of order. */
 	double getDistanceBetween(const std::string& fromStationName, const std::string& toStationName) const;
@@ -65,7 +65,7 @@ protected: // must be overriden
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 private:
-	List<SegmentStep*>* _steps = new List<SegmentStep*>();
+	GenesysKernel::List<SegmentStep*>* _steps = new GenesysKernel::List<SegmentStep*>();
 };
 
 #endif /* SEGMENT_H */

@@ -22,7 +22,7 @@ public:
     std::string getRefinementNetworkIdentity() const;
 
 public: // static
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 

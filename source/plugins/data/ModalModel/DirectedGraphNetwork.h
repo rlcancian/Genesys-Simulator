@@ -19,12 +19,12 @@
  */
 class DirectedGraphNetwork : public GraphNetwork {
 public:
-	DirectedGraphNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = Util::TypeOf<DirectedGraphNetwork>());
+	DirectedGraphNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = GenesysKernel::Util::TypeOf<DirectedGraphNetwork>());
 	virtual ~DirectedGraphNetwork() override = default;
 
 public:
 	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:

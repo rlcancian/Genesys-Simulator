@@ -51,6 +51,8 @@
 #include <cctype>
 #include <algorithm>
 
+using namespace GenesysKernel;
+
 extern char **environ;
 
 namespace {

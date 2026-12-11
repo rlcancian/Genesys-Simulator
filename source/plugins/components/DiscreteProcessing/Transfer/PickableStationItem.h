@@ -17,6 +17,8 @@
 #include "plugins/data/DiscreteProcessing/Queue.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "../../../data/DiscreteProcessing/Transfer/Station.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 class PickableStationItem {
 public:
@@ -39,7 +41,7 @@ public:
 
     std::string getName();
     void _addSimulationControl(SimulationControl* control);
-    List<SimulationControl*>* getSimulationControls() const;
+    GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
 
     std::string getTypeDC() {return _typeDC;};
 private:
@@ -50,8 +52,8 @@ private:
     std::string _expression = "";
     std::string _stationName = "";
 
-    std::string _typeDC = Util::TypeOf<Station>();
-    List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+    std::string _typeDC = GenesysKernel::Util::TypeOf<Station>();
+    GenesysKernel::List<GenesysKernel::SimulationControl*>* _simulationControls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
 };
 
 #endif /* PICKABLESTATIONITEM_H */

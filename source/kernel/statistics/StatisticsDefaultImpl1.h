@@ -106,7 +106,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::StatisticsDefaultImpl1 explicitly.
-using GenesysKernel::StatisticsDefaultImpl1;
 #endif /* STATISTICSDEFAULTIMPL1_H */

@@ -17,6 +17,8 @@
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "../../../data/DiscreteProcessing/Grouping/EntityGroup.h"
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

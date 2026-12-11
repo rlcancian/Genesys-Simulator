@@ -12,6 +12,8 @@
  */
 
 #include "CollectorDatafileDefaultImpl1.h"
+
+using namespace GenesysKernel;
 #include <fstream>
 #include <iostream>
 #include <iomanip>

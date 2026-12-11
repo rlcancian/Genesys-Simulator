@@ -11,6 +11,9 @@
 
 #include "ComboBoxEnum.h"
 
+using namespace GenesysKernel;
+
+
 DataComponentEditor::DataComponentEditor(
     GenesysKernel::PropertyEditorGenesys* editor,
     SimulationControl* property,

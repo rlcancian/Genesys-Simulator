@@ -35,6 +35,8 @@ using namespace Plugins;
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "Variable.h"
 
+using namespace GenesysKernel;
+
 Assignment::Assignment(Model* model, std::string destination, std::string expression, bool isAttributeNotVariable) {
 	this->_destination = destination;
 	this->_expression = expression;

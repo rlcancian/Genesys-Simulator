@@ -13,6 +13,9 @@ using namespace Plugins;
 
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 class DelayProbe final : public Delay {

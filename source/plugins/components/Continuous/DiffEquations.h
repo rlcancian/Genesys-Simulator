@@ -14,6 +14,7 @@
 #pragma once
 
 #include "../../../kernel/simulator/model/ModelComponent.h"
+#include "../../../kernel/util/List.h"
 #include "../../data/ExternalIntegration/CppCompiler.h"
 
 //extern "C" typedef void (*initBetweenReplications_t)(Model* model);
@@ -29,15 +30,15 @@ public: //! constructors
 
 public: //! new public user methods for this component
 	CppCompiler* getCppCompiler() const;
-	List<std::string> *getEquations() const; //!< equations should be in terms of state variable names and t
-	List<std::string> *getStateVariableNames() const;
+	GenesysKernel::List<std::string> *getEquations() const; //!< equations should be in terms of state variable names and t
+	GenesysKernel::List<std::string> *getStateVariableNames() const;
 	double getprecision() const;
 	void setPrecision(double newPrecision);
 	double getmaxSteps() const;
 	void setMaxSteps(double newMaxSteps);
 	double getfinalTime() const;
 	void setFinalTime(double newFinalTime);
-	List<double> *getvaluesOnFinalTime() const;
+	GenesysKernel::List<double> *getvaluesOnFinalTime() const;
 
 public: //! virtual public methods
 	virtual std::string show() override;
@@ -72,9 +73,9 @@ protected:
 
 private: //! new private user methods
 	DiffEquations(Model* model, std::string name, bool createOwnedCompiler);
-	List<std::string> *_equations = new List<std::string>();
-	List<std::string> *_stateVariableNames = new List<std::string>();
-	List<double> *_valuesOnFinalTime = new List<double>();
+	GenesysKernel::List<std::string> *_equations = new GenesysKernel::List<std::string>();
+	GenesysKernel::List<std::string> *_stateVariableNames = new GenesysKernel::List<std::string>();
+	GenesysKernel::List<double> *_valuesOnFinalTime = new GenesysKernel::List<double>();
 	// pointers to functions on a shared libraty
 	diffEquationsOnDispatchEvent_t dispatchEvent_SharedLibHandler;
 	//initBetweenReplications_t initBetweenReplications_SharedLibHandler;

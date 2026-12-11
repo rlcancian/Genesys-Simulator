@@ -21,6 +21,9 @@
 #include <memory>
 #include <set>
 
+using namespace GenesysKernel;
+
+
 namespace {
 void collectEditableReferencedDataDefinitionIds(
     List<SimulationControl*>* controls,

@@ -18,6 +18,8 @@
 #include "plugins/components/DiscreteProcessing/Allocation/Seize.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Release.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 /*!
  * \brief Composite component that always chains an internal Seize, Delay
@@ -59,18 +61,18 @@ public:
 	unsigned short getPriority() const;
 	void setPriorityExpression(std::string priority);
 	std::string getPriorityExpression() const;
-	void setAllocationType(Util::AllocationType _allocationType);
-	Util::AllocationType getAllocationType() const;
-	List<SeizableItem*>* getSeizeRequests() const;
+	void setAllocationType(GenesysKernel::Util::AllocationType _allocationType);
+	GenesysKernel::Util::AllocationType getAllocationType() const;
+	GenesysKernel::List<SeizableItem*>* getSeizeRequests() const;
 	void addSeizeRequest(SeizableItem* newRequest);
 	void removeSeizeRequest(SeizableItem* request);
 	void setQueueableItem(QueueableItem* _queueableItem);
 	QueueableItem* getQueueableItem() const;
 	void setDelayExpression(std::string _delayExpression);
-	void setDelayExpression(std::string _delayExpression, Util::TimeUnit _delayTimeUnit);
+	void setDelayExpression(std::string _delayExpression, GenesysKernel::Util::TimeUnit _delayTimeUnit);
 	std::string delayExpression() const;
-	void setDelayTimeUnit(Util::TimeUnit _delayTimeUnit);
-	Util::TimeUnit delayTimeUnit() const;
+	void setDelayTimeUnit(GenesysKernel::Util::TimeUnit _delayTimeUnit);
+	GenesysKernel::Util::TimeUnit delayTimeUnit() const;
 protected: // virtual
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
 	// virtual void _initBetweenReplications();

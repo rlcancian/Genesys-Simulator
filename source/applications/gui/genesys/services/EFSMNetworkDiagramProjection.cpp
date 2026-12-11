@@ -23,6 +23,9 @@
 #include <algorithm>
 #include <cmath>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 EFSMNetwork* contextNetwork(Simulator* simulator, ModelGraphicsScene* scene) {

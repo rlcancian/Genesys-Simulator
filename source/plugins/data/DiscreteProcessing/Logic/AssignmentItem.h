@@ -34,6 +34,7 @@
 
 #include <functional>
 #include "../../../../kernel/simulator/model/Model.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief One (destination, expression) pair used by Assign and by
@@ -63,7 +64,7 @@ public:
 	// TODO: don't have name
 	std::string getName() const;
 
-	List<SimulationControl*>* getSimulationControls() const;
+	GenesysKernel::List<SimulationControl*>* getSimulationControls() const;
 	void ensureSimulationControls(Model* model);
     void _addSimulationControl(SimulationControl* control);
 
@@ -79,7 +80,7 @@ private:
 	std::string _typeDC;
 	std::function<void(Assignment&)> _changeCallback = nullptr;
 
-	List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+	GenesysKernel::List<SimulationControl*>* _simulationControls = new GenesysKernel::List<SimulationControl*>();
 };
 
 

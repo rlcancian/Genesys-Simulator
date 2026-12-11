@@ -26,6 +26,9 @@
 #include <set>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
     constexpr qreal minimumAutomaticLayoutCoordinate = 20.0;
     constexpr qreal automaticLayoutCollisionPadding = 12.0;

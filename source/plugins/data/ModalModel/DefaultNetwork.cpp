@@ -12,6 +12,8 @@
 #include <stdexcept>
 #include <vector>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 namespace {

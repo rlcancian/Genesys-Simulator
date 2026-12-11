@@ -19,6 +19,8 @@
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include "kernel/simulator/PluginManager.h"
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

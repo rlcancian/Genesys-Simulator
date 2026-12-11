@@ -27,6 +27,8 @@
 #include "plugins/components/DiscreteProcessing/Synchronization/Wait.h"
 #include "plugins/components/DiscreteProcessing/Synchronization/Signal.h"
 #include "plugins/components/ExternalIntegration/CppForG.h"
+
+using namespace GenesysKernel;
 #include "plugins/components/DiscreteProcessing/Transfer/Goto.h"
 #include "plugins/data/DiscreteProcessing/Transfer/LabelDefinition.h"
 

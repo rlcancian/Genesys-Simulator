@@ -6,7 +6,7 @@
 #include "Genesys++-driver.h"
 //#include "../Traits.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 namespace {
 // Deep-copy the referred-data registry so copied drivers do not share list ownership.

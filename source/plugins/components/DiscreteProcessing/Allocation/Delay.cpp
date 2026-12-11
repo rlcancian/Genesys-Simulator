@@ -16,6 +16,8 @@
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

@@ -39,7 +39,7 @@ void ComboBoxEnum::configure_options(SimulationControl* property) {
         return;
     }
 
-    List<std::string>* values = property->getStrValues();
+    GenesysKernel::List<std::string>* values = property->getStrValues();
     for (const std::string& item : *values->list()) {
         _comboBox->addItem(QString::fromStdString(item));
     }

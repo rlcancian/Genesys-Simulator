@@ -25,6 +25,8 @@
 #include <string>
 #include <vector>
 
+using namespace GenesysKernel;
+
 namespace {
 
 bool isIdentifierChar(char c) {

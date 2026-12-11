@@ -71,6 +71,9 @@ using namespace Plugins;
 #include <QMetaObject>
 #include <algorithm>
 
+using namespace GenesysKernel;
+
+
 namespace {
     class AddNetworkDataDefinitionUndoCommand final : public QUndoCommand {
     public:

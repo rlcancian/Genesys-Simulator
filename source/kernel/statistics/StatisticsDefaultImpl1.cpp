@@ -16,6 +16,8 @@
 #include <limits>
 
 #include "StatisticsDefaultImpl1.h"
+
+using namespace GenesysKernel;
 #include "../TraitsKernel.h"
 //#include "Integrator_if.h"
 //#include "ProbDistribDefaultImpl1.h"

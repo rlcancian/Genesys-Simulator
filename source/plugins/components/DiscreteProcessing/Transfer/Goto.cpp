@@ -4,6 +4,8 @@
 #include <algorithm>
 #include <cmath>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
     return &Goto::GetPluginInformation;

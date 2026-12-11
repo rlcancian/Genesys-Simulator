@@ -17,6 +17,8 @@
 #include <sstream>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

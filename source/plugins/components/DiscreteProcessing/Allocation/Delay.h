@@ -18,6 +18,7 @@
 #include <vector>
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "kernel/simulator/Plugin.h"
+#include "../../../../kernel/util/Util.h"
 
 /*!
  * \brief Holds an entity in place for an evaluated expression's worth of
@@ -46,14 +47,14 @@ public:
 	virtual ~Delay() = default;
 public:
 	//void setDelayExpression(std::string _delayExpression);
-	void setDelayExpression(std::string _delayExpression, Util::TimeUnit _delayTimeUnit=Util::TimeUnit::unknown);
+	void setDelayExpression(std::string _delayExpression, GenesysKernel::Util::TimeUnit _delayTimeUnit=GenesysKernel::Util::TimeUnit::unknown);
 	std::string delayExpression() const;
 	void setDelay(double delay);
 	double delay() const;
-	void setDelayTimeUnit(Util::TimeUnit _delayTimeUnit);
-	Util::TimeUnit delayTimeUnit() const;
-    void setAllocation(Util::AllocationType allocation);
-    Util::AllocationType getAllocation() const;
+	void setDelayTimeUnit(GenesysKernel::Util::TimeUnit _delayTimeUnit);
+	GenesysKernel::Util::TimeUnit delayTimeUnit() const;
+    void setAllocation(GenesysKernel::Util::AllocationType allocation);
+    GenesysKernel::Util::AllocationType getAllocation() const;
 public:
 	virtual std::string show() override;
 public:
@@ -79,8 +80,8 @@ protected:
 public:
 	const struct DEFAULT_VALUES {
 		const std::string delayExpression = "1.0";
-		const Util::TimeUnit delayTimeUnit = Util::TimeUnit::second;
-		const Util::AllocationType allocation = Util::AllocationType::Wait; 
+		const GenesysKernel::Util::TimeUnit delayTimeUnit = GenesysKernel::Util::TimeUnit::second;
+		const GenesysKernel::Util::AllocationType allocation = GenesysKernel::Util::AllocationType::Wait;
 		
 	} DEFAULT;
 
@@ -88,11 +89,11 @@ protected:
 
 private:
 	std::string _delayExpression = DEFAULT.delayExpression;
-	Util::TimeUnit _delayTimeUnit = DEFAULT.delayTimeUnit;
-	Util::AllocationType _allocation = DEFAULT.allocation;
+	GenesysKernel::Util::TimeUnit _delayTimeUnit = DEFAULT.delayTimeUnit;
+	GenesysKernel::Util::AllocationType _allocation = DEFAULT.allocation;
 private:
 	std::vector<std::string> _allAllocationAttachedAttributeNames() const;
-	std::string _allocationAttachedAttributeName(Util::AllocationType allocation) const;
+	std::string _allocationAttachedAttributeName(GenesysKernel::Util::AllocationType allocation) const;
 	void _reconcileAllocationAttachedAttributes();
 	void _initCStats();
 private: // inner internal elements

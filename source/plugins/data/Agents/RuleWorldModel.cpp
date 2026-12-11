@@ -7,6 +7,8 @@
 #include <functional>
 #include <vector>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &RuleWorldModel::GetPluginInformation;

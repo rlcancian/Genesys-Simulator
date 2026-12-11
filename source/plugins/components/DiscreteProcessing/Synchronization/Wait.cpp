@@ -17,6 +17,8 @@
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

@@ -8,6 +8,9 @@
 
 #include <memory>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 bool hasCompletedMetadata(PluginManager* pluginManager) {

@@ -17,6 +17,8 @@
 #include "kernel/simulator/Simulator.h"
 #include <cassert>
 
+using namespace GenesysKernel;
+
 
 std::string QueueableItem::convertEnumToStr(QueueableType type) {
 	switch (static_cast<int> (type)) {

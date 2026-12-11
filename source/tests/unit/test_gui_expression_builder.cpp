@@ -32,6 +32,9 @@
 #include <QTimer>
 #include <QTemporaryDir>
 
+using namespace GenesysKernel;
+
+
 TEST(ExpressionBuilderCatalogTest, OnlyAdvertisesImplementedGrammarEntries) {
     const auto entries = parserFunctionCatalog();
     ASSERT_FALSE(entries.isEmpty());

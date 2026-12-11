@@ -49,7 +49,7 @@ namespace Plugins {
 class Attribute : public ModelDataDefinition {
 public:
 	/*! \brief Creates an entity attribute definition in the model. */
-	Attribute(Model* model, std::string name = "", std::string dataDefinitionTypename = Util::TypeOf<Attribute>());
+	Attribute(Model* model, std::string name = "", std::string dataDefinitionTypename = GenesysKernel::Util::TypeOf<Attribute>());
 	/*! \brief Releases sparse initial values owned by this definition. */
 	virtual ~Attribute() override;
 public:

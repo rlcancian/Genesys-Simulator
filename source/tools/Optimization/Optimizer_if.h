@@ -13,13 +13,10 @@
 #include "kernel/util/List.h"
 
 namespace GenesysKernel { class Model; }
-using GenesysKernel::Model;
 namespace GenesysKernel {
 class SimulationControl;
 class SimulationResponse;
 }
-using GenesysKernel::SimulationControl;
-using GenesysKernel::SimulationResponse;
 
 /**
  * @brief Interface for simulation-based optimization engines (OptQuest-like).
@@ -123,7 +120,7 @@ public:
 	/**
 	 * @brief Associates an already instantiated model with this optimizer.
 	 */
-	virtual void setModel(Model* model) = 0;
+	virtual void setModel(GenesysKernel::Model* model) = 0;
 
 	/**
 	 * @brief Loads/associates a model from a file supported by the simulator.
@@ -136,7 +133,7 @@ public:
 	/**
 	 * @brief Returns the model currently associated with the optimizer.
 	 */
-	virtual Model* getModel() const = 0;
+	virtual GenesysKernel::Model* getModel() const = 0;
 
 	/**
 	 * @brief Returns the source filename previously configured for model loading.
@@ -146,32 +143,32 @@ public:
 	/**
 	 * @brief Retrieves available model controls discoverable from Model.
 	 */
-	virtual List<SimulationControl*>* getAvailableControls() const = 0;
+	virtual GenesysKernel::List<GenesysKernel::SimulationControl*>* getAvailableControls() const = 0;
 
 	/**
 	 * @brief Retrieves available model responses discoverable from Model.
 	 */
-	virtual List<SimulationResponse*>* getAvailableResponses() const = 0;
+	virtual GenesysKernel::List<GenesysKernel::SimulationResponse*>* getAvailableResponses() const = 0;
 
 	/**
 	 * @brief Replaces the set of controls selected for optimization.
 	 */
-	virtual void setSelectedControls(List<SimulationControl*>* controls) = 0;
+	virtual void setSelectedControls(GenesysKernel::List<GenesysKernel::SimulationControl*>* controls) = 0;
 
 	/**
 	 * @brief Replaces the set of responses selected for optimization.
 	 */
-	virtual void setSelectedResponses(List<SimulationResponse*>* responses) = 0;
+	virtual void setSelectedResponses(GenesysKernel::List<GenesysKernel::SimulationResponse*>* responses) = 0;
 
 	/**
 	 * @brief Returns currently selected controls used as decision variables.
 	 */
-	virtual List<SimulationControl*>* getSelectedControls() const = 0;
+	virtual GenesysKernel::List<GenesysKernel::SimulationControl*>* getSelectedControls() const = 0;
 
 	/**
 	 * @brief Returns currently selected responses monitored by optimization.
 	 */
-	virtual List<SimulationResponse*>* getSelectedResponses() const = 0;
+	virtual GenesysKernel::List<GenesysKernel::SimulationResponse*>* getSelectedResponses() const = 0;
 
 	/**
 	 * @brief Adds one objective to the optimization model.
@@ -186,7 +183,7 @@ public:
 	/**
 	 * @brief Returns all configured optimization objectives.
 	 */
-	virtual List<ObjectiveDefinition>* getObjectives() const = 0;
+	virtual GenesysKernel::List<ObjectiveDefinition>* getObjectives() const = 0;
 
 	/**
 	 * @brief Adds one feasibility constraint expression.
@@ -201,7 +198,7 @@ public:
 	/**
 	 * @brief Returns all configured feasibility constraints.
 	 */
-	virtual List<ConstraintDefinition>* getConstraints() const = 0;
+	virtual GenesysKernel::List<ConstraintDefinition>* getConstraints() const = 0;
 
 	/**
 	 * @brief Applies algorithm settings such as iteration and retention limits.
@@ -266,7 +263,7 @@ public:
 	/**
 	 * @brief Returns all feasible solutions retained as "best" by the algorithm.
 	 */
-	virtual List<SolutionSummary>* getBestSolutions() const = 0;
+	virtual GenesysKernel::List<SolutionSummary>* getBestSolutions() const = 0;
 
 	/**
 	 * @brief Returns the best-known feasible solution, or nullptr when absent.

@@ -17,6 +17,7 @@
 #include "../../../kernel/simulator/model/ModelDataDefinition.h"
 #include "kernel/simulator/model/ModelDataManager.h"
 #include "kernel/simulator/Plugin.h"
+#include "../../../kernel/util/List.h"
 
 class ODEfunction {
 public:
@@ -46,7 +47,7 @@ public:
     double getStepH() const;
     void setEndTime(double _endTime);
     double getEndTime() const;
-    List<ODEfunction*>* getODEfunctions() const;
+    GenesysKernel::List<ODEfunction*>* getODEfunctions() const;
     void addODEfunction(ODEfunction* newFunction);
     void removeODEfunction(ODEfunction* function);
 protected: // must be overriden
@@ -63,7 +64,7 @@ protected:
 private:
 
 private:
-    List<ODEfunction*>* _ODEfunctions = new List<ODEfunction*>();
+    GenesysKernel::List<ODEfunction*>* _ODEfunctions = new GenesysKernel::List<ODEfunction*>();
     double _stepH = 0.1;
     double _endTime;
 };

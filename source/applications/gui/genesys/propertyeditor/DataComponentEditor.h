@@ -12,6 +12,7 @@
 #include <QInputDialog>
 
 #include "kernel/simulator/PropertyGenesys.h"
+#include "kernel/util/List.h"
 
 class DataComponentProperty;
 class ComboBoxEnum;
@@ -28,7 +29,7 @@ public:
 
     DataComponentEditor(
         GenesysKernel::PropertyEditorGenesys* editor,
-        List<SimulationControl*>* properties,
+        GenesysKernel::List<GenesysKernel::SimulationControl*>* properties,
         AfterChange afterChange = {}
         );
 
@@ -36,16 +37,16 @@ public:
 
 public:
     void open_window(SimulationControl* property);
-    void open_window(List<SimulationControl*>* properties);
+    void open_window(GenesysKernel::List<GenesysKernel::SimulationControl*>* properties);
 
     void configure_properties(SimulationControl* property);
-    void configure_properties(List<SimulationControl*>* properties);
+    void configure_properties(GenesysKernel::List<GenesysKernel::SimulationControl*>* properties);
 
 private:
     void _notifyChanged();
 
     void editProperty(SimulationControl* property);
-    void editProperty(List<SimulationControl*>* properties);
+    void editProperty(GenesysKernel::List<GenesysKernel::SimulationControl*>* properties);
 
 private:
     QWidget* _window = nullptr;

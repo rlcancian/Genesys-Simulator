@@ -37,6 +37,9 @@ using namespace Plugins;
 #include <string>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 class TestMessage : public AgentMessage {

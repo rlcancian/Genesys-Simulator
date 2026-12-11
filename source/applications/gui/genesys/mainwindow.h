@@ -17,6 +17,7 @@ class DataComponentProperty;
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/PropertyGenesys.h"
 #include "kernel/simulator/TraceManager.h"
+#include "kernel/util/List.h"
 #include "graphicals/ModelGraphicsScene.h"
 #include "extensions/GuiExtensionContracts.h"
 
@@ -431,7 +432,7 @@ private: // view
     /** @brief Shows compatibility placeholder message for not-yet-implemented utilities. */
 	void _showMessageNotImplemented();
     /** @brief Compatibility wrapper delegating recursive graphical rebuild to service. */
-    void _recursivalyGenerateGraphicalModelFromModel(ModelComponent* component, List<ModelComponent*>* visited, std::map<ModelComponent*,GraphicalModelComponent*>* map, int *x, int *y, int *ymax, int sequenceInline);
+    void _recursivalyGenerateGraphicalModelFromModel(ModelComponent* component, GenesysKernel::List<ModelComponent*>* visited, std::map<ModelComponent*,GraphicalModelComponent*>* map, int *x, int *y, int *ymax, int sequenceInline);
     /** @brief Compatibility wrapper delegating full graphical model rebuild to service. */
 	void _generateGraphicalModelFromModel();
     /** @brief Compatibility wrapper delegating clipboard selection filtering to controller. */

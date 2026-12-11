@@ -59,7 +59,7 @@ private: // attributes 1:1
 	ModelDataDefinition* _initialDistribution = nullptr;
 	ModelDataDefinition* _currentState = nullptr;
 private: // attributes 1:n
-	Sampler_if* _sampler = nullptr;
+	GenesysKernel::Sampler_if* _sampler = nullptr;
 };
 
 #endif /* MARKOVCHAIN_H */

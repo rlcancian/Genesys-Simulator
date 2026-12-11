@@ -17,6 +17,8 @@
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
 #include <cassert>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

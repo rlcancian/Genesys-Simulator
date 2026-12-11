@@ -20,6 +20,8 @@
 #include <cstdio>
 #include <iomanip>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 namespace {

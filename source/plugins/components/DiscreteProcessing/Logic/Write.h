@@ -17,6 +17,7 @@
 #include <list>
 #include <fstream>
 #include "../../../../kernel/simulator/model/ModelComponent.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Writes one or more literal/expression text lines to the screen
@@ -87,7 +88,7 @@ private: // attributes 1:1
 	std::ofstream _savefile;
 
 private: // attributes 1:n
-	List<std::string>* _writeElements = new List<std::string>();
+	GenesysKernel::List<std::string>* _writeElements = new GenesysKernel::List<std::string>();
 };
 
 

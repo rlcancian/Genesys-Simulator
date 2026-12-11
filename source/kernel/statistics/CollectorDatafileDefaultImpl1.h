@@ -67,8 +67,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::CollectorDatafileDefaultImpl1 explicitly.
-using GenesysKernel::CollectorDatafileDefaultImpl1;
-
 #endif /* COLLECTORDATAFILEDEFAULTIMPL1_H */

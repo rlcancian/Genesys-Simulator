@@ -2,6 +2,9 @@
 
 #include "kernel/simulator/Persistence.h"
 
+using namespace GenesysKernel;
+
+
 class FakeModelPersistenceB : public Persistence_if {
 public:
     bool save(std::string) override { return false; }

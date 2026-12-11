@@ -25,6 +25,8 @@ using namespace Plugins;
 #include <cstdlib>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

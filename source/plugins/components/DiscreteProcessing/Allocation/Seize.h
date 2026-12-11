@@ -22,6 +22,8 @@
 #include "kernel/simulator/Plugin.h"
 #include "plugins/components/DiscreteProcessing/auxiliar/SeizableItem.h"
 #include "plugins/components/DiscreteProcessing/auxiliar/QueueableItem.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 class WaitingResource : public Waiting {
 public:
@@ -86,8 +88,8 @@ public:
 public: // get & set
 	void setPriority(unsigned short _priority);
 	unsigned short getPriority() const;
-	void setAllocationType(Util::AllocationType _allocationType);
-	Util::AllocationType getAllocationType() const;
+	void setAllocationType(GenesysKernel::Util::AllocationType _allocationType);
+	GenesysKernel::Util::AllocationType getAllocationType() const;
 	// indirect access to Queue* and Resource*
 	//void setResourceName(std::string _resourceName) throw ();
 	//std::string getResourceName() const;
@@ -95,7 +97,7 @@ public: // get & set
 	//std::string getQueueName() const;
 	void setQueue(Queue* queue); //!< Deprected
 	//Queue* getQueue() const;
-	List<SeizableItem*>* getSeizeRequests() const;
+	GenesysKernel::List<SeizableItem*>* getSeizeRequests() const;
     void addRequest(SeizableItem* newRequest);
     void removeRequest(SeizableItem* request);
 	void setQueueableItem(QueueableItem* _queueableItem);
@@ -121,17 +123,17 @@ private:
 public:
 
 	const struct DEFAULT_VALUES {
-		const Util::AllocationType allocationType = Util::AllocationType::Others;
+		const GenesysKernel::Util::AllocationType allocationType = GenesysKernel::Util::AllocationType::Others;
 		const unsigned short priority = 0;
 		const std::string priorityExpression = "";
 		const unsigned int seizeRequestSize = 1;
 	} DEFAULT;
 private:
-	Util::AllocationType _allocationType = DEFAULT.allocationType; // uint ? enum?
+	GenesysKernel::Util::AllocationType _allocationType = DEFAULT.allocationType; // uint ? enum?
 	unsigned short _priority = DEFAULT.priority;
 	std::string _priorityExpression = DEFAULT.priorityExpression;
 	QueueableItem* _queueableItem = nullptr; // usually has a queue, but not always (it could be a hold or a set)
-	List<SeizableItem*>* _seizeRequests = new List<SeizableItem*>();
+	GenesysKernel::List<SeizableItem*>* _seizeRequests = new GenesysKernel::List<SeizableItem*>();
 };
 
 #endif /* SEIZE_H */

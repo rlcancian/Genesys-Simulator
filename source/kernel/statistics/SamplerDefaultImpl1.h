@@ -100,11 +100,6 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::SamplerDefaultImpl1 explicitly.
-using GenesysKernel::SamplerDefaultImpl1;
-
-
 /*
  
  (*                           mrand.ras

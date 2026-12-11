@@ -52,13 +52,13 @@ public:
 
 public: // static
 	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
 	void addState(FSMState* state);
 	void removeState(FSMState* state);
-	List<FSMState*>* getStates() const;
+	GenesysKernel::List<FSMState*>* getStates() const;
 	void addTransition(EFSMTransition* transition);
 	void removeTransition(EFSMTransition* transition);
 	/**
@@ -71,7 +71,7 @@ public:
 	 * transfers to the network only when this returns true.
 	 */
 	bool restoreTransition(EFSMTransition* transition, unsigned int ordinal);
-	List<EFSMTransition*>* getTransitions() const;
+	GenesysKernel::List<EFSMTransition*>* getTransitions() const;
 	void setInitialState(FSMState* state);
 	FSMState* getInitialState() const;
 	FSMState* getCurrentState() const;
@@ -101,8 +101,8 @@ private:
 	void _destroyOwnedTransitions();
 
 private:
-	List<FSMState*>* _states = new List<FSMState*>();
-	List<EFSMTransition*>* _transitions = new List<EFSMTransition*>();
+	GenesysKernel::List<FSMState*>* _states = new GenesysKernel::List<FSMState*>();
+	GenesysKernel::List<EFSMTransition*>* _transitions = new GenesysKernel::List<EFSMTransition*>();
 	FSMState* _initialState = nullptr;
 	FSMState* _currentState = nullptr;
 	EFSMTransition* _lastTransition = nullptr;

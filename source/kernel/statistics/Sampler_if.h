@@ -94,8 +94,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::Sampler_if explicitly.
-using GenesysKernel::Sampler_if;
-
 #endif /* Sampler_IF_H */

@@ -2,6 +2,8 @@
 
 #include "plugins/data/ModalModel/GraphEdge.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &DirectedAcyclicGraphNetwork::GetPluginInformation;

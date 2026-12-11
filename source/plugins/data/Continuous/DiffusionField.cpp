@@ -12,6 +12,8 @@
 #include "tools/Continuous/DiffusionMethodOfLinesSystem.h"
 #include "tools/Continuous/OdeSolverFactory.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

@@ -5,6 +5,8 @@
 
 #include <cmath>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &GraphEdge::GetPluginInformation;

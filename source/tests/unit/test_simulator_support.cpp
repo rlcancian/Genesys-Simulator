@@ -20,6 +20,9 @@
 #include <type_traits>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 
 // Test-only link shim:
 // ExperimentManager.cpp references Simulator::getTraceManager() const

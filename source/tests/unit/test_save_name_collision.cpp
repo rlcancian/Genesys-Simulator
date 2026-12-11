@@ -15,6 +15,8 @@
 #include "kernel/simulator/persistence/XmlSerializer.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 
+using namespace GenesysKernel;
+
 namespace {
 
 std::string g_lastErrorText;

@@ -17,6 +17,8 @@
 #include "plugins/data/DiscreteProcessing/Queue.h"
 #include "../../../data/DiscreteProcessing/Logic/Set.h"
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 // @TODO should inhere from a common base to SeizeableItem
 
@@ -50,7 +52,7 @@ public:
 	ModelDataDefinition* getQueueable() const;
 	void setElementManager(ModelDataManager* _modeldataManager);
 	//void setComponentManager(ModelComponentManager* _componentManager);
-	List<SimulationControl*>* getSimulationControls() const;
+	GenesysKernel::List<SimulationControl*>* getSimulationControls() const;
 	void _addSimulationControl(SimulationControl* control);
 
 	std::string getTypeDC() {return _typeDC;};
@@ -70,11 +72,11 @@ private:
 	ModelDataDefinition* _queueOrSet = nullptr;
 	std::string _queueableName;
 	std::string _index = DEFAULT.index;
-	std::string _typeDC = Util::TypeOf<Queue>();
+	std::string _typeDC = GenesysKernel::Util::TypeOf<Queue>();
 private:
 	//ModelComponentManager* _componentManager;
 	ModelDataManager* _modeldataManager = nullptr;
-	List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+	GenesysKernel::List<SimulationControl*>* _simulationControls = new GenesysKernel::List<SimulationControl*>();
 };
 
 

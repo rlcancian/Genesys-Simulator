@@ -10,6 +10,8 @@
 #include "kernel/simulator/ConnectionManager.h"
 #include "plugins/data/BiochemicalSimulation/MetabolicNetwork.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &MetabolicStateProjectionComponent::GetPluginInformation;

@@ -12,6 +12,9 @@ using namespace Plugins;
 #include <iterator>
 #include <QStringList>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 ModelDataDefinition* resolveDataDefinition(Model* model, const QString& name, int id) {

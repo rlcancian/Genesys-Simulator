@@ -121,6 +121,9 @@ using namespace Plugins;
 #include <QToolBar>
 #include <QVBoxLayout>
 
+using namespace GenesysKernel;
+
+
 namespace {
 struct ReportPlotItem {
     QString label;

@@ -28,6 +28,9 @@ using namespace Plugins;
 #include <type_traits>
 #include <unistd.h>
 
+using namespace GenesysKernel;
+
+
 namespace {
 class TemporaryInput {
 public:

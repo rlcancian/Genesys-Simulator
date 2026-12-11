@@ -16,7 +16,7 @@
 using namespace Plugins;
 #include "../model/Model.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 

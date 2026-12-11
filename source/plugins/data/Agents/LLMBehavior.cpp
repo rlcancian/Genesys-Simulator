@@ -19,6 +19,8 @@ using namespace Plugins;
 #include <optional>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &LLMBehavior::GetPluginInformation;

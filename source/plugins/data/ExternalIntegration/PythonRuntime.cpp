@@ -15,6 +15,8 @@
 
 #if GENESYS_HAS_PYTHON_INTEGRATION
 #include <Python.h>
+
+using namespace GenesysKernel;
 #endif
 
 #ifdef PLUGINCONNECT_DYNAMIC

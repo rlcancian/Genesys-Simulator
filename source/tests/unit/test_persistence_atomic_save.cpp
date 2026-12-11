@@ -28,6 +28,8 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/DiscreteProcessing/Decisions/Remove.h"
 #include "plugins/components/DiscreteProcessing/Decisions/PickUp.h"
+
+using namespace GenesysKernel;
 #include "plugins/components/ExternalIntegration/CppForG.h"
 #include "plugins/components/ExternalIntegration/PythonForG.h"
 #include "plugins/components/ExternalIntegration/RSimulator.h"

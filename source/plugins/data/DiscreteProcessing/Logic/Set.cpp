@@ -18,6 +18,8 @@
 #include <algorithm>
 #include <vector>
 
+using namespace GenesysKernel;
+
 namespace {
 std::vector<std::string> uniqueNonEmptyTypes(const std::vector<std::string>& typeNames) {
     std::vector<std::string> result;

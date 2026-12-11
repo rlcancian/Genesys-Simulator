@@ -29,6 +29,9 @@
 #include <sstream>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 /*! \brief Quotes a string for shell execution with POSIX single-quote escaping.

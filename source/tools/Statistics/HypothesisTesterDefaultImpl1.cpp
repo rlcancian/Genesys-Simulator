@@ -14,12 +14,15 @@
 #include "ProbabilityDistribution.h"
 #include "tools/Continuous/SolverDefaultImpl1.h"
 #include "kernel/statistics/StatisticsDataFile_if.h"
+#include "kernel/statistics/CollectorDatafile_if.h"
 #include "kernel/TraitsKernel.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <memory>
 #include <stdexcept>
+
+using namespace GenesysKernel;
 
 namespace {
 

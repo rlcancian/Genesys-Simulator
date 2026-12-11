@@ -25,6 +25,9 @@ using namespace Plugins;
 #include "plugins/data/DiscreteProcessing/Transfer/Sequence.h"
 #include "plugins/data/DiscreteProcessing/Transfer/LabelDefinition.h"
 
+using namespace GenesysKernel;
+
+
 namespace {
 struct GotoProbe : Goto {
     using Goto::Goto;

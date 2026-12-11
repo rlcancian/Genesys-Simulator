@@ -242,8 +242,4 @@ void ListObservable<T>::sort(Compare comp) {
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::ListObservable explicitly.
-using GenesysKernel::ListObservable;
-
 #endif /* LISTOBSERVABLE_H */

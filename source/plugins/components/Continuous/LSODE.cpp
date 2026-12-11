@@ -17,6 +17,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 
+using namespace GenesysKernel;
+
 namespace {
 class DiffEquationsControl final : public SimulationControlGenericList<std::string, Model*, std::string> {
 public:

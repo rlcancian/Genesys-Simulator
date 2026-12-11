@@ -3,6 +3,9 @@
 
 #include <cmath>
 
+using namespace GenesysKernel;
+
+
 double AnimationTimer::_conversionFactorToSeconds = 1.0;
 
 AnimationTimer::AnimationTimer(ModelGraphicsScene* myScene) : _myScene(myScene), _isDrawingInicialized(true) {

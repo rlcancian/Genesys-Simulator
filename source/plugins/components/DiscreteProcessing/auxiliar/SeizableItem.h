@@ -17,6 +17,8 @@
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "../../../data/DiscreteProcessing/Logic/Set.h"
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 // @TODO should inhere from a common base to QueueableItem
 
@@ -74,7 +76,7 @@ public:
 	void setLastPreferedOrder(unsigned int lastPreferedOrder);
 	unsigned int getLastPreferedOrder() const;
 	//void setComponentManager(ModelComponentManager* _componentManager);
-	List<SimulationControl*>* getSimulationControls() const;
+	GenesysKernel::List<SimulationControl*>* getSimulationControls() const;
 	void _addSimulationControl(SimulationControl* control);
 
 	std::string getTypeDC() { return _typeDC; };
@@ -100,11 +102,11 @@ private:
 	std::string _quantityExpression;
 	unsigned int _lastMemberSeized = 0;
 	unsigned int _lastPreferedOrder = 0;
-	std::string _typeDC = Util::TypeOf<Resource>();
+	std::string _typeDC = GenesysKernel::Util::TypeOf<Resource>();
 
 private:
 	ModelDataManager* _modeldataManager;
-	List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+	GenesysKernel::List<SimulationControl*>* _simulationControls = new GenesysKernel::List<SimulationControl*>();
 };
 
 #endif /* SEIZABLEITEM_H */

@@ -26,6 +26,9 @@
 #include <string>
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 namespace {
 constexpr int kSimulationProgressScale = 1000000;
 

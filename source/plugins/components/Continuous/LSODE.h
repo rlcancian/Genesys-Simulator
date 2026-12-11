@@ -15,6 +15,7 @@
 #define LSODE_H
 
 #include "../../../kernel/simulator/model/ModelComponent.h"
+#include "../../../kernel/util/List.h"
 #include "../../data/DiscreteProcessing/Logic/Formula.h"
 #include "../../data/DiscreteProcessing/Logic/Variable.h"
 
@@ -38,7 +39,7 @@ public: // g&s
 	double getStep() const;
 	void setVariable(Variable* _variables);
 	Variable* getVariable() const;
-	List<std::string>* getDiffEquations() const;
+	GenesysKernel::List<std::string>* getDiffEquations() const;
 	void addDiffEquation(std::string newDiffEquation);
     void removeDiffEquation(std::string diffEquation);
 	void setFilename(std::string filename);
@@ -66,7 +67,7 @@ private: // attributes 1:1
 		const std::string filename = "";
 		const double step = 0.0;
 	} DEFAULT;
-	List<std::string>* _diffEquations = new List<std::string>();
+	GenesysKernel::List<std::string>* _diffEquations = new GenesysKernel::List<std::string>();
 	Variable* _variable = nullptr;
 	Variable* _timeVariable = nullptr;
 	std::string _filename = DEFAULT.filename;

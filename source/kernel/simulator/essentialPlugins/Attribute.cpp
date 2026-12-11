@@ -23,7 +23,7 @@ using namespace Plugins;
 #include <stdexcept>
 #include <utility>
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 

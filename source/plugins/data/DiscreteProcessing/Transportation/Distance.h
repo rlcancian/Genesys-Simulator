@@ -59,7 +59,7 @@ public: // static
 public: // virtual
 	virtual std::string show() override;
 public:
-	List<DistanceEntry*>* getEntries() const;
+	GenesysKernel::List<DistanceEntry*>* getEntries() const;
 	void insertEntry(DistanceEntry* entry);
 	/*! \brief Returns the direct distance between two stations, or -1 when no matching entry exists. */
 	double getDistanceBetween(const std::string& fromStationName, const std::string& toStationName) const;
@@ -69,7 +69,7 @@ protected: // must be overriden
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 private:
-	List<DistanceEntry*>* _entries = new List<DistanceEntry*>();
+	GenesysKernel::List<DistanceEntry*>* _entries = new GenesysKernel::List<DistanceEntry*>();
 };
 
 #endif /* DISTANCE_H */

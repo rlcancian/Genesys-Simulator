@@ -14,6 +14,8 @@
 #include "plugins/components/ElectronicsSimulation/SPICENode.h"
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 
 
 /// Externalize function GetPluginInformation to be accessible throught dynamic linked library

@@ -30,6 +30,9 @@
 
 #include <map>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 GraphicalModelDataDefinition* graphicalDefinitionFor(

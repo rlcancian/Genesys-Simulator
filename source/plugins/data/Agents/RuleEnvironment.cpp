@@ -8,6 +8,8 @@
 #include "kernel/statistics/SamplerDefaultImpl1.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &RuleEnvironment::GetPluginInformation;

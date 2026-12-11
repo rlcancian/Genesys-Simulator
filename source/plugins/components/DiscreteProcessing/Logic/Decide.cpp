@@ -17,6 +17,8 @@
 #include "../../../../kernel/simulator/essentialPlugins/Counter.h"
 #include <iterator>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 namespace {

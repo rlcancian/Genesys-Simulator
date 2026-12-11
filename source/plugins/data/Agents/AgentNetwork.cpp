@@ -12,6 +12,8 @@ using namespace Plugins;
 #include <functional>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &AgentNetwork::GetPluginInformation;

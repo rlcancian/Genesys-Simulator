@@ -5,6 +5,9 @@
 #include <list>
 #include <string>
 
+using namespace GenesysKernel;
+
+
 TEST(UtilTest, DirSeparatorMatchesPlatformExpectation) {
 #ifdef __linux__
     EXPECT_EQ(Util::DirSeparator(), '/');

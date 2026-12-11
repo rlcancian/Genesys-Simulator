@@ -17,6 +17,8 @@
 #include "tools/Biochemical/MassActionOdeSystem.h"
 #include "tools/Continuous/RungeKutta4OdeSolver.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

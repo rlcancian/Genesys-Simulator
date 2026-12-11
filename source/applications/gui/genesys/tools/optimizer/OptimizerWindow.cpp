@@ -36,6 +36,9 @@
 #include <cmath>
 #include <limits>
 
+using namespace GenesysKernel;
+
+
 class OptimizerWindow::ProgressPlot : public QWidget {
 public:
     explicit ProgressPlot(QWidget* parent = nullptr)

@@ -29,6 +29,8 @@
 #include <utility>
 #include <vector>
 
+using namespace GenesysKernel;
+
 namespace {
 std::string stateAssociationKey(const FSMState* state) {
 	return "EFSMNetwork.State." + std::to_string(state != nullptr ? state->getId() : 0);

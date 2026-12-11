@@ -9,6 +9,8 @@
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 #include "tools/Biochemical/BioKineticLawExpression.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

@@ -23,6 +23,8 @@ using namespace Plugins;
 #include <memory>
 #include "kernel/simulator/model/ModelDataManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &ModalModel::GetPluginInformation;

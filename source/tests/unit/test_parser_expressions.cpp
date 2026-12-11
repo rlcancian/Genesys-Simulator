@@ -12,6 +12,9 @@
 #include "parser/Genesys++-driver.h"
 #include "../../plugins/data/DiscreteProcessing/Logic/Variable.h"
 
+using namespace GenesysKernel;
+
+
 using namespace Plugins;
 
 class ParserExpressionsTest : public ::testing::Test {

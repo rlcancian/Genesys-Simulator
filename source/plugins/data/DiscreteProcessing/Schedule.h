@@ -91,7 +91,7 @@ public: // virtual
 	virtual std::string show() override;
 public:
 	std::string getExpression();
-	List<SchedulableItem*>* getSchedulableItems() const;
+	GenesysKernel::List<SchedulableItem*>* getSchedulableItems() const;
 	void setRepeatAfterLast(bool _repeatAfterLast);
 	bool isRepeatAfterLast() const;
 protected: // must be overriden 
@@ -117,7 +117,7 @@ private:
 		bool repeatAfterLast = true;
 	} DEFAULT;
 	bool _repeatAfterLast = DEFAULT.repeatAfterLast;
-	List<SchedulableItem*>* _schedulableItems = new List<SchedulableItem*>();
+	GenesysKernel::List<SchedulableItem*>* _schedulableItems = new GenesysKernel::List<SchedulableItem*>();
 	//std::string _someString = DEFAULT.someString;
 	//unsigned int _someUint = DEFAULT.someUint;
 };

@@ -227,7 +227,7 @@ public: // editing graphic model
     /** @brief Returns the list of graphical component items currently in the scene. */
     QList<GraphicalModelComponent*> graphicalModelComponentItems();
     /** @brief Finds one graphical component by kernel identification. */
-    GraphicalModelComponent* findGraphicalModelComponent(Util::identification id);
+    GraphicalModelComponent* findGraphicalModelComponent(GenesysKernel::Util::identification id);
     /** @brief Finds one graphical data definition by kernel pointer. */
     GraphicalModelDataDefinition* findGraphicalModelDataDefinition(ModelDataDefinition* dataDefinition);
     /** @brief Clears scene-owned graphical overlays contributed by one GUI extension. */

@@ -32,6 +32,9 @@ using namespace Plugins;
 #include <numeric>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 std::vector<std::string> g_capturedTraceMessages;

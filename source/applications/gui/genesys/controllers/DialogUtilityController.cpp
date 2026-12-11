@@ -91,6 +91,9 @@
 #include <numeric>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 struct DataSummary {
     int count = 0;

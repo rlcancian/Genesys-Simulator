@@ -57,8 +57,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::SortFile explicitly.
-using GenesysKernel::SortFile;
-
 #endif /* SORTTFILE_H */

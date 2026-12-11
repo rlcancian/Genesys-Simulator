@@ -14,6 +14,7 @@
 #include "../../../kernel/simulator/model/ModelComponent.h"
 #include "kernel/simulator/Plugin.h"
 #include "plugins/data/ExternalIntegration/RSimulatorRunner.h"
+#include "../../../kernel/util/List.h"
 
 /*!
  * \brief Component that sends configured R commands to an internal RSimulatorRunner.
@@ -47,7 +48,7 @@ public:
 	/*! \brief Replaces the command list with the provided commands. */
 	void setCommands(std::list<std::string> commands);
 	/*! \brief Returns the command list used when entities arrive. */
-	List<std::string>* getCommands() const;
+	GenesysKernel::List<std::string>* getCommands() const;
 	/*! \brief Replaces the command list using one command per non-empty line. */
 	void setCommandList(std::string commandList);
 	/*! \brief Returns commands serialized as one command per line for GUI editing. */
@@ -102,7 +103,7 @@ private:
 	std::string _rExecutable = DEFAULT.rExecutable;
 	std::string _workingDirectory = DEFAULT.workingDirectory;
 	std::string _preludeScript = DEFAULT.preludeScript;
-	List<std::string>* _commands = new List<std::string>();
+	GenesysKernel::List<std::string>* _commands = new GenesysKernel::List<std::string>();
 	RSimulatorRunner* _runner = nullptr;
 };
 

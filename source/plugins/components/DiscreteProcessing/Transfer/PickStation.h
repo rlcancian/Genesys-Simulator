@@ -89,7 +89,7 @@ public:
 	PickStation::TestCondition getTestCondition() const;
 	void setSaveAttribute(std::string _saveAttribute);
 	std::string getSaveAttribute() const;
-	List<PickableStationItem*>* getPickableStationItens() const;
+	GenesysKernel::List<PickableStationItem*>* getPickableStationItens() const;
 	void addPickableStationItem(PickableStationItem* newItem);
 	void removePickableStationItem(PickableStationItem* item);
 	void setPickConditionExpression(bool _pickConditionExpression);
@@ -144,7 +144,7 @@ private: // attributes 1:1
 
 	//TemplateDataDefinition* _internalDataDefinition = nullptr;
 private: // attributes 1:n
-	List<PickableStationItem*>* _pickableStationItens = new List<PickableStationItem*>();
+	GenesysKernel::List<PickableStationItem*>* _pickableStationItens = new GenesysKernel::List<PickableStationItem*>();
 };
 
 

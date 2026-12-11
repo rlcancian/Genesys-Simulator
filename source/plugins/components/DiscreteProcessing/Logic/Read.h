@@ -7,11 +7,10 @@
 #include <vector>
 
 #include "kernel/simulator/model/ModelComponent.h"
+#include "kernel/util/List.h"
 
-namespace GenesysKernel { class Model; }
-using GenesysKernel::Model;
+namespace GenesysKernel { class Model; class SimulationControl; }
 class Read;
-class SimulationControl;
 
 /**
  * A typed, ordered destination for one numeric field of a Read record.
@@ -19,7 +18,7 @@ class SimulationControl;
  */
 class ReadDestination {
 public:
-    ReadDestination(Model* model, std::string destination, bool attributeNotVariable = true);
+    ReadDestination(GenesysKernel::Model* model, std::string destination, bool attributeNotVariable = true);
     ReadDestination(std::string destination = "", bool attributeNotVariable = true);
     ~ReadDestination();
     // Owns registered SimulationControls; copying would double-delete them.
@@ -34,8 +33,8 @@ public:
     bool isAttributeNotVariable() const;
     void setAttributeNotVariable(bool attributeNotVariable);
     void setChangeCallback(std::function<void()> callback);
-    void ensureSimulationControls(Model* model);
-    List<SimulationControl*>* getSimulationControls() const;
+    void ensureSimulationControls(GenesysKernel::Model* model);
+    GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
 
 private:
     friend class Read;
@@ -43,8 +42,8 @@ private:
     std::string _destination;
     bool _attributeNotVariable = true;
     std::function<void()> _onChange;
-    List<SimulationControl*>* _controls = new List<SimulationControl*>();
-    Model* _ownerModel = nullptr;
+    GenesysKernel::List<GenesysKernel::SimulationControl*>* _controls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
+    GenesysKernel::Model* _ownerModel = nullptr;
     Read* _ownerRead = nullptr; // sole owning component; retained through GUI removal
     bool _controlsRegistered = false;
 };
@@ -63,7 +62,7 @@ public:
     using KeyboardInputProvider = std::function<bool(const std::string& prompt, std::string& line)>;
 
     static std::string convertEnumToStr(ReadFromType type);
-    Read(Model* model, std::string name = "");
+    Read(GenesysKernel::Model* model, std::string name = "");
     ~Read() override;
 
     std::string show() override;
@@ -72,7 +71,7 @@ public:
     void setReadFromType(ReadFromType type);
     ReadFromType readFromType() const;
 
-    List<ReadDestination*>* getDestinations() const;
+    GenesysKernel::List<ReadDestination*>* getDestinations() const;
     void addDestination(ReadDestination* destination);
     void removeDestination(ReadDestination* destination);
 
@@ -80,8 +79,8 @@ public:
     void setKeyboardInputProvider(KeyboardInputProvider provider);
 
     static PluginInformation* GetPluginInformation();
-    static ModelComponent* LoadInstance(Model* model, PersistenceRecord* fields);
-    static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
+    static ModelComponent* LoadInstance(GenesysKernel::Model* model, PersistenceRecord* fields);
+    static ModelDataDefinition* NewInstance(GenesysKernel::Model* model, std::string name = "");
 
 protected:
     void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
@@ -104,7 +103,7 @@ private:
     };
     ReadFromType _source = Defaults::source;
     std::string _filename;
-    List<ReadDestination*>* _destinations = new List<ReadDestination*>();
+    GenesysKernel::List<ReadDestination*>* _destinations = new GenesysKernel::List<ReadDestination*>();
     // Retain removed items until destruction to support editor reconciliation.
     std::vector<ReadDestination*> _removedDestinations;
     std::ifstream _stream;

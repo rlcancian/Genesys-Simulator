@@ -42,7 +42,7 @@ public:
 	 * \brief getStatistics
 	 * \return
 	 */
-	Statistics_if* getStatistics() const;
+	GenesysKernel::Statistics_if* getStatistics() const;
 
 public:
 	static PluginInformation* GetPluginInformation();
@@ -60,7 +60,7 @@ private:
 	void _addOwnedResponse(SimulationResponse* response);
 private:
 	ModelDataDefinition* _parent;
-	Statistics_if* _statistics = nullptr;
+	GenesysKernel::Statistics_if* _statistics = nullptr;
 	std::vector<SimulationResponse*> _ownedResponses;
 };
 

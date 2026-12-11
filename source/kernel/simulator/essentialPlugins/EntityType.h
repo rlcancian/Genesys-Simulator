@@ -94,7 +94,7 @@ private:
 	double _initialOtherCost = DEFAULT.initialCost;
 	double _initialWaitingCost = DEFAULT.initialCost;
 private: //1:n
-	List<StatisticsCollector*>* _statisticsCollectors = new List<StatisticsCollector*>();
+	GenesysKernel::List<StatisticsCollector*>* _statisticsCollectors = new GenesysKernel::List<StatisticsCollector*>();
 };
 
 } // namespace Plugins

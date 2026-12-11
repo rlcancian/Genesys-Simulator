@@ -8,6 +8,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/ConnectionManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &CompartmentExchangeComponent::GetPluginInformation;

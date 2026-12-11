@@ -325,8 +325,4 @@ void List<T>::sort(Compare comp) {
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::List explicitly.
-using GenesysKernel::List;
-
 #endif

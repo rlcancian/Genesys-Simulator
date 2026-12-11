@@ -16,7 +16,7 @@
 using namespace Plugins;
 #include "../../TraitsKernel.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 typedef GenesysKernel::TraitsKernel<GenesysKernel::Model>::StatisticsCollector_StatisticsImplementation StatisticsClass;
 

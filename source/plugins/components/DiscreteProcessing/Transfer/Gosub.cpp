@@ -3,6 +3,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include <algorithm>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 #ifdef PLUGINCONNECT_DYNAMIC

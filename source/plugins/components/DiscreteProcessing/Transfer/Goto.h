@@ -2,6 +2,7 @@
 
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "../../../data/DiscreteProcessing/Transfer/LabelDefinition.h"
+#include "../../../../kernel/util/Util.h"
 
 /** Transfers its incoming entity to a LabelDefinition without a conventional output. */
 class Goto : public ModelComponent {
@@ -18,8 +19,8 @@ public:
     LabelDefinition* getLabelDefinition() const;
     void setTimeDelayExpression(const std::string& expression);
     std::string getTimeDelayExpression() const;
-    void setTimeDelayTimeUnit(Util::TimeUnit unit);
-    Util::TimeUnit getTimeDelayTimeUnit() const;
+    void setTimeDelayTimeUnit(GenesysKernel::Util::TimeUnit unit);
+    GenesysKernel::Util::TimeUnit getTimeDelayTimeUnit() const;
 
 protected:
     bool _loadInstance(PersistenceRecord* fields) override;
@@ -31,11 +32,11 @@ protected:
 private:
     const struct {
         const std::string timeDelayExpression = "0.0";
-        const Util::TimeUnit timeDelayTimeUnit = Util::TimeUnit::second;
+        const GenesysKernel::Util::TimeUnit timeDelayTimeUnit = GenesysKernel::Util::TimeUnit::second;
     } DEFAULT;
 
     LabelDefinition* _destination = nullptr; // attached, never owned
     std::string _destinationName;
     std::string _timeDelayExpression = DEFAULT.timeDelayExpression;
-    Util::TimeUnit _timeDelayTimeUnit = DEFAULT.timeDelayTimeUnit;
+    GenesysKernel::Util::TimeUnit _timeDelayTimeUnit = DEFAULT.timeDelayTimeUnit;
 };

@@ -2,6 +2,7 @@
 #define DIALOGSIMULATIONCONFIGURE_H
 
 #include "../../../../kernel/simulator/model/ModelSimulation.h"
+#include "kernel/util/Util.h"
 #include <QDialog>
 #include <string>
 
@@ -35,11 +36,11 @@ public slots:
 private:
 	struct SimulationConfiguration {
 		unsigned int numberOfReplications = 1;
-		Util::TimeUnit replicationBaseTimeUnit = Util::TimeUnit::unknown;
+		GenesysKernel::Util::TimeUnit replicationBaseTimeUnit = GenesysKernel::Util::TimeUnit::unknown;
 		double replicationLength = 0.0;
-		Util::TimeUnit replicationLengthTimeUnit = Util::TimeUnit::unknown;
+		GenesysKernel::Util::TimeUnit replicationLengthTimeUnit = GenesysKernel::Util::TimeUnit::unknown;
 		double warmUpPeriod = 0.0;
-		Util::TimeUnit warmUpPeriodTimeUnit = Util::TimeUnit::unknown;
+		GenesysKernel::Util::TimeUnit warmUpPeriodTimeUnit = GenesysKernel::Util::TimeUnit::unknown;
 		std::string terminatingCondition;
 		bool initializeSystem = true;
 		bool initializeStatistics = true;
@@ -61,8 +62,8 @@ private:
 	void _loadParallelizationSettings();
 	SimulationConfiguration _configurationFromUi() const;
 	bool _hasPendingChanges() const;
-	Util::TimeUnit _timeUnitFromComboBox(const QComboBox* comboBox) const;
-	void _setTimeUnitComboBoxIndex(QComboBox* comboBox, Util::TimeUnit timeUnit);
+	GenesysKernel::Util::TimeUnit _timeUnitFromComboBox(const QComboBox* comboBox) const;
+	void _setTimeUnitComboBoxIndex(QComboBox* comboBox, GenesysKernel::Util::TimeUnit timeUnit);
 	void _applyIfChanged(const SimulationConfiguration& edited);
 
 	Ui::DialogSimulationConfigure *ui;

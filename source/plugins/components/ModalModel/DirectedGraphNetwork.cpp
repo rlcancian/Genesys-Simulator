@@ -9,6 +9,8 @@
 #include <set>
 #include <vector>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &DirectedGraphNetwork::GetPluginInformation;

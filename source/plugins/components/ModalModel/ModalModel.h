@@ -8,6 +8,7 @@
 #pragma once
 
 #include "../../../kernel/simulator/model/ModelComponent.h"
+#include "../../../kernel/util/Util.h"
 #include <string>
 #include <vector>
 
@@ -31,8 +32,8 @@ public:
 	virtual unsigned int getMaxTransitionsPerDispatch() const;
 	std::string getTimeDelayExpressionPerDispatch();
 	void setTimeDelayExpressionPerDispatch(const std::string time_delay_expression_per_dispatch);
-	Util::TimeUnit getTimeDelayPerDispatchTimeUnit();
-	void setTimeDelayPerDispatchTimeUnit(const Util::TimeUnit time_delay_per_dispatch_time_unit);
+	GenesysKernel::Util::TimeUnit getTimeDelayPerDispatchTimeUnit();
+	void setTimeDelayPerDispatchTimeUnit(const GenesysKernel::Util::TimeUnit time_delay_per_dispatch_time_unit);
 	DefaultNetwork* getNetwork() const;
 	void setNetwork(DefaultNetwork* network);
 	int getDynamicInputPortCount() const override;
@@ -52,7 +53,7 @@ public:
 	virtual std::string show() override;
 
 public:
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
@@ -67,12 +68,12 @@ protected:
 protected:
 	const struct DEFAULT_VALUES {
 		const std::string timeDelayExpressionPerDispatch = "0";
-		const Util::TimeUnit timeDelayPerDispatchTimeUnit = Util::TimeUnit::second;
+		const GenesysKernel::Util::TimeUnit timeDelayPerDispatchTimeUnit = GenesysKernel::Util::TimeUnit::second;
 		const unsigned int maxTransitionsPerDispatch = 1;
 	} DEFAULT;
 	unsigned int _maxTransitionsPerDispatch = DEFAULT.maxTransitionsPerDispatch;
 	std::string _timeDelayExpressionPerDispatch = DEFAULT.timeDelayExpressionPerDispatch;
-	Util::TimeUnit _timeDelayPerDispatchTimeUnit = DEFAULT.timeDelayPerDispatchTimeUnit;
+	GenesysKernel::Util::TimeUnit _timeDelayPerDispatchTimeUnit = DEFAULT.timeDelayPerDispatchTimeUnit;
 
 private:
 	DefaultNetwork* _resolveNetworkReference();

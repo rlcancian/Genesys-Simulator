@@ -15,6 +15,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 
 
 /// Externalize function GetPluginInformation to be accessible throught dynamic linked library

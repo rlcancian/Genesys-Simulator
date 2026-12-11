@@ -18,6 +18,7 @@
 # include "kernel/simulator/essentialPlugins/Counter.h"
 # include "kernel/simulator/model/ModelDataDefinition.h"
 # include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
+using namespace GenesysKernel;
 using namespace Plugins;
 /**begin_Includes_plugins**/
 /**begin_Includes:Variable**/

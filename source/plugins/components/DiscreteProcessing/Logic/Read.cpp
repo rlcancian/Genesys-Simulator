@@ -17,6 +17,7 @@
 #include <utility>
 
 using namespace Plugins;
+using namespace GenesysKernel;
 
 #if defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>

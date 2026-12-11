@@ -77,12 +77,12 @@ struct GraphTopologicalOrderResult {
  */
 class GraphNetwork : public DefaultNetwork {
 public:
-	GraphNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = Util::TypeOf<GraphNetwork>());
+	GraphNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = GenesysKernel::Util::TypeOf<GraphNetwork>());
 	virtual ~GraphNetwork() override = default;
 
 public:
 	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:

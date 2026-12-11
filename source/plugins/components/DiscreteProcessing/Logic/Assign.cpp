@@ -21,6 +21,8 @@
 #include "../../../data/DiscreteProcessing/Logic/Variable.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 namespace {

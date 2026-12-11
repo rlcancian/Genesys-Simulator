@@ -62,7 +62,7 @@ private: // methods
 private: //1::1
 	unsigned int _remainsToLimit = 0;
 private: //1::n
-	List<PairSignalDataEventHandler*>* _signalDataEventHandlers = new List<PairSignalDataEventHandler*>();
+	GenesysKernel::List<PairSignalDataEventHandler*>* _signalDataEventHandlers = new GenesysKernel::List<PairSignalDataEventHandler*>();
 };
 
 #endif /* SIGNALDATA_H */

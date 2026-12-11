@@ -15,6 +15,8 @@
 #include <sstream>
 #include <unordered_map>
 
+using namespace GenesysKernel;
+
 namespace {
 
 std::string doubleToPersistentString(double value) {

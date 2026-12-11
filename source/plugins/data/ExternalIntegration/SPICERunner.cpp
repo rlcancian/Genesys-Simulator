@@ -13,6 +13,8 @@
 #include "plugins/data/ExternalIntegration/SPICERunner.h"
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 /// Externalize function GetPluginInformation to be accessible throught dynamic linked library

@@ -16,6 +16,7 @@
 
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Brings together one entity from each of several input queues,
@@ -93,7 +94,7 @@ private: // attributes 1:1
 private: // attributes 1:1
 	std::map<Queue*, std::map<double, unsigned int>*>* _entitiesByAttrib = new std::map<Queue*, std::map<double, unsigned int>*>();
 private: // attributes 1:n
-	List<Queue*>* _queues = new List<Queue*>();
+	GenesysKernel::List<Queue*>* _queues = new GenesysKernel::List<Queue*>();
 };
 
 

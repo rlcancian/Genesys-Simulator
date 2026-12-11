@@ -91,7 +91,7 @@ public:
 	 * \param attributeID
 	 * \return Current attribute value for the provided id/index.
 	 */
-	double getAttributeValue(Util::identification attributeID, std::string index="");
+	double getAttributeValue(GenesysKernel::Util::identification attributeID, std::string index="");
 	/*!
 	 * \brief setAttributeValue
 	 * \param index
@@ -108,14 +108,14 @@ public:
 	 * \param value
 	 * \details Assigns an attribute value by attribute identifier.
 	 */
-	void setAttributeValue(Util::identification attributeID, double value, std::string index="");
+	void setAttributeValue(GenesysKernel::Util::identification attributeID, double value, std::string index="");
 	/*! \brief Copies all sparse values from one attribute to another for this entity. */
 	void copyAttributeValues(std::string destinationAttributeName, std::string sourceAttributeName);
 	/*!
 	 * \brief entityNumber
 	 * \return Unique runtime identifier for this entity instance.
 	 */
-	Util::identification entityNumber() const;
+	GenesysKernel::Util::identification entityNumber() const;
 protected:
 	virtual bool _loadInstance(PersistenceRecord *fields) override;
 	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
@@ -124,9 +124,9 @@ private:
 	/*! \brief Ensures the sparse store for an attribute rank exists and returns it. */
 	GenesysKernel::SparseValueStore* _ensureAttributeStore(unsigned int rank);
 
-	Util::identification _entityNumber;
+	GenesysKernel::Util::identification _entityNumber;
 	Plugins::EntityType* _entityType = nullptr;
-	List<GenesysKernel::SparseValueStore*>* _attributeValues = new List<GenesysKernel::SparseValueStore*>();
+	GenesysKernel::List<GenesysKernel::SparseValueStore*>* _attributeValues = new GenesysKernel::List<GenesysKernel::SparseValueStore*>();
 };
 //namespace\\}
 #endif /* ENTITY_H */

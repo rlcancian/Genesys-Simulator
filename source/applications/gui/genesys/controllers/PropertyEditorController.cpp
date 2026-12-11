@@ -28,6 +28,9 @@
 #include <cctype>
 #include <set>
 
+using namespace GenesysKernel;
+
+
 namespace {
 QString modelDataDefinitionIdentity(ModelDataDefinition* definition) {
     if (definition == nullptr) return {};

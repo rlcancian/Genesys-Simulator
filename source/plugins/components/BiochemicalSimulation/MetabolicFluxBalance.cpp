@@ -14,6 +14,8 @@
 #include "tools/Biochemical/GlpkFluxBalanceSolver.h"
 #endif
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

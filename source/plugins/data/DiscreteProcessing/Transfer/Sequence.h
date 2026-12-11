@@ -20,6 +20,7 @@
 #include "Station.h"
 #include "LabelDefinition.h"
 #include "../Logic/AssignmentItem.h"
+#include "../../../../kernel/util/List.h"
 
 class SequenceStep : public PersistentObject_base {
 public:
@@ -90,7 +91,7 @@ public: // static
 	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
-	List<SequenceStep*>* getSteps() const;
+	GenesysKernel::List<SequenceStep*>* getSteps() const;
 protected:
 	virtual bool _loadInstance(PersistenceRecord *fields) override;
 	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
@@ -101,7 +102,7 @@ protected:
 	// virtual void _createEditableDataDefinitions() override;
 	virtual void _createAttachedAttributes() override;
 private:
-	List<SequenceStep*>* _steps = new List<SequenceStep*>();
+	GenesysKernel::List<SequenceStep*>* _steps = new GenesysKernel::List<SequenceStep*>();
 };
 
 #endif /* SEQUENCE_H */

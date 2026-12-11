@@ -23,6 +23,9 @@
 #include <string>
 #include <unistd.h>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 class FakeModelPersistenceRuntime : public Persistence_if {

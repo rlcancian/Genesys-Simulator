@@ -58,8 +58,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::CollectorDatafile_if explicitly.
-using GenesysKernel::CollectorDatafile_if;
-
 #endif /* COLLECTORDATAFILE_IF_H */

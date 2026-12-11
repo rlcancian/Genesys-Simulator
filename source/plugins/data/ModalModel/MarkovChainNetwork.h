@@ -61,18 +61,18 @@ public:
 
 public: // static
 	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
 	void addState(MarkovState* state);
 	void removeState(MarkovState* state);
-	List<MarkovState*>* getStates() const;
+	GenesysKernel::List<MarkovState*>* getStates() const;
 	void addTransition(MarkovTransition* transition);
 	void removeTransition(MarkovTransition* transition);
 	std::unique_ptr<MarkovTransition> detachTransition(MarkovTransition* transition, unsigned int* ordinal = nullptr);
 	bool restoreTransition(MarkovTransition* transition, unsigned int ordinal);
-	List<MarkovTransition*>* getTransitions() const;
+	GenesysKernel::List<MarkovTransition*>* getTransitions() const;
 	std::vector<MarkovTransition*> getOutgoingTransitions(MarkovState* state) const;
 	void setInitialState(MarkovState* state);
 	MarkovState* getInitialState() const;
@@ -102,8 +102,8 @@ private:
 	bool _hasState(MarkovState* state) const;
 
 private:
-	List<MarkovState*>* _states = new List<MarkovState*>();
-	List<MarkovTransition*>* _transitions = new List<MarkovTransition*>();
+	GenesysKernel::List<MarkovState*>* _states = new GenesysKernel::List<MarkovState*>();
+	GenesysKernel::List<MarkovTransition*>* _transitions = new GenesysKernel::List<MarkovTransition*>();
 	MarkovState* _initialState = nullptr;
 	MarkovState* _currentState = nullptr;
 	MarkovTransition* _lastTransition = nullptr;

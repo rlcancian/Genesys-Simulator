@@ -14,16 +14,15 @@
 #pragma once
 
 #include "../../../kernel/simulator/model/ModelDataDefinition.h"
+#include "../../../kernel/util/List.h"
 #include <functional>
 #include <string>
 //#include "plugins/data/Template/TemplateDataDefinition.h"
 
 class DefaultNode;
 namespace GenesysKernel { class Model; }
-using GenesysKernel::Model;
 class Entity;
 namespace GenesysKernel { class PluginInformation; }
-using GenesysKernel::PluginInformation;
 
 class DefaultNodeTransition {
 public:
@@ -54,8 +53,8 @@ public:
 	TransitionKind getTransitionKind() const;
 
 public:
-	virtual bool canFire(Model* model, Entity* entity) const;
-	virtual void execute(Model* model, Entity* entity) const;
+	virtual bool canFire(GenesysKernel::Model* model, Entity* entity) const;
+	virtual void execute(GenesysKernel::Model* model, Entity* entity) const;
 
 
 protected:
@@ -77,14 +76,14 @@ private:
  */
 class DefaultNode : public ModelDataDefinition {
 public: /// constructors
-    DefaultNode(Model* model, std::string componentTypename, std::string name);
-    DefaultNode(Model* model, std::string name = "");
+    DefaultNode(GenesysKernel::Model* model, std::string componentTypename, std::string name);
+    DefaultNode(GenesysKernel::Model* model, std::string name = "");
     virtual ~DefaultNode() override;
 
 public: /// new public user methods for this component
 	void addTransition(DefaultNodeTransition* transition);
 	void removeTransition(DefaultNodeTransition* transition);
-	List<DefaultNodeTransition*>* getTransitions() const;
+	GenesysKernel::List<DefaultNodeTransition*>* getTransitions() const;
 	void setInitialNode(bool initialNode);
 	bool isInitialNode() const;
 	void setFinalNode(bool finalNode);
@@ -94,9 +93,9 @@ public: /// virtual public methods
 	virtual std::string show() override;
 
 public: /// static public methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(GenesysKernel::Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* NewInstance(GenesysKernel::Model* model, std::string name = "");
 
 protected: /// virtual protected method that must be overriden
 	virtual bool _loadInstance(PersistenceRecord *fields) override;
@@ -129,7 +128,7 @@ private: /// Attributes that should be loaded or saved with this component (Pers
 	} DEFAULT;
 	bool _initialNode = DEFAULT.initialNode;
 	bool _finalNode = DEFAULT.finalNode;
-	List<DefaultNodeTransition*>* _transitions = new List<DefaultNodeTransition*>();
+	GenesysKernel::List<DefaultNodeTransition*>* _transitions = new GenesysKernel::List<DefaultNodeTransition*>();
 
 private: /// internal DataElements (Composition)
     //TemplateDataDefinition* _internalDataDefinition = nullptr;

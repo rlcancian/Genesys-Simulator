@@ -5,6 +5,8 @@
 
 #include <functional>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &LLMWorldModel::GetPluginInformation;

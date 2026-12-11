@@ -13,6 +13,8 @@
 #include "plugins/components/DiscreteProcessing/Transfer/PickableStationItem.h"
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
 PickableStationItem::PickableStationItem(Model* model, std::string stationName, std::string queueName, std::string resourceName) {
     ModelDataDefinition* station = model->getDataManager()->getDataDefinition(Util::TypeOf<Station>(), stationName);
     ModelDataDefinition* resource = model->getDataManager()->getDataDefinition(Util::TypeOf<Resource>(), resourceName);

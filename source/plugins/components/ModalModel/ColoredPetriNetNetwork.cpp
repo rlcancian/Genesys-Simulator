@@ -10,6 +10,8 @@
 #include <memory>
 #include <unordered_map>
 
+using namespace GenesysKernel;
+
 namespace {
 std::string cpnAssociationKey(const char* kind, const ModelDataDefinition* definition) {
 	return std::string("ColoredPetriNetNetwork.") + kind + "." + std::to_string(definition != nullptr ? definition->getId() : 0);

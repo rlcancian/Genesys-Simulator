@@ -160,8 +160,8 @@ private: // only gets
 private: // not gets nor sets
 	unsigned int _originalCapacity; // used for failing purposes, when _capacity changes to 0
 private: //1::n
-	List<SortedResourceEventHandler*>* _resourceEventHandlers = new List<SortedResourceEventHandler*>();
-	List<Failure*>* _failures = new List<Failure*>();
+	GenesysKernel::List<SortedResourceEventHandler*>* _resourceEventHandlers = new GenesysKernel::List<SortedResourceEventHandler*>();
+	GenesysKernel::List<Failure*>* _failures = new GenesysKernel::List<Failure*>();
 private: // attached elements
 	Schedule* _capacitySchedule = nullptr;
 private: // internal elements

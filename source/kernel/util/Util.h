@@ -379,7 +379,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::Util explicitly.
-using GenesysKernel::Util;
 #endif /* UTIL_H */

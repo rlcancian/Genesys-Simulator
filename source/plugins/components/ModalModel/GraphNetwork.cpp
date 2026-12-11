@@ -15,6 +15,8 @@
 #include <queue>
 #include <set>
 
+using namespace GenesysKernel;
+
 namespace {
 std::string graphAssociationKey(const char* kind, const ModelDataDefinition* definition) {
 	return std::string("GraphNetwork.") + kind + "." + std::to_string(definition != nullptr ? definition->getId() : 0);

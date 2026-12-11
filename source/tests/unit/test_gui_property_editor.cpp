@@ -102,6 +102,9 @@ using namespace Plugins;
 #include <QTemporaryDir>
 #include <QUndoStack>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 QtBrowserItem* findBrowserItemByName(const QList<QtBrowserItem*>& items, const QString& propertyName) {

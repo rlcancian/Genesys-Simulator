@@ -38,7 +38,7 @@ struct ExpressionSyntaxValidation {
 class genesyspp_driver {
 public:
 	genesyspp_driver();
-	genesyspp_driver(/*GenesysKernel::*/Model* model, Sampler_if* sampler, bool throws = false);
+	genesyspp_driver(/*GenesysKernel::*/GenesysKernel::Model* model, GenesysKernel::Sampler_if* sampler, bool throws = false);
 	virtual ~genesyspp_driver();
 	genesyspp_driver(const genesyspp_driver& other);
 	genesyspp_driver& operator=(const genesyspp_driver& other);
@@ -87,8 +87,8 @@ public:
 	void setStrToParse(std::string str);
 
 public: // Sampler   
-	void setSampler(Sampler_if* _sampler);
-	Sampler_if* getSampler() const;
+	void setSampler(GenesysKernel::Sampler_if* _sampler);
+	GenesysKernel::Sampler_if* getSampler() const;
 
 public: // trying to get infos about ModelDataElements refered in expressions (so they are not considered orphans
 	void setRegisterReferedDataElements(bool value);
@@ -107,7 +107,7 @@ public: // SimulationResponse / SimulationControl helpers for parser semantics
 
 private:
 	/*GenesysKernel::*/Model* _model = nullptr;
-	Sampler_if* _sampler = nullptr;
+	GenesysKernel::Sampler_if* _sampler = nullptr;
 	std::map<std::string, std::list<std::string>*>* _referedDataElements = new std::map<std::string, std::list<std::string>*>(); // maps each dataelement class referenced to a list of referenced names
 	bool _isRegisterReferedDataElements = false;
 private:

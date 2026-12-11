@@ -22,6 +22,9 @@
 #include <string>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 std::vector<std::string> parseNameList(const QString& text) {
 	std::vector<std::string> names;

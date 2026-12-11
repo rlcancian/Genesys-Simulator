@@ -11,6 +11,8 @@
 #include "plugins/data/BiochemicalSimulation/BioSpecies.h"
 #include "kernel/simulator/ConnectionManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &BioStateProjectionComponent::GetPluginInformation;

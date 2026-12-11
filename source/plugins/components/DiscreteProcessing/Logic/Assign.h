@@ -20,6 +20,7 @@
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "../../../data/DiscreteProcessing/Logic/AssignmentItem.h"
 #include "../../../data/DiscreteProcessing/Logic/Variable.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Component that evaluates one or more (destination, expression)
@@ -54,7 +55,7 @@ public:
 	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
-	List<Assignment*>* getAssignments() const;
+	GenesysKernel::List<Assignment*>* getAssignments() const;
 	void addAssignment(Assignment* newAssignment);
 	void removeAssignment(Assignment* assignment);
 protected: // must be overriden 
@@ -86,7 +87,7 @@ private:
 	const struct DEFAULT_VALUES {
 		const unsigned int assignmentsSize = 1;
 	} DEFAULT;
-	List<Assignment*>* _assignments = new List<Assignment*>();
+	GenesysKernel::List<Assignment*>* _assignments = new GenesysKernel::List<Assignment*>();
 };
 
 #endif /* ASSIGN_H */

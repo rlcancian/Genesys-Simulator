@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <sstream>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &AgentChannel::GetPluginInformation;

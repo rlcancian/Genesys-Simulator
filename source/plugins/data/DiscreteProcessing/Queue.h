@@ -121,8 +121,8 @@ public:
 	void setOrderRuleInt(int orderRule);
 	int getOrderRuleInt() const;
 public: // to implement SIMAN functions
-	double sumAttributesFromWaiting(Util::identification attributeID); // use to implement SIMAN SAQUE function
-	double getAttributeFromWaitingRank(unsigned int rank, Util::identification attributeID);
+	double sumAttributesFromWaiting(GenesysKernel::Util::identification attributeID); // use to implement SIMAN SAQUE function
+	double getAttributeFromWaitingRank(unsigned int rank, GenesysKernel::Util::identification attributeID);
 	//public:
 	//	void initBetweenReplications();
 protected: // must be overriden
@@ -142,7 +142,7 @@ private:
 	void _initCStats();
 	void _configureListComparator();
 private:
-	List<Waiting*>* _list = new List<Waiting*>();
+	GenesysKernel::List<Waiting*>* _list = new GenesysKernel::List<Waiting*>();
 	double _lastTimeNumberInQueueChanged = 0.0;
 	unsigned long long _nextArrivalOrder = 0;
 private: //1::1

@@ -6,6 +6,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include <algorithm>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
     return &Label::GetPluginInformation;

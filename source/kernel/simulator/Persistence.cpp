@@ -1,5 +1,6 @@
 #include "Persistence.h"
 
+using namespace GenesysKernel;
 
 PersistenceRecord::PersistenceRecord(Persistence_if& config) :
 _fields{}

@@ -19,7 +19,7 @@
 
 using namespace Plugins;
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 Entity::Entity(Model* model, std::string name, bool insertIntoModel) : ModelDataDefinition(model, Util::TypeOf<Entity>(), name, insertIntoModel) {
 	_entityNumber = Util::GetLastIdOfType(Util::TypeOf<Entity>());

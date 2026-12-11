@@ -95,8 +95,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::StatisticsDatafile_if explicitly.
-using GenesysKernel::StatisticsDatafile_if;
-
 #endif /* STATISTICSDATAFILE_IF_H */

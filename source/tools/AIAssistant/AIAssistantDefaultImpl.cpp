@@ -28,6 +28,8 @@
 #include <unistd.h>    // mkstemp, write, close, unlink
 #include <sys/stat.h>  // fchmod
 
+using namespace GenesysKernel;
+
 // ---------------------------------------------------------------------------
 // Module-level helpers
 // ---------------------------------------------------------------------------

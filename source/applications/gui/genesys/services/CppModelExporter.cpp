@@ -19,6 +19,9 @@
 #include <map>
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 
 // Store simulator and output editor used by C++ export rendering.
 CppModelExporter::CppModelExporter(Simulator* simulator, QPlainTextEdit* cppCodeEditor)

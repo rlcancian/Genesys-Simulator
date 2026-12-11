@@ -28,6 +28,8 @@
 #include <utility>
 #include <vector>
 
+using namespace GenesysKernel;
+
 using namespace Plugins;
 
 namespace {

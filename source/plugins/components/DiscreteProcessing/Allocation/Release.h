@@ -20,6 +20,7 @@
 #include "kernel/simulator/Plugin.h"
 #include "plugins/components/DiscreteProcessing/auxiliar/SeizableItem.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Gives up control of one or more previously seized resources,
@@ -51,7 +52,7 @@ public: // get & set
 	void setPriority(unsigned short _priority);
 	unsigned short priority() const;
 public: // gets
-	List<SeizableItem*>* getReleaseRequests() const;
+	GenesysKernel::List<SeizableItem*>* getReleaseRequests() const;
 	void addReleaseRequests(SeizableItem* newRequest);
 	void removeReleaseRequests(SeizableItem* request);
 
@@ -78,7 +79,7 @@ private:
 		const unsigned int releaseRequestSize = 1;
 	} DEFAULT;
 	unsigned short _priority = DEFAULT.priority;
-	List<SeizableItem*>* _releaseRequests = new List<SeizableItem*>();
+	GenesysKernel::List<SeizableItem*>* _releaseRequests = new GenesysKernel::List<SeizableItem*>();
 };
 
 #endif /* RELEASE_H */

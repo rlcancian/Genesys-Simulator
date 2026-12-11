@@ -39,7 +39,7 @@ public:
 public:
 	void insertElement(unsigned int idKey, Entity* modeldatum);
 	void removeElement(unsigned int idKey, Entity* modeldatum);
-	List<Entity*>* getGroup(unsigned int idKey);
+	GenesysKernel::List<Entity*>* getGroup(unsigned int idKey);
 protected:
 	virtual bool _loadInstance(PersistenceRecord *fields) override;
 	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
@@ -57,8 +57,8 @@ private:
 	void _clearGroups();
 	void _initCStats();
 private: //1::n
-	std::map<unsigned int, List<Entity*>*>* _groupMap = new std::map<unsigned int, List<Entity*>*>();
-	std::list<List<Entity*>*> _detachedEmptyGroups;
+	std::map<unsigned int, GenesysKernel::List<Entity*>*>* _groupMap = new std::map<unsigned int, GenesysKernel::List<Entity*>*>();
+	std::list<GenesysKernel::List<Entity*>*> _detachedEmptyGroups;
 private: // child inner modeldatum
 	Plugins::StatisticsCollector* _cstatNumberInGroup = nullptr;
 };

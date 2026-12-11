@@ -12,6 +12,8 @@
 
 #include "../Simulator.h"
 
+using namespace GenesysKernel;
+
 #define INDENT "\t"
 
 CppSerializer::CppSerializer(Model* model) :

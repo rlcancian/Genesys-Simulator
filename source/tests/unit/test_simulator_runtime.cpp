@@ -134,6 +134,9 @@ using namespace Plugins;
 #define protected public
 #include "../../plugins/components/DiscreteProcessing/Synchronization/Wait.h"
 #include "../../plugins/components/DiscreteProcessing/Synchronization/Signal.h"
+
+using namespace GenesysKernel;
+
 #undef protected
 #undef private
 

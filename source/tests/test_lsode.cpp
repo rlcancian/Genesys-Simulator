@@ -22,6 +22,9 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 
+using namespace GenesysKernel;
+
+
 struct LSODESample {
 	double t;
 	double x;

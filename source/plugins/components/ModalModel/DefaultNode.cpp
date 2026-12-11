@@ -14,6 +14,8 @@
 #include "plugins/components/ModalModel/DefaultNode.h"
 #include "../../../kernel/simulator/model/Model.h"
 #include <algorithm>
+
+using namespace GenesysKernel;
 //#include "kernel/simulator/Simulator.h"
 //#include "kernel/simulator/PluginManager.h"
 
