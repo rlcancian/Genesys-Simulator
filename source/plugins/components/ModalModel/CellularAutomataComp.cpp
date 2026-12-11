@@ -216,8 +216,8 @@ void CellularAutomataComp::setBoundaryType(CellularAutomataComp::BoundaryType ne
 		_boundary = new Boundary_Fixed();
 }
 
-PluginInformation* CellularAutomataComp::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CellularAutomataComp>(), &CellularAutomataComp::LoadInstance, &CellularAutomataComp::NewInstance);
+GenesysKernel::PluginInformation* CellularAutomataComp::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CellularAutomataComp>(), &CellularAutomataComp::LoadInstance, &CellularAutomataComp::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("//@TODO");
 	return info;

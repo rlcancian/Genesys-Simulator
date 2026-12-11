@@ -365,8 +365,8 @@ bool Search::_check(std::string& errorMessage) {
 
 // void Search::_createAttachedAttributes() { }
 
-PluginInformation* Search::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Search>(), &Search::LoadInstance, &Search::NewInstance);
+GenesysKernel::PluginInformation* Search::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Search>(), &Search::LoadInstance, &Search::NewInstance);
 	info->setCategory("Arena/Decisions");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("entitygroup.so");

@@ -53,7 +53,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::SimulationReporter_if;
-
 #endif /* SIMULATIONREPORTER_IF_H */

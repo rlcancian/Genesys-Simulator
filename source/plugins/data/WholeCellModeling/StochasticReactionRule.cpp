@@ -35,8 +35,8 @@ StochasticReactionRule::StochasticReactionRule(Model* model, std::string name)
 	_addSimulationControl(propCompartment);
 }
 
-PluginInformation* StochasticReactionRule::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<StochasticReactionRule>(), &StochasticReactionRule::LoadInstance, &StochasticReactionRule::NewInstance);
+GenesysKernel::PluginInformation* StochasticReactionRule::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<StochasticReactionRule>(), &StochasticReactionRule::LoadInstance, &StochasticReactionRule::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setDescriptionHelp("Stochastic reaction rule with integer stoichiometry and microscopic rate constant for Gillespie SSA simulations.");
 	return info;

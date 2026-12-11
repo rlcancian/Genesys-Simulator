@@ -115,8 +115,8 @@ CellCycleCheckpointComponent::CellCycleCheckpointComponent(Model* model, std::st
 	_addSimulationControl(propStarvationStreak);
 }
 
-PluginInformation* CellCycleCheckpointComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CellCycleCheckpointComponent>(), &CellCycleCheckpointComponent::LoadInstance, &CellCycleCheckpointComponent::NewInstance);
+GenesysKernel::PluginInformation* CellCycleCheckpointComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CellCycleCheckpointComponent>(), &CellCycleCheckpointComponent::LoadInstance, &CellCycleCheckpointComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

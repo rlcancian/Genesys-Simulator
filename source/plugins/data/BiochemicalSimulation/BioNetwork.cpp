@@ -239,8 +239,8 @@ BioNetwork::BioNetwork(Model* model, std::string name) : ModelDataDefinition(mod
 	_addSimulationControl(propLastResponsePayload);
 }
 
-PluginInformation* BioNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioNetwork>(), &BioNetwork::LoadInstance, &BioNetwork::NewInstance);
+GenesysKernel::PluginInformation* BioNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioNetwork>(), &BioNetwork::LoadInstance, &BioNetwork::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setDescriptionHelp("Native biochemical network runner. It advances BioSpecies and BioReaction data definitions with mass-action kinetics using a fixed-step RK4 solver, optionally constrained to explicit network membership.");
 	return info;

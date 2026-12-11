@@ -30,7 +30,7 @@ public:
 	virtual ~SignalData() override;
 public: // static
 	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: //virtual
 	virtual std::string show() override;

@@ -18,6 +18,7 @@
 #include "TraitsGUI.h"
 
 namespace GenesysKernel { class ModelDataDefinition; }
+namespace GenesysKernel { class Plugin; }
 using GenesysKernel::ModelDataDefinition;
 
 /**
@@ -29,7 +30,7 @@ using GenesysKernel::ModelDataDefinition;
 class GraphicalModelDataDefinition : public QGraphicsObject {
 public:
     /** @brief Creates one visual item bound to a kernel data definition. */
-	GraphicalModelDataDefinition(Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color = Qt::blue, QGraphicsItem *parent = nullptr);
+	GraphicalModelDataDefinition(GenesysKernel::Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color = Qt::blue, QGraphicsItem *parent = nullptr);
     /** @brief Copy constructor used by scene-copy and restore flows. */
 	GraphicalModelDataDefinition(const GraphicalModelDataDefinition& orig);
     /** @brief Releases the graphical item and any owned helper state. */

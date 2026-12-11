@@ -39,7 +39,7 @@ public:
 	virtual ~BioStateProjectionComponent() override = default;
 
 public:
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 

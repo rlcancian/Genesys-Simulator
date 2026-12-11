@@ -230,8 +230,8 @@ std::string ModalModel::show() {
 	       ", network=\"" + (_network != nullptr ? _network->getName() : _networkName) + "\"";
 }
 
-PluginInformation* ModalModel::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<ModalModel>(), &ModalModel::LoadInstance,
+GenesysKernel::PluginInformation* ModalModel::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<ModalModel>(), &ModalModel::LoadInstance,
 	                                                &ModalModel::NewInstance);
 	info->setCategory("ModalModel");
 	info->setMaximumOutputs(2);

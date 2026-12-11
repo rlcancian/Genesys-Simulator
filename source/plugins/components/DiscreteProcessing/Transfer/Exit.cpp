@@ -112,8 +112,8 @@ bool Exit::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Exit::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Exit>(), &Exit::LoadInstance, &Exit::NewInstance);
+GenesysKernel::PluginInformation* Exit::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Exit>(), &Exit::LoadInstance, &Exit::NewInstance);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("conveyor.so");
 	info->setDescriptionHelp("Releases simplified Conveyor capacity and forwards the entity when the configured quantity was previously allocated.");

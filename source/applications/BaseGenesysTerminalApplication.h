@@ -28,7 +28,7 @@ public:
 	virtual ~BaseGenesysTerminalApplication() = default;
 public:
 	virtual int main(int argc, char** argv) override;
-	virtual void Simulate(Simulator* genesys, Model* model, PluginManager *plugins);
+	virtual void Simulate(Simulator* genesys, Model* model, GenesysKernel::PluginManager *plugins);
 public:
 	void setDefaultTraceHandlers(GenesysKernel::TraceManager* tm);
 	void setDefaultEventHandlers(GenesysKernel::OnEventManager* oem); /*!< Add default method to handle simulator events so information is plotted to output screen */

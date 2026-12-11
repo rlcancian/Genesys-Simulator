@@ -550,8 +550,8 @@ void Resource::_onReplicationEnd(SimulationEvent* se) {
 //
 //
 
-PluginInformation* Resource::GetPluginInformation() {
-    PluginInformation* info = new PluginInformation(Util::TypeOf<Resource>(), &Resource::LoadInstance,
+GenesysKernel::PluginInformation* Resource::GetPluginInformation() {
+    GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Resource>(), &Resource::LoadInstance,
                                                     &Resource::NewInstance);
     info->insertDynamicLibFileDependence("failure.so");
     info->insertDynamicLibFileDependence("schedule.so");

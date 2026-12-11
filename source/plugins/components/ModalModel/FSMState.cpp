@@ -155,8 +155,8 @@ std::string FSMState::getRefinementNetworkIdentity() const {
     return _refinementNetworkClassname + "::" + _refinementNetworkName;
 }
 
-PluginInformation* FSMState::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<FSMState>(), &FSMState::LoadInstance, &FSMState::NewInstance);
+GenesysKernel::PluginInformation* FSMState::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<FSMState>(), &FSMState::LoadInstance, &FSMState::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("FSM node/state with optional entry and exit action expressions.");
 	info->setReceiveTransfer(true); // FSM nodes do not need to be connected from a source to a sink

@@ -34,7 +34,7 @@
 class GraphicalModelComponent : public GraphicalModelDataDefinition {
 public:
 	/** @brief Creates a graphical component bound to a kernel component and plugin metadata. */
-	GraphicalModelComponent(Plugin* plugin, ModelComponent* component, QPointF position, QColor color = Qt::blue, QGraphicsItem *parent = nullptr);
+	GraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component, QPointF position, QColor color = Qt::blue, QGraphicsItem *parent = nullptr);
 	/** @brief Copy constructor used by clipboard and restoration flows. */
 	GraphicalModelComponent(const GraphicalModelComponent& orig);
 	/** @brief Releases the component item, including its generated port items and queues. */

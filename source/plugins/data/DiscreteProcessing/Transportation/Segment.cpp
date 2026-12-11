@@ -62,8 +62,8 @@ double Segment::getDistanceBetween(const std::string& fromStationName, const std
 	return -1.0;
 }
 
-PluginInformation* Segment::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Segment>(), &Segment::LoadInstance, &Segment::NewInstance);
+GenesysKernel::PluginInformation* Segment::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Segment>(), &Segment::LoadInstance, &Segment::NewInstance);
 	info->setCategory("Arena/Transportation");
 	info->setDescriptionHelp("Defines the ordered sequence of stations and inter-station lengths that make up one Conveyor's physical path.");
 	return info;

@@ -99,8 +99,8 @@ CompartmentExchangeComponent::CompartmentExchangeComponent(Model* model, std::st
 	_addSimulationControl(propLastTransfer);
 }
 
-PluginInformation* CompartmentExchangeComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CompartmentExchangeComponent>(), &CompartmentExchangeComponent::LoadInstance, &CompartmentExchangeComponent::NewInstance);
+GenesysKernel::PluginInformation* CompartmentExchangeComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CompartmentExchangeComponent>(), &CompartmentExchangeComponent::LoadInstance, &CompartmentExchangeComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

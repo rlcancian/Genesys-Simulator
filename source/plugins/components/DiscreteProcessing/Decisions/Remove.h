@@ -54,7 +54,7 @@ public:
 	ModelDataDefinition* getRemoveFrom() const;
 
 public: // static
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 protected:

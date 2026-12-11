@@ -258,8 +258,8 @@ void Read::setKeyboardInputProvider(KeyboardInputProvider provider) {
     _keyboardInput = std::move(provider);
 }
 
-PluginInformation* Read::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<Read>(), &Read::LoadInstance, &Read::NewInstance);
+GenesysKernel::PluginInformation* Read::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Read>(), &Read::LoadInstance, &Read::NewInstance);
     info->setCategory("Arena/Logic");
     info->setMinimumInputs(1);
     info->setMaximumInputs(1);

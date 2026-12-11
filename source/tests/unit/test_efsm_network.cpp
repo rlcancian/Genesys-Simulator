@@ -1468,7 +1468,7 @@ TEST(EFSMNetworkTest, ModelFileRoundTripPreservesConflictPolicyAndActivation) {
 }
 
 TEST(EFSMNetworkTest, PluginInformationDeclaresADataDefinitionInModalModelCategory) {
-	std::unique_ptr<PluginInformation> info(EFSMNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> info(EFSMNetwork::GetPluginInformation());
 
 	ASSERT_NE(info, nullptr);
 	EXPECT_FALSE(info->isComponent());

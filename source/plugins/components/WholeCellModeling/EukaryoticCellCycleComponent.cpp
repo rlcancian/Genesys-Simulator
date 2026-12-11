@@ -212,8 +212,8 @@ EukaryoticCellCycleComponent::EukaryoticCellCycleComponent(Model* model, std::st
 	_addSimulationControl(propMitoticExitThreshold);
 }
 
-PluginInformation* EukaryoticCellCycleComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<EukaryoticCellCycleComponent>(), &EukaryoticCellCycleComponent::LoadInstance, &EukaryoticCellCycleComponent::NewInstance);
+GenesysKernel::PluginInformation* EukaryoticCellCycleComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<EukaryoticCellCycleComponent>(), &EukaryoticCellCycleComponent::LoadInstance, &EukaryoticCellCycleComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

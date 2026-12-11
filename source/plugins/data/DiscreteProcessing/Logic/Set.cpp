@@ -235,8 +235,8 @@ ModelDataDefinition* Set::createElementSetOfType(const std::string& typeName, co
     return newElement;
 }
 
-PluginInformation* Set::GetPluginInformation() {
-    PluginInformation* info = new PluginInformation(Util::TypeOf<Set>(), &Set::LoadInstance, &Set::NewInstance);
+GenesysKernel::PluginInformation* Set::GetPluginInformation() {
+    GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Set>(), &Set::LoadInstance, &Set::NewInstance);
     info->setCategory("Arena/Logic");
     return info;
 }

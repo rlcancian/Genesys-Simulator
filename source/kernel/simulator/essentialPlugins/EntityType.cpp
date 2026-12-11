@@ -117,8 +117,8 @@ StatisticsCollector* EntityType::addGetStatisticsCollector(std::string name) {
 	return cstat;
 }
 
-PluginInformation* EntityType::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<EntityType>(), &EntityType::LoadInstance, &EntityType::NewInstance);
+GenesysKernel::PluginInformation* EntityType::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<EntityType>(), &EntityType::LoadInstance, &EntityType::NewInstance);
 	// @ToDo: (pequena alteração): Add EntityType description help
 	info->setDescriptionHelp("");
 	info->setCategory("Essential");

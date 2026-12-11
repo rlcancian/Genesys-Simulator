@@ -115,8 +115,8 @@ bool Access::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Access::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Access>(), &Access::LoadInstance, &Access::NewInstance);
+GenesysKernel::PluginInformation* Access::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Access>(), &Access::LoadInstance, &Access::NewInstance);
 	info->setCategory("Arena/Transportation");
 	info->insertDynamicLibFileDependence("conveyor.so");
 	info->setDescriptionHelp("Allocates simplified Conveyor capacity and forwards the entity only when the configured Conveyor is active and has enough free slots.");

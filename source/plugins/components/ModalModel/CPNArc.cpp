@@ -28,8 +28,8 @@ CPNArc::~CPNArc() {
 	delete _inscriptions;
 }
 
-PluginInformation* CPNArc::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CPNArc>(), &CPNArc::LoadInstance, &CPNArc::NewInstance);
+GenesysKernel::PluginInformation* CPNArc::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CPNArc>(), &CPNArc::LoadInstance, &CPNArc::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Directed bipartite fixed-inscription arc used by ColoredPetriNetNetwork.");
 	return info;

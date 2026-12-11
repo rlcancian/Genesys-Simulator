@@ -687,8 +687,8 @@ BioSimulatorRunner::BioSimulatorRunner(Model* model, std::string name) : ModelDa
 	_addSimulationControl(propAutoValidateModel);
 }
 
-PluginInformation* BioSimulatorRunner::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioSimulatorRunner>(), &BioSimulatorRunner::LoadInstance, &BioSimulatorRunner::NewInstance);
+GenesysKernel::PluginInformation* BioSimulatorRunner::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioSimulatorRunner>(), &BioSimulatorRunner::LoadInstance, &BioSimulatorRunner::NewInstance);
 	info->setCategory("Biologic");
 	info->setDescriptionHelp("Structural biochemical simulator runner. This phase persists configuration and can validate, simulate, query and update a target BioNetwork using the native biochemical backend.");
 	info->insertSystemDependency(SystemDependency(

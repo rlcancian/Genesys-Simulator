@@ -3623,7 +3623,7 @@ TEST(SimulatorRuntimeTest, DistanceSaveAndLoadPreservesEntries) {
 }
 
 TEST(SimulatorRuntimeTest, DistancePluginInformationExposesTransportationCategory) {
-    std::unique_ptr<PluginInformation> info(Distance::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(Distance::GetPluginInformation());
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<Distance>());
     EXPECT_EQ(info->getCategory(), "Arena/Transportation");
@@ -3699,7 +3699,7 @@ TEST(SimulatorRuntimeTest, SegmentSaveAndLoadPreservesOrderedSteps) {
 }
 
 TEST(SimulatorRuntimeTest, SegmentPluginInformationExposesTransportationCategory) {
-    std::unique_ptr<PluginInformation> info(Segment::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(Segment::GetPluginInformation());
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<Segment>());
     EXPECT_EQ(info->getCategory(), "Arena/Transportation");
@@ -7745,7 +7745,7 @@ TEST(SimulatorRuntimeTest, BioSimulatorRunnerDefaultsExposeStructuralConfigurati
 }
 
 TEST(SimulatorRuntimeTest, BioSimulatorRunnerPluginInformationDeclaresLibSBMLDependency) {
-    std::unique_ptr<PluginInformation> info(BioSimulatorRunner::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(BioSimulatorRunner::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<BioSimulatorRunner>());
@@ -11325,7 +11325,7 @@ TEST(SimulatorRuntimeTest, RSimulatorRunnerDefaultsExposeConfigurationAndResults
 }
 
 TEST(SimulatorRuntimeTest, RSimulatorRunnerPluginInformationDeclaresRDependency) {
-    std::unique_ptr<PluginInformation> info(RSimulatorRunner::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(RSimulatorRunner::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<RSimulatorRunner>());
@@ -11589,7 +11589,7 @@ TEST(SimulatorRuntimeTest, RSimulatorCreatesInternalRunnerAndSynchronizesConfigu
 }
 
 TEST(SimulatorRuntimeTest, RSimulatorPluginInformationDeclaresRunnerDependency) {
-    std::unique_ptr<PluginInformation> info(RSimulator::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(RSimulator::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<RSimulator>());
@@ -11738,7 +11738,7 @@ TEST(SimulatorRuntimeTest, PythonForGCreatesInternalRuntimeAndPersistsConfigurat
 }
 
 TEST(SimulatorRuntimeTest, PythonForGPluginInformationDeclaresRuntimeDependency) {
-    std::unique_ptr<PluginInformation> info(PythonForG::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(PythonForG::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<PythonForG>());

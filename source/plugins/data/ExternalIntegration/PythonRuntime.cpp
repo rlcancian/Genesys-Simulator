@@ -1978,8 +1978,8 @@ PythonRuntime::~PythonRuntime() {
 	_invalidatePreparedHooks();
 }
 
-PluginInformation* PythonRuntime::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PythonRuntime>(), &PythonRuntime::LoadInstance, &PythonRuntime::NewInstance);
+GenesysKernel::PluginInformation* PythonRuntime::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PythonRuntime>(), &PythonRuntime::LoadInstance, &PythonRuntime::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->setDescriptionHelp("Experimental embedded Python runtime for PythonForG. It validates hook syntax during model checking, executes init/on_dispatch hooks inside the simulator process, exposes the simulator facade as the global object 'simulator', and captures stdout/stderr when configured.");
 	info->setObservation("This integration is experimental, executes trusted model code in-process, and is not a security sandbox.");

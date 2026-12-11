@@ -65,8 +65,8 @@ RuleBehavior::RuleBehavior(Model* model, std::string name)
 
 RuleBehavior::~RuleBehavior() = default;
 
-PluginInformation* RuleBehavior::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<RuleBehavior>(), &RuleBehavior::LoadInstance, &RuleBehavior::NewInstance);
+GenesysKernel::PluginInformation* RuleBehavior::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<RuleBehavior>(), &RuleBehavior::LoadInstance, &RuleBehavior::NewInstance);
 	info->setCategory("Agents");
 	info->insertDynamicLibFileDependence("cppcompiler.so");
 	info->setDescriptionHelp("Behavior of rule-based agents, whose initialization and decision are C++ code compiled at the model check.");

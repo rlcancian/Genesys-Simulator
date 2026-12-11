@@ -280,8 +280,8 @@ std::string SPICERunner::show() {
 //
 
 
-PluginInformation* SPICERunner::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<SPICERunner>(), &SPICERunner::LoadInstance, &SPICERunner::NewInstance);
+GenesysKernel::PluginInformation* SPICERunner::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<SPICERunner>(), &SPICERunner::LoadInstance, &SPICERunner::NewInstance);
 	info->setCategory("Eletric/Electronic/Analogic");
 	info->setDescriptionHelp("Executes SPICE circuit simulations through ngspice. The runner generates an input circuit file, runs ngspice in batch mode and parses the output file for measured values.");
 	info->insertSystemDependency(SystemDependency(

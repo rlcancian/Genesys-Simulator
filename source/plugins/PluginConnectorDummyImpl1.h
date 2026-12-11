@@ -63,6 +63,4 @@ private:
 };
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::PluginConnectorDummyImpl1;
 #endif /* PLUGINCONNECTORDUMMYIMPL1_H */

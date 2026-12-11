@@ -170,8 +170,8 @@ GeneticCircuit::GeneticCircuit(Model* model, std::string name)
 	_addSimulationControl(propEnabled);
 }
 
-PluginInformation* GeneticCircuit::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GeneticCircuit>(), &GeneticCircuit::LoadInstance, &GeneticCircuit::NewInstance);
+GenesysKernel::PluginInformation* GeneticCircuit::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GeneticCircuit>(), &GeneticCircuit::LoadInstance, &GeneticCircuit::NewInstance);
 	info->setCategory("Biologic/Biochemical/Genetic");
 	info->setDescriptionHelp("Aggregate genetic circuit definition with ordered parts, regulations, host metadata, and enable flag.");
 	return info;

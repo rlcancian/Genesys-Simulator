@@ -59,8 +59,8 @@ BioCompartment::BioCompartment(Model* model, std::string name)
 	_addSimulationControl(propRole);
 }
 
-PluginInformation* BioCompartment::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioCompartment>(), &BioCompartment::LoadInstance, &BioCompartment::NewInstance);
+GenesysKernel::PluginInformation* BioCompartment::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioCompartment>(), &BioCompartment::LoadInstance, &BioCompartment::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setDescriptionHelp(
 		"Defines a named biological compartment such as cytosol, nucleus, mitochondrion, bud, or extracellular medium for biochemical and whole-cell models.");

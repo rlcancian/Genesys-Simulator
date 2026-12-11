@@ -60,7 +60,7 @@ public:
 
 public:
 	/*! \brief Returns plugin metadata for the RSimulator component. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*! \brief Loads an RSimulator component from persistence. */
 	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/*! \brief Creates a new RSimulator component instance. */

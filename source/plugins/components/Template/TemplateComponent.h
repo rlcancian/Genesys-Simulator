@@ -26,7 +26,7 @@ public:
 	std::string show() override;
 
 	/** @brief Returns plugin ID, metadata and the load/create factory functions. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/** @brief Reconstructs a component from its persistence record. */
 	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	/** @brief Creates a new component instance through the Plugin Manager. */

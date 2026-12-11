@@ -103,8 +103,8 @@ GeneticCircuitPart::GeneticCircuitPart(Model* model, std::string name)
 	_addSimulationControl(propEnabled);
 }
 
-PluginInformation* GeneticCircuitPart::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GeneticCircuitPart>(), &GeneticCircuitPart::LoadInstance, &GeneticCircuitPart::NewInstance);
+GenesysKernel::PluginInformation* GeneticCircuitPart::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GeneticCircuitPart>(), &GeneticCircuitPart::LoadInstance, &GeneticCircuitPart::NewInstance);
 	info->setCategory("Biologic/Biochemical/Genetic");
 	info->setDescriptionHelp("Genetic circuit part definition with role classification for promoters, regulatory parts, coding parts, and terminators.");
 	return info;

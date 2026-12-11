@@ -68,8 +68,8 @@ FtsZPolymerizationComponent::FtsZPolymerizationComponent(Model* model, std::stri
 	_addSimulationControl(propMonomerKey);
 }
 
-PluginInformation* FtsZPolymerizationComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<FtsZPolymerizationComponent>(), &FtsZPolymerizationComponent::LoadInstance, &FtsZPolymerizationComponent::NewInstance);
+GenesysKernel::PluginInformation* FtsZPolymerizationComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<FtsZPolymerizationComponent>(), &FtsZPolymerizationComponent::LoadInstance, &FtsZPolymerizationComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

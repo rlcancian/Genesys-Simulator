@@ -24,8 +24,8 @@ PublicConsultationEnvironment::PublicConsultationEnvironment(Model* model, std::
 	_addSimulationControl(lawText);
 }
 
-PluginInformation* PublicConsultationEnvironment::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PublicConsultationEnvironment>(), &PublicConsultationEnvironment::LoadInstance, &PublicConsultationEnvironment::NewInstance);
+GenesysKernel::PluginInformation* PublicConsultationEnvironment::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PublicConsultationEnvironment>(), &PublicConsultationEnvironment::LoadInstance, &PublicConsultationEnvironment::NewInstance);
 	info->setCategory("Agents");
 	info->setDescriptionHelp("Environment of a public consultation, with the text of the law and the published statements.");
 	return info;

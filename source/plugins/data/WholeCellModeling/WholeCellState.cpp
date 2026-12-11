@@ -94,8 +94,8 @@ WholeCellState::WholeCellState(Model* model, std::string name)
 	_addSimulationControl(propParametersPath);
 }
 
-PluginInformation* WholeCellState::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<WholeCellState>(), &WholeCellState::LoadInstance, &WholeCellState::NewInstance);
+GenesysKernel::PluginInformation* WholeCellState::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<WholeCellState>(), &WholeCellState::LoadInstance, &WholeCellState::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setDescriptionHelp(
 			"Shared state container for whole-cell model simulations. Holds discrete molecule counts "

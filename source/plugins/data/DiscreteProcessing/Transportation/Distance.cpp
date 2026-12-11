@@ -55,8 +55,8 @@ double Distance::getDistanceBetween(const std::string& fromStationName, const st
 	return -1.0;
 }
 
-PluginInformation* Distance::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Distance>(), &Distance::LoadInstance, &Distance::NewInstance);
+GenesysKernel::PluginInformation* Distance::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Distance>(), &Distance::LoadInstance, &Distance::NewInstance);
 	info->setCategory("Arena/Transportation");
 	info->setDescriptionHelp("Defines a set of direct station-to-station distances used by free-path Transporter units to compute travel time.");
 	return info;

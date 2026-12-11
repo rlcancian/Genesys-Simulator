@@ -601,9 +601,9 @@ TEST(GraphNetworkTest, PluginRegistrationCreatesGraphNetworkDataDefinitions) {
 	ASSERT_NE(plugins->insert("directedgraphnetwork.so"), nullptr);
 	ASSERT_NE(plugins->insert("directedacyclicgraphnetwork.so"), nullptr);
 
-	std::unique_ptr<PluginInformation> graphInfo(GraphNetwork::GetPluginInformation());
-	std::unique_ptr<PluginInformation> directedInfo(DirectedGraphNetwork::GetPluginInformation());
-	std::unique_ptr<PluginInformation> dagInfo(DirectedAcyclicGraphNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> graphInfo(GraphNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> directedInfo(DirectedGraphNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> dagInfo(DirectedAcyclicGraphNetwork::GetPluginInformation());
 
 	EXPECT_FALSE(graphInfo->isComponent());
 	EXPECT_FALSE(directedInfo->isComponent());

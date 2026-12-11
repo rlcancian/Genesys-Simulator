@@ -32,8 +32,8 @@ BioParameter::BioParameter(Model* model, std::string name) : ModelDataDefinition
 	_addSimulationControl(propUnit);
 }
 
-PluginInformation* BioParameter::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioParameter>(), &BioParameter::LoadInstance, &BioParameter::NewInstance);
+GenesysKernel::PluginInformation* BioParameter::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioParameter>(), &BioParameter::LoadInstance, &BioParameter::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setDescriptionHelp("Scalar biochemical parameter, commonly used as a kinetic constant by BioReaction.");
 	return info;

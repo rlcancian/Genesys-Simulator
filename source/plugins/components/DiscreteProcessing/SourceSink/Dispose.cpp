@@ -99,8 +99,8 @@ void Dispose::_createAttachedAttributes() {
 }
 
 
-PluginInformation* Dispose::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Dispose>(), &Dispose::LoadInstance, &Dispose::NewInstance);
+GenesysKernel::PluginInformation* Dispose::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Dispose>(), &Dispose::LoadInstance, &Dispose::NewInstance);
 	info->setSink(true);
 	info->setMinimumOutputs(0);
 	info->setMaximumOutputs(0);

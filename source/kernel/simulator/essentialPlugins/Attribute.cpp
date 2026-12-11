@@ -512,8 +512,8 @@ bool Attribute::_loadInstance(PersistenceRecord* fields) {
 	return result;
 }
 
-PluginInformation* Attribute::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Attribute>(), &Attribute::LoadInstance,
+GenesysKernel::PluginInformation* Attribute::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Attribute>(), &Attribute::LoadInstance,
 	                                                &Attribute::NewInstance);
 	// @ToDo: (pequena alteração): Add Attribute description help
 	info->setDescriptionHelp("");

@@ -61,9 +61,9 @@ struct TransferFixture : testing::Test {
 } // namespace
 
 TEST_F(TransferFixture, PluginMetadataAndUniqueIdentities) {
-    std::unique_ptr<PluginInformation> defInfo(LabelDefinition::GetPluginInformation());
-    std::unique_ptr<PluginInformation> labelInfo(Label::GetPluginInformation());
-    std::unique_ptr<PluginInformation> gotoInfo(Goto::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> defInfo(LabelDefinition::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> labelInfo(Label::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> gotoInfo(Goto::GetPluginInformation());
     ASSERT_NE(defInfo, nullptr);
     ASSERT_NE(labelInfo, nullptr);
     ASSERT_NE(gotoInfo, nullptr);

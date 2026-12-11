@@ -68,8 +68,8 @@ BioSteadyState::BioSteadyState(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* BioSteadyState::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioSteadyState>(), &BioSteadyState::LoadInstance, &BioSteadyState::NewInstance);
+GenesysKernel::PluginInformation* BioSteadyState::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioSteadyState>(), &BioSteadyState::LoadInstance, &BioSteadyState::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

@@ -411,7 +411,7 @@ void ModelGraphicsScene::notifyGraphicalModelChange(GraphicalModelEvent::EventTy
     view->notifySceneGraphicalModelEventHandler(modelGraphicsEvent);
 }
 
-GraphicalModelComponent* ModelGraphicsScene::addGraphicalModelComponent(Plugin* plugin, ModelComponent* component,
+GraphicalModelComponent* ModelGraphicsScene::addGraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component,
                                                                         QPointF position, QColor color, bool notify,
                                                                         GraphicalModelComponent* autoConnectSource) {
     if (component != nullptr && hasModelLevelFilter()) {
@@ -499,7 +499,7 @@ GraphicalConnection* ModelGraphicsScene::addGraphicalConnection(GraphicalCompone
 }
 
 GraphicalModelDataDefinition* ModelGraphicsScene::addGraphicalModelDataDefinition(
-    Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color) {
+    GenesysKernel::Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color) {
     // cria o componente gráfico
     GraphicalModelDataDefinition* graphDataDef = new GraphicalModelDataDefinition(plugin, element, position, color);
 
@@ -1674,7 +1674,7 @@ void ModelGraphicsScene::createDiagrams() {
         for (auto it = listDataDefinitions->begin(); it != listDataDefinitions->end(); ++it) {
             ModelDataDefinition* datadef = *it;
             std::string pluginName = datadef->getClassname();
-            Plugin* plugin = _simulator->getPluginManager()->find(pluginName);
+            GenesysKernel::Plugin* plugin = _simulator->getPluginManager()->find(pluginName);
             if (plugin == nullptr) {
                 continue;
             }
@@ -3522,7 +3522,7 @@ void ModelGraphicsScene::dropEvent(QGraphicsSceneDragDropEvent* event) {
                 color = treeItem->foreground(0).color(); // treeItem->textColor(0);
             }
             QString pluginname = treeItem->whatsThis(0);
-            Plugin* plugin = _simulator->getPluginManager()->find(pluginname.toStdString());
+            GenesysKernel::Plugin* plugin = _simulator->getPluginManager()->find(pluginname.toStdString());
             if (plugin != nullptr) {
                 const bool isNetworkEditor = GuiExtensionPluginCatalog::hasNetworkEditor(_networkEditorOwner);
                 if (isNetworkEditor

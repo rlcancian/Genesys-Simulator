@@ -162,8 +162,8 @@ std::string Seize::getPriorityExpression() const {
 
 // public static
 
-PluginInformation* Seize::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Seize>(), &Seize::LoadInstance, &Seize::NewInstance);
+GenesysKernel::PluginInformation* Seize::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Seize>(), &Seize::LoadInstance, &Seize::NewInstance);
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("resource.so");
 	std::string help = "The Seize module allocates units of one or more resources to an entity.";

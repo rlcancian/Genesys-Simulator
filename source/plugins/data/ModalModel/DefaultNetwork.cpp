@@ -149,8 +149,8 @@ NetworkActivationResult DefaultNetwork::_activate(const NetworkActivationFrame& 
 	return NetworkActivationResult(getNumOutputPorts());
 }
 
-PluginInformation* DefaultNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DefaultNetwork>(), &DefaultNetwork::LoadInstance, &DefaultNetwork::NewInstance);
+GenesysKernel::PluginInformation* DefaultNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DefaultNetwork>(), &DefaultNetwork::LoadInstance, &DefaultNetwork::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Base network model of computation (formal input/output ports, activation counter). Use a specialization (EFSMNetwork, MarkovChainNetwork, ColoredPetriNetNetwork) for actual formalism semantics.");
 	return info;

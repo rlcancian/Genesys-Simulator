@@ -49,8 +49,8 @@ std::string Sequence::show() {
 	return msg;
 }
 
-PluginInformation* Sequence::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Sequence>(), &Sequence::LoadInstance, &Sequence::NewInstance);
+GenesysKernel::PluginInformation* Sequence::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Sequence>(), &Sequence::LoadInstance, &Sequence::NewInstance);
 	info->setCategory("Arena/Transfer");
 	return info;
 }

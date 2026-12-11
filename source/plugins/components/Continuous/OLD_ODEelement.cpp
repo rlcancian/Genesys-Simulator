@@ -93,8 +93,8 @@ void OLD_ODEelement::removeODEfunction(ODEfunction* function) {
 	_ODEfunctions->remove(function);
 }
 
-PluginInformation* OLD_ODEelement::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<OLD_ODEelement>(), &OLD_ODEelement::LoadInstance, &OLD_ODEelement::NewInstance);
+GenesysKernel::PluginInformation* OLD_ODEelement::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<OLD_ODEelement>(), &OLD_ODEelement::LoadInstance, &OLD_ODEelement::NewInstance);
 	info->setCategory("Continuous");
 	return info;
 }

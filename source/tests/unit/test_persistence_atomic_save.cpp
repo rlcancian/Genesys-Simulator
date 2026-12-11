@@ -169,7 +169,7 @@ TEST(DecideConditionsEditorTest, SupportsOrderedDuplicateConditionsAndPositional
 	conditions->removeListValueAt(2);
 	ASSERT_EQ(decide->getConditions()->size(), 2u);
 	EXPECT_EQ(decide->getConditions()->getAtRank(1), "inserted");
-	std::unique_ptr<PluginInformation> info(Decide::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> info(Decide::GetPluginInformation());
 	EXPECT_EQ(info->getMinimumOutputs(), 1);
 }
 

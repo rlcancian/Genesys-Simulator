@@ -344,8 +344,8 @@ bool LSODE::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* LSODE::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<LSODE>(), &LSODE::LoadInstance, &LSODE::NewInstance);
+GenesysKernel::PluginInformation* LSODE::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<LSODE>(), &LSODE::LoadInstance, &LSODE::NewInstance);
 	info->setCategory("Continuous");
 	// ...
 	return info;

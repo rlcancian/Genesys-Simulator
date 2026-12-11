@@ -73,8 +73,8 @@ AIAssistant::AIAssistant(Model* model, std::string name)
     for (SimulationControl* control : controls) { _parentModel->getControls()->insert(control); _addSimulationControl(control); }
 }
 
-PluginInformation* AIAssistant::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<AIAssistant>(), &AIAssistant::LoadInstance, &AIAssistant::NewInstance);
+GenesysKernel::PluginInformation* AIAssistant::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<AIAssistant>(), &AIAssistant::LoadInstance, &AIAssistant::NewInstance);
     info->setCategory("AI"); info->setMinimumInputs(1); info->setMaximumInputs(1);
     info->setMinimumOutputs(1); info->setMaximumOutputs(999);
     info->insertDynamicLibFileDependence("aisupport.so");

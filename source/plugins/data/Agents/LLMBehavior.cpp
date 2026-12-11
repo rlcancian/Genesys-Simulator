@@ -223,8 +223,8 @@ LLMBehavior::LLMBehavior(Model* model, std::string name)
 	}
 }
 
-PluginInformation* LLMBehavior::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<LLMBehavior>(), &LLMBehavior::LoadInstance, &LLMBehavior::NewInstance);
+GenesysKernel::PluginInformation* LLMBehavior::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<LLMBehavior>(), &LLMBehavior::LoadInstance, &LLMBehavior::NewInstance);
 	info->setCategory("Agents");
 	info->insertDynamicLibFileDependence("aisupport.so");
 	info->setDescriptionHelp("Behavior of LLM agents: builds the prompt with the persona, the memory and the perception of each agent and consults an AISupport.");

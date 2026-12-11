@@ -27,8 +27,8 @@ ModelDataDefinition* LabelDefinition::LoadInstance(Model* model, PersistenceReco
     return result;
 }
 
-PluginInformation* LabelDefinition::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<LabelDefinition>(),
+GenesysKernel::PluginInformation* LabelDefinition::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<LabelDefinition>(),
                                        &LabelDefinition::LoadInstance,
                                        &LabelDefinition::NewInstance);
     info->setCategory("Arena/Transfer");

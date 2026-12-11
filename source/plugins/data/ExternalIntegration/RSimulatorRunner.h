@@ -31,7 +31,7 @@ public:
 	/*! \brief Loads an R runner from a persistence record. */
 	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/*! \brief Returns plugin metadata and system dependency declarations. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*! \brief Creates a new R runner instance for plugin construction. */
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 

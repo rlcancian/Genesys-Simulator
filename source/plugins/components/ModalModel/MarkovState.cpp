@@ -15,8 +15,8 @@ MarkovState::MarkovState(Model* model, std::string name)
 	: DefaultNode(model, Util::TypeOf<MarkovState>(), name) {
 }
 
-PluginInformation* MarkovState::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MarkovState>(), &MarkovState::LoadInstance, &MarkovState::NewInstance);
+GenesysKernel::PluginInformation* MarkovState::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MarkovState>(), &MarkovState::LoadInstance, &MarkovState::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Finite state used by MarkovChainNetwork DTMC models; not a process-flow ModelComponent.");
 	return info;

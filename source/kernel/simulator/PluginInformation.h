@@ -153,12 +153,4 @@ private:
 };
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::PluginInformation;
-using GenesysKernel::StaticConstructorDataDefinitionInstance;
-using GenesysKernel::StaticGetPluginInformation;
-using GenesysKernel::StaticLoaderComponentInstance;
-using GenesysKernel::StaticLoaderDataDefinitionInstance;
-using GenesysKernel::SystemDependency;
-
 #endif /* PLUGININFORMATION_H */

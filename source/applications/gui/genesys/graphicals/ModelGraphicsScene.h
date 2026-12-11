@@ -123,11 +123,11 @@ public: // editing graphic model
         ATTRIBUTE, ENTITY, EVENT, EXPRESSION, PLOT, QUEUE_PLACEHOLDER, RESOURCE, STATION, STATISTICS
     };
     /** @brief Creates and inserts one graphical component into the scene. */
-    GraphicalModelComponent* addGraphicalModelComponent(Plugin* plugin, ModelComponent* component, QPointF position, QColor color = Qt::blue, bool notify = false, GraphicalModelComponent* autoConnectSource = nullptr);
+    GraphicalModelComponent* addGraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component, QPointF position, QColor color = Qt::blue, bool notify = false, GraphicalModelComponent* autoConnectSource = nullptr);
     /** @brief Creates and inserts one graphical connection between two ports. */
     GraphicalConnection* addGraphicalConnection(GraphicalComponentPort* sourcePort, GraphicalComponentPort* destinationPort, unsigned int portSourceConnection, unsigned int portDestinationConnection, bool notify = false);
     /** @brief Creates and inserts one graphical data definition into the scene. */
-    GraphicalModelDataDefinition* addGraphicalModelDataDefinition(Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color = Qt::blue);
+    GraphicalModelDataDefinition* addGraphicalModelDataDefinition(GenesysKernel::Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color = Qt::blue);
     /** @brief Creates or updates a diagram-level connection between data definitions. */
     GraphicalDiagramConnection* addGraphicalDiagramConnection(QGraphicsItem* dataDefinition, QGraphicsItem* linkedTo, GraphicalDiagramConnection::ConnectionType type);
     /** @brief Starts the interactive drawing workflow for animation-related items. */

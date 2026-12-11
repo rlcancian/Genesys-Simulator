@@ -48,8 +48,8 @@ std::string File::show() {
 			",accessMode=\"" + getAccessModeAsString() + "\"";
 }
 
-PluginInformation* File::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<File>(), &File::LoadInstance, &File::NewInstance);
+GenesysKernel::PluginInformation* File::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<File>(), &File::LoadInstance, &File::NewInstance);
 	info->setDescriptionHelp("Defines metadata for external files used by model elements that read/write structured data.");
 	info->setCategory("Arena/Logic");
 	return info;

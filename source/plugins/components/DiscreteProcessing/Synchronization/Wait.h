@@ -58,7 +58,7 @@ public: //
 	Queue* getQueue() const;
 	void setQueue(Queue* queue);
 public: // static
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 	std::string getlimitExpression() const;

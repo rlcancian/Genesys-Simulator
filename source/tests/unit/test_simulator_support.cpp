@@ -55,8 +55,8 @@ bool Model::load(std::string filename) {
 }
 
 
-PluginInformation* BuildTestComponentPluginInfo() {
-    auto* info = new PluginInformation("TestComponent", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+GenesysKernel::PluginInformation* BuildTestComponentPluginInfo() {
+    auto* info = new GenesysKernel::PluginInformation("TestComponent", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
     info->setCategory("Test");
     info->setSource(true);
     info->setGenerateReport(true);
@@ -67,21 +67,21 @@ PluginInformation* BuildTestComponentPluginInfo() {
     return info;
 }
 
-PluginInformation* BuildTestElementPluginInfo() {
-    auto* info = new PluginInformation("TestElement", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+GenesysKernel::PluginInformation* BuildTestElementPluginInfo() {
+    auto* info = new GenesysKernel::PluginInformation("TestElement", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
     info->setCategory("Test");
     return info;
 }
 
-PluginInformation* GetTestComponentPluginInformation() {
+GenesysKernel::PluginInformation* GetTestComponentPluginInformation() {
     return BuildTestComponentPluginInfo();
 }
 
-PluginInformation* GetTestElementPluginInformation() {
+GenesysKernel::PluginInformation* GetTestElementPluginInformation() {
     return BuildTestElementPluginInfo();
 }
 
-PluginInformation* ThrowingPluginInformationFactory() {
+GenesysKernel::PluginInformation* ThrowingPluginInformationFactory() {
     throw 42;
 }
 
@@ -332,7 +332,7 @@ TEST(SimulatorSupportTest, ParserChangesInformationSupportsMultilineAndOverwrite
 }
 
 TEST(SimulatorSupportTest, PluginInformationComponentConstructorConfiguresComponentMode) {
-    PluginInformation info("Create", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Create", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_TRUE(info.isComponent());
     EXPECT_EQ(info.getPluginTypename(), "Create");
@@ -342,7 +342,7 @@ TEST(SimulatorSupportTest, PluginInformationComponentConstructorConfiguresCompon
 }
 
 TEST(SimulatorSupportTest, PluginInformationDataDefinitionConstructorConfiguresElementMode) {
-    PluginInformation info("Queue", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Queue", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_FALSE(info.isComponent());
     EXPECT_EQ(info.getPluginTypename(), "Queue");
@@ -352,7 +352,7 @@ TEST(SimulatorSupportTest, PluginInformationDataDefinitionConstructorConfiguresE
 }
 
 TEST(SimulatorSupportTest, PluginInformationStoresMetadataAndLimits) {
-    PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     info.setGenerateReport(true);
     info.setSendTransfer(true);
@@ -409,7 +409,7 @@ TEST(SimulatorSupportTest, SystemDependencyStoresDeclarativeCommands) {
 }
 
 TEST(SimulatorSupportTest, PluginInformationStoresSystemDependenciesInOrder) {
-    PluginInformation info("BioSimulatorRunner", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("BioSimulatorRunner", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_FALSE(info.hasSystemDependencies());
     ASSERT_NE(info.getSystemDependencies(), nullptr);
@@ -545,7 +545,7 @@ TEST(SimulatorSupportTest, SystemDependencyResolverInstallDiagnosticIncludesComm
 }
 
 TEST(SimulatorSupportTest, PluginInformationDefaultsAndContainerReplacementWork) {
-    PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_EQ(info.getCategory(), "Arena");
     EXPECT_FALSE(info.isGenerateReport());

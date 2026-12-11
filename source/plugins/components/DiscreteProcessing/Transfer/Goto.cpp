@@ -47,8 +47,8 @@ Goto::Goto(Model* model, std::string name)
     }
 }
 
-PluginInformation* Goto::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<Goto>(), &Goto::LoadInstance, &Goto::NewInstance);
+GenesysKernel::PluginInformation* Goto::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Goto>(), &Goto::LoadInstance, &Goto::NewInstance);
     info->setCategory("Arena/Transfer");
     info->setSendTransfer(true);
     info->setMinimumInputs(1);

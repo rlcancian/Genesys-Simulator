@@ -585,8 +585,8 @@ bool MarkovChain::_check(std::string& errorMessage) {
 }
 
 
-PluginInformation* MarkovChain::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MarkovChain>(), &MarkovChain::LoadInstance, &MarkovChain::NewInstance);
+GenesysKernel::PluginInformation* MarkovChain::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MarkovChain>(), &MarkovChain::LoadInstance, &MarkovChain::NewInstance);
 	info->setCategory("AnalyticalModeling");
 	return info;
 }

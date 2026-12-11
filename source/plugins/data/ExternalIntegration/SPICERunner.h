@@ -74,7 +74,7 @@ public: /// virtual public methods
 	virtual std::string show() override;
 
 public: /// static public methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 	// Added

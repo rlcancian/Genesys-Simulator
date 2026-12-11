@@ -129,8 +129,8 @@ bool Store::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Store::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Store>(), &Store::LoadInstance, &Store::NewInstance);
+GenesysKernel::PluginInformation* Store::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Store>(), &Store::LoadInstance, &Store::NewInstance);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("storage.so");
 	info->setDescriptionHelp("Adds a parsed quantity to a Storage's current occupation and forwards the entity when capacity allows.");

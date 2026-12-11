@@ -161,8 +161,8 @@ ModelComponent* PickStation::LoadInstance(Model* model, PersistenceRecord *field
 	return newComponent;
 }
 
-PluginInformation* PickStation::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PickStation>(), &PickStation::LoadInstance, &PickStation::NewInstance);
+GenesysKernel::PluginInformation* PickStation::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PickStation>(), &PickStation::LoadInstance, &PickStation::NewInstance);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("station.so");
 	info->insertDynamicLibFileDependence("resource.so");

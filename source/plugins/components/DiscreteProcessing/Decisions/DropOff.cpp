@@ -155,8 +155,8 @@ bool DropOff::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* DropOff::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DropOff>(), &DropOff::LoadInstance, &DropOff::NewInstance);
+GenesysKernel::PluginInformation* DropOff::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DropOff>(), &DropOff::LoadInstance, &DropOff::NewInstance);
 	info->setCategory("Arena/Decisions");
 	info->setMinimumOutputs(2);
 	info->setMaximumOutputs(2);

@@ -38,7 +38,7 @@ public:
 	const std::string&limitExpression() const;
 	void setLimitExpression(const std::string&newLimitExpression);
 public: // static
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 

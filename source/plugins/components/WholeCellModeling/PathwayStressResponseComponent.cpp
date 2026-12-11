@@ -91,8 +91,8 @@ PathwayStressResponseComponent::PathwayStressResponseComponent(Model* model, std
 	_addSimulationControl(propLastActivity);
 }
 
-PluginInformation* PathwayStressResponseComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PathwayStressResponseComponent>(), &PathwayStressResponseComponent::LoadInstance, &PathwayStressResponseComponent::NewInstance);
+GenesysKernel::PluginInformation* PathwayStressResponseComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PathwayStressResponseComponent>(), &PathwayStressResponseComponent::LoadInstance, &PathwayStressResponseComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

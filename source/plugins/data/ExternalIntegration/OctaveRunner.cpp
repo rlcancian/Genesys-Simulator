@@ -182,8 +182,8 @@ OctaveRunner::OctaveRunner(Model* model, std::string name)
 	_addSimulationControl(propLastResponseFilename);
 }
 
-PluginInformation* OctaveRunner::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<OctaveRunner>(), &OctaveRunner::LoadInstance, &OctaveRunner::NewInstance);
+GenesysKernel::PluginInformation* OctaveRunner::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<OctaveRunner>(), &OctaveRunner::LoadInstance, &OctaveRunner::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->setDescriptionHelp("Executes Octave code through Rscript. The runner writes the configured prelude and command into a temporary .Octave script, runs Rscript --vanilla, captures stdout/stderr and stores status, exit code and response payload in the model data definition.");
 	info->setObservation("First Octave integration runner. It executes local Octave scripts through Rscript and does not require additional Octave packages.");

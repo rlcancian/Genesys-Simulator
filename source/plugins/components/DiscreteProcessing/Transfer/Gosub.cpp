@@ -29,8 +29,8 @@ Gosub::Gosub(Model* model, std::string name) : ModelComponent(model, Util::TypeO
     _addSimulationControl(property);
 }
 
-PluginInformation* Gosub::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<Gosub>(), &Gosub::LoadInstance, &Gosub::NewInstance);
+GenesysKernel::PluginInformation* Gosub::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Gosub>(), &Gosub::LoadInstance, &Gosub::NewInstance);
     info->setCategory("Arena/Transfer"); info->setSendTransfer(true);
     info->setMinimumInputs(1); info->setMaximumInputs(1);
     info->setMinimumOutputs(1); info->setMaximumOutputs(1);

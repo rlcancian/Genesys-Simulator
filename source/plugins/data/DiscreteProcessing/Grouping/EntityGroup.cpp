@@ -112,8 +112,8 @@ void EntityGroup::_saveInstance(PersistenceRecord *fields, bool saveDefaultValue
 	ModelDataDefinition::_saveInstance(fields, saveDefaultValues);
 }
 
-PluginInformation * EntityGroup::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<EntityGroup>(), &EntityGroup::LoadInstance, &EntityGroup::NewInstance);
+GenesysKernel::PluginInformation * EntityGroup::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<EntityGroup>(), &EntityGroup::LoadInstance, &EntityGroup::NewInstance);
 	std::string text = "Represent entities grouped by an 'Entity.Group' attribute.";
 	text += "An EntityGroup my contain several groups indexed by that attribute.";
 	text += "Grouped entitties may be separated by a 'Separate' like coponent.";

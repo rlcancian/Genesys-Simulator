@@ -62,8 +62,8 @@ BioRunnerCommand::BioRunnerCommand(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* BioRunnerCommand::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioRunnerCommand>(), &BioRunnerCommand::LoadInstance, &BioRunnerCommand::NewInstance);
+GenesysKernel::PluginInformation* BioRunnerCommand::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioRunnerCommand>(), &BioRunnerCommand::LoadInstance, &BioRunnerCommand::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

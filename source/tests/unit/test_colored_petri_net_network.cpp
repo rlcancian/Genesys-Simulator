@@ -491,7 +491,7 @@ TEST(ColoredPetriNetNetworkTest, PluginRegistrationCreatesCpnDataDefinitions) {
 	EXPECT_NE(dynamic_cast<CPNArc*>(arcPlugin->newInstance(model, "A")), nullptr);
 	EXPECT_NE(dynamic_cast<ColoredPetriNetNetwork*>(networkPlugin->newInstance(model, "CPN")), nullptr);
 
-	std::unique_ptr<PluginInformation> info(ColoredPetriNetNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> info(ColoredPetriNetNetwork::GetPluginInformation());
 	ASSERT_NE(info, nullptr);
 	EXPECT_FALSE(info->isComponent());
 	EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<ColoredPetriNetNetwork>());

@@ -289,8 +289,8 @@ bool Decide::_check(std::string& errorMessage) {
 
 // void Decide::_createAttachedAttributes() { }
 
-PluginInformation* Decide::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Decide>(), &Decide::LoadInstance, &Decide::NewInstance);
+GenesysKernel::PluginInformation* Decide::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Decide>(), &Decide::LoadInstance, &Decide::NewInstance);
 	info->setCategory("Arena/Logic");
 	info->setMinimumOutputs(1);
 	info->setMaximumOutputs(999);

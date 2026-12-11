@@ -78,7 +78,7 @@ public:
     /** Host-controlled, non-persistent input callback; false means cancellation. */
     void setKeyboardInputProvider(KeyboardInputProvider provider);
 
-    static PluginInformation* GetPluginInformation();
+    static GenesysKernel::PluginInformation* GetPluginInformation();
     static ModelComponent* LoadInstance(GenesysKernel::Model* model, GenesysKernel::PersistenceRecord* fields);
     static ModelDataDefinition* NewInstance(GenesysKernel::Model* model, std::string name = "");
 

@@ -41,8 +41,8 @@ std::string TemplateComponent::show() {
 }
 
 /** Metadata identifies this plugin; the factories create and restore instances. */
-PluginInformation* TemplateComponent::GetPluginInformation() {
-	auto* info = new PluginInformation(Util::TypeOf<TemplateComponent>(),
+GenesysKernel::PluginInformation* TemplateComponent::GetPluginInformation() {
+	auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<TemplateComponent>(),
 	                                  &TemplateComponent::LoadInstance,
 	                                  &TemplateComponent::NewInstance);
 	info->setCategory("Template");

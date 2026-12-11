@@ -61,8 +61,8 @@ AgentNetwork::~AgentNetwork() {
 	delete _environment;
 }
 
-PluginInformation* AgentNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<AgentNetwork>(), &AgentNetwork::LoadInstance, &AgentNetwork::NewInstance);
+GenesysKernel::PluginInformation* AgentNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<AgentNetwork>(), &AgentNetwork::LoadInstance, &AgentNetwork::NewInstance);
 	info->setCategory("Agents");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DirectedGraphNetwork>());
 	info->setDescriptionHelp("Network of agents and channels that runs one synchronous round each time a ModalModel activates it.");

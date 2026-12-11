@@ -83,8 +83,8 @@ double Formula::getValue(std::string index) {
 	return value;
 }
 
-PluginInformation* Formula::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Formula>(), &Formula::LoadInstance, &Formula::NewInstance);
+GenesysKernel::PluginInformation* Formula::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Formula>(), &Formula::LoadInstance, &Formula::NewInstance);
 	info->setCategory("Arena/Logic");
 	return info;
 }

@@ -140,8 +140,8 @@ void Create::_onDispatchEvent(Entity* entity, unsigned int inputPortNumber) {
 	_parentModel->sendEntityToComponent(entity, this->getConnectionManager()->getFrontConnection());
 }
 
-PluginInformation* Create::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Create>(), &Create::LoadInstance, &Create::NewInstance);
+GenesysKernel::PluginInformation* Create::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Create>(), &Create::LoadInstance, &Create::NewInstance);
 	info->setSource(true);
 	info->setMaximumInputs(0);
 	info->setMinimumInputs(0);

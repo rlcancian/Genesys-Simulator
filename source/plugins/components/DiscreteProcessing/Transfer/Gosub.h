@@ -7,7 +7,7 @@ class Gosub : public ModelComponent {
 public:
     explicit Gosub(Model* model, std::string name = "");
     ~Gosub() override = default;
-    static PluginInformation* GetPluginInformation();
+    static GenesysKernel::PluginInformation* GetPluginInformation();
     static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
     std::string show() override;

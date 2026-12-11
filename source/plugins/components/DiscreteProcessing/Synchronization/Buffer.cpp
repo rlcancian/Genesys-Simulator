@@ -106,8 +106,8 @@ ModelComponent* Buffer::LoadInstance(Model* model, PersistenceRecord *fields) {
 	return newComponent;
 }
 
-PluginInformation* Buffer::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Buffer>(), &Buffer::LoadInstance, &Buffer::NewInstance);
+GenesysKernel::PluginInformation* Buffer::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Buffer>(), &Buffer::LoadInstance, &Buffer::NewInstance);
 	info->setDescriptionHelp("//@TODO");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("signaldata.so");

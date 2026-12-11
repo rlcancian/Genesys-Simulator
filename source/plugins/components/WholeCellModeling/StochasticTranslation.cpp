@@ -80,8 +80,8 @@ StochasticTranslation::StochasticTranslation(Model* model, std::string name)
 	_addSimulationControl(propLastSynth);
 }
 
-PluginInformation* StochasticTranslation::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<StochasticTranslation>(), &StochasticTranslation::LoadInstance, &StochasticTranslation::NewInstance);
+GenesysKernel::PluginInformation* StochasticTranslation::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<StochasticTranslation>(), &StochasticTranslation::LoadInstance, &StochasticTranslation::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

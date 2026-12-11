@@ -147,8 +147,8 @@ GeneticCircuitSimulate::GeneticCircuitSimulate(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* GeneticCircuitSimulate::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GeneticCircuitSimulate>(), &GeneticCircuitSimulate::LoadInstance, &GeneticCircuitSimulate::NewInstance);
+GenesysKernel::PluginInformation* GeneticCircuitSimulate::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GeneticCircuitSimulate>(), &GeneticCircuitSimulate::LoadInstance, &GeneticCircuitSimulate::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

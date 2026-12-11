@@ -30,7 +30,7 @@ public: /// virtual public methods
 	virtual std::string show() override;
 
 	/** @brief Supplies the stable plugin ID and the load/create factories. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/** @brief Constructs and loads one persisted data definition. */
 	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/** @brief Constructs and registers a fresh definition with the model. */

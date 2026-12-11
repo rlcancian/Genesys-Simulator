@@ -285,8 +285,8 @@ bool Remove::_check(std::string& errorMessage) {
 
 // void Remove::_createAttachedAttributes() { }
 
-PluginInformation* Remove::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Remove>(), &Remove::LoadInstance, &Remove::NewInstance);
+GenesysKernel::PluginInformation* Remove::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Remove>(), &Remove::LoadInstance, &Remove::NewInstance);
 	info->setCategory("Arena/Decisions");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("entitygroup.so");

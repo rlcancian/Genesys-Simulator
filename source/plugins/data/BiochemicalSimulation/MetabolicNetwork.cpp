@@ -65,8 +65,8 @@ MetabolicNetwork::MetabolicNetwork(Model* model, std::string name)
 	_addSimulationControl(propEnabled);
 }
 
-PluginInformation* MetabolicNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MetabolicNetwork>(), &MetabolicNetwork::LoadInstance, &MetabolicNetwork::NewInstance);
+GenesysKernel::PluginInformation* MetabolicNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MetabolicNetwork>(), &MetabolicNetwork::LoadInstance, &MetabolicNetwork::NewInstance);
 	info->setCategory("Biologic/Biochemical/Metabolic");
 	info->setDescriptionHelp("Aggregate metabolic network definition with reaction membership, exchange species, and objective metadata.");
 	return info;

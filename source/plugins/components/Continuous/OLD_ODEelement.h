@@ -38,7 +38,7 @@ public:
 public:
     virtual std::string show() override;
 public:
-    static PluginInformation* GetPluginInformation();
+    static GenesysKernel::PluginInformation* GetPluginInformation();
     static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:

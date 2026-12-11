@@ -351,8 +351,8 @@ void Process::_saveInstance(PersistenceRecord *fields, bool saveDefaultValues) {
 	fields->saveField("nextId", next);
 }
 
-PluginInformation* Process::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Process>(), &Process::LoadInstance, &Process::NewInstance);
+GenesysKernel::PluginInformation* Process::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Process>(), &Process::LoadInstance, &Process::NewInstance);
 	info->insertDynamicLibFileDependence("seize.so");
 	info->insertDynamicLibFileDependence("delay.so");
 	info->insertDynamicLibFileDependence("release.so");

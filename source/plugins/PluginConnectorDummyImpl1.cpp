@@ -347,7 +347,7 @@ List<std::string>* PluginConnectorDummyImpl1::find() {
 Plugin* PluginConnectorDummyImpl1::connect(const std::string dynamicLibraryFilename) {
 	std::string fn = Util::FilenameFromFullFilename(dynamicLibraryFilename);
 	StaticGetPluginInformation GetInfo = nullptr;
-    // @TODO: Dummy connections basically does nothing but give access to PluginInformation already compiled
+    // @TODO: Dummy connections basically does nothing but give access to GenesysKernel::PluginInformation already compiled
 
 	    if (fn == "celldivisionevent.so")
 	        GetInfo = &CellDivisionEvent::GetPluginInformation;

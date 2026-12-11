@@ -60,8 +60,8 @@ CellFateDecisionComponent::CellFateDecisionComponent(Model* model, std::string n
 	_addSimulationControl(propLastRoutedPort);
 }
 
-PluginInformation* CellFateDecisionComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CellFateDecisionComponent>(), &CellFateDecisionComponent::LoadInstance, &CellFateDecisionComponent::NewInstance);
+GenesysKernel::PluginInformation* CellFateDecisionComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CellFateDecisionComponent>(), &CellFateDecisionComponent::LoadInstance, &CellFateDecisionComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

@@ -86,7 +86,7 @@ struct ReadFixture : testing::Test {
 } // namespace
 
 TEST_F(ReadFixture, MetadataAndStaticPluginRegistration) {
-    std::unique_ptr<PluginInformation> info(Read::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(Read::GetPluginInformation());
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), "Read");
     EXPECT_EQ(info->getCategory(), "Arena/Logic");

@@ -39,8 +39,8 @@ RuleEnvironment::RuleEnvironment(Model* model, std::string name)
 
 RuleEnvironment::~RuleEnvironment() = default;
 
-PluginInformation* RuleEnvironment::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<RuleEnvironment>(), &RuleEnvironment::LoadInstance, &RuleEnvironment::NewInstance);
+GenesysKernel::PluginInformation* RuleEnvironment::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<RuleEnvironment>(), &RuleEnvironment::LoadInstance, &RuleEnvironment::NewInstance);
 	info->setCategory("Agents");
 	info->insertDynamicLibFileDependence("cppcompiler.so");
 	info->setDescriptionHelp("Environment of rule-based agents, with named fields built and updated by C++ code compiled at the model check.");

@@ -112,8 +112,8 @@ ModelDataDefinition* Schedule::LoadInstance(Model* model, PersistenceRecord *fie
 	return newElement;
 }
 
-PluginInformation* Schedule::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Schedule>(), &Schedule::LoadInstance, &Schedule::NewInstance);
+GenesysKernel::PluginInformation* Schedule::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Schedule>(), &Schedule::LoadInstance, &Schedule::NewInstance);
 	info->setDescriptionHelp("Defines a repeating or finite list of expression-duration items that can be queried by simulated time.");
 	//info->setDescriptionHelp("");
 	//info->setObservation("");

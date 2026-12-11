@@ -43,8 +43,8 @@ void CaptureTraceSimulationEvent(TraceSimulationEvent event) {
     g_capturedTraceMessages.push_back(event.getText());
 }
 
-PluginInformation* BuildPluginWithMissingSystemDependency() {
-    auto* info = new PluginInformation(
+GenesysKernel::PluginInformation* BuildPluginWithMissingSystemDependency() {
+    auto* info = new GenesysKernel::PluginInformation(
         "PluginWithMissingSystemDependency",
         static_cast<StaticLoaderDataDefinitionInstance>(nullptr),
         static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
@@ -257,7 +257,7 @@ TEST(RuntimePluginManagerClassTest, StaticConnectorRegistersConcreteModelPlugins
 }
 
 TEST(RuntimePluginManagerClassTest, DropOffDoesNotDeclareEssentialAttributeAsDynamicDependency) {
-    std::unique_ptr<PluginInformation> info(DropOff::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(DropOff::GetPluginInformation());
     ASSERT_NE(info, nullptr);
     ASSERT_NE(info->getDynamicLibFilenameDependencies(), nullptr);
 
@@ -272,7 +272,7 @@ TEST(RuntimePluginManagerClassTest, BacteriaColonyPluginExposesFlowPorts) {
     ASSERT_NE(plugin, nullptr);
     ASSERT_NE(plugin->getPluginInfo(), nullptr);
 
-    PluginInformation* info = plugin->getPluginInfo();
+    GenesysKernel::PluginInformation* info = plugin->getPluginInfo();
     EXPECT_FALSE(info->isSource());
     EXPECT_FALSE(info->isSink());
     EXPECT_EQ(info->getMinimumInputs(), 1u);

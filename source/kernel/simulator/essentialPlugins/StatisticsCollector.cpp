@@ -105,8 +105,8 @@ ModelDataDefinition* StatisticsCollector::NewInstance(Model* model, std::string 
 	return new StatisticsCollector(model, name);
 }
 
-PluginInformation* StatisticsCollector::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<StatisticsCollector>(), &StatisticsCollector::LoadInstance, &StatisticsCollector::NewInstance);
+GenesysKernel::PluginInformation* StatisticsCollector::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<StatisticsCollector>(), &StatisticsCollector::LoadInstance, &StatisticsCollector::NewInstance);
 	info->setGenerateReport(true);
 	info->setDescriptionHelp("The StatisticsCollector is the ModelDataDefinition responsible for collecting data from the model (using the Collector) and simultaneouly keeping statistics updated (using the Statistics)");
 	info->setCategory("Essential");

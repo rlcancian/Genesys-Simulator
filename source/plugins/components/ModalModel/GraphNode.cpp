@@ -19,8 +19,8 @@ GraphNode::GraphNode(Model* model, std::string name, std::string dataDefinitionT
 	: DefaultNode(model, dataDefinitionTypename, name) {
 }
 
-PluginInformation* GraphNode::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GraphNode>(), &GraphNode::LoadInstance, &GraphNode::NewInstance);
+GenesysKernel::PluginInformation* GraphNode::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GraphNode>(), &GraphNode::LoadInstance, &GraphNode::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Mathematical graph vertex used by GraphNetwork; not a process-flow ModelComponent.");
 	return info;

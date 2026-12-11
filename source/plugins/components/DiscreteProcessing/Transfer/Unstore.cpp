@@ -129,8 +129,8 @@ bool Unstore::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Unstore::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Unstore>(), &Unstore::LoadInstance, &Unstore::NewInstance);
+GenesysKernel::PluginInformation* Unstore::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Unstore>(), &Unstore::LoadInstance, &Unstore::NewInstance);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("storage.so");
 	info->setDescriptionHelp("Subtracts a parsed quantity from a Storage's current occupation and forwards the entity when enough units are available.");

@@ -54,8 +54,8 @@ MetabolicSubmodelComponent::MetabolicSubmodelComponent(Model* model, std::string
 	_addSimulationControl(propDeltaT);
 }
 
-PluginInformation* MetabolicSubmodelComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MetabolicSubmodelComponent>(), &MetabolicSubmodelComponent::LoadInstance, &MetabolicSubmodelComponent::NewInstance);
+GenesysKernel::PluginInformation* MetabolicSubmodelComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MetabolicSubmodelComponent>(), &MetabolicSubmodelComponent::LoadInstance, &MetabolicSubmodelComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

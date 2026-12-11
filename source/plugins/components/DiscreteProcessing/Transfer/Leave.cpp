@@ -107,8 +107,8 @@ void Leave::_saveInstance(PersistenceRecord *fields, bool saveDefaultValues) {
 	fields->saveField("station", text, "", saveDefaultValues);
 }
 
-PluginInformation* Leave::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Leave>(), &Leave::LoadInstance, &Leave::NewInstance);
+GenesysKernel::PluginInformation* Leave::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Leave>(), &Leave::LoadInstance, &Leave::NewInstance);
 	info->insertDynamicLibFileDependence("station.so");
 	info->setCategory("Arena/Transfer");
 	return info;

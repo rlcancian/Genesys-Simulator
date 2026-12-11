@@ -23,7 +23,7 @@ public:
 	virtual ~ODESolver() = default;
 public: // static
 	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 	static void SaveInstance(GenesysKernel::PersistenceRecord *fields, ModelDataDefinition* dataDef);
 	static bool Check(ModelDataDefinition* dataDef, std::string& errorMessage);

@@ -70,8 +70,8 @@ bool Submodel::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Submodel::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Submodel>(), &Submodel::LoadInstance, &Submodel::NewInstance);
+GenesysKernel::PluginInformation* Submodel::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Submodel>(), &Submodel::LoadInstance, &Submodel::NewInstance);
 	info->setCategory("Arena/Logic");
 	// ...
 	return info;

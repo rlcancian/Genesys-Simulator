@@ -51,8 +51,8 @@ std::string Variable::show() {
 	return Plugins::Attribute::show() + ", values:" + this->_values->showValues();
 }
 
-PluginInformation* Variable::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Variable>(), &Variable::LoadInstance, &Variable::NewInstance);
+GenesysKernel::PluginInformation* Variable::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Variable>(), &Variable::LoadInstance, &Variable::NewInstance);
 	info->setCategory("Arena/Logic");
 	return info;
 }

@@ -325,9 +325,9 @@ void Record::setTimeDependent(bool timeDependent) {
 	_timeDependent = timeDependent;
 }
 
-PluginInformation* Record::GetPluginInformation() {
-	PluginInformation* info = new
-			PluginInformation(Util::TypeOf<Record>(), &Record::LoadInstance, &Record::NewInstance);
+GenesysKernel::PluginInformation* Record::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new
+			GenesysKernel::PluginInformation(Util::TypeOf<Record>(), &Record::LoadInstance, &Record::NewInstance);
 	info->setCategory("Arena/Logic");
 	return info;
 }

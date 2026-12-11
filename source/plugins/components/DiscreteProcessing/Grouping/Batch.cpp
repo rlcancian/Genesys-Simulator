@@ -417,8 +417,8 @@ bool Batch::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation * Batch::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Batch>(), &Batch::LoadInstance, &Batch::NewInstance);
+GenesysKernel::PluginInformation * Batch::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Batch>(), &Batch::LoadInstance, &Batch::NewInstance);
 	info->insertDynamicLibFileDependence("entitygroup.so");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->setCategory("Arena/Grouping");

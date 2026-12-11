@@ -51,7 +51,7 @@ public:
 	 * \brief Returns plugin metadata for this reaction type.
 	 * \return Plugin information block.
 	 */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*!
 	 * \brief Creates a new empty reaction instance.
 	 * \param model Parent model.

@@ -354,8 +354,8 @@ void CppForG::_initBetweenReplications() {
 
 //void CppForG::_createAttachedAttributes() {}
 
-PluginInformation* CppForG::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CppForG>(), &CppForG::LoadInstance, &CppForG::NewInstance);
+GenesysKernel::PluginInformation* CppForG::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CppForG>(), &CppForG::LoadInstance, &CppForG::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->insertDynamicLibFileDependence("cppcompiler.so");
 	info->setDescriptionHelp("//@TODO");

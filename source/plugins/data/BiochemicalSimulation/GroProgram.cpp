@@ -132,8 +132,8 @@ std::string GroProgram::show() {
 	return ModelDataDefinition::show() + ", sourceLength=" + std::to_string(_sourceCode.size());
 }
 
-PluginInformation* GroProgram::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GroProgram>(), &GroProgram::LoadInstance,
+GenesysKernel::PluginInformation* GroProgram::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GroProgram>(), &GroProgram::LoadInstance,
 	                                                &GroProgram::NewInstance);
 	info->setCategory("Biologic/OrganicSystem");
 	info->setDescriptionHelp("Stores reusable Gro source code for biological simulation components. "

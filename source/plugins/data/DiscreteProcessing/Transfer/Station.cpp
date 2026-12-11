@@ -99,8 +99,8 @@ ModelComponent* Station::getEnterIntoStationComponent() const {
 	return _enterIntoStationComponent;
 }
 
-PluginInformation* Station::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Station>(), &Station::LoadInstance, &Station::NewInstance);
+GenesysKernel::PluginInformation* Station::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Station>(), &Station::LoadInstance, &Station::NewInstance);
 	std::string help = "The Station module defines a station (or a set of stations) corresponding to a physical or logical location where processing occurs.";
 	help += " If the Station module defines a station set, it is effectively defining multiple processing locations.";
 	help += " The station (or each station within the defined set) has a matching Activity Area that is used to report all times and costs accrued by the entities in this station.";

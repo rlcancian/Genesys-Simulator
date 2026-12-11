@@ -99,8 +99,8 @@ void Assign::removeAssignment(Assignment* assignment) {
 	_createEditableDataDefinitions();
 }
 
-PluginInformation* Assign::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Assign>(), &Assign::LoadInstance, &Assign::NewInstance);
+GenesysKernel::PluginInformation* Assign::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Assign>(), &Assign::LoadInstance, &Assign::NewInstance);
 	//info->insertDynamicLibFileDependence("attribute.so");
 	info->insertDynamicLibFileDependence("variable.so");
 	info->setCategory("Arena/Logic");

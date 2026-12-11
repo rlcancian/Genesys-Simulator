@@ -66,8 +66,8 @@ GeneticRegulation::GeneticRegulation(Model* model, std::string name)
 	_addSimulationControl(propEnabled);
 }
 
-PluginInformation* GeneticRegulation::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GeneticRegulation>(), &GeneticRegulation::LoadInstance, &GeneticRegulation::NewInstance);
+GenesysKernel::PluginInformation* GeneticRegulation::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GeneticRegulation>(), &GeneticRegulation::LoadInstance, &GeneticRegulation::NewInstance);
 	info->setCategory("Biologic/Biochemical/Genetic");
 	info->setDescriptionHelp("Transcriptional regulation relation between a regulator BioSpecies and a target GeneticCircuitPart.");
 	return info;

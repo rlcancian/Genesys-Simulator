@@ -33,7 +33,7 @@ inline ModelDataDefinition* LoadNested(Model* model, GenesysKernel::PersistenceR
 			nested->insert(entry);
 		}
 	}
-	Plugin* plugin = model->getParentSimulator()->getPluginManager()->find(nested->loadField("typename", std::string("")));
+	GenesysKernel::Plugin* plugin = model->getParentSimulator()->getPluginManager()->find(nested->loadField("typename", std::string("")));
 	return plugin != nullptr ? plugin->loadNew(model, nested.get()) : nullptr;
 }
 

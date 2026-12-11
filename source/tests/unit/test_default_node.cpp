@@ -81,7 +81,7 @@ TEST(DefaultNodeTest, PersistenceRoundTripPreservesFlagsAndPluginType) {
 	EXPECT_TRUE(destination.isInitialNode());
 	EXPECT_TRUE(destination.isFinalNode());
 
-	PluginInformation* info = DefaultNode::GetPluginInformation();
+	GenesysKernel::PluginInformation* info = DefaultNode::GetPluginInformation();
 	ASSERT_NE(info, nullptr);
 	EXPECT_FALSE(info->isComponent());
 	EXPECT_NE(info->getDataDefinitionLoader(), nullptr);

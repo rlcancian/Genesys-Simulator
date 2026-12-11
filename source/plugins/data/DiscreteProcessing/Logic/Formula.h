@@ -86,7 +86,7 @@ public: // statics
 	 * \brief Returns plugin metadata for this formula type.
 	 * \return Plugin information block.
 	 */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*!
 	 * \brief Loads a formula from serialized fields.
 	 * \param model Parent model.

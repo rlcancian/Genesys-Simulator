@@ -535,7 +535,7 @@ TEST(MarkovChainNetworkTest, PluginRegistrationCreatesMarkovNetworkDataDefinitio
 	EXPECT_NE(dynamic_cast<MarkovState*>(state), nullptr);
 	EXPECT_NE(dynamic_cast<MarkovChainNetwork*>(network), nullptr);
 
-	std::unique_ptr<PluginInformation> info(MarkovChainNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> info(MarkovChainNetwork::GetPluginInformation());
 	ASSERT_NE(info, nullptr);
 	EXPECT_FALSE(info->isComponent());
 	EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<MarkovChainNetwork>());

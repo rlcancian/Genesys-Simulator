@@ -21,7 +21,7 @@ public:
 	virtual std::string show() override;
 public: // static
 	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void setSegment(Segment* segment);

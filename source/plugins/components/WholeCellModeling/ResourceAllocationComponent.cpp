@@ -52,8 +52,8 @@ ResourceAllocationComponent::ResourceAllocationComponent(Model* model, std::stri
 	_addSimulationControl(propProt);
 }
 
-PluginInformation* ResourceAllocationComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<ResourceAllocationComponent>(), &ResourceAllocationComponent::LoadInstance, &ResourceAllocationComponent::NewInstance);
+GenesysKernel::PluginInformation* ResourceAllocationComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<ResourceAllocationComponent>(), &ResourceAllocationComponent::LoadInstance, &ResourceAllocationComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

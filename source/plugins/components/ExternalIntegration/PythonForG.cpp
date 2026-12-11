@@ -65,8 +65,8 @@ PythonForG::PythonForG(Model* model, std::string name, bool createOwnedRuntime)
 	_addSimulationControl(propForwardOnError);
 }
 
-PluginInformation* PythonForG::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PythonForG>(), &PythonForG::LoadInstance, &PythonForG::NewInstance);
+GenesysKernel::PluginInformation* PythonForG::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PythonForG>(), &PythonForG::LoadInstance, &PythonForG::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->insertDynamicLibFileDependence("pythonruntime.so");
 	info->setDescriptionHelp("Experimental component that executes embedded Python code when an entity arrives. It mirrors CppForG with two hooks: InitBetweenReplicationCode and OnDispatchEventCode. The global Python object 'simulator' exposes the current SimulatorFacade.");

@@ -216,7 +216,7 @@ void ModelGraphicsView::dragEnterEvent(QDragEnterEvent *event) {
 				QTreeWidgetItem* treeItem = tree->selectedItems().at(0);
 				QString name = treeItem->whatsThis(0);
 				//std::cout << "Drop name: " << name.toStdString() << std::endl;
-				Plugin* plugin = _simulator->getPluginManager()->find(name.toStdString());
+								GenesysKernel::Plugin* plugin = _simulator->getPluginManager()->find(name.toStdString());
 				if (plugin != nullptr) {
 					event->setDropAction(Qt::CopyAction);
 					event->accept();

@@ -268,8 +268,8 @@ std::string DiffEquations::show() {
 // public: //! static methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
 //
 
-PluginInformation* DiffEquations::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DiffEquations>(), &DiffEquations::LoadInstance, &DiffEquations::NewInstance);
+GenesysKernel::PluginInformation* DiffEquations::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DiffEquations>(), &DiffEquations::LoadInstance, &DiffEquations::NewInstance);
 	info->setCategory("Continuous");
 	//info->setMinimumInputs(1);
 	//info->setMinimumOutputs(1);

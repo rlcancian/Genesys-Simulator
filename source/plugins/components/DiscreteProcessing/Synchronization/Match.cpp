@@ -304,8 +304,8 @@ bool Match::_check(std::string& errorMessage) {
 
 //void Match::_createAttachedAttributes() {}
 
-PluginInformation * Match::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Match>(), &Match::LoadInstance, &Match::NewInstance);
+GenesysKernel::PluginInformation * Match::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Match>(), &Match::LoadInstance, &Match::NewInstance);
 	info->setCategory("Arena/Synchronization");
 	info->setMaximumInputs(99);
 	//info->getDynamicLibFilenameDependencies()->insert("queue.so");

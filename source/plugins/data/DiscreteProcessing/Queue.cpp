@@ -184,8 +184,8 @@ double Queue::getAttributeFromWaitingRank(unsigned int rank, Util::identificatio
 	return 0.0;
 }
 
-PluginInformation* Queue::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Queue>(), &Queue::LoadInstance, &Queue::NewInstance);
+GenesysKernel::PluginInformation* Queue::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Queue>(), &Queue::LoadInstance, &Queue::NewInstance);
 	info->setCategory("Arena");
 	return info;
 }

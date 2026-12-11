@@ -101,8 +101,8 @@ MetabolicStateProjectionComponent::MetabolicStateProjectionComponent(Model* mode
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* MetabolicStateProjectionComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MetabolicStateProjectionComponent>(), &MetabolicStateProjectionComponent::LoadInstance, &MetabolicStateProjectionComponent::NewInstance);
+GenesysKernel::PluginInformation* MetabolicStateProjectionComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MetabolicStateProjectionComponent>(), &MetabolicStateProjectionComponent::LoadInstance, &MetabolicStateProjectionComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

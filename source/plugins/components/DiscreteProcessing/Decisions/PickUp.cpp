@@ -41,8 +41,8 @@ ModelComponent* PickUp::LoadInstance(Model* model, PersistenceRecord* fields) {
 PickUp::PickUp(Model* model, std::string name) : Remove(model, std::move(name), Util::TypeOf<PickUp>()) {
 }
 
-PluginInformation* PickUp::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PickUp>(), &PickUp::LoadInstance, &PickUp::NewInstance);
+GenesysKernel::PluginInformation* PickUp::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PickUp>(), &PickUp::LoadInstance, &PickUp::NewInstance);
 	info->setCategory("Arena/Decisions");
 	info->insertDynamicLibFileDependence("remove.so");
 	info->setMinimumOutputs(2);

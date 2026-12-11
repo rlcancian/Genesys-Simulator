@@ -78,8 +78,8 @@ ModelComponent* Signal::LoadInstance(Model* model, PersistenceRecord *fields) {
 	return newComponent;
 }
 
-PluginInformation* Signal::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Signal>(), &Signal::LoadInstance, &Signal::NewInstance);
+GenesysKernel::PluginInformation* Signal::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Signal>(), &Signal::LoadInstance, &Signal::NewInstance);
 	info->setCategory("Arena/Synchronization");
 	// ...
 	return info;

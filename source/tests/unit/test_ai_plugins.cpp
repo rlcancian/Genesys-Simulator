@@ -57,9 +57,9 @@ TEST(AIConversationServiceTest, KeepsIndependentBoundedHistories) {
 }
 
 TEST(AIPluginTest, BuiltInConnectorExposesSupportAndComponentMetadata) {
-    PluginConnectorDummyImpl1 connector;
-    std::unique_ptr<Plugin> support(connector.connect("aisupport.so"));
-    std::unique_ptr<Plugin> assistant(connector.connect("aiassistant.so"));
+    GenesysKernel::PluginConnectorDummyImpl1 connector;
+    std::unique_ptr<GenesysKernel::Plugin> support(connector.connect("aisupport.so"));
+    std::unique_ptr<GenesysKernel::Plugin> assistant(connector.connect("aiassistant.so"));
 
     ASSERT_NE(support, nullptr);
     ASSERT_NE(assistant, nullptr);

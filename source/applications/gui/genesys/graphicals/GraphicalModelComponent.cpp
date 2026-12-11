@@ -45,7 +45,7 @@ using namespace Plugins;
 #include <QDebug>
 #include <limits>
 
-GraphicalModelComponent::GraphicalModelComponent(Plugin* plugin, ModelComponent* component, QPointF position,
+GraphicalModelComponent::GraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component, QPointF position,
                                                  QColor color, QGraphicsItem* parent) : GraphicalModelDataDefinition(
 	plugin, component, position, color) {
 	//  QGraphicsObject(parent) {
