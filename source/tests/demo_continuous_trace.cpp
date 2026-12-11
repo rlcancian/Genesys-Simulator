@@ -109,7 +109,7 @@ int main() {
 		return 1;
 	}
 
-	EntityType* entityType = pluginManager->newInstance<EntityType>(model, "entitytype");
+	Plugins::EntityType* entityType = pluginManager->newInstance<Plugins::EntityType>(model, "entitytype");
 
 	Create* create = pluginManager->newInstance<Create>(model, "Create_1");
 	create->setTimeBetweenCreationsExpression(eventIntervalExpression.str());

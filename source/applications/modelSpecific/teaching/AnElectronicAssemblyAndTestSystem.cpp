@@ -14,6 +14,8 @@
 #include "AnElectronicAssemblyAndTestSystem.h"
 // GEnSyS Simulator
 #include "kernel/simulator/Simulator.h"
+#include "kernel/simulator/TraceManager.h"
+#include "kernel/util/Util.h"
 // Model Components
 #include "../../../plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
@@ -41,7 +43,7 @@ int AnElectronicAssemblyAndTestSystem::main(int argc, char** argv) {
 	ModelInfo* infos = model->getInfos();
 	infos->setName("An Electronic Assembly And Test System");
 	infos->setDescription("Example 4.1 from chapter 4 \"Modeling Basic Operations and Inputs\" of the Book \"...\"");
-	model->getTracer()->setTraceLevel(TraceManager::Level::L9_mostDetailed);
+	model->getTracer()->setTraceLevel(GenesysKernel::TraceManager::Level::L9_mostDetailed);
 	Create* create1 = plugins->newInstance<Create>(model, "Part A Arrive");
 	Create* create2 = plugins->newInstance<Create>(model, "Part B Arrive");
 	Assign* assign1 = plugins->newInstance<Assign>(model, "Assign Part A Sealer and Arrivel Time");
@@ -92,12 +94,12 @@ int AnElectronicAssemblyAndTestSystem::main(int argc, char** argv) {
 	record3->connectTo(dispose3);
 	// filling component settings
 	create1->setEntityTypeName("Part_A");
-	create1->setTimeBetweenCreationsExpression("expo(5)", Util::TimeUnit::minute);
+	create1->setTimeBetweenCreationsExpression("expo(5)", GenesysKernel::Util::TimeUnit::minute);
 	create2->setEntityTypeName("Part_B");
 	create2->setTimeBetweenCreationsExpression("expo(30)");
-	create2->setTimeUnit(Util::TimeUnit::minute);
-	plugins->newInstance<Attribute>(model, "Sealer_Time");
-	plugins->newInstance<Attribute>(model, "Arrive_Time");
+	create2->setTimeUnit(GenesysKernel::Util::TimeUnit::minute);
+        plugins->newInstance<Plugins::Attribute>(model, "Sealer_Time");
+        plugins->newInstance<Plugins::Attribute>(model, "Arrive_Time");
 	assign1->getAssignments()->insert(new Assignment("Sealer_Time", "tria(1,3,4)"));
 	assign1->getAssignments()->insert(new Assignment("Arrive_Time", "tnow"));
 	assign2->getAssignments()->insert(new Assignment("Sealer_Time", "weib(2.5, 5.3)"));
@@ -106,24 +108,24 @@ int AnElectronicAssemblyAndTestSystem::main(int argc, char** argv) {
 	seize1->getSeizeRequests()->insert(new SeizableItem(prepA, "1"));
 	seize1->setQueueableItem(new QueueableItem(model, "QueuePrepA"));
 	delay1->setDelayExpression("tria(1,4,8)");
-	delay1->setDelayTimeUnit(Util::TimeUnit::minute);
+	delay1->setDelayTimeUnit(GenesysKernel::Util::TimeUnit::minute);
 	release1->getReleaseRequests()->insert(new SeizableItem(prepA, "1"));
 	Resource* prepB = plugins->newInstance<Resource>(model, "PrepB");
 	seize2->getSeizeRequests()->insert(new SeizableItem(prepB, "1"));
 	seize2->setQueueableItem(new QueueableItem(model, "QueuePrepB"));
-	delay2->setDelayExpression("tria(3,5,10)", Util::TimeUnit::minute);
+	delay2->setDelayExpression("tria(3,5,10)", GenesysKernel::Util::TimeUnit::minute);
 	release2->getReleaseRequests()->insert(new SeizableItem(prepB, "1"));
 	Resource* sealer = plugins->newInstance<Resource>(model, "Sealer");
 	seize3->getSeizeRequests()->insert(new SeizableItem(sealer, "1"));
 	seize3->setQueueableItem(new QueueableItem(model, "QueueSealer"));
-	delay3->setDelayExpression("Sealer_Time", Util::TimeUnit::minute);
+	delay3->setDelayExpression("Sealer_Time", GenesysKernel::Util::TimeUnit::minute);
 	release3->getReleaseRequests()->insert(new SeizableItem(sealer, "1"));
 	decide1->getConditions()->insert("unif(0,1)<0.09");
 	Resource* rework = plugins->newInstance<Resource>(model, "Rework");
 	seize4->getSeizeRequests()->insert(new SeizableItem(rework, "1"));
 	seize4->setQueueableItem(new QueueableItem(model, "QueueRework"));
 	delay4->setDelayExpression("45");
-	delay4->setDelayTimeUnit(Util::TimeUnit::minute);
+	delay4->setDelayTimeUnit(GenesysKernel::Util::TimeUnit::minute);
 	release4->getReleaseRequests()->insert(new SeizableItem(rework, "1"));
 	decide2->getConditions()->insert("unif(0,1)<0.20");
 	record1->setExpression("tnow - Arrive_Time");
@@ -147,9 +149,9 @@ int AnElectronicAssemblyAndTestSystem::main(int argc, char** argv) {
 	//setting simulation parameters
 	ModelSimulation* sim = model->getSimulation();
 	sim->setNumberOfReplications(10);
-	sim->setReplicationLength(8, Util::TimeUnit::hour);
-	sim->setWarmUpPeriod(1, Util::TimeUnit::hour);
-	sim->setReplicationReportBaseTimeUnit(Util::TimeUnit::minute);
+	sim->setReplicationLength(8, GenesysKernel::Util::TimeUnit::hour);
+	sim->setWarmUpPeriod(1, GenesysKernel::Util::TimeUnit::hour);
+	sim->setReplicationReportBaseTimeUnit(GenesysKernel::Util::TimeUnit::minute);
 	//save the model
 	model->save("./models/AnElectronicAssemblyAndTestSystem.gen");
 	//simulating the model
