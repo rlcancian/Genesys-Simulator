@@ -401,7 +401,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     simulator->getTraceManager()->addTraceReportHandler<MainWindow>(this, &MainWindow::_simulatorTraceReportsHandler);
     simulator->getTraceManager()->addTraceSimulationHandler<MainWindow>(this, &MainWindow::_simulatorTraceSimulationHandler);
 
-	propertyGenesys = new PropertyEditorGenesys();
+	propertyGenesys = new GenesysKernel::PropertyEditorGenesys();
     propertyList = new std::map<SimulationControl*, DataComponentProperty*>();
     propertyEditorUI = new std::map<SimulationControl*, DataComponentEditor*>();
     propertyBox = new std::map<SimulationControl*, ComboBoxEnum*>();

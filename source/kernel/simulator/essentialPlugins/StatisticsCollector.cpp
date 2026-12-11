@@ -18,7 +18,7 @@ using namespace Plugins;
 
 //using namespace GenesysKernel;
 
-typedef TraitsKernel<Model>::StatisticsCollector_StatisticsImplementation StatisticsClass;
+typedef GenesysKernel::TraitsKernel<GenesysKernel::Model>::StatisticsCollector_StatisticsImplementation StatisticsClass;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -75,7 +75,7 @@ void StatisticsCollector::_addOwnedResponse(SimulationResponse* response) {
 }
 
 void StatisticsCollector::_initStaticsAndCollector() {
-	Collector_if* collector = new TraitsKernel<Model>::StatisticsCollector_CollectorImplementation();
+	Collector_if* collector = new GenesysKernel::TraitsKernel<GenesysKernel::Model>::StatisticsCollector_CollectorImplementation();
 	_statistics = new StatisticsClass(collector);
 }
 

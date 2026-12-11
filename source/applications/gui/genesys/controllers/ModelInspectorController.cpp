@@ -37,7 +37,7 @@ void collectEditableReferencedDataDefinitionIds(
             continue;
         }
 
-        const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+        const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
         if (descriptor.isModelDataDefinitionReference && !descriptor.readOnly) {
             ModelDataDefinition* referenced = control->getReferencedModelDataDefinition();
             if (referenced != nullptr) {

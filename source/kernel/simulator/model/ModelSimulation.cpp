@@ -32,7 +32,7 @@ ModelSimulation::ModelSimulation(Model* model) {
 	_cstatsAndCountersSimulation->setSortFunc([](const ModelDataDefinition* a, const ModelDataDefinition*b){
 		return a->getId()<b->getId();
 	});
-	_simulationReporter = new TraitsKernel<SimulationReporter_if>::Implementation(this, model, this->_cstatsAndCountersSimulation);
+	_simulationReporter = new GenesysKernel::TraitsKernel<GenesysKernel::SimulationReporter_if>::Implementation(this, model, this->_cstatsAndCountersSimulation);
 	// Create and register the base simulation controls while tracking their ownership locally.
 	SimulationControl* replicationBaseTimeUnit = new SimulationControlTimeUnit(
 			 std::bind(&ModelSimulation::getReplicationBaseTimeUnit, this),
@@ -332,7 +332,7 @@ void ModelSimulation::_showSimulationHeader() {
 	}
 	responses = responses.substr(0, responses.length()-2);
 	if (this->_showSimulationResposesInReport) {
-        //if constexpr (TraitsKernel<SimulationReporter_if>::showSimulationResponses) {
+        //if constexpr (GenesysKernel::TraitsKernel<GenesysKernel::SimulationReporter_if>::showSimulationResponses) {
 		tm->traceReport("> Simulation responses: "+responses);
 	}
 	tm->traceReport("");
@@ -812,7 +812,7 @@ void ModelSimulation::loadInstance(PersistenceRecord *fields) {
 	this->_showSimulationControlsInReport = fields->loadField("showSimulationControlsInReport", DEFAULT.showSimulationControlsInReport);
 	this->_showSimulationResposesInReport = fields->loadField("showSimulationResposesInReport", DEFAULT.showSimulationResposesInReport);
 	// not a field of ModelSimulation, but I'll load it here
-	TraceManager::Level traceLevel = static_cast<TraceManager::Level> (fields->loadField("traceLevel", static_cast<int> (TraitsKernel<Model>::traceLevel)));
+	TraceManager::Level traceLevel = static_cast<TraceManager::Level> (fields->loadField("traceLevel", static_cast<int> (GenesysKernel::TraitsKernel<GenesysKernel::Model>::traceLevel)));
 	this->_model->getTracer()->setTraceLevel(traceLevel);
 	_hasChanged = false;
 }
@@ -839,7 +839,7 @@ void ModelSimulation::saveInstance(PersistenceRecord *fields, bool saveDefaults)
 	fields->saveField("showSimulationControlsInReport", _showSimulationControlsInReport, DEFAULT.showSimulationControlsInReport, saveDefaults);
 	fields->saveField("showSimulationResposesInReport", _showSimulationResposesInReport, DEFAULT.showSimulationResposesInReport, saveDefaults);
 	// @ToDo: (importante): not a field of ModelSimulation, but I'll save it here for now
-	fields->saveField("traceLevel", static_cast<int> (_model->getTracer()->getTraceLevel()), static_cast<int> (TraitsKernel<Model>::traceLevel));
+	fields->saveField("traceLevel", static_cast<int> (_model->getTracer()->getTraceLevel()), static_cast<int> (GenesysKernel::TraitsKernel<GenesysKernel::Model>::traceLevel));
 	_hasChanged = false;
 }
 

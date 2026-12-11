@@ -8,7 +8,6 @@
 class ObjectPropertyBrowser;
 class ModelGraphicsView;
 namespace GenesysKernel { class PropertyEditorGenesys; }
-using GenesysKernel::PropertyEditorGenesys;
 namespace GenesysKernel { class SimulationControl; }
 using GenesysKernel::SimulationControl;
 class DataComponentProperty;
@@ -41,7 +40,7 @@ public:
     /** @brief Creates the property-editor controller and its synchronization callbacks. */
     PropertyEditorController(ObjectPropertyBrowser* propertyBrowser,
                              ModelGraphicsView* graphicsView,
-                             PropertyEditorGenesys* propertyGenesys,
+                             GenesysKernel::PropertyEditorGenesys* propertyGenesys,
                              std::map<SimulationControl*, DataComponentProperty*>* propertyList,
                              std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI,
                              std::map<SimulationControl*, ComboBoxEnum*>* propertyBox,
@@ -69,7 +68,7 @@ private:
     // Keep direct access to the graphical view used for selection inspection.
     ModelGraphicsView* _graphicsView;
     // Keep direct access to property-editor dependencies required for activation.
-    PropertyEditorGenesys* _propertyGenesys;
+    GenesysKernel::PropertyEditorGenesys* _propertyGenesys;
     std::map<SimulationControl*, DataComponentProperty*>* _propertyList;
     std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI;
     std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox;

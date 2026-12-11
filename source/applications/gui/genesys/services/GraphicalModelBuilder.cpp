@@ -253,7 +253,7 @@ namespace {
                 continue;
             }
 
-            const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+            const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
             if (descriptor.isModelDataDefinitionReference && !descriptor.readOnly) {
                 ModelDataDefinition* referenced = control->getReferencedModelDataDefinition();
                 if (belongsToModelLevel(referenced, hasModelLevelFilter, modelLevelFilter)
@@ -317,7 +317,7 @@ namespace {
     }
 
     bool attachmentNameMatchesEditableControl(const std::string& attachmentName,
-                                              const GenesysPropertyDescriptor& descriptor) {
+                                              const GenesysKernel::GenesysPropertyDescriptor& descriptor) {
         if (attachmentName.empty() || descriptor.readOnly || !descriptor.isClass) {
             return false;
         }
@@ -345,7 +345,7 @@ namespace {
         }
 
         for (SimulationControl* control : *component->getSimulationControls()->list()) {
-            const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+            const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
             for (const auto& attachedData : *component->getAttachedData()) {
                 ModelDataDefinition* dataDefinition = attachedData.second;
                 if (!belongsToModelLevel(dataDefinition, hasModelLevelFilter, modelLevelFilter)
@@ -468,7 +468,7 @@ namespace {
                 continue;
             }
 
-            const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+            const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
             if (descriptor.isModelDataDefinitionReference) {
                 handleReferencedDataDefinition(control->getReferencedModelDataDefinition());
             }
@@ -552,7 +552,7 @@ namespace {
                 continue;
             }
 
-            const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+            const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
             if (descriptor.isModelDataDefinitionReference) {
                 appendReferencedDataDefinition(control->getReferencedModelDataDefinition());
                 // A model-object reference is an association boundary. Its own controls

@@ -409,7 +409,7 @@ ModelDataDefinition* MarkovChain::NewInstance(Model* model, std::string name) {
 }
 
 MarkovChain::MarkovChain(Model* model, std::string name) : ModelComponent(model, Util::TypeOf<MarkovChain>(), name) {
-	_sampler = new TraitsKernel<Sampler_if>::Implementation();
+	_sampler = new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation();
 
 	MarkovChainDataDefinitionReferenceControl* propTransitionMatrix = new MarkovChainDataDefinitionReferenceControl(
 			_parentModel,

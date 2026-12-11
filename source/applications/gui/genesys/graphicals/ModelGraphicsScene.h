@@ -287,7 +287,7 @@ public:
     /** @brief Sets the simulator dependency used by scene logic. */
     void setSimulator(Simulator *simulator);
     /** @brief Sets the property editor dependency used by scene logic. */
-    void setPropertyEditor(PropertyEditorGenesys *propEditor);
+    void setPropertyEditor(GenesysKernel::PropertyEditorGenesys *propEditor);
     /** @brief Sets the property list dependency used by scene logic. */
     void setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList);
     /** @brief Sets the property-editor widget map used by scene logic. */
@@ -527,7 +527,7 @@ private:
 private:
     GRID _grid;
     Simulator* _simulator = nullptr;
-    PropertyEditorGenesys* _propertyEditor = nullptr;
+    GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
     std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
     std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
     std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;

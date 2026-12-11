@@ -12,6 +12,8 @@
 #include <QUndoStack>
 #include <set>
 #include "kernel/simulator/OnEventManager.h"
+
+using namespace GenesysKernel;
 #include "graphicals/ModelGraphicsView.h"
 #include "graphicals/GraphicalConnection.h"
 #include "graphicals/GraphicalModelDataDefinition.h"

@@ -108,7 +108,7 @@ private:
 	const std::string _versionName = "inaiera";
 	const unsigned int _versionNumber = 261115;
 	std::unique_ptr<Simulator> simulator;
-	SimulatorFacade facade;
+	GenesysKernel::SimulatorFacade facade;
 	Model* model = nullptr;
 	std::vector<std::string> *_typedWords = new std::vector<std::string>();
 	std::vector<std::string> *_history = new std::vector<std::string>();

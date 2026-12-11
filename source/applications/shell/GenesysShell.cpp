@@ -37,6 +37,7 @@
 #endif
 
 using namespace std;
+using namespace GenesysKernel;
 //#include "ProbDistribDefaultImpl1.h"
 
 namespace {

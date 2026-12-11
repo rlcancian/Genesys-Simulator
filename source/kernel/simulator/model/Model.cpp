@@ -127,9 +127,9 @@ Model::Model(Simulator* simulator, unsigned int level) {
     _componentManager = new ModelComponentManager(this);
     _simulation = new ModelSimulation(this);
     // 1:1 associations (Traits)
-    _parser = new TraitsKernel<Parser_if>::Implementation(this, new TraitsKernel<Sampler_if>::Implementation());
-    _modelChecker = new TraitsKernel<ModelChecker_if>::Implementation(this);
-    _modelPersistence = new TraitsKernel<Persistence_if>::Implementation(this);
+    _parser = new GenesysKernel::TraitsKernel<GenesysKernel::Parser_if>::Implementation(this, new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation());
+    _modelChecker = new GenesysKernel::TraitsKernel<GenesysKernel::ModelChecker_if>::Implementation(this);
+    _modelPersistence = new GenesysKernel::TraitsKernel<GenesysKernel::Persistence_if>::Implementation(this);
     // 1:n associations
     _futureEvents = new List<Event*>(); // The future events list must be chronologicaly sorted
     //_events->setSortFunc(&EventCompare); // It works too

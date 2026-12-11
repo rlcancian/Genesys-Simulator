@@ -58,6 +58,8 @@
 #include <QUndoStack>
 #include <QVBoxLayout>
 
+using namespace GenesysKernel;
+
 #include "../../../../kernel/simulator/model/Model.h"
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "../../../../kernel/simulator/model/ModelDataManager.h"

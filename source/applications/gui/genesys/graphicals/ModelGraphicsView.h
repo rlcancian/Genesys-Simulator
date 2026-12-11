@@ -86,7 +86,7 @@ public:
     /** @brief Injects the simulator dependency used by scene callbacks. */
     void setSimulator(Simulator* simulator);
     /** @brief Injects the property editor dependency used by scene callbacks. */
-    void setPropertyEditor(PropertyEditorGenesys* propEditor);
+    void setPropertyEditor(GenesysKernel::PropertyEditorGenesys* propEditor);
     /** @brief Injects the property list map used by scene/editor synchronization. */
     void setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList);
     /** @brief Injects the property-editor widget map used by scene/editor synchronization. */
@@ -192,7 +192,7 @@ private:
     sceneGraphicalModelEventHandlerMethod _sceneGraphicalModelEventHandler;
     contextMenuEventHandlerMethod _contextMenuEventHandler;
     Simulator* _simulator = nullptr;
-    PropertyEditorGenesys* _propertyEditor = nullptr;
+    GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
     std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
     std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
     std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;

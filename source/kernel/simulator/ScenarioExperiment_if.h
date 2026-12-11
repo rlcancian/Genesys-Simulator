@@ -23,7 +23,4 @@ public:
 
 } // namespace GenesysKernel
 
-// Temporary compatibility bridge during the namespace migration.
-using GenesysKernel::ScenarioExperiment_if;
-
 #endif /* SCENARIOEXPERIMENT_IF_H */

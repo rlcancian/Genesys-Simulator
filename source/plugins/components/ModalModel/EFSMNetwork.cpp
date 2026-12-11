@@ -93,7 +93,7 @@ EFSMNetwork::EFSMNetwork(Model* model, std::string name)
 	: DefaultNetwork(model, name, Util::TypeOf<EFSMNetwork>()) {
 	addInputPort("input");
 	addOutputPort("output");
-	_sampler = new TraitsKernel<Sampler_if>::Implementation();
+	_sampler = new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation();
 
     auto* bound = new SimulationControlGeneric<unsigned int>(
         [this]() { return getMaxImmediateTransitionsPerActivation(); },

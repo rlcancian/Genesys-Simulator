@@ -28,13 +28,13 @@ namespace {
 
 struct PyGenesysSimulatorObject {
 	PyObject_HEAD
-	SimulatorFacade* facade = nullptr;
+	GenesysKernel::SimulatorFacade* facade = nullptr;
 	bool ownsFacade = false;
 };
 
 struct PyGenesysContextObject {
 	PyObject_HEAD
-	SimulatorFacade* facade = nullptr;
+	GenesysKernel::SimulatorFacade* facade = nullptr;
 	Model* model = nullptr;
 	ModelComponent* component = nullptr;
 	Entity* entity = nullptr;
@@ -123,8 +123,8 @@ void simulatorDealloc(PyObject* self) {
 	Py_TYPE(self)->tp_free(self);
 }
 
-PyObject* createSimulatorObject(SimulatorFacade* facade, bool ownsFacade = false);
-PyObject* createContextObject(SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity);
+PyObject* createSimulatorObject(GenesysKernel::SimulatorFacade* facade, bool ownsFacade = false);
+PyObject* createContextObject(GenesysKernel::SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity);
 PyObject* createEntityObject(Entity* entity);
 PyObject* createEventObject(Event* event);
 PyObject* createComponentObject(ModelComponent* component);
@@ -1696,7 +1696,7 @@ PyObject* allocateObject(PyTypeObject* type) {
 	return reinterpret_cast<PyObject*>(object);
 }
 
-PyObject* createSimulatorObject(SimulatorFacade* facade, bool ownsFacade) {
+PyObject* createSimulatorObject(GenesysKernel::SimulatorFacade* facade, bool ownsFacade) {
 	if (!ensurePythonTypesReady()) {
 		return nullptr;
 	}
@@ -1709,7 +1709,7 @@ PyObject* createSimulatorObject(SimulatorFacade* facade, bool ownsFacade) {
 	return reinterpret_cast<PyObject*>(object);
 }
 
-PyObject* createContextObject(SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity) {
+PyObject* createContextObject(GenesysKernel::SimulatorFacade* facade, Model* model, ModelComponent* component, Entity* entity) {
 	if (!ensurePythonTypesReady()) {
 		return nullptr;
 	}
@@ -2214,7 +2214,7 @@ bool PythonRuntime::_prepareHooks(ModelComponent* component,
 		return false;
 	}
 
-	PyObject* simulatorObject = createSimulatorObject(new SimulatorFacade(_parentModel->getParentSimulator()), true);
+	PyObject* simulatorObject = createSimulatorObject(new GenesysKernel::SimulatorFacade(_parentModel->getParentSimulator()), true);
 	if (simulatorObject == nullptr) {
 		Py_DECREF(globals);
 		errorMessage = formatPythonException();
@@ -2294,7 +2294,7 @@ bool PythonRuntime::executeInitHook(ModelComponent* component,
 		return false;
 	}
 
-	SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
+	GenesysKernel::SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
 	PyObject* contextObject = createContextObject(facade, _parentModel, component, nullptr);
 	PyObject* modelObject = createModelObject(_parentModel);
 	PyObject* componentObject = createComponentObject(component);
@@ -2350,7 +2350,7 @@ bool PythonRuntime::executeOnDispatchHook(ModelComponent* component,
 		return false;
 	}
 
-	SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
+	GenesysKernel::SimulatorFacade* facade = reinterpret_cast<PyGenesysSimulatorObject*>(_preparedFacadeObject)->facade;
 	PyObject* contextObject = createContextObject(facade, _parentModel, component, entity);
 	PyObject* modelObject = createModelObject(_parentModel);
 	PyObject* componentObject = createComponentObject(component);

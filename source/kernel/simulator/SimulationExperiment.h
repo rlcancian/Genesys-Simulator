@@ -39,8 +39,5 @@ private:
 
 } // namespace GenesysKernel
 
-// Temporary compatibility bridge during the namespace migration.
-using GenesysKernel::SimulationExperiment;
-
 #endif /* SIMULATIONEXPERIMENT_H */
 

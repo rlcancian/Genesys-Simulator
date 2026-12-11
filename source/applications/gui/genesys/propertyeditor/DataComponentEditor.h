@@ -21,13 +21,13 @@ public:
     using AfterChange = std::function<void()>;
 
     DataComponentEditor(
-        PropertyEditorGenesys* editor,
+        GenesysKernel::PropertyEditorGenesys* editor,
         SimulationControl* property,
         AfterChange afterChange = {}
         );
 
     DataComponentEditor(
-        PropertyEditorGenesys* editor,
+        GenesysKernel::PropertyEditorGenesys* editor,
         List<SimulationControl*>* properties,
         AfterChange afterChange = {}
         );
@@ -53,7 +53,7 @@ private:
     QPushButton* _edit = nullptr;
     QInputDialog* _newValue = nullptr;
 
-    PropertyEditorGenesys* _editor = nullptr;
+    GenesysKernel::PropertyEditorGenesys* _editor = nullptr;
     AfterChange _afterChange;
 };
 

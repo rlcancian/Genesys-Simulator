@@ -36,7 +36,7 @@ std::vector<std::string> splitNames(std::string names) {
 }
 
 RuleBehavior::RuleBehavior(Model* model, std::string name)
-	: AgentBehavior(model, Util::TypeOf<RuleBehavior>(), name), _sampler(new TraitsKernel<Sampler_if>::Implementation()) {
+	: AgentBehavior(model, Util::TypeOf<RuleBehavior>(), name), _sampler(new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation()) {
 	auto code = [this](const std::string& property, std::string RuleBehavior::*field, const std::string& help) {
 		return new SimulationControlSourceCodeString(
 			[this, field]() { return SourceCodeString(this->*field); }, [this, field](SourceCodeString value) { this->*field = value.str(); },

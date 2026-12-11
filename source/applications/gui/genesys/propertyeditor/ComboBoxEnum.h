@@ -14,7 +14,7 @@ public:
     using AfterChange = std::function<void()>;
 
     ComboBoxEnum(
-        PropertyEditorGenesys* editor,
+        GenesysKernel::PropertyEditorGenesys* editor,
         SimulationControl* property,
         AfterChange afterChange = {}
         );
@@ -32,7 +32,7 @@ private:
     QWidget* _window = nullptr;
     QComboBox* _comboBox = nullptr;
 
-    PropertyEditorGenesys* _editor = nullptr;
+    GenesysKernel::PropertyEditorGenesys* _editor = nullptr;
     SimulationControl* _property = nullptr;
     AfterChange _afterChange;
 };

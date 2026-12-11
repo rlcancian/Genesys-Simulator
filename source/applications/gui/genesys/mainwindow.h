@@ -595,7 +595,7 @@ private: // interface and model main elements to join
     std::unique_ptr<DialogUtilityController> _dialogUtilityController;
     // Keeps runtime GUI extension contributions isolated from core static menus/toolbars.
     std::unique_ptr<GuiExtensionManager> _guiExtensionManager;
-	PropertyEditorGenesys* propertyGenesys;
+	GenesysKernel::PropertyEditorGenesys* propertyGenesys;
     std::map<SimulationControl*, DataComponentProperty*>* propertyList;
     std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI;
     std::map<SimulationControl*, ComboBoxEnum*>* propertyBox;

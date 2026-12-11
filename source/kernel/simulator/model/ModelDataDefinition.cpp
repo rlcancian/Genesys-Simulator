@@ -27,7 +27,7 @@ ModelDataDefinition::ModelDataDefinition(Model* model, std::string thistypename,
 	_id = Util::GenerateNewId(); //GenerateNewIdOfType(thistypename);
 	_typename = thistypename;
 	_parentModel = model;
-	_reportStatistics = TraitsKernel<ModelDataDefinition>::reportStatistics;
+	_reportStatistics = GenesysKernel::TraitsKernel<GenesysKernel::ModelDataDefinition>::reportStatistics;
 	// @ToDo: (importante): shoould be a parameter before insertIntoModel
 	name = Util::StrReplace(name, " ", "_");
 	if (name == "")
@@ -233,7 +233,7 @@ bool ModelDataDefinition::_loadInstance(PersistenceRecord* fields) {
 	setName(fields->loadField("name", ""));
 	_label = fields->loadField("label", "");
 	this->_reportStatistics = fields->
-		loadField("reportStatistics", TraitsKernel<ModelDataDefinition>::reportStatistics);
+		loadField("reportStatistics", GenesysKernel::TraitsKernel<GenesysKernel::ModelDataDefinition>::reportStatistics);
 	_modelLevel = fields->loadField("modelLevel", 0u);
 
 	return true;
@@ -244,7 +244,7 @@ void ModelDataDefinition::_saveInstance(PersistenceRecord* fields, bool saveDefa
 	fields->saveField("id", _id);
 	fields->saveField("name", _name);
 	fields->saveField("label", _label, "", saveDefaultValues);
-	fields->saveField("reportStatistics", _reportStatistics, TraitsKernel<ModelDataDefinition>::reportStatistics,
+	fields->saveField("reportStatistics", _reportStatistics, GenesysKernel::TraitsKernel<GenesysKernel::ModelDataDefinition>::reportStatistics,
 	                  saveDefaultValues);
 	fields->saveField("modelLevel", _modelLevel, 0u, saveDefaultValues);
 }

@@ -1,4 +1,6 @@
 #include "graphicals/GraphicalModelComponent.h"
+
+using namespace GenesysKernel;
 #include "graphicals/GraphicalConnection.h"
 #include "graphicals/GraphicalModelDataDefinition.h"
 #include "graphicals/ModelGraphicsScene.h"

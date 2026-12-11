@@ -6,6 +6,8 @@
 // transition edit/undo command path.
 
 #include "graphicals/ModelGraphicsScene.h"
+
+using namespace GenesysKernel;
 #include "graphicals/ModelGraphicsView.h"
 #include "graphicals/EFSMTransitionGraphicsItem.h"
 #include "graphicals/NetworkBendGraphicsItem.h"

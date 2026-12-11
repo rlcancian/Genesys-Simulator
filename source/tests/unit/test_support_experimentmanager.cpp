@@ -11,7 +11,7 @@ TraceManager* Simulator::getTraceManager() const {
 
 namespace {
 
-class CountingSimulationExperiment : public SimulationExperiment {
+class CountingSimulationExperiment : public GenesysKernel::SimulationExperiment {
 public:
     ~CountingSimulationExperiment() override {
         ++destroyedCount;
@@ -33,7 +33,7 @@ TEST(SupportExperimentManagerClassTest, StartsWithoutCurrentExperiment) {
 TEST(SupportExperimentManagerClassTest, NewSimulationExperimentBecomesCurrent) {
     ExperimentManager manager(nullptr);
 
-    SimulationExperiment* exp = manager.newSimulationExperiment();
+    GenesysKernel::SimulationExperiment* exp = manager.newSimulationExperiment();
     ASSERT_NE(exp, nullptr);
     EXPECT_EQ(manager.current(), exp);
 
@@ -43,8 +43,8 @@ TEST(SupportExperimentManagerClassTest, NewSimulationExperimentBecomesCurrent) {
 TEST(SupportExperimentManagerClassTest, InsertAndRemoveWorkWithoutSimulatorTrace) {
     ExperimentManager manager(nullptr);
 
-    auto* first = new SimulationExperiment();
-    auto* second = new SimulationExperiment();
+    auto* first = new GenesysKernel::SimulationExperiment();
+    auto* second = new GenesysKernel::SimulationExperiment();
 
     manager.insert(first);
     manager.insert(second);
@@ -72,8 +72,8 @@ TEST(SupportExperimentManagerClassTest, SaveAndLoadRemainGracefullyUnimplemented
 TEST(SupportExperimentManagerClassTest, SetCurrentUpdatesCurrentPointer) {
     ExperimentManager manager(nullptr);
 
-    auto* first = new SimulationExperiment();
-    auto* second = new SimulationExperiment();
+    auto* first = new GenesysKernel::SimulationExperiment();
+    auto* second = new GenesysKernel::SimulationExperiment();
     manager.insert(first);
     manager.insert(second);
 
@@ -90,8 +90,8 @@ TEST(SupportExperimentManagerClassTest, GetExperimentsReturnsContainerWithInsert
     ASSERT_NE(manager.getExperiments(), nullptr);
     EXPECT_EQ(manager.getExperiments()->size(), 0u);
 
-    auto* first = new SimulationExperiment();
-    auto* second = new SimulationExperiment();
+    auto* first = new GenesysKernel::SimulationExperiment();
+    auto* second = new GenesysKernel::SimulationExperiment();
     manager.insert(first);
     manager.insert(second);
 
@@ -104,9 +104,9 @@ TEST(SupportExperimentManagerClassTest, GetExperimentsReturnsContainerWithInsert
 TEST(SupportExperimentManagerClassTest, NextNavigatesListAfterFront) {
     ExperimentManager manager(nullptr);
 
-    auto* first = new SimulationExperiment();
-    auto* second = new SimulationExperiment();
-    auto* third = new SimulationExperiment();
+    auto* first = new GenesysKernel::SimulationExperiment();
+    auto* second = new GenesysKernel::SimulationExperiment();
+    auto* third = new GenesysKernel::SimulationExperiment();
     manager.insert(first);
     manager.insert(second);
     manager.insert(third);
@@ -124,8 +124,8 @@ TEST(SupportExperimentManagerClassTest, NextNavigatesListAfterFront) {
 TEST(SupportExperimentManagerClassTest, RemoveNonCurrentPreservesCurrent) {
     ExperimentManager manager(nullptr);
 
-    auto* first = new SimulationExperiment();
-    auto* second = new SimulationExperiment();
+    auto* first = new GenesysKernel::SimulationExperiment();
+    auto* second = new GenesysKernel::SimulationExperiment();
     manager.insert(first);
     manager.insert(second);
     manager.setCurrent(second);

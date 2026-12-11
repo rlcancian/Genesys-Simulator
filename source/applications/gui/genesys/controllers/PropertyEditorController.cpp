@@ -87,7 +87,7 @@ void collectEditableReferencedDataDefinitions(
             continue;
         }
 
-        const GenesysPropertyDescriptor desc = GenesysPropertyIntrospection::describe(control);
+        const GenesysKernel::GenesysPropertyDescriptor desc = GenesysKernel::GenesysPropertyIntrospection::describe(control);
         if (desc.isModelDataDefinitionReference && !desc.readOnly) {
             ModelDataDefinition* referenced = control->getReferencedModelDataDefinition();
             if (referenced != nullptr) {
@@ -142,7 +142,7 @@ bool isPositiveIndexSuffix(const std::string& suffix) {
  * controls, class controls, and list-based class controls.
  */
 bool attachmentNameMatchesEditableControl(const std::string& attachmentName,
-                                          const GenesysPropertyDescriptor& descriptor) {
+                                          const GenesysKernel::GenesysPropertyDescriptor& descriptor) {
     if (attachmentName.empty() || descriptor.readOnly || !descriptor.isClass) {
         return false;
     }
@@ -173,7 +173,7 @@ void collectEditableAttachedDataDefinitionNames(ModelComponent* component, QSet<
     }
 
     for (SimulationControl* control : *component->getSimulationControls()->list()) {
-        const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+        const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
         for (const auto& attachedData : *component->getAttachedData()) {
             ModelDataDefinition* dataDefinition = attachedData.second;
             if (dataDefinition == nullptr) {
@@ -283,7 +283,7 @@ void refreshGraphicalDataDefinitionEditability(
 PropertyEditorController::PropertyEditorController(
     ObjectPropertyBrowser* propertyBrowser,
     ModelGraphicsView* graphicsView,
-    PropertyEditorGenesys* propertyGenesys,
+    GenesysKernel::PropertyEditorGenesys* propertyGenesys,
     std::map<SimulationControl*, DataComponentProperty*>* propertyList,
     std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI,
     std::map<SimulationControl*, ComboBoxEnum*>* propertyBox,

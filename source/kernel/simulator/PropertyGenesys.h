@@ -56,7 +56,4 @@ private:
 
 } // namespace GenesysKernel
 
-// Temporary compatibility bridge during the namespace migration.
-using GenesysKernel::PropertyEditorGenesys;
-
 #endif

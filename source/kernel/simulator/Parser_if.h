@@ -82,7 +82,4 @@ public:
 
 } // namespace GenesysKernel
 
-// Temporary compatibility bridge during the namespace migration.
-using GenesysKernel::Parser_if;
-
 #endif /* PARSER_IF_H */

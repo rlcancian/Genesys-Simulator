@@ -75,7 +75,7 @@ MarkovChainNetwork::MarkovChainNetwork(Model* model, std::string name)
 	: DefaultNetwork(model, name, Util::TypeOf<MarkovChainNetwork>()) {
 	addInputPort("step");
 	addOutputPort("state");
-	_sampler = new TraitsKernel<Sampler_if>::Implementation();
+	_sampler = new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation();
 }
 
 MarkovChainNetwork::~MarkovChainNetwork() {

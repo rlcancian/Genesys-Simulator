@@ -3,7 +3,7 @@
 #include <utility>
 
 ComboBoxEnum::ComboBoxEnum(
-    PropertyEditorGenesys* editor,
+    GenesysKernel::PropertyEditorGenesys* editor,
     SimulationControl* property,
     AfterChange afterChange
     ) : _editor(editor), _property(property), _afterChange(std::move(afterChange)) {

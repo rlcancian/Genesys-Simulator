@@ -15,7 +15,7 @@ extern "C" StaticGetPluginInformation GetPluginInformation() {
 #endif
 
 RuleEnvironment::RuleEnvironment(Model* model, std::string name)
-	: AgentEnvironment(model, Util::TypeOf<RuleEnvironment>(), name), _sampler(new TraitsKernel<Sampler_if>::Implementation()) {
+	: AgentEnvironment(model, Util::TypeOf<RuleEnvironment>(), name), _sampler(new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation()) {
 	auto code = [this](const std::string& property, std::string RuleEnvironment::*field, const std::string& help) {
 		return new SimulationControlSourceCodeString(
 			[this, field]() { return SourceCodeString(this->*field); }, [this, field](SourceCodeString value) { this->*field = value.str(); },

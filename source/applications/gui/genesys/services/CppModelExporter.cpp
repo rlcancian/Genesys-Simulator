@@ -90,7 +90,7 @@ void CppModelExporter::actualizeModelCppCode() const {
         tabs++;
         text += addCppCodeLine("// Create simulator, a property editor, a model and get acess to plugins", tabs);
         text += addCppCodeLine("Simulator* genesys = new Simulator();", tabs);
-        text += addCppCodeLine("PropertyEditorGenesys* propertyEditor = new PropertyEditorGenesys();", tabs);
+        text += addCppCodeLine("GenesysKernel::PropertyEditorGenesys* propertyEditor = new GenesysKernel::PropertyEditorGenesys();", tabs);
         text += addCppCodeLine("Model* model = genesys->getModels()->newModel();", tabs);
         text += addCppCodeLine("PluginManager* plugins = genesys->getPlugins();", tabs);
         text += addCppCodeLine("model->getTracer()->setTraceLevel(TraceManager::TraceLevel::L9_mostDetailed);", tabs);

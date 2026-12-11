@@ -12,7 +12,7 @@
 #include "ComboBoxEnum.h"
 
 DataComponentEditor::DataComponentEditor(
-    PropertyEditorGenesys* editor,
+    GenesysKernel::PropertyEditorGenesys* editor,
     SimulationControl* property,
     AfterChange afterChange
     ) : _editor(editor), _afterChange(std::move(afterChange)) {
@@ -46,7 +46,7 @@ DataComponentEditor::DataComponentEditor(
 }
 
 DataComponentEditor::DataComponentEditor(
-    PropertyEditorGenesys* editor,
+    GenesysKernel::PropertyEditorGenesys* editor,
     List<SimulationControl*>* properties,
     AfterChange afterChange
     ) : _editor(editor), _afterChange(std::move(afterChange)) {

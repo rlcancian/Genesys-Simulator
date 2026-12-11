@@ -12674,13 +12674,13 @@ TEST(SimulatorRuntimeTest, PropertyIntrospectionReportsDynamicEnabledStateIndepe
         "Test", "Element", "Expression");
     control.setDynamicEnabled([&]() { return enabled; });
 
-    auto descriptor = GenesysPropertyIntrospection::describe(&control);
+    auto descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(&control);
     EXPECT_FALSE(descriptor.readOnly);
     EXPECT_FALSE(descriptor.enabled);
     EXPECT_TRUE(descriptor.hasDynamicEnabledCondition);
 
     enabled = true;
-    descriptor = GenesysPropertyIntrospection::describe(&control);
+    descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(&control);
     EXPECT_FALSE(descriptor.readOnly);
     EXPECT_TRUE(descriptor.enabled);
     EXPECT_TRUE(descriptor.hasDynamicEnabledCondition);
@@ -12697,5 +12697,5 @@ TEST(SimulatorRuntimeTest, DynamicEnabledPredicateExceptionsRemainObservable) {
     });
 
     EXPECT_THROW(control.isEnabled(), std::runtime_error);
-    EXPECT_THROW(GenesysPropertyIntrospection::describe(&control), std::runtime_error);
+    EXPECT_THROW(GenesysKernel::GenesysPropertyIntrospection::describe(&control), std::runtime_error);
 }

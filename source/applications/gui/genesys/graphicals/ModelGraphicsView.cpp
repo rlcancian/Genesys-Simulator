@@ -105,7 +105,7 @@ void ModelGraphicsView::setSimulator(Simulator* simulator) {
 	((ModelGraphicsScene*) scene())->setSimulator(simulator);
 }
 
-void ModelGraphicsView::setPropertyEditor(PropertyEditorGenesys* propEditor) {
+void ModelGraphicsView::setPropertyEditor(GenesysKernel::PropertyEditorGenesys* propEditor) {
 	_propertyEditor = propEditor;
 	((ModelGraphicsScene*) scene())->setPropertyEditor(propEditor);
 }

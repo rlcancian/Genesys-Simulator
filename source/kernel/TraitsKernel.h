@@ -138,7 +138,4 @@ struct TraitsKernel<Collector_if> {
 
 } // namespace GenesysKernel
 
-// Temporary compatibility bridge during the namespace migration.
-using GenesysKernel::TraitsKernel;
-
 #endif /* TRAITSKERNEL_H */
