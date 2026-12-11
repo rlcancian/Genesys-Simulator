@@ -18,6 +18,7 @@
 #include <algorithm>
 
 using namespace GenesysKernel;
+using namespace Plugins;
 
 SourceModelComponent::SourceModelComponent(Model* model, std::string componentTypename, std::string name) : ModelComponent(model, componentTypename, name) {
 	std::string className = this->getClassname();
@@ -44,7 +45,7 @@ SourceModelComponent::SourceModelComponent(Model* model, std::string componentTy
 				std::bind(&SourceModelComponent::getTimeUnit, this),
 				std::bind(&SourceModelComponent::setTimeUnit, this, std::placeholders::_1),
 				className, name, "TimeUnit", "The time unit of time between arrivals");
-	SimulationControlGenericClass<EntityType*, Model*, EntityType>* propEntityType = new SimulationControlGenericClass<EntityType*, Model*, EntityType>(
+	SimulationControlGenericClass<Plugins::EntityType*, Model*, Plugins::EntityType>* propEntityType = new SimulationControlGenericClass<Plugins::EntityType*, Model*, Plugins::EntityType>(
 				_parentModel,
 				std::bind(&SourceModelComponent::getEntityType, this),
 				std::bind(&SourceModelComponent::setEntityType, this, std::placeholders::_1),
@@ -86,9 +87,9 @@ bool SourceModelComponent::_loadInstance(PersistenceRecord *fields) {
 		this->_timeBetweenCreationsTimeUnit = fields->loadField("timeBetweenCreationsTimeUnit", DEFAULT.timeBetweenCreationsTimeUnit);
 		this->_maxCreationsExpression = fields->loadField("maxCreations", DEFAULT.maxCreationsExpression);
 		std::string entityTypename = fields->loadField("entityType", DEFAULT.entityTypename);
-		ModelDataDefinition* enttype = (_parentModel->getDataManager()->getDataDefinition(Util::TypeOf<EntityType>(), entityTypename));
+	ModelDataDefinition* enttype = (_parentModel->getDataManager()->getDataDefinition(Util::TypeOf<Plugins::EntityType>(), entityTypename));
 		if (enttype != nullptr) {
-			this->_entityType = dynamic_cast<EntityType*> (enttype);
+			this->_entityType = dynamic_cast<Plugins::EntityType*> (enttype);
 		} else {
 			this->_entityType = nullptr;
 		}
@@ -128,7 +129,7 @@ void SourceModelComponent::_saveInstance(PersistenceRecord *fields, bool saveDef
 
 bool SourceModelComponent::_check(std::string& errorMessage) {
 	bool resultAll = true;
-    resultAll &= _parentModel->getDataManager()->check(Util::TypeOf<EntityType>(), _entityType, "entitytype", errorMessage);
+	resultAll &= _parentModel->getDataManager()->check(Util::TypeOf<Plugins::EntityType>(), _entityType, "entitytype", errorMessage);
 	resultAll &= _parentModel->checkExpression(this->_maxCreationsExpression, "max creations", errorMessage);
     resultAll &= _parentModel->checkExpression(this->_timeBetweenCreationsExpression, "time between creations", errorMessage);
 	return resultAll;
@@ -139,14 +140,14 @@ bool SourceModelComponent::_check(std::string& errorMessage) {
 void SourceModelComponent::_createEditableDataDefinitions() {
 	if (this->_entityType == nullptr) {
 		std::string defaulName = DEFAULT.entityTypename;
-		for (ModelDataDefinition* elem : *_parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<EntityType>())->list()) {
+		for (ModelDataDefinition* elem : *_parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<Plugins::EntityType>())->list()) {
 			if (elem->getName() == defaulName) { // there is an entitytype wich the same default name.
-				_entityType = static_cast<EntityType*>(elem);
+				_entityType = static_cast<Plugins::EntityType*>(elem);
 				break;
 			}
 		}
 		if (_entityType == nullptr) {
-			_entityType = new EntityType(_parentModel, DEFAULT.entityTypename);
+			_entityType = new Plugins::EntityType(_parentModel, DEFAULT.entityTypename);
 		}
 	}
 	if (_entityType != nullptr) {
@@ -169,16 +170,16 @@ double SourceModelComponent::getFirstCreation() const {
 	return _firstCreation;
 }
 
-void SourceModelComponent::setEntityType(EntityType* entityType) {
+void SourceModelComponent::setEntityType(Plugins::EntityType* entityType) {
 	_entityType = entityType;
 }
 
 void SourceModelComponent::setEntityTypeName(std::string entityTypeName) {
-	ModelDataDefinition* data = _parentModel->getDataManager()->getDataDefinition(Util::TypeOf<EntityType>(), entityTypeName);
+	ModelDataDefinition* data = _parentModel->getDataManager()->getDataDefinition(Util::TypeOf<Plugins::EntityType>(), entityTypeName);
 	if (data != nullptr) {
-		_entityType = dynamic_cast<EntityType*> (data);
+		_entityType = dynamic_cast<Plugins::EntityType*> (data);
 	} else {
-		_entityType = new EntityType(_parentModel, entityTypeName);
+		_entityType = new Plugins::EntityType(_parentModel, entityTypeName);
 	}
 }
 

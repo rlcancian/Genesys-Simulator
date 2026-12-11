@@ -17,6 +17,8 @@
 #include <sstream>
 #include <stdexcept>
 
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &RuleBehavior::GetPluginInformation;

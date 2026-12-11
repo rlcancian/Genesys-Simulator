@@ -17,6 +17,7 @@
 #include "model/ModelComponent.h"
 #include <string>
 #include <limits>
+namespace Plugins { class EntityType; }
 namespace GenesysKernel {
 
 /*!
@@ -51,7 +52,7 @@ public: // get & set
 	 * \brief setEntityType
 	 * \param _entityType
 	 */
-	void setEntityType(EntityType* _entityType);
+	void setEntityType(Plugins::EntityType* _entityType);
 	/*!
 	 * \brief setEntityTypeName
 	 * \param entityTypeName
@@ -61,7 +62,7 @@ public: // get & set
 	 * \brief getEntityType
 	 * \return
 	 */
-	EntityType* getEntityType() const;
+	Plugins::EntityType* getEntityType() const;
 	/*!
 	 * \brief setTimeUnit
 	 * \param _timeUnit
@@ -132,7 +133,7 @@ protected:
 	virtual void _createEditableDataDefinitions();
 	virtual void _createAttachedAttributes();
 protected: // get & set
-	EntityType* _entityType = nullptr;
+	Plugins::EntityType* _entityType = nullptr;
 
 	const struct DEFAULT_VALUES {
 		const double firstCreation = 0.0;

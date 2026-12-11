@@ -21,6 +21,8 @@
 #include "../../../data/DiscreteProcessing/Logic/Variable.h"
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 
+using namespace Plugins;
+
 namespace {
 std::string _trimCopy(std::string value) {
 	value.erase(value.begin(), std::find_if(value.begin(), value.end(), [](unsigned char ch) { return !std::isspace(ch); }));

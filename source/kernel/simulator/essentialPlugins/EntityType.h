@@ -99,7 +99,4 @@ private: //1:n
 
 } // namespace Plugins
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// Plugins::EntityType explicitly.
-using Plugins::EntityType;
 #endif /* ENTITYTYPE_H */

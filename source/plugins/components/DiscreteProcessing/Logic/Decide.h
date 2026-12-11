@@ -90,7 +90,7 @@ protected:
 
 private:
 	List<std::string>* _conditions = new List<std::string>();
-	List<Counter*>* _numberOuts = nullptr;
+        List<Plugins::Counter*>* _numberOuts = nullptr;
 	std::deque<std::pair<unsigned int, bool>> _pendingConditionPortEdits;
 	std::deque<ConditionEdit> _pendingConditionEdits;
 private:

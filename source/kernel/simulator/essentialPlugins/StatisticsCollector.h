@@ -66,7 +66,4 @@ private:
 
 } // namespace Plugins
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// Plugins::StatisticsCollector explicitly.
-using Plugins::StatisticsCollector;
 #endif /* STATISTICSCOLLECTOR_H */

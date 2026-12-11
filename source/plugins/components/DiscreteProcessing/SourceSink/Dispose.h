@@ -58,7 +58,7 @@ protected:
 	virtual void _createAttachedAttributes() override;
 protected:
 private: // internal elements
-	Counter* _numberOut = nullptr;
+        Plugins::Counter* _numberOut = nullptr;
 };
 
 #endif /* DISPOSE_H */

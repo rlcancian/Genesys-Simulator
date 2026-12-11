@@ -3,6 +3,8 @@
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/TraceManager.h"
 #include "../../kernel/simulator/essentialPlugins/Counter.h"
+
+using namespace Plugins;
 #include "kernel/simulator/PluginManager.h"
 #include "kernel/simulator/SystemDependencyResolver.h"
 #include "plugins/PluginConnectorDummyImpl1.h"

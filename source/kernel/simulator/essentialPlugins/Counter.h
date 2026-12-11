@@ -73,7 +73,4 @@ private:
 
 } // namespace Plugins
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// Plugins::Counter explicitly.
-using Plugins::Counter;
 #endif /* COUNTERDEFAULTIMPL1_H */

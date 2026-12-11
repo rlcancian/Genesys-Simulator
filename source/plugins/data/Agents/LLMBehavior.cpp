@@ -6,6 +6,8 @@
 
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
+
+using namespace Plugins;
 #include "kernel/simulator/model/Model.h"
 #include "plugins/data/AI/AISupport.h"
 

@@ -2,6 +2,8 @@
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "../../../../kernel/simulator/model/Model.h"
 
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() { return &Return::GetPluginInformation; }
 #endif

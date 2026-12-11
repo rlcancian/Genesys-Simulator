@@ -16,6 +16,8 @@
 #include "kernel/simulator/essentialPlugins/Counter.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
+
+using namespace Plugins;
 #include "plugins/components/ExternalIntegration/CppForG.h"
 
 namespace {

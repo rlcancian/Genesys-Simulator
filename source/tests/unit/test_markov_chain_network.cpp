@@ -423,7 +423,7 @@ TEST(MarkovChainNetworkTest, SharedChainActivatedThroughTwoModalModelsKeepsNetwo
 	network.addTransition(transition(&a, &b, 1.0, "AB"));
 	network.addTransition(transition(&b, &c, 1.0, "BC"));
 	network.addTransition(transition(&c, &c, 1.0, "CC"));
-	Attribute stateAttribute(model, "SharedState");
+        Plugins::Attribute stateAttribute(model, "SharedState");
 
 	ModalModelProbe modalA(model, "ModalA");
 	ModalModelProbe modalB(model, "ModalB");

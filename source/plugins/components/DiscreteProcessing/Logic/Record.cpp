@@ -20,6 +20,8 @@
 #include <cstdio>
 #include <iomanip>
 
+using namespace Plugins;
+
 namespace {
 	static std::string trim(const std::string& text) {
 		const auto first = std::find_if_not(text.begin(), text.end(), [](unsigned char ch) {

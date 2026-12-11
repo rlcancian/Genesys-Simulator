@@ -9,6 +9,8 @@
 #include "kernel/simulator/essentialPlugins/EntityType.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
 
+using namespace Plugins;
+
 #include <vector>
 
 namespace {

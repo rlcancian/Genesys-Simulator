@@ -25,7 +25,7 @@ public:
     double getValue();
     ModelDataDefinition *getDataDefinition() const;
     Variable *getVariable();
-    Attribute *getAttribute();
+    Plugins::Attribute *getAttribute();
     QString getTargetName() const;
     int getTargetId() const;
     unsigned int getDimensionCount() const;
@@ -35,7 +35,7 @@ public:
     void setValue(double value);
     void setDataDefinition(ModelDataDefinition *definition);
     void setVariable(Variable *variable);
-    void setAttribute(Attribute *attribute);
+    void setAttribute(Plugins::Attribute *attribute);
     void setModel(Model *model);
     void setTargetName(std::string name);
     void setIdVariable(int id);

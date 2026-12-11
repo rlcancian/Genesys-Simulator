@@ -10,6 +10,8 @@
 #include "../../../kernel/simulator/PluginManager.h"
 #include "../../../kernel/simulator/Simulator.h"
 #include "../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "plugins/data/ModalModel/DefaultNetwork.h"
 #include "plugins/data/ModalModel/GraphNetwork.h"
 #include "plugins/data/ModalModel/NetworkActivation.h"

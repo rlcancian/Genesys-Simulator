@@ -80,7 +80,7 @@ private:
 	// valid zero inter-arrival time produces consecutive arrivals at one time.
 	unsigned int _entitiesAwaitingCurrentArrivalDispatch = 0;
 private: // internal elements
-	Counter* _numberOut = nullptr; // internal modeldatum
+        Plugins::Counter* _numberOut = nullptr; // internal modeldatum
 private: // attached elements
 	Schedule* _timeBetweenCreationsSchedule = nullptr;
 	Formula* _timeBetweenCreationsFormula = nullptr;

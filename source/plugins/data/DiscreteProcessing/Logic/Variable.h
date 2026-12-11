@@ -38,7 +38,7 @@
  * Recordset, File Read Time); a Variable's runtime values are only reset
  * through \c _initBetweenReplications().
  */
-class Variable : public Attribute {
+class Variable : public Plugins::Attribute {
 public:
     Variable(Model* model, std::string name = "");
     virtual ~Variable() override;

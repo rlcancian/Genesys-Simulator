@@ -117,7 +117,7 @@ private: // association
 	Station* _station = nullptr;
 	LabelDefinition* _label = nullptr;
 private: // internal elements
-	Counter* _numberIn = nullptr;
+        Plugins::Counter* _numberIn = nullptr;
 };
 
 #endif /* ROUTE_H */

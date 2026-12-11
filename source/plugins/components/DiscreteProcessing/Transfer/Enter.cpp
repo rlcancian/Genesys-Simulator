@@ -16,6 +16,8 @@
 #include "kernel/simulator/Simulator.h"
 #include "../../../../kernel/simulator/essentialPlugins/Counter.h"
 
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

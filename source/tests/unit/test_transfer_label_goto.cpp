@@ -15,6 +15,8 @@
 #include "kernel/simulator/model/ModelComponentManager.h"
 #include "kernel/simulator/model/ModelDataManager.h"
 #include "kernel/simulator/essentialPlugins/EntityType.h"
+
+using namespace Plugins;
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/DiscreteProcessing/Transfer/Label.h"

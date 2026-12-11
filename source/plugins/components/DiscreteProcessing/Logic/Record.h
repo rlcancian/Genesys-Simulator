@@ -75,7 +75,7 @@ public:
 	 */
 	void setDatasetDescription(std::string description);
 	std::string getDatasetDescription() const;
-	StatisticsCollector* getCstatExpression() const;	
+        Plugins::StatisticsCollector* getCstatExpression() const;
 	bool getTimeDependent() const;
 	void setTimeDependent(bool timeDependent);
 
@@ -125,7 +125,7 @@ private:
 	std::string _filename = DEFAULT.filename;
 private:
 	const std::string _separator = " ";
-	StatisticsCollector* _cstatExpression = nullptr;
+        Plugins::StatisticsCollector* _cstatExpression = nullptr;
 	/* @TODO: Create an internal class to agregate ExpressionStatisticsColelctor, and change Record to got a list of it, so Record can record a set of expressions into a set of files */
 };
 

@@ -25,6 +25,7 @@
 #include "../../TraitsKernel.h"
 
 using namespace GenesysKernel;
+using namespace Plugins;
 
 ModelSimulation::ModelSimulation(Model* model) {
 	_model = model;

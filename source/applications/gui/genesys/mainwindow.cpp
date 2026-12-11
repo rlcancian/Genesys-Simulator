@@ -17,6 +17,8 @@
 #include "../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "../../../kernel/simulator/essentialPlugins/Counter.h"
 #include "../../../kernel/simulator/essentialPlugins/StatisticsCollector.h"
+
+using namespace Plugins;
 #include "kernel/simulator/PluginManager.h"
 #include "kernel/simulator/Plugin.h"
 #include "../../../kernel/simulator/model/ModelComponent.h"

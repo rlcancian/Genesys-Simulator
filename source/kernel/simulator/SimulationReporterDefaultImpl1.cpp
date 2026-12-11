@@ -20,6 +20,7 @@
 #include "essentialPlugins/Counter.h"
 
 using namespace GenesysKernel;
+using namespace Plugins;
 
 namespace {
 using GroupedStats = std::map<std::string, std::map<std::string, std::list<ModelDataDefinition*> > >;

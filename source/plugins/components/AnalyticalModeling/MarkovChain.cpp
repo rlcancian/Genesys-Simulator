@@ -28,6 +28,8 @@
 #include <utility>
 #include <vector>
 
+using namespace Plugins;
+
 namespace {
 
 bool isMarkovChainSupportedDefinition(const ModelDataDefinition* definition) {

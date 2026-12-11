@@ -1,5 +1,7 @@
 #include "AnimationCounter.h"
 
+using namespace Plugins;
+
 AnimationCounter::AnimationCounter() : _isDrawingInicialized(true) {
     setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable | QGraphicsItem::ItemIsFocusable);
     setAcceptHoverEvents(true);

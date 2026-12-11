@@ -17,14 +17,16 @@
 #include "../model/Model.h"
 #include <cassert>
 
+using namespace Plugins;
+
 //using namespace GenesysKernel;
 
 Entity::Entity(Model* model, std::string name, bool insertIntoModel) : ModelDataDefinition(model, Util::TypeOf<Entity>(), name, insertIntoModel) {
 	_entityNumber = Util::GetLastIdOfType(Util::TypeOf<Entity>());
-	unsigned int numAttributes = _parentModel->getDataManager()->getNumberOfDataDefinitions(Util::TypeOf<Attribute>());
+	unsigned int numAttributes = _parentModel->getDataManager()->getNumberOfDataDefinitions(Util::TypeOf<Plugins::Attribute>());
 	for (unsigned i = 0; i < numAttributes; i++) {
 		GenesysKernel::SparseValueStore* store = new GenesysKernel::SparseValueStore();
-		Attribute* attribute = dynamic_cast<Attribute*>(_parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<Attribute>())->getAtRank(i));
+		Plugins::Attribute* attribute = dynamic_cast<Plugins::Attribute*>(_parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<Plugins::Attribute>())->getAtRank(i));
 		if (attribute != nullptr) {
 			// Each entity receives its own mutable copy of the attribute initial sparse values.
 			*store = *attribute->getInitialValueStore();
@@ -44,7 +46,7 @@ Entity::~Entity() {
 }
 
 void Entity::setEntityTypeName(std::string entityTypeName) {
-	EntityType* entitytype = dynamic_cast<EntityType*> (_parentModel->getDataManager()->getDataDefinition(Util::TypeOf<EntityType>(), entityTypeName));
+	Plugins::EntityType* entitytype = dynamic_cast<Plugins::EntityType*> (_parentModel->getDataManager()->getDataDefinition(Util::TypeOf<Plugins::EntityType>(), entityTypeName));
 	if (entitytype != nullptr) {
 		this->_entityType = entitytype;
 	}
@@ -54,12 +56,12 @@ std::string Entity::getEntityTypeName() const {
 	return this->_entityType->getName();
 }
 
-void Entity::setEntityType(EntityType* entityType) {
+void Entity::setEntityType(Plugins::EntityType* entityType) {
 
 	_entityType = entityType;
 }
 
-EntityType* Entity::getEntityType() const {
+Plugins::EntityType* Entity::getEntityType() const {
 	return _entityType;
 }
 

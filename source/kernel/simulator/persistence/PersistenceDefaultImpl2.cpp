@@ -22,6 +22,8 @@
 #include "CppSerializer.h"
 #include <unordered_set>
 
+using namespace Plugins;
+
 PersistenceDefaultImpl2::PersistenceDefaultImpl2(Model* model) :
 	_model(model) {
 	assert(model != nullptr);

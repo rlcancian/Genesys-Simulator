@@ -59,6 +59,8 @@
 #include "systempreferences.h"
 #include "UtilGUI.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include <QCoreApplication>
 #include <QGuiApplication>
 #include <QThread>

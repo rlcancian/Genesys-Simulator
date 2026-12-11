@@ -28,7 +28,7 @@ ModelDataDefinition* Variable::NewInstance(Model* model, std::string name) {
 }
 
 Variable::Variable(Model* model, std::string name)
-		: Attribute(model, name, Util::TypeOf<Variable>()) {
+		: Plugins::Attribute(model, name, Util::TypeOf<Variable>()) {
 	// This control is specific to Variable and keeps the global runtime values.
 	SimulationControlGenericClass<ModelDataDefinition*, Model*, ModelDataDefinition>* propScope =
 			new SimulationControlGenericClass<ModelDataDefinition*, Model*, ModelDataDefinition>(
@@ -46,7 +46,7 @@ Variable::~Variable() {
 }
 
 std::string Variable::show() {
-	return Attribute::show() + ", values:" + this->_values->showValues();
+	return Plugins::Attribute::show() + ", values:" + this->_values->showValues();
 }
 
 PluginInformation* Variable::GetPluginInformation() {
@@ -68,11 +68,11 @@ void Variable::copyValuesFrom(const Variable& source) {
 }
 
 std::string Variable::getInitialValuesText() const {
-	return Attribute::getInitialValuesText();
+	return Plugins::Attribute::getInitialValuesText();
 }
 
 void Variable::setInitialValuesText(std::string valuesText) {
-	Attribute::setInitialValuesText(valuesText);
+	Plugins::Attribute::setInitialValuesText(valuesText);
 	if (isInitialValuesTextValid()) {
 		*this->_values = *getInitialValueStore();
 	}
@@ -80,7 +80,7 @@ void Variable::setInitialValuesText(std::string valuesText) {
 
 void Variable::insertDimentionSize(unsigned int size) {
 	// Dimension metadata applies both to initial values and runtime values.
-	Attribute::insertDimentionSize(size);
+	Plugins::Attribute::insertDimentionSize(size);
 	_values->insertDimensionSize(size);
 }
 
@@ -95,7 +95,7 @@ ModelDataDefinition* Variable::LoadInstance(Model* model, PersistenceRecord *fie
 }
 
 bool Variable::_loadInstance(PersistenceRecord *fields) {
-	bool res = Attribute::_loadInstance(fields);
+	bool res = Plugins::Attribute::_loadInstance(fields);
 	if (res) {
 		// Preserve the legacy runtime copy while reusing the attribute initial-values store.
 		*this->_values = *getInitialValueStore();
@@ -104,11 +104,11 @@ bool Variable::_loadInstance(PersistenceRecord *fields) {
 }
 
 void Variable::_saveInstance(PersistenceRecord *fields, bool saveDefaultValues) {
-	Attribute::_saveInstance(fields, saveDefaultValues);
+	Plugins::Attribute::_saveInstance(fields, saveDefaultValues);
 }
 
 bool Variable::_check(std::string& errorMessage) {
-	return Attribute::_check(errorMessage);
+	return Plugins::Attribute::_check(errorMessage);
 }
 
 void Variable::_initBetweenReplications() {

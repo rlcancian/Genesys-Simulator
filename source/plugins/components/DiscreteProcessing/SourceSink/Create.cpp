@@ -17,6 +17,8 @@
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
 #include <cassert>
 
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

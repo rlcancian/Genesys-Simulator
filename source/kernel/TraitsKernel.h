@@ -54,7 +54,7 @@ struct TraitsKernel<Simulator> {
 template <>
 struct TraitsKernel<SimulationReporter_if> {
 	typedef SimulationReporterDefaultImpl1 Implementation;
-	typedef Counter CounterImplementation;
+	typedef Plugins::Counter CounterImplementation;
 	static const TraceManager::Level traceLevel = TraceManager::Level::L2_results;
 };
 

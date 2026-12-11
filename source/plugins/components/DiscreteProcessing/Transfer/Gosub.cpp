@@ -3,6 +3,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include <algorithm>
 
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() { return &Gosub::GetPluginInformation; }
 #endif

@@ -59,9 +59,9 @@ public: // static
 	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
-	void setGroupedEntityType(EntityType* groupedEntityType);
+        void setGroupedEntityType(Plugins::EntityType* groupedEntityType);
 	void setGroupedEntityTypeName(std::string groupedEntityTypeName);
-	EntityType* getGroupedEntityType() const;
+        Plugins::EntityType* getGroupedEntityType() const;
 	void setBatchType(Batch::BatchType batchType);
 	Batch::BatchType getBatchType() const;
 	void setAttributeName(std::string attributeName);
@@ -103,7 +103,7 @@ private: // attributes 1:1
 	std::string _batchSize = DEFAULT.batchSize;
 	std::string _attributeName = DEFAULT.attributeName;
 private: // attributes 1:1
-	EntityType* _groupedEntityType = nullptr;
+        Plugins::EntityType* _groupedEntityType = nullptr;
 	EntityGroup* _entityGroup = nullptr;
 	Queue* _queue = nullptr;
 private: // attributes 1:n

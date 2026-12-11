@@ -8,6 +8,7 @@
 #include "graphicals/ModelGraphicsScene.h"
 
 using namespace GenesysKernel;
+using namespace Plugins;
 #include "graphicals/ModelGraphicsView.h"
 #include "graphicals/EFSMTransitionGraphicsItem.h"
 #include "graphicals/NetworkBendGraphicsItem.h"

@@ -542,7 +542,7 @@ private:
     QMetaObject::Connection _undoProjectionRefreshConnection;
     QMap<QGraphicsItemGroup *, QList<GraphicalModelComponent *> > _listComponentsGroup;
     QMap<QGraphicsItem *, QPointF> _oldPositionsItems;
-    QList<Counter *> *_counters = new QList<Counter *>();
+    QList<Plugins::Counter *> *_counters = new QList<Plugins::Counter *>();
     QList<ModelDataDefinition *> *_variables = new QList<ModelDataDefinition *>();
 private:
     DrawingMode _drawingMode = NONE;

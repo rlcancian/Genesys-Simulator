@@ -16,6 +16,8 @@
 #include <sstream>
 #include <utility>
 
+using namespace Plugins;
+
 #if defined(__unix__) || defined(__APPLE__)
 #include <unistd.h>
 #endif

@@ -30,6 +30,8 @@
  */
 
 #include "plugins/data/DiscreteProcessing/Logic/AssignmentItem.h"
+
+using namespace Plugins;
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "Variable.h"
 

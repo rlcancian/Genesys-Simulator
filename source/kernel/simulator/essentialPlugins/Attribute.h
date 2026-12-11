@@ -96,7 +96,4 @@ private:
 
 } // namespace Plugins
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// Plugins::Attribute explicitly.
-using Plugins::Attribute;
 #endif /* ATTRIBUTE_H */

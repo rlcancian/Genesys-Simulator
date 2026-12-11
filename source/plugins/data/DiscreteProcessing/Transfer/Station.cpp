@@ -15,6 +15,8 @@
 #include "../../../../kernel/simulator/essentialPlugins/Entity.h"
 #include "../../../../kernel/simulator/model/Model.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include <vector>
 
 #ifdef PLUGINCONNECT_DYNAMIC

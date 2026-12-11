@@ -17,6 +17,8 @@
 #include "../../../../kernel/simulator/essentialPlugins/Counter.h"
 #include <iterator>
 
+using namespace Plugins;
+
 namespace {
 class DecideConditionsControl final : public SimulationControl {
 public:

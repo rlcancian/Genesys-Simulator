@@ -71,7 +71,7 @@ private: // attributes 1:1
 		const std::string numClonesExpression = "1";
 	} DEFAULT;
 	std::string _numClonesExpression = DEFAULT.numClonesExpression;
-	Counter* _counter = nullptr;
+        Plugins::Counter* _counter = nullptr;
 private: // attributes 1:n
 };
 

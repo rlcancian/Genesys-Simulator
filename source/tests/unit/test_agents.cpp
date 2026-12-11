@@ -11,6 +11,8 @@
 #include "plugins/components/ModalModel/ModalModel.h"
 #include "plugins/data/AI/AISupport.h"
 #include "plugins/data/Agents/AgentNetwork.h"
+
+using namespace Plugins;
 #include "plugins/data/Agents/LLMBehavior.h"
 #include "plugins/data/Agents/LLMWorldModel.h"
 #include "plugins/data/Agents/PublicConsultationEnvironment.h"

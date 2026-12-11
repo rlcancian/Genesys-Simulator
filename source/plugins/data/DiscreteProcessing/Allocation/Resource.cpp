@@ -16,6 +16,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "plugins/data/DiscreteProcessing/Schedule.h"
 
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {

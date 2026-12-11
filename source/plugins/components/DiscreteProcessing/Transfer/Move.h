@@ -49,7 +49,7 @@ private:
 	Transporter* _transporter = nullptr;
 	Station* _station = nullptr;
 	std::string _stationExpression = DEFAULT.stationExpression;
-	Counter* _numberIn = nullptr;
+        Plugins::Counter* _numberIn = nullptr;
 };
 
 #endif /* MOVE_H */

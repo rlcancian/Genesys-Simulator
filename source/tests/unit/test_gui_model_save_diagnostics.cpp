@@ -16,6 +16,8 @@
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "plugins/components/DiscreteProcessing/Logic/Decide.h"
 
+using namespace Plugins;
+
 namespace {
 struct GuiSaveHarness {
     ModelGraphicsView view;

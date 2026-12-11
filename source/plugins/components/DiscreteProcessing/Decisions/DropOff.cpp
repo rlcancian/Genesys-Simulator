@@ -14,6 +14,8 @@
 #include "plugins/components/DiscreteProcessing/Decisions/DropOff.h"
 #include "../../../../kernel/simulator/model/Model.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "../../../data/DiscreteProcessing/Grouping/EntityGroup.h"
 #include <algorithm>
 #include <cstdlib>

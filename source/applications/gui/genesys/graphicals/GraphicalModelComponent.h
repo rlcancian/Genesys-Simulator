@@ -68,9 +68,9 @@ public:
     /** @brief Returns the list of externally attached data definitions. */
     QList<ModelDataDefinition *> *getAttachedData() const;
     /** @brief Returns the entity type synthesized or associated with the component. */
-    EntityType* getEntityType() const;
+    Plugins::EntityType* getEntityType() const;
     /** @brief Sets the entity type synthesized or associated with the component. */
-    void setEntityType(EntityType *entityType);
+    void setEntityType(Plugins::EntityType *entityType);
     /** @brief Returns how many input ports are currently occupied. */
     unsigned int getOcupiedInputPorts() const;
     /** @brief Returns how many output ports are currently occupied. */
@@ -122,7 +122,7 @@ private:
 	QList<GraphicalComponentPort*> _graphicalOutputPorts = QList<GraphicalComponentPort*>();
     QList<ModelDataDefinition *> *_internalData = new QList<ModelDataDefinition*>();
     QList<ModelDataDefinition *> *_attachedData = new QList<ModelDataDefinition*>();
-    EntityType* _entityType = nullptr;
+    Plugins::EntityType* _entityType = nullptr;
     unsigned int _ocupiedInputPorts = 0;
     unsigned int _ocupiedOutputPorts = 0;
 

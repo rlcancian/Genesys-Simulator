@@ -124,7 +124,7 @@ protected:
 private: // association
     Station* _station = nullptr;
 private: // internal elements
-	Counter* _numberIn = nullptr;
+        Plugins::Counter* _numberIn = nullptr;
 };
 
 #endif /* LEAVE_H */

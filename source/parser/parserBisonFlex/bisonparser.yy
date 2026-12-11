@@ -66,6 +66,7 @@
 {
 # include "Genesys++-driver.h"
 # include <exception>
+using namespace Plugins;
 
 namespace {
 

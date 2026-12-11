@@ -3,6 +3,8 @@
 
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/essentialPlugins/Counter.h"
+
+using namespace Plugins;
 #include "kernel/simulator/model/Model.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
 

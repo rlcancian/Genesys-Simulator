@@ -22,6 +22,8 @@
 #include "kernel/simulator/PluginManager.h"
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/model/Model.h"
+
+using namespace Plugins;
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/Logic/Assign.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Seize.h"

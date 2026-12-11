@@ -14,6 +14,8 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 
+using namespace Plugins;
+
 #include <atomic>
 #include <cstdio>
 #include <filesystem>

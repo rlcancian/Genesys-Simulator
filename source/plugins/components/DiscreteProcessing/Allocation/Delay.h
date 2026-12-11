@@ -97,7 +97,7 @@ private:
 	void _initCStats();
 private: // inner internal elements
 	friend class DelayProbe;
-	StatisticsCollector* _cstatWaitTime = nullptr;
+        Plugins::StatisticsCollector* _cstatWaitTime = nullptr;
 };
 //enable_this_owner(Delay, DelayExpression);
 

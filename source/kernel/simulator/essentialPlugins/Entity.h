@@ -71,12 +71,12 @@ public: // g & s
 	 * \param entityType
 	 * \details Directly assigns the entity type pointer.
 	 */
-	void setEntityType(EntityType* entityType); //*!< direct access to EntityType
+	void setEntityType(Plugins::EntityType* entityType); //*!< direct access to EntityType
 	/*!
 	 * \brief getEntityType
 	 * \return Pointer to the associated entity type.
 	 */
-	EntityType* getEntityType() const;
+	Plugins::EntityType* getEntityType() const;
 public:
 	/*!
 	 * \brief getAttributeValue
@@ -125,7 +125,7 @@ private:
 	GenesysKernel::SparseValueStore* _ensureAttributeStore(unsigned int rank);
 
 	Util::identification _entityNumber;
-	EntityType* _entityType = nullptr;
+	Plugins::EntityType* _entityType = nullptr;
 	List<GenesysKernel::SparseValueStore*>* _attributeValues = new List<GenesysKernel::SparseValueStore*>();
 };
 //namespace\\}

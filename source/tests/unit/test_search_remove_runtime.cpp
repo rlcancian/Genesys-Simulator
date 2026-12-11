@@ -157,7 +157,7 @@ TEST(SearchRemoveRuntimeTest, SearchQueueFindsEntityInRangeSavesRankAndRoutesToF
     search.setEndRank("3");
     search.setSearchCondition("1");
     search.setSaveFounRankAttribute("SearchFoundRankAttr");
-    Attribute searchFoundRankAttribute(model, "SearchFoundRankAttr");
+    Plugins::Attribute searchFoundRankAttribute(model, "SearchFoundRankAttr");
 
     CollectorSinkComponentProbe producer(model, "SearchFindProducer");
     queue.insertElement(new Waiting(model->createEntity("SearchFindQueueE0", true), 0.0, &producer));
@@ -214,7 +214,7 @@ TEST(SearchRemoveRuntimeTest, SearchQueueNotFoundRoutesToPortZeroAndSavesZeroRan
     search.setEndRank("2");
     search.setSearchCondition("0");
     search.setSaveFounRankAttribute("SearchNotFoundRankAttr");
-    Attribute searchNotFoundRankAttribute(model, "SearchNotFoundRankAttr");
+    Plugins::Attribute searchNotFoundRankAttribute(model, "SearchNotFoundRankAttr");
 
     CollectorSinkComponentProbe producer(model, "SearchNotFoundProducer");
     queue.insertElement(new Waiting(model->createEntity("SearchNotFoundQueueE0", true), 0.0, &producer));

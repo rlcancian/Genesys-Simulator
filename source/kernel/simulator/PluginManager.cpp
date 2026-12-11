@@ -26,6 +26,7 @@
 #include "model/Model.h"
 
 using namespace GenesysKernel;
+using namespace Plugins;
 
 PluginLoadIssue::PluginLoadIssue(std::string filename,
                                  std::string pluginTypename,

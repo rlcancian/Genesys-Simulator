@@ -12,6 +12,8 @@
 #include <stdexcept>
 #include <vector>
 
+using namespace Plugins;
+
 namespace {
 thread_local std::vector<const DefaultNetwork*> activeNetworkActivations;
 

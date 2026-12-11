@@ -15,6 +15,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/Simulator.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "kernel/simulator/Event.h"
 #include "../../../data/DiscreteProcessing/Grouping/EntityGroup.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"

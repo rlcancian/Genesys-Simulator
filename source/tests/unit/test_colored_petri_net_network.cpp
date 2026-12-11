@@ -373,7 +373,7 @@ TEST(ColoredPetriNetNetworkTest, SharedNetActivatedThroughTwoModalModelsKeepsNet
 	network.addTransition(&t);
 	network.setInitialTokens(&p, "red", 2);
 	ASSERT_TRUE(network.addArc(inputArc(model, &p, &t, 1, "red", "In")));
-	Attribute firedAttribute(model, "Fired");
+        Plugins::Attribute firedAttribute(model, "Fired");
 
 	ModalModelProbe modalA(model, "ModalA");
 	ModalModelProbe modalB(model, "ModalB");

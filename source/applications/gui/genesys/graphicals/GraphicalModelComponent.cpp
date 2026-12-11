@@ -37,6 +37,8 @@
 #include "UtilGUI.h"
 #include "plugins/components/DiscreteProcessing/Logic/Decide.h"
 #include "kernel/simulator/model/Model.h"
+
+using namespace Plugins;
 #include <QPainter>
 #include <QRgba64>
 #include <QSet>
