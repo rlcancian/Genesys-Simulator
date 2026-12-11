@@ -27,7 +27,3 @@ inline std::vector<unsigned int> connectionOutputPorts(PersistenceRecord& record
 }
 
 } // namespace GenesysKernel
-
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::connectionOutputPorts explicitly.
-using GenesysKernel::connectionOutputPorts;

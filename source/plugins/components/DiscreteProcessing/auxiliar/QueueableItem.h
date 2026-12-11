@@ -34,8 +34,8 @@ public:
 	QueueableItem(ModelDataDefinition* queueOrSet, QueueableItem::QueueableType queueableType = QueueableItem::QueueableType::QUEUE, std::string index = "0");
 	QueueableItem(Model* model, std::string queueName);
 public:
-	bool loadInstance(PersistenceRecord *fields);
-	void saveInstance(PersistenceRecord *fields, bool saveDefaultValues);
+	bool loadInstance(GenesysKernel::PersistenceRecord *fields);
+	void saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues);
 public:
 	std::string show();
 	void setIndex(std::string index);

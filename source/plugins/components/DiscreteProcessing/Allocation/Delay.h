@@ -59,7 +59,7 @@ public:
 	virtual std::string show() override;
 public:
 	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 //public: // properties
 	//using property_owner_t = Delay;
@@ -67,8 +67,8 @@ public:
 
 protected:
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected:
 	//virtual void _initBetweenReplications();
 	virtual bool _check(std::string& errorMessage) override;

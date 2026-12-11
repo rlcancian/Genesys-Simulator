@@ -25,15 +25,15 @@ using namespace GenesysKernel;
 
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class TestNetwork final : public DefaultNetwork {
@@ -84,11 +84,11 @@ public:
 		return _check(errorMessage);
 	}
 
-	bool loadProbe(PersistenceRecord* fields) {
+	bool loadProbe(GenesysKernel::PersistenceRecord* fields) {
 		return _loadInstance(fields);
 	}
 
-	void saveProbe(PersistenceRecord* fields, bool saveDefaultValues = true) {
+	void saveProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) {
 		_saveInstance(fields, saveDefaultValues);
 	}
 };
@@ -232,7 +232,7 @@ TEST(ModalModelNetworkTest, PersistenceRoundTripPreservesNetworkReferenceAndBind
 	source.setOutputBinding(0, "PersistedResult");
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.saveProbe(&fields);
 
 	ModalModelProbe loaded(model, "LoadedModal");

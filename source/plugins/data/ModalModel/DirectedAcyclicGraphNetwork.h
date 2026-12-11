@@ -22,7 +22,7 @@ public:
 	virtual ~DirectedAcyclicGraphNetwork() override = default;
 
 public:
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 

@@ -51,7 +51,7 @@ public:
 	DefaultNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = GenesysKernel::Util::TypeOf<DefaultNetwork>());
 	virtual ~DefaultNetwork() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // virtual
@@ -92,8 +92,8 @@ public: // activation
     virtual NetworkActivationResult fireRefinement(const NetworkActivationFrame& frame);
     virtual bool postfireRefinement();
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;

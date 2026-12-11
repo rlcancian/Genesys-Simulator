@@ -28,23 +28,23 @@ using namespace GenesysKernel;
 
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class ColoredPetriNetNetworkProbe : public ColoredPetriNetNetwork {
 public:
 	ColoredPetriNetNetworkProbe(Model* model, const std::string& name = "") : ColoredPetriNetNetwork(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 	void InitBetweenReplicationsProbe() { _initBetweenReplications(); }
 };
 
@@ -346,7 +346,7 @@ TEST(ColoredPetriNetNetworkTest, PersistenceRoundTripPreservesBipartiteTopologyA
 	ASSERT_TRUE(source.fire(&transition));
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	ColoredPetriNetNetworkProbe loaded(model, "LoadedCPN");

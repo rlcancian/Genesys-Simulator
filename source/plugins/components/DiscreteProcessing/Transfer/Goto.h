@@ -11,7 +11,7 @@ public:
     ~Goto() override = default;
 
     static PluginInformation* GetPluginInformation();
-    static ModelComponent* LoadInstance(Model* model, PersistenceRecord* fields);
+    static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
     std::string show() override;
@@ -23,8 +23,8 @@ public:
     GenesysKernel::Util::TimeUnit getTimeDelayTimeUnit() const;
 
 protected:
-    bool _loadInstance(PersistenceRecord* fields) override;
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
     bool _check(std::string& errorMessage) override;
     void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
     void _createEditableDataDefinitions() override;

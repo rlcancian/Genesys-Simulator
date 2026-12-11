@@ -79,15 +79,15 @@ public:
     void setKeyboardInputProvider(KeyboardInputProvider provider);
 
     static PluginInformation* GetPluginInformation();
-    static ModelComponent* LoadInstance(GenesysKernel::Model* model, PersistenceRecord* fields);
+    static ModelComponent* LoadInstance(GenesysKernel::Model* model, GenesysKernel::PersistenceRecord* fields);
     static ModelDataDefinition* NewInstance(GenesysKernel::Model* model, std::string name = "");
 
 protected:
     void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
     void _initBetweenReplications() override;
     bool _check(std::string& errorMessage) override;
-    bool _loadInstance(PersistenceRecord* fields) override;
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
     void _createEditableDataDefinitions() override;
 
 private:

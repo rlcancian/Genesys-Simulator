@@ -22,10 +22,10 @@ public:
 	ODESolver(Model* model, std::string name = "");
 	virtual ~ODESolver() = default;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
-	static void SaveInstance(PersistenceRecord *fields, ModelDataDefinition* dataDef);
+	static void SaveInstance(GenesysKernel::PersistenceRecord *fields, ModelDataDefinition* dataDef);
 	static bool Check(ModelDataDefinition* dataDef, std::string& errorMessage);
 	static void InitBetweenReplications(ModelDataDefinition* dataDef);
 	static void CreateInternalData(ModelDataDefinition* dataDef);
@@ -63,8 +63,8 @@ public: // new methods
 	void writeStateToVariables() const;
 
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
@@ -93,8 +93,8 @@ private:
 	std::vector<double> _initialStateValues;
 	RungeKutta4OdeSolver _solver;
 
-	std::vector<double> _loadStateVector(PersistenceRecord* fields, const std::string& prefix) const;
-	void _saveStateVector(PersistenceRecord* fields,
+	std::vector<double> _loadStateVector(GenesysKernel::PersistenceRecord* fields, const std::string& prefix) const;
+	void _saveStateVector(GenesysKernel::PersistenceRecord* fields,
 	                      const std::string& prefix,
 	                      const std::vector<double>& values,
 	                      bool saveDefaultValues) const;

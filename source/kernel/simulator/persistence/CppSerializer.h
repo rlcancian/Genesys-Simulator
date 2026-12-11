@@ -33,8 +33,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::CppSerializer explicitly.
-using GenesysKernel::CppSerializer;
-
 #endif // CPPSERIALIZER_H

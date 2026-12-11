@@ -117,8 +117,8 @@ public:
 	 */
 	GenesysKernel::Util::identification entityNumber() const;
 protected:
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 private:
 	/*! \brief Ensures the sparse store for an attribute rank exists and returns it. */

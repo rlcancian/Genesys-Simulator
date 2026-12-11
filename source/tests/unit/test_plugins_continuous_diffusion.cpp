@@ -29,17 +29,17 @@ namespace {
 // M_PI is not standard C++, so define pi locally.
 constexpr double PI = 3.14159265358979323846;
 
-// Minimal persistence runtime so a PersistenceRecord can be built for the
+// Minimal persistence runtime so a GenesysKernel::PersistenceRecord can be built for the
 // save/load round-trip test without a real backend.
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 // Probe subclass that exposes DiffusionField's protected check/save/load hooks so
@@ -48,8 +48,8 @@ class DiffusionFieldProbe : public DiffusionField {
 public:
 	DiffusionFieldProbe(Model* model, const std::string& name = "") : DiffusionField(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 	// Triggers the kernel's between-replications hook, which (with AutoSchedule)
 	// posts the first InternalEvent onto the model's future-event queue.
 	void InitBetweenReplicationsProbe() { _initBetweenReplications(); }
@@ -204,7 +204,7 @@ TEST(DiffusionFieldPluginTest, ConfigRoundTripsThroughPersistence) {
 	source.setOdeSolver("DormandPrince54");
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	DiffusionFieldProbe loaded(model, "DiffusionPersistLoaded");

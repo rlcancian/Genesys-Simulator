@@ -11,22 +11,22 @@
 
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class DefaultNodeProbe : public DefaultNode {
 public:
 	DefaultNodeProbe(Model* model, const std::string& name = "") : DefaultNode(model, name) {}
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) { _saveInstance(fields, saveDefaultValues); }
 };
 
 } // namespace
@@ -72,7 +72,7 @@ TEST(DefaultNodeTest, PersistenceRoundTripPreservesFlagsAndPluginType) {
 	source.setFinalNode(true);
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	DefaultNodeProbe destination(model, "DestinationNode");

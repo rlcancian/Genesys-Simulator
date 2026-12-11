@@ -19,7 +19,3 @@ inline std::string currentPluginTypeForPersistedType(const std::string& type) {
 }
 
 } // namespace GenesysKernel
-
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::currentPluginTypeForPersistedType explicitly.
-using GenesysKernel::currentPluginTypeForPersistedType;

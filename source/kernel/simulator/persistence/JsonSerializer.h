@@ -33,8 +33,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::JsonSerializer explicitly.
-using GenesysKernel::JsonSerializer;
-
 #endif // JSONSERIALIZER_H

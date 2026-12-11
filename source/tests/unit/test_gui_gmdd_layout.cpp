@@ -1151,8 +1151,8 @@ TEST(GuiGmddLayout, ComponentLoadRestoresEditableAuxiliaryItemControlsAndResourc
     ModelDataDefinition::CreateInternalData(savingRelease);
 
     GenSerializer savingSerializer(savingModel);
-    auto seizeFields = std::unique_ptr<PersistenceRecord>(savingSerializer.newPersistenceRecord());
-    auto releaseFields = std::unique_ptr<PersistenceRecord>(savingSerializer.newPersistenceRecord());
+    auto seizeFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(savingSerializer.newPersistenceRecord());
+    auto releaseFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(savingSerializer.newPersistenceRecord());
     ModelComponent::SaveInstance(seizeFields.get(), savingSeize);
     ModelComponent::SaveInstance(releaseFields.get(), savingRelease);
 

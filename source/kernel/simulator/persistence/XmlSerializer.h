@@ -33,8 +33,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::XmlSerializer explicitly.
-using GenesysKernel::XmlSerializer;
-
 #endif // XMLSERIALIZER_H

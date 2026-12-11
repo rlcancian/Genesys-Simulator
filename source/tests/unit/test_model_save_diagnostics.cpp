@@ -85,7 +85,7 @@ class ThrowingResource final : public Resource {
 public:
     using Resource::Resource;
 protected:
-    void _saveInstance(PersistenceRecord*, bool) override {
+    void _saveInstance(GenesysKernel::PersistenceRecord*, bool) override {
         throw std::runtime_error("injected SaveInstance failure");
     }
 };
@@ -170,7 +170,7 @@ TEST(ModelSaveDiagnostics, UnknownTypenameIsReportedByGenSerializer) {
     Model* model = simulator.getModelManager()->newModel();
     ASSERT_NE(model, nullptr);
     GenSerializer serializer(model);
-    auto record = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
+    auto record = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
     record->saveField("name", "unknown");
     ASSERT_TRUE(serializer.put("unknown", "DeliberatelyMissingPlugin", 999u, record.get()));
     std::ostringstream output;

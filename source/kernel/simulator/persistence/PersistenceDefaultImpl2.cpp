@@ -1,4 +1,6 @@
 #include "PersistenceDefaultImpl2.h"
+
+using namespace GenesysKernel;
 #include "ConnectionPersistence.h"
 
 #include <cassert>

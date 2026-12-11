@@ -27,8 +27,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::PersistenceDefaultImpl2 explicitly.
-using GenesysKernel::PersistenceDefaultImpl2;
-
 #endif /* MODELPERSISTENCEDEFAULTIMPL_H */

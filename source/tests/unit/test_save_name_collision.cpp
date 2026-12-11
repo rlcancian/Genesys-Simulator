@@ -44,8 +44,8 @@ TEST(SaveNameCollisionTest, GenSerializerWarnsWhenTwoObjectsShareAName) {
 	ASSERT_NE(second, nullptr);
 
 	GenSerializer serializer(model);
-	auto firstFields = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
-	auto secondFields = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
+	auto firstFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
+	auto secondFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
 	ModelDataDefinition::SaveInstance(firstFields.get(), first);
 	ModelDataDefinition::SaveInstance(secondFields.get(), second);
 
@@ -57,7 +57,7 @@ TEST(SaveNameCollisionTest, GenSerializerWarnsWhenTwoObjectsShareAName) {
 	EXPECT_NE(g_lastErrorText.find("SharedName"), std::string::npos);
 
 	// The collision is real: only the later entry survives under that key.
-	auto readBack = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
+	auto readBack = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
 	ASSERT_TRUE(serializer.get("SharedName", readBack.get()));
 	EXPECT_EQ(readBack->loadField("id", static_cast<unsigned int>(0)), second->getId());
 }
@@ -75,8 +75,8 @@ TEST(SaveNameCollisionTest, XmlSerializerWarnsWhenTwoObjectsShareAName) {
 	Resource* second = new Resource(model, "SharedName");
 
 	XmlSerializer serializer(model);
-	auto firstFields = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
-	auto secondFields = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
+	auto firstFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
+	auto secondFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
 	ModelDataDefinition::SaveInstance(firstFields.get(), first);
 	ModelDataDefinition::SaveInstance(secondFields.get(), second);
 

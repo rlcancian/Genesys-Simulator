@@ -84,8 +84,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel-qualified serializer types explicitly.
-using GenesysKernel::Serializer;
-
 #endif // MODELSERIALIZER_H

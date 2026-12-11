@@ -103,15 +103,15 @@ namespace {
 
 constexpr const char* kEFSMGuiExtensionId = "modal.efsm.gui";
 
-class ReferencePersistenceRuntime final : public Persistence_if {
+class ReferencePersistenceRuntime final : public GenesysKernel::Persistence_if {
 public:
     bool save(std::string) override { return false; }
     bool load(std::string) override { return false; }
     bool hasChanged() override { return false; }
     void setHasChanged(bool) override {}
-    bool getOption(Persistence_if::Options) override { return false; }
-    void setOption(Persistence_if::Options, bool) override {}
-    std::string getFormatedField(PersistenceRecord*) override { return {}; }
+    bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+    void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+    std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return {}; }
 };
 
 class ModalModelPersistenceProbe final : public ModalModel {
@@ -2856,7 +2856,7 @@ TEST(ModalNetworkReferencePersistence, DamagedTypedIdentityFailsClosedWithDiagno
     ModalModelPersistenceProbe source(model, "TypedReferenceSource");
     source.setNetwork(network);
     ReferencePersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source._saveInstance(&fields, true);
     fields.saveField("networkId", static_cast<int>(network->getId() + 10000), 0, true);
 

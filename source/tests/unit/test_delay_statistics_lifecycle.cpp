@@ -43,11 +43,11 @@ protected:
         _receivedEntities.push_back(entity);
     }
 
-    bool _loadInstance(PersistenceRecord* fields) override {
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override {
         return ModelComponent::_loadInstance(fields);
     }
 
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override {
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override {
         ModelComponent::_saveInstance(fields, saveDefaultValues);
     }
 

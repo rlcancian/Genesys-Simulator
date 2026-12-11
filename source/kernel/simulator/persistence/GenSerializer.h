@@ -34,8 +34,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::GenSerializer explicitly.
-using GenesysKernel::GenSerializer;
-
 #endif // GENSERIALIZER_H

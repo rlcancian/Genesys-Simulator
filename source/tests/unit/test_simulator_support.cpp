@@ -136,15 +136,15 @@ struct KernelAccessorProbe {
     }
 };
 
-class FakeModelPersistence : public Persistence_if {
+class FakeModelPersistence : public GenesysKernel::Persistence_if {
 public:
     bool save(std::string) override { return false; }
     bool load(std::string) override { return false; }
     bool hasChanged() override { return false; }
     void setHasChanged(bool) override {}
-    bool getOption(Persistence_if::Options) override { return false; }
-    void setOption(Persistence_if::Options, bool) override {}
-    std::string getFormatedField(PersistenceRecord*) override { return ""; }
+    bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+    void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+    std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class FakeSystemCommandExecutor : public SystemCommandExecutor_if {
@@ -243,7 +243,7 @@ TEST(SimulatorSupportTest, ModelInfoSettersMarkObjectAsChanged) {
 
 TEST(SimulatorSupportTest, ModelInfoSaveAndLoadRoundTrip) {
     FakeModelPersistence persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     ModelInfo saved;
     saved.setName("Model_X");
@@ -608,7 +608,7 @@ TEST(SimulatorSupportTest, PluginMarksFactoryFailureAsInvalid) {
     EXPECT_FALSE(plugin.isIsValidPlugin());
 }
 
-// PersistenceRecord class-focused tests moved to test_support_persistence.cpp
+// GenesysKernel::PersistenceRecord class-focused tests moved to test_support_persistence.cpp
 
 // ParserManager class-focused tests moved to test_support_parsermanager.cpp
 

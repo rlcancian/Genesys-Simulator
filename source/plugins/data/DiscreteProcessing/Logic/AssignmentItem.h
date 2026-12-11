@@ -70,8 +70,8 @@ public:
 
 	std::string getTypeDC() {return _typeDC;};
 public:
-	bool loadInstance(PersistenceRecord *fields, unsigned int parentIndex);
-	void saveInstance(PersistenceRecord *fields, unsigned int parentIndex, bool saveDefault);
+	bool loadInstance(GenesysKernel::PersistenceRecord *fields, unsigned int parentIndex);
+	void saveInstance(GenesysKernel::PersistenceRecord *fields, unsigned int parentIndex, bool saveDefault);
 private:
 	void _updateTypeDC();
 	std::string _destination = "";

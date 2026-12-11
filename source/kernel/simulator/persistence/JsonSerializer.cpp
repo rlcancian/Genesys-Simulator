@@ -1,5 +1,7 @@
 #include "JsonSerializer.h"
 
+using namespace GenesysKernel;
+
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 
 #include <cassert>

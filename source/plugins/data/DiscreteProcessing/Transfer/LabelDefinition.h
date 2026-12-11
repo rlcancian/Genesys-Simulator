@@ -15,7 +15,7 @@ public:
     LabelDefinition(Model* model, std::string name = "");
     ~LabelDefinition() override = default;
 
-    static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
+    static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
     static PluginInformation* GetPluginInformation();
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
@@ -29,8 +29,8 @@ public:
     void sendEntityToLabelComponent(Entity* entity, double timeDelay);
 
 protected:
-    bool _loadInstance(PersistenceRecord* fields) override;
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
     bool _check(std::string& errorMessage) override;
 
 private:

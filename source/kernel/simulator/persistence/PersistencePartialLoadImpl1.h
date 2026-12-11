@@ -19,8 +19,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers use
-// GenesysKernel::PersistencePartialLoadImpl1 explicitly.
-using GenesysKernel::PersistencePartialLoadImpl1;
-
 #endif /* MODELPERSISTENCEPARTIALLOADIMPL1_H */

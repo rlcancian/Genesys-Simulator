@@ -46,10 +46,10 @@ public:
 	SeizableItem(SeizableItem* original);
 
 public:
-	bool loadInstance(PersistenceRecord* fields, unsigned int parentIndex);
-	void saveInstance(PersistenceRecord* fields, unsigned int parentIndex, bool saveDefault);
-	bool loadInstance(PersistenceRecord* fields);
-	void saveInstance(PersistenceRecord* fields, bool saveDefaults);
+	bool loadInstance(GenesysKernel::PersistenceRecord* fields, unsigned int parentIndex);
+	void saveInstance(GenesysKernel::PersistenceRecord* fields, unsigned int parentIndex, bool saveDefault);
+	bool loadInstance(GenesysKernel::PersistenceRecord* fields);
+	void saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaults);
 
 public:
 	std::string show();

@@ -79,19 +79,19 @@ public:
 	void clear();
 
 	/*! \brief Loads dimensions using the legacy fields dimensions/dimension[i]. */
-	void loadDimensions(PersistenceRecord* fields);
+	void loadDimensions(GenesysKernel::PersistenceRecord* fields);
 
 	/*! \brief Saves dimensions using the legacy fields dimensions/dimension[i]. */
-	void saveDimensions(PersistenceRecord* fields, bool saveDefaultValues) const;
+	void saveDimensions(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) const;
 
 	/*! \brief Loads sparse values using the provided count/position/value field prefixes. */
-	void loadValues(PersistenceRecord* fields,
+	void loadValues(GenesysKernel::PersistenceRecord* fields,
 	                const std::string& countField,
 	                const std::string& positionPrefix,
 	                const std::string& valuePrefix);
 
 	/*! \brief Saves sparse values using the provided count/position/value field prefixes. */
-	void saveValues(PersistenceRecord* fields,
+	void saveValues(GenesysKernel::PersistenceRecord* fields,
 	                const std::string& countField,
 	                const std::string& positionPrefix,
 	                const std::string& valuePrefix,
@@ -441,7 +441,7 @@ inline void SparseValueStore::clear() {
 	_denseActive = false;
 }
 
-inline void SparseValueStore::loadDimensions(PersistenceRecord* fields) {
+inline void SparseValueStore::loadDimensions(GenesysKernel::PersistenceRecord* fields) {
 	_dimensionSizes.clear();
 	if (fields == nullptr) {
 		return;
@@ -455,7 +455,7 @@ inline void SparseValueStore::loadDimensions(PersistenceRecord* fields) {
 	}
 }
 
-inline void SparseValueStore::saveDimensions(PersistenceRecord* fields, bool saveDefaultValues) const {
+inline void SparseValueStore::saveDimensions(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) const {
 	if (fields == nullptr) {
 		return;
 	}
@@ -467,7 +467,7 @@ inline void SparseValueStore::saveDimensions(PersistenceRecord* fields, bool sav
 	}
 }
 
-inline void SparseValueStore::loadValues(PersistenceRecord* fields,
+inline void SparseValueStore::loadValues(GenesysKernel::PersistenceRecord* fields,
                                          const std::string& countField,
                                          const std::string& positionPrefix,
                                          const std::string& valuePrefix) {
@@ -483,7 +483,7 @@ inline void SparseValueStore::loadValues(PersistenceRecord* fields,
 	}
 }
 
-inline void SparseValueStore::saveValues(PersistenceRecord* fields,
+inline void SparseValueStore::saveValues(GenesysKernel::PersistenceRecord* fields,
                                          const std::string& countField,
                                          const std::string& positionPrefix,
                                          const std::string& valuePrefix,

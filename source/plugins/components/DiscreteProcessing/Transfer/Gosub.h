@@ -8,14 +8,14 @@ public:
     explicit Gosub(Model* model, std::string name = "");
     ~Gosub() override = default;
     static PluginInformation* GetPluginInformation();
-    static ModelComponent* LoadInstance(Model* model, PersistenceRecord* fields);
+    static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
     std::string show() override;
     LabelDefinition* getLabelDefinition() const;
     void setLabelDefinition(LabelDefinition* definition);
 protected:
-    bool _loadInstance(PersistenceRecord* fields) override;
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
     bool _check(std::string& errorMessage) override;
     void _createAttachedAttributes() override;
     void _createEditableDataDefinitions() override;

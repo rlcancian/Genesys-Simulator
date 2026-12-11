@@ -28,23 +28,23 @@ using namespace GenesysKernel;
 
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class EFSMNetworkProbe : public EFSMNetwork {
 public:
 	EFSMNetworkProbe(Model* model, const std::string& name = "") : EFSMNetwork(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 	void InitBetweenReplicationsProbe() { _initBetweenReplications(); }
 };
 
@@ -503,7 +503,7 @@ TEST(EFSMNetworkLifecycle, RefinementNetworkReferenceIsPersistedAndResolvedByTyp
     original.setRefinementNetwork(&sourceRefinement);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     ModelDataDefinition::SaveInstance(&fields, &original);
 
     Model* targetModel = simulator.getModelManager()->newModel();
@@ -572,7 +572,7 @@ TEST(EFSMNetworkLifecycle, QualifierPersistenceRoundTrip) {
     source.addTransition(t);
     source.setMaxImmediateTransitionsPerActivation(21);
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     EFSMNetworkProbe restored(model, "Restored");
@@ -1175,7 +1175,7 @@ TEST(EFSMNetworkTest, ConflictPolicyPersistencePreservesSelectionMode) {
 	EFSMNetworkProbe source(model, "Machine");
 	source.setConflictPolicy(EFSMNetwork::ConflictPolicy::MODEL_ERROR);
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	EFSMNetworkProbe loaded(model, "LoadedMachine");
@@ -1277,7 +1277,7 @@ TEST(EFSMNetworkTest, PersistenceRoundTripPreservesStatesTransitionsPortsAndCurr
 	source.setCurrentState(&busy);
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	EFSMNetworkProbe loaded(model, "LoadedMachine");
@@ -1331,7 +1331,7 @@ TEST(EFSMNetworkTest, RepeatedReloadDetachesOldOutgoingTransitions) {
     network.addTransition(new EFSMTransition(&from, &to, "Move"));
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     network.SaveInstanceProbe(&fields, true);
 
     for (unsigned int reload = 0; reload < 2; ++reload) {
@@ -1368,7 +1368,7 @@ TEST(EFSMNetworkTest, PersistencePreservesExplicitlyEmptyTransitionName) {
 	source.addTransition(named);
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, false);
 
 	ASSERT_TRUE(fields.find("transitionName[0]") != fields.end());

@@ -22,7 +22,7 @@
 #include "../Logic/AssignmentItem.h"
 #include "../../../../kernel/util/List.h"
 
-class SequenceStep : public PersistentObject_base {
+class SequenceStep : public GenesysKernel::PersistentObject_base {
 public:
 	SequenceStep(Station* station, std::list<Assignment*>* assignments = nullptr);
 	SequenceStep(LabelDefinition* label, std::list<Assignment*>* assignments = nullptr);
@@ -30,10 +30,10 @@ public:
 	virtual ~SequenceStep() override;
 public: // virtual
 
-	virtual bool _loadInstance(PersistenceRecord *fields, unsigned int parentIndex);
-	virtual void _saveInstance(PersistenceRecord *fields, unsigned int parentIndex, bool saveDefaultValues);
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields, unsigned int parentIndex);
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, unsigned int parentIndex, bool saveDefaultValues);
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 
 public:
 
@@ -88,13 +88,13 @@ public:
 	virtual std::string show() override;
 public: // static 
 	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	GenesysKernel::List<SequenceStep*>* getSteps() const;
 protected:
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 protected:
 	// virtual void _createInternalStatisticReporters() override;

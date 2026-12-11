@@ -93,7 +93,7 @@ public: // statics
 	 * \param fields Serialized fields.
 	 * \return Newly created formula instance.
 	 */
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/*!
 	 * \brief Creates a new empty formula instance.
 	 * \param model Parent model.
@@ -102,8 +102,8 @@ public: // statics
 	 */
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 protected: // must be overriden by derived classes
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 	//virtual void _addSimulationControl(SimulationControl* property);
