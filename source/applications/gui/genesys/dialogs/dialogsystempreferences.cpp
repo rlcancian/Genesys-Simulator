@@ -12,6 +12,8 @@
 #include <QFileInfo>
 #include <QPushButton>
 
+using namespace GenesysKernel;
+
 DialogSystemPreferences::DialogSystemPreferences(Simulator* simulator, QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogSystemPreferences),

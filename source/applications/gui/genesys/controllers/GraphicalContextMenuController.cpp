@@ -18,6 +18,8 @@
 
 #include <utility>
 
+using namespace GenesysKernel;
+
 namespace {
 
 struct TraceLevelMenuEntry {

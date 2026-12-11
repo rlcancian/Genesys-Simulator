@@ -27,7 +27,7 @@ using namespace GenesysKernel;
 // Test-only link shim:
 // ExperimentManager.cpp references Simulator::getTraceManager() const
 // in methods that are not exercised by this unit test target.
-TraceManager* Simulator::getTraceManager() const {
+GenesysKernel::TraceManager* Simulator::getTraceManager() const {
     return nullptr;
 }
 

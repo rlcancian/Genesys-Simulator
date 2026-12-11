@@ -100,7 +100,7 @@ protected: // must be overriden
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 	/*! This method returns all changes in the parser that are needed by plugins of this ModelDatas. When connecting a new plugin, ParserChangesInformation are used to change parser source code, whch is after compiled and dinamically linked to to simulator kernel to reflect the changes */
-	virtual ParserChangesInformation* _getParserChangesInformation() override;
+	virtual GenesysKernel::ParserChangesInformation* _getParserChangesInformation() override;
 	virtual void _initBetweenReplications() override;
 	virtual void _addSimulationControl(SimulationControl* property) override;
 protected:

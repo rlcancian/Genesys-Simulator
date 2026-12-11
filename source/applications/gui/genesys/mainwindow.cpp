@@ -1619,10 +1619,10 @@ void MainWindow::_rebuildViewDependentControllers() {
         CONST.TabCentralReportsIndex,
         SimulationEventController::Callbacks{
             [this]() { _actualizeActions(); },
-            [this](SimulationEvent* re) { _actualizeSimulationEvents(re); },
+            [this](GenesysKernel::SimulationEvent* re) { _actualizeSimulationEvents(re); },
             [this](bool force) { _actualizeDebugEntities(force); },
             [this](bool force) { _actualizeDebugVariables(force); },
-            [this](SimulationEvent* re) { _actualizeGraphicalModel(re); }});
+            [this](GenesysKernel::SimulationEvent* re) { _actualizeGraphicalModel(re); }});
     _graphicalModelBuilder = std::make_unique<GraphicalModelBuilder>(simulator,
                                                                       ui->graphicsView,
                                                                       ui->graphicsView->getScene(),

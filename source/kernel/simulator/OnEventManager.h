@@ -414,12 +414,4 @@ Private Sub VBA_Block_1_Fire()
 
 } // namespace GenesysKernel
 
-// Temporary compatibility bridges during the namespace migration.
-using GenesysKernel::ModelEvent;
-using GenesysKernel::modelEventHandler;
-using GenesysKernel::modelEventHandlerMethod;
-using GenesysKernel::SimulationEvent;
-using GenesysKernel::simulationEventHandler;
-using GenesysKernel::simulationEventHandlerMethod;
-using GenesysKernel::OnEventManager;
 #endif /* ONEVENTMANAGER_H */

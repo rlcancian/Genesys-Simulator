@@ -272,38 +272,38 @@ private: // VIEW
 
 private: // trace handlers
     /** @brief Compatibility façade wrapper that delegates generic trace rendering to controller. */
-	void _simulatorTraceHandler(TraceEvent e);
+	void _simulatorTraceHandler(GenesysKernel::TraceEvent e);
     /** @brief Compatibility façade wrapper that delegates error trace rendering to controller. */
-	void _simulatorTraceErrorHandler(TraceErrorEvent e);
+	void _simulatorTraceErrorHandler(GenesysKernel::TraceErrorEvent e);
     /** @brief Compatibility façade wrapper that delegates simulation trace rendering. */
-	void _simulatorTraceSimulationHandler(TraceSimulationEvent e);
+	void _simulatorTraceSimulationHandler(GenesysKernel::TraceSimulationEvent e);
     /** @brief Compatibility façade wrapper that delegates reports trace rendering. */
-	void _simulatorTraceReportsHandler(TraceEvent e);
+	void _simulatorTraceReportsHandler(GenesysKernel::TraceEvent e);
 private: // simulator event handlers
     /** @brief Compatibility wrapper for model-check success event handling delegation. */
-	void _onModelCheckSuccessHandler(ModelEvent* re);
+	void _onModelCheckSuccessHandler(GenesysKernel::ModelEvent* re);
     /** @brief Compatibility wrapper for replication-start event handling delegation. */
-	void _onReplicationStartHandler(SimulationEvent* re);
+	void _onReplicationStartHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for replication-end event handling delegation. */
-	void _onReplicationEndHandler(SimulationEvent* re);
+	void _onReplicationEndHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for simulation-start event handling delegation. */
-	void _onSimulationStartHandler(SimulationEvent* re);
+	void _onSimulationStartHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for simulation-pause event handling delegation. */
-	void _onSimulationPausedHandler(SimulationEvent* re);
+	void _onSimulationPausedHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for simulation-resume event handling delegation. */
-	void _onSimulationResumeHandler(SimulationEvent* re);
+	void _onSimulationResumeHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for simulation-end event handling delegation. */
-	void _onSimulationEndHandler(SimulationEvent* re);
+	void _onSimulationEndHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for process-event handling delegation. */
-	void _onProcessEventHandler(SimulationEvent* re);
+	void _onProcessEventHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for entity-create handling delegation. */
-	void _onEntityCreateHandler(SimulationEvent* re);
+	void _onEntityCreateHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for entity-remove handling delegation. */
-	void _onEntityRemoveHandler(SimulationEvent* re);
+	void _onEntityRemoveHandler(GenesysKernel::SimulationEvent* re);
     /** @brief Compatibility wrapper for move-entity animation event delegation. */
-    void _onMoveEntityEvent(SimulationEvent * re);
+    void _onMoveEntityEvent(GenesysKernel::SimulationEvent * re);
     /** @brief Compatibility wrapper for after-process animation event delegation. */
-    void _onAfterProcessEvent(SimulationEvent * re);
+    void _onAfterProcessEvent(GenesysKernel::SimulationEvent * re);
 private: // model Graphics View handlers
     /** @brief Receives scene mouse callbacks and delegates interaction flow to scene-tool pipeline. */
     void _onSceneMouseEvent(QGraphicsSceneMouseEvent* mouseEvent);
@@ -394,7 +394,7 @@ private: // view
     /** @brief Updates text-change flags and related UI hints. */
 	void _actualizeModelTextHasChanged(bool hasChanged);
     /** @brief Refreshes simulation-events pane based on latest event payload. */
-	void _actualizeSimulationEvents(SimulationEvent * re);
+	void _actualizeSimulationEvents(GenesysKernel::SimulationEvent * re);
     /** @brief Refreshes debug variables pane while preserving force-update semantics. */
 	void _actualizeDebugVariables(bool force);
     /** @brief Refreshes debug entities pane while preserving force-update semantics. */
@@ -422,7 +422,7 @@ private: // view
     /** @brief Compatibility wrapper delegating data-definitions tree synchronization. */
 	void _actualizeModelDataDefinitions(bool force);
     /** @brief Refreshes graphical animation state based on simulation event progression. */
-	void _actualizeGraphicalModel(SimulationEvent * re);
+	void _actualizeGraphicalModel(GenesysKernel::SimulationEvent * re);
     /** @brief Appends command text to console, preserving legacy command-log formatting. */
 	void _insertCommandInConsole(std::string text);
     /** @brief Clears model editors during lifecycle reset and persistence transitions. */

@@ -71,7 +71,7 @@ protected: // must be overriden
 	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden 
 	virtual bool _check(std::string& errorMessage) override;
-	virtual ParserChangesInformation* _getParserChangesInformation() override;
+	virtual GenesysKernel::ParserChangesInformation* _getParserChangesInformation() override;
 
 
 protected:

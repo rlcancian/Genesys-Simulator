@@ -18,6 +18,8 @@
 
 #include <iostream>
 
+using namespace GenesysKernel;
+
 
 BaseGenesysTerminalApplication::BaseGenesysTerminalApplication() {
 }

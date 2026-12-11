@@ -23,6 +23,8 @@
 #include <chrono>
 #include <thread>
 
+using namespace GenesysKernel;
+
 #include <fstream>
 #include <istream>
 #include <ios>

@@ -2,6 +2,8 @@
 
 #include "kernel/simulator/OnEventManager.h"
 
+using namespace GenesysKernel;
+
 namespace {
 int g_replication_start_calls = 0;
 int g_model_check_success_calls = 0;

@@ -5,6 +5,8 @@
 
 #include "kernel/simulator/TraceManager.h"
 
+using namespace GenesysKernel;
+
 namespace {
 TraceManager::Level g_last_trace_error_level = TraceManager::Level::L9_mostDetailed;
 std::vector<TraceManager::Level> g_trace_simulation_levels;

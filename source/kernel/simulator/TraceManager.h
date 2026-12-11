@@ -290,18 +290,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::TraceErrorEvent;
-using GenesysKernel::TraceEvent;
-using GenesysKernel::TraceManager;
-using GenesysKernel::TraceSimulationEvent;
-using GenesysKernel::TraceSimulationProcess;
-using GenesysKernel::traceErrorListener;
-using GenesysKernel::traceErrorListenerMethod;
-using GenesysKernel::traceListener;
-using GenesysKernel::traceListenerMethod;
-using GenesysKernel::traceSimulationListener;
-using GenesysKernel::traceSimulationListenerMethod;
-using GenesysKernel::traceSimulationProcessListener;
-using GenesysKernel::traceSimulationProcessListenerMethod;
 #endif /* TRACEMANAGER_H */

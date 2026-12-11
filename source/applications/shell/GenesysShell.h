@@ -103,7 +103,7 @@ private:
 	bool parseInt(const std::string& text, int& value) const;
 	bool parseDouble(const std::string& text, double& value) const;
 	bool parseBool(const std::string& text, bool& value) const;
-	bool parseTraceLevel(const std::string& text, TraceManager::Level& level) const;
+	bool parseTraceLevel(const std::string& text, GenesysKernel::TraceManager::Level& level) const;
 	bool parseTimeUnit(const std::string& text, GenesysKernel::Util::TimeUnit& timeUnit) const;
 private:
 	const std::string _versionName = "inaiera";

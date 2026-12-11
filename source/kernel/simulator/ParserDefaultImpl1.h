@@ -31,7 +31,5 @@ private:
 };
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::ParserDefaultImpl1;
 #endif /* PARSERDEFAULTIMPL1_H */
 

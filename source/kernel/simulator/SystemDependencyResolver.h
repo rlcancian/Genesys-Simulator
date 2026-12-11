@@ -178,13 +178,4 @@ public:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::SystemCommandExecutor_if;
-using GenesysKernel::SystemCommandResult;
-using GenesysKernel::SystemDependencyCheckEntry;
-using GenesysKernel::SystemDependencyCheckResult;
-using GenesysKernel::SystemDependencyInstallEntry;
-using GenesysKernel::SystemDependencyInstallResult;
-using GenesysKernel::SystemDependencyResolver;
-
 #endif /* SYSTEMDEPENDENCYRESOLVER_H */

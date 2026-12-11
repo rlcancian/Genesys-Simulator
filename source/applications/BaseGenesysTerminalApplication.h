@@ -30,28 +30,28 @@ public:
 	virtual int main(int argc, char** argv) override;
 	virtual void Simulate(Simulator* genesys, Model* model, PluginManager *plugins);
 public:
-	void setDefaultTraceHandlers(TraceManager* tm);
-	void setDefaultEventHandlers(OnEventManager* oem); /*!< Add default method to handle simulator events so information is plotted to output screen */
+	void setDefaultTraceHandlers(GenesysKernel::TraceManager* tm);
+	void setDefaultEventHandlers(GenesysKernel::OnEventManager* oem); /*!< Add default method to handle simulator events so information is plotted to output screen */
 protected:
 	// default Trace Handlers
-	virtual void traceHandler(TraceEvent e);
-	virtual void traceErrorHandler(TraceErrorEvent e);
-	virtual void traceReportHandler(TraceEvent e);
-	virtual void traceSimulationHandler(TraceSimulationEvent e);
+	virtual void traceHandler(GenesysKernel::TraceEvent e);
+	virtual void traceErrorHandler(GenesysKernel::TraceErrorEvent e);
+	virtual void traceReportHandler(GenesysKernel::TraceEvent e);
+	virtual void traceSimulationHandler(GenesysKernel::TraceSimulationEvent e);
 	// default Event Handlers
-	virtual void onAfterProcessEventHandler(SimulationEvent* re);
-	virtual void onBreakpointHandler(SimulationEvent* re);
-	virtual void onEntityCreateHandler(SimulationEvent* re);
-	virtual void onEntityMoveHandler(SimulationEvent* re);
-	virtual void onSimulationStartHandler(SimulationEvent* re);
-	virtual void onReplicationStepHandler(SimulationEvent* re);
-	virtual void onReplicationStartHandler(SimulationEvent* re);
-	virtual void onProcessEventHandler(SimulationEvent* re);
-	virtual void onReplicationEndHandler(SimulationEvent* re);
-	virtual void onSimulationEndHandler(SimulationEvent* re);
-	virtual void onSimulationPausedHandler(SimulationEvent* re);
-	virtual void onSimulationResumeHandler(SimulationEvent* re);
-	virtual void onEntityRemoveHandler(SimulationEvent* re);
+	virtual void onAfterProcessEventHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onBreakpointHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onEntityCreateHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onEntityMoveHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onSimulationStartHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onReplicationStepHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onReplicationStartHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onProcessEventHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onReplicationEndHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onSimulationEndHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onSimulationPausedHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onSimulationResumeHandler(GenesysKernel::SimulationEvent* re);
+	virtual void onEntityRemoveHandler(GenesysKernel::SimulationEvent* re);
 private:
 
 };

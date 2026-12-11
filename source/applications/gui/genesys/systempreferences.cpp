@@ -17,7 +17,7 @@ std::string SystemPreferences::_modelfilenameToOpen = "";
 std::string SystemPreferences::_lastModelFilename = "";
 std::vector<std::string> SystemPreferences::_recentModelFiles = {};
 unsigned int SystemPreferences::_recentModelFilesLimit = 10;
-TraceManager::Level SystemPreferences::_traceLevel = TraceManager::Level::L9_mostDetailed;
+GenesysKernel::TraceManager::Level SystemPreferences::_traceLevel = GenesysKernel::TraceManager::Level::L9_mostDetailed;
 SystemPreferences::VisualTheme SystemPreferences::_visualTheme = SystemPreferences::VisualTheme::Light;
 SystemPreferences::InterfaceStyle SystemPreferences::_interfaceStyle = SystemPreferences::InterfaceStyle::Modern;
 int SystemPreferences::_applicationFontPointSize = 0;
@@ -114,7 +114,7 @@ void SystemPreferences::resetToDefaults() {
     _lastModelFilename.clear();
     _recentModelFiles.clear();
     _recentModelFilesLimit = 10;
-    _traceLevel = TraceManager::Level::L9_mostDetailed;
+    _traceLevel = GenesysKernel::TraceManager::Level::L9_mostDetailed;
     _visualTheme = VisualTheme::Light;
     _interfaceStyle = InterfaceStyle::Modern;
     _applicationFontPointSize = 0;
@@ -318,11 +318,11 @@ void SystemPreferences::setCheckSystemPackagesAtStart(bool newCheckSystemPackage
     _checkSystemPackagesAtStart = newCheckSystemPackagesAtStart;
 }
 
-TraceManager::Level SystemPreferences::traceLevel() {
+GenesysKernel::TraceManager::Level SystemPreferences::traceLevel() {
     return _traceLevel;
 }
 
-void SystemPreferences::setTraceLevel(TraceManager::Level newTraceLevel) {
+void SystemPreferences::setTraceLevel(GenesysKernel::TraceManager::Level newTraceLevel) {
     _traceLevel = newTraceLevel;
 }
 
@@ -442,12 +442,12 @@ QString SystemPreferences::automaticPositioningStrategyToString(AutomaticPositio
     return value == AutomaticPositioningStrategy::Legacy ? QStringLiteral("legacy") : QStringLiteral("centered");
 }
 
-TraceManager::Level SystemPreferences::traceLevelFromInt(int value) {
-    if (value < static_cast<int>(TraceManager::Level::L0_noTraces)) {
-        return TraceManager::Level::L0_noTraces;
+GenesysKernel::TraceManager::Level SystemPreferences::traceLevelFromInt(int value) {
+    if (value < static_cast<int>(GenesysKernel::TraceManager::Level::L0_noTraces)) {
+        return GenesysKernel::TraceManager::Level::L0_noTraces;
     }
-    if (value > static_cast<int>(TraceManager::Level::L9_mostDetailed)) {
-        return TraceManager::Level::L9_mostDetailed;
+    if (value > static_cast<int>(GenesysKernel::TraceManager::Level::L9_mostDetailed)) {
+        return GenesysKernel::TraceManager::Level::L9_mostDetailed;
     }
-    return static_cast<TraceManager::Level>(value);
+    return static_cast<GenesysKernel::TraceManager::Level>(value);
 }

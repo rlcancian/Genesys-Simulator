@@ -131,7 +131,7 @@ protected: // must be overriden
 protected: // could be overriden
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
-	virtual ParserChangesInformation* _getParserChangesInformation() override;
+	virtual GenesysKernel::ParserChangesInformation* _getParserChangesInformation() override;
 protected:
 	virtual void _createInternalStatisticReporters() override;
 	// virtual void _createNonEditableDataDefinitions() override;

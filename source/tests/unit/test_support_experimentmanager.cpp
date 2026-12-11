@@ -5,7 +5,7 @@
 #include "kernel/simulator/TraceManager.h"
 
 // Link shim for support-level target.
-TraceManager* Simulator::getTraceManager() const {
+GenesysKernel::TraceManager* Simulator::getTraceManager() const {
     return nullptr;
 }
 

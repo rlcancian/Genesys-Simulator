@@ -82,7 +82,7 @@ protected:
 
 private: // methods
 	unsigned int _handlerForSignalDataEvent(SignalData* signalData);
-	void _handlerForAfterProcessEventEvent(SimulationEvent* event);
+	void _handlerForAfterProcessEventEvent(GenesysKernel::SimulationEvent* event);
 private: // attributes 1:1
 
 	const struct DEFAULT_VALUES {

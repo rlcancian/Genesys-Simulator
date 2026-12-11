@@ -5,6 +5,8 @@
 
 #include <gtest/gtest.h>
 
+using namespace GenesysKernel;
+
 #include <QApplication>
 #include <QByteArray>
 #include <QColor>

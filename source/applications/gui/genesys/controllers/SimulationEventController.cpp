@@ -13,6 +13,8 @@
 #include "../../../../kernel/simulator/model/ModelManager.h"
 #include "kernel/util/Util.h"
 
+using namespace GenesysKernel;
+
 #include <QAction>
 #include <QCoreApplication>
 #include <QLabel>
