@@ -411,7 +411,7 @@ void ModelGraphicsScene::notifyGraphicalModelChange(GraphicalModelEvent::EventTy
     view->notifySceneGraphicalModelEventHandler(modelGraphicsEvent);
 }
 
-GraphicalModelComponent* ModelGraphicsScene::addGraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component,
+GraphicalModelComponent* ModelGraphicsScene::addGraphicalModelComponent(GenesysKernel::Plugin* plugin, GenesysKernel::ModelComponent* component,
                                                                         QPointF position, QColor color, bool notify,
                                                                         GraphicalModelComponent* autoConnectSource) {
     if (component != nullptr && hasModelLevelFilter()) {
@@ -790,7 +790,7 @@ void ModelGraphicsScene::removeComponent(GraphicalModelComponent* gmc, bool noti
 // remove o componente do modelo
 void ModelGraphicsScene::removeComponentInModel(GraphicalModelComponent* gmc) {
     // pega o componente do modelo grafico
-    ModelComponent* component = gmc->getComponent();
+    GenesysKernel::ModelComponent* component = gmc->getComponent();
     // pega o modelo corrente
     Model* model = _simulator->getModelManager()->current();
     // remove o componente do modelo
@@ -805,7 +805,7 @@ void ModelGraphicsScene::insertComponent(GraphicalModelComponent* gmc, QList<Gra
     // Adiciona na tela
     addItem(gmc);
     // pega o componente do modelo grafico
-    ModelComponent* component = gmc->getComponent();
+    GenesysKernel::ModelComponent* component = gmc->getComponent();
     // pega o modelo corrente
     Model* model = _simulator->getModelManager()->current();
     // adiciona o componente do modelo
@@ -1316,7 +1316,7 @@ bool ModelGraphicsScene::connectSource(GraphicalConnection* connection, Graphica
                 // Connection object. ConnectionManager destroys its Connection on undo/remove,
                 // while GraphicalConnection must retain valid metadata for a later redo.
                 src->getComponent()->getConnectionManager()->
-                     insertAtPort(port->portNum(), new Connection(*connection->getDestination()));
+                     insertAtPort(port->portNum(), new GenesysKernel::Connection(*connection->getDestination()));
                 break;
             }
         }
@@ -1857,8 +1857,8 @@ bool ModelGraphicsScene::getSnapToGrid() {
     return _snapToGrid;
 }
 
-void ModelGraphicsScene::animateTransition(ModelComponent* source, ModelComponent* destination, bool viewSimulation,
-                                           Event* event) {
+void ModelGraphicsScene::animateTransition(GenesysKernel::ModelComponent* source, GenesysKernel::ModelComponent* destination, bool viewSimulation,
+                                           GenesysKernel::Event* event) {
     // Log transition creation request with event/endpoint correlation context.
     qInfo() << "GUI ModelGraphicsScene animateTransition sourceId="
         << (source ? source->getId() : 0)
@@ -1909,7 +1909,7 @@ void ModelGraphicsScene::animateTransition(ModelComponent* source, ModelComponen
     }
 }
 
-void ModelGraphicsScene::runAnimateTransition(AnimationTransition* animationTransition, Event* event, bool restart) {
+void ModelGraphicsScene::runAnimateTransition(AnimationTransition* animationTransition, GenesysKernel::Event* event, bool restart) {
     // Log only the raw transition address to avoid QDebug QObject* dereference paths.
     const void* initialTransitionAddress = static_cast<const void*>(animationTransition);
     // Log transition runner entry with correlation keys before runtime checks.
@@ -2079,7 +2079,7 @@ void ModelGraphicsScene::runAnimateTransition(AnimationTransition* animationTran
         << "eventPtr=" << event;
 }
 
-void ModelGraphicsScene::handleAnimationStateChanged(QAbstractAnimation::State newState, QEventLoop* loop, Event* event,
+void ModelGraphicsScene::handleAnimationStateChanged(QAbstractAnimation::State newState, QEventLoop* loop, GenesysKernel::Event* event,
                                                      AnimationTransition* animationTransition) {
     // Log each state notification with transition and event correlation keys.
     qInfo() << "GUI ModelGraphicsScene handleAnimationStateChanged state=" << newState
@@ -2130,11 +2130,11 @@ void ModelGraphicsScene::handleAnimationStateChanged(QAbstractAnimation::State n
     if (loop) loop->quit();
 }
 
-void ModelGraphicsScene::animateEntityArrival(ModelComponent* component, bool visible) {
+void ModelGraphicsScene::animateEntityArrival(GenesysKernel::ModelComponent* component, bool visible) {
     if (component != nullptr) GuiExtensionPluginCatalog::animateComponentArrival(this, findGraphicalModelComponent(component->getId()), visible);
 }
 
-void ModelGraphicsScene::animateEntityDeparture(ModelComponent* component) {
+void ModelGraphicsScene::animateEntityDeparture(GenesysKernel::ModelComponent* component) {
     if (component != nullptr) GuiExtensionPluginCatalog::animateComponentDeparture(this, findGraphicalModelComponent(component->getId()));
 }
 
@@ -2485,7 +2485,7 @@ void ModelGraphicsScene::groupModelComponents(QList<GraphicalModelComponent*>* g
 
     // copia os grupos pra um novo grupo
     for (int i = 0; i < graphicalComponents->size(); i++) {
-        if (ModelComponent* component = dynamic_cast<ModelComponent*>(graphicalComponents->at(i)->getComponent())) {
+        if (GenesysKernel::ModelComponent* component = dynamic_cast<GenesysKernel::ModelComponent*>(graphicalComponents->at(i)->getComponent())) {
             newGroup->addToGroup(graphicalComponents->at(i));
         }
     }
@@ -3536,7 +3536,7 @@ void ModelGraphicsScene::dropEvent(QGraphicsSceneDragDropEvent* event) {
                     event->setDropAction(Qt::IgnoreAction);
                     event->accept();
                     // create component in the model
-                    ModelComponent* component = (ModelComponent*)plugin->newInstance(
+                    GenesysKernel::ModelComponent* component = (GenesysKernel::ModelComponent*)plugin->newInstance(
                         _simulator->getModelManager()->current());
                     // create graphically
                     addGraphicalModelComponent(plugin, component, event->scenePos(), color, true, autoConnectSource);
@@ -3836,7 +3836,7 @@ QList<AnimationPlaceholder*>* ModelGraphicsScene::getAnimationsPlaceholder() {
     return _animationsPlaceholder;
 }
 
-QMap<Event*, QList<AnimationTransition*>*>* ModelGraphicsScene::getAnimationPaused() {
+QMap<GenesysKernel::Event*, QList<AnimationTransition*>*>* ModelGraphicsScene::getAnimationPaused() {
     return _animationPaused;
 }
 
@@ -3889,7 +3889,7 @@ GraphicalModelComponent* ModelGraphicsScene::resolveSourceComponent(GraphicalCon
     if (GraphicalModelComponent* byPort = connection->getSourceGraphicalComponent()) {
         return byPort;
     }
-    Connection* sourceConnection = connection->getSource();
+    GenesysKernel::Connection* sourceConnection = connection->getSource();
     if (sourceConnection == nullptr || sourceConnection->component == nullptr) {
         return nullptr;
     }
@@ -3903,7 +3903,7 @@ GraphicalModelComponent* ModelGraphicsScene::resolveDestinationComponent(Graphic
     if (GraphicalModelComponent* byPort = connection->getDestinationGraphicalComponent()) {
         return byPort;
     }
-    Connection* destinationConnection = connection->getDestination();
+    GenesysKernel::Connection* destinationConnection = connection->getDestination();
     if (destinationConnection == nullptr || destinationConnection->component == nullptr) {
         return nullptr;
     }

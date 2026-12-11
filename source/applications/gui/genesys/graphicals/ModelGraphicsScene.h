@@ -123,7 +123,7 @@ public: // editing graphic model
         ATTRIBUTE, ENTITY, EVENT, EXPRESSION, PLOT, QUEUE_PLACEHOLDER, RESOURCE, STATION, STATISTICS
     };
     /** @brief Creates and inserts one graphical component into the scene. */
-    GraphicalModelComponent* addGraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component, QPointF position, QColor color = Qt::blue, bool notify = false, GraphicalModelComponent* autoConnectSource = nullptr);
+    GraphicalModelComponent* addGraphicalModelComponent(GenesysKernel::Plugin* plugin, GenesysKernel::ModelComponent* component, QPointF position, QColor color = Qt::blue, bool notify = false, GraphicalModelComponent* autoConnectSource = nullptr);
     /** @brief Creates and inserts one graphical connection between two ports. */
     GraphicalConnection* addGraphicalConnection(GraphicalComponentPort* sourcePort, GraphicalComponentPort* destinationPort, unsigned int portSourceConnection, unsigned int portDestinationConnection, bool notify = false);
     /** @brief Creates and inserts one graphical data definition into the scene. */
@@ -349,7 +349,7 @@ public:
     /** @brief Returns the placeholder animation items tracked by the scene. */
     QList<AnimationPlaceholder *> *getAnimationsPlaceholder();
     /** @brief Returns paused animations indexed by their simulation event. */
-    QMap<Event *, QList<AnimationTransition *> *> *getAnimationPaused();
+    QMap<GenesysKernel::Event *, QList<AnimationTransition *> *> *getAnimationPaused();
     /** @brief Returns true when the scene should suppress animation-driven event handling. */
     bool checkIgnoreEvent();
     /** @brief Clears all animation categories tracked by the scene. */
@@ -483,15 +483,15 @@ public:
 
 public:
     /** @brief Starts a transition animation between two model components. */
-    void animateTransition(ModelComponent *source, ModelComponent *destination, bool viewSimulation, Event *event);
+    void animateTransition(GenesysKernel::ModelComponent *source, GenesysKernel::ModelComponent *destination, bool viewSimulation, GenesysKernel::Event *event);
     /** @brief Runs one transition animation instance until completion. */
-    void runAnimateTransition(AnimationTransition *animationTransition, Event *event, bool restart = false);
+    void runAnimateTransition(AnimationTransition *animationTransition, GenesysKernel::Event *event, bool restart = false);
     /** @brief Handles animation state changes for transition-driven event loops. */
-    void handleAnimationStateChanged(QAbstractAnimation::State newState, QEventLoop* loop, Event* event, AnimationTransition* animationTransition);
+    void handleAnimationStateChanged(QAbstractAnimation::State newState, QEventLoop* loop, GenesysKernel::Event* event, AnimationTransition* animationTransition);
     /** @brief Creates the queue-insert animation overlay for one component. */
-    void animateEntityArrival(ModelComponent *component, bool visible);
+    void animateEntityArrival(GenesysKernel::ModelComponent *component, bool visible);
     /** @brief Creates the queue-remove animation overlay for one component. */
-    void animateEntityDeparture(ModelComponent *component);
+    void animateEntityDeparture(GenesysKernel::ModelComponent *component);
     /** @brief Updates the counter animation overlay. */
     void animateCounter();
     /** @brief Updates the variable animation overlay. */
@@ -574,7 +574,7 @@ private:
     // Initialize the current timer drawing pointer to avoid indeterminate access.
     AnimationTimer *_currentTimer = nullptr;
     AnimationPlaceholder *_currentPlaceholderAnimation = nullptr;
-    QMap<Event *, QList<AnimationTransition *> *> *_animationPaused = new QMap<Event *, QList<AnimationTransition *> *>();
+    QMap<GenesysKernel::Event *, QList<AnimationTransition *> *> *_animationPaused = new QMap<GenesysKernel::Event *, QList<AnimationTransition *> *>();
 
 private:
     QList<QString> *_imagesAnimation = new QList<QString>;

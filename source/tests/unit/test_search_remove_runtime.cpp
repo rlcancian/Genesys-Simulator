@@ -15,10 +15,10 @@
 
 namespace {
 
-class CollectorSinkComponentProbe final : public ModelComponent {
+class CollectorSinkComponentProbe final : public GenesysKernel::ModelComponent {
 public:
     CollectorSinkComponentProbe(Model* model, const std::string& name)
-        : ModelComponent(model, "CollectorSinkComponentProbe", name) {}
+        : GenesysKernel::ModelComponent(model, "CollectorSinkComponentProbe", name) {}
 
     const std::vector<Entity*>& receivedEntities() const {
         return _receivedEntities;
@@ -31,11 +31,11 @@ protected:
     }
 
     bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override {
-        return ModelComponent::_loadInstance(fields);
+        return GenesysKernel::ModelComponent::_loadInstance(fields);
     }
 
     void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override {
-        ModelComponent::_saveInstance(fields, saveDefaultValues);
+        GenesysKernel::ModelComponent::_saveInstance(fields, saveDefaultValues);
     }
 
 private:
@@ -77,9 +77,9 @@ public:
 void drainFutureEvents(Model* model) {
     ASSERT_NE(model, nullptr);
     while (!model->getFutureEvents()->empty()) {
-        Event* event = model->getFutureEvents()->front();
+        GenesysKernel::Event* event = model->getFutureEvents()->front();
         model->getFutureEvents()->pop_front();
-        ModelComponent::DispatchEvent(event);
+        GenesysKernel::ModelComponent::DispatchEvent(event);
         delete event;
     }
 }

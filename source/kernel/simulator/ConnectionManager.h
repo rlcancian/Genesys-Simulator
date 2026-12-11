@@ -171,9 +171,4 @@ private:
 };
 } // namespace GenesysKernel
 
-// Temporary compatibility bridges during the namespace migration.
-using GenesysKernel::ModelComponent;
-using GenesysKernel::ConnectionChannel;
-using GenesysKernel::Connection;
-using GenesysKernel::ConnectionManager;
 #endif /* CONNECTIONMANAGER_H */

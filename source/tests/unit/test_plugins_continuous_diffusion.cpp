@@ -315,9 +315,9 @@ TEST(DiffusionFieldPluginTest, AutoScheduleAdvancesWithEventClock) {
 	// and reschedules the next, so the continuous solve tracks the event clock.
 	unsigned int guard = 0;
 	while (!model->getFutureEvents()->empty() && guard++ < 100u) {
-		Event* event = model->getFutureEvents()->front();
+		GenesysKernel::Event* event = model->getFutureEvents()->front();
 		model->getFutureEvents()->pop_front();
-		static_cast<InternalEvent*>(event)->dispatchEvent();
+		static_cast<GenesysKernel::InternalEvent*>(event)->dispatchEvent();
 		delete event;
 	}
 

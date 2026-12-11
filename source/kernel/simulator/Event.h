@@ -125,7 +125,4 @@ private:
 
 } // namespace GenesysKernel
 
-// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
-using GenesysKernel::Event;
-using GenesysKernel::InternalEvent;
 #endif /* EVENT_H */
