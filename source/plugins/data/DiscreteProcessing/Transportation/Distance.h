@@ -53,23 +53,23 @@ public:
 	Distance(Model* model, std::string name = "");
 	virtual ~Distance() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // virtual
 	virtual std::string show() override;
 public:
-	List<DistanceEntry*>* getEntries() const;
+	GenesysKernel::List<DistanceEntry*>* getEntries() const;
 	void insertEntry(DistanceEntry* entry);
 	/*! \brief Returns the direct distance between two stations, or -1 when no matching entry exists. */
 	double getDistanceBetween(const std::string& fromStationName, const std::string& toStationName) const;
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 private:
-	List<DistanceEntry*>* _entries = new List<DistanceEntry*>();
+	GenesysKernel::List<DistanceEntry*>* _entries = new GenesysKernel::List<DistanceEntry*>();
 };
 
 #endif /* DISTANCE_H */

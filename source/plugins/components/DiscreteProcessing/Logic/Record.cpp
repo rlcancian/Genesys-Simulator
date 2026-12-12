@@ -20,6 +20,10 @@
 #include <cstdio>
 #include <iomanip>
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 namespace {
 	static std::string trim(const std::string& text) {
 		const auto first = std::find_if_not(text.begin(), text.end(), [](unsigned char ch) {
@@ -321,9 +325,9 @@ void Record::setTimeDependent(bool timeDependent) {
 	_timeDependent = timeDependent;
 }
 
-PluginInformation* Record::GetPluginInformation() {
-	PluginInformation* info = new
-			PluginInformation(Util::TypeOf<Record>(), &Record::LoadInstance, &Record::NewInstance);
+GenesysKernel::PluginInformation* Record::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new
+			GenesysKernel::PluginInformation(Util::TypeOf<Record>(), &Record::LoadInstance, &Record::NewInstance);
 	info->setCategory("Arena/Logic");
 	return info;
 }

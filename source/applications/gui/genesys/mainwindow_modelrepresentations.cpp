@@ -55,6 +55,9 @@
 #include <QThread>
 #include <QPointer>
 
+using namespace GenesysKernel;
+
+
 void MainWindow::_actualizeModelSimLanguage() {
     // Keep this wrapper as part of the final compatibility façade for model-language synchronization.
     Model* model = simulator != nullptr && simulator->getModelManager() != nullptr

@@ -2,20 +2,23 @@
 
 #include "kernel/simulator/Persistence.h"
 
-class FakeModelPersistenceB : public Persistence_if {
+using namespace GenesysKernel;
+
+
+class FakeModelPersistenceB : public GenesysKernel::Persistence_if {
 public:
     bool save(std::string) override { return false; }
     bool load(std::string) override { return false; }
     bool hasChanged() override { return false; }
     void setHasChanged(bool) override {}
-    bool getOption(Persistence_if::Options) override { return false; }
-    void setOption(Persistence_if::Options, bool) override {}
-    std::string getFormatedField(PersistenceRecord*) override { return ""; }
+    bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+    void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+    std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 TEST(SupportPersistenceClassTest, InsertGetAndEraseField) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     fields.saveField("a", std::string("1"));
     ASSERT_EQ(fields.size(), 1u);
@@ -27,14 +30,14 @@ TEST(SupportPersistenceClassTest, InsertGetAndEraseField) {
 
 TEST(SupportPersistenceClassTest, MissingFieldReturnsEmptyString) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     EXPECT_EQ(fields.loadField("missing", std::string("")), "");
 }
 
 TEST(SupportPersistenceClassTest, SaveFieldSkipsStringDefaultUnlessForced) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     fields.saveField("name", std::string("default"), std::string("default"), false);
     EXPECT_EQ(fields.find("name"), fields.end());
@@ -46,7 +49,7 @@ TEST(SupportPersistenceClassTest, SaveFieldSkipsStringDefaultUnlessForced) {
 
 TEST(SupportPersistenceClassTest, SaveFieldSkipsNumericDefaultUnlessForced) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     fields.saveField("double", 2.5, 2.5, false);
     fields.saveField("unsigned", static_cast<unsigned int>(3), static_cast<unsigned int>(3), false);
@@ -63,7 +66,7 @@ TEST(SupportPersistenceClassTest, SaveFieldSkipsNumericDefaultUnlessForced) {
 
 TEST(SupportPersistenceClassTest, LoadFieldNumericOverloadsReadStoredValues) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     fields.saveField("double", 1.25, 0.0, true);
     fields.saveField("unsigned", static_cast<unsigned int>(17));
@@ -78,7 +81,7 @@ TEST(SupportPersistenceClassTest, LoadFieldNumericOverloadsReadStoredValues) {
 
 TEST(SupportPersistenceClassTest, ClearAndFindReflectContainerState) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     fields.saveField("a", std::string("1"));
     fields.saveField("b", std::string("2"));
@@ -93,10 +96,10 @@ TEST(SupportPersistenceClassTest, ClearAndFindReflectContainerState) {
 
 TEST(SupportPersistenceClassTest, NewInstanceReturnsIndependentRecord) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     fields.saveField("a", std::string("main"));
 
-    PersistenceRecord* clone = fields.newInstance();
+    GenesysKernel::PersistenceRecord* clone = fields.newInstance();
     ASSERT_NE(clone, nullptr);
     EXPECT_EQ(clone->size(), 0u);
 
@@ -110,8 +113,8 @@ TEST(SupportPersistenceClassTest, NewInstanceReturnsIndependentRecord) {
 
 TEST(SupportPersistenceClassTest, InsertRangeCopiesRawPayloadEntries) {
     FakeModelPersistenceB persistence;
-    PersistenceRecord source(persistence);
-    PersistenceRecord target(persistence);
+    GenesysKernel::PersistenceRecord source(persistence);
+    GenesysKernel::PersistenceRecord target(persistence);
 
     source.saveField("alpha", std::string("text"));
     source.saveField("beta", 12u);

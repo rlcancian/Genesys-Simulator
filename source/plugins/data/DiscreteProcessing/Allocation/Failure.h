@@ -58,8 +58,8 @@ public:
 	Failure(Model* model, std::string name = "");
 	virtual ~Failure() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	virtual std::string show() override;
@@ -69,24 +69,24 @@ public: // gets & sets
 	Failure::FailureType getFailureType() const;
 	void setCountExpression(std::string countExpression);
 	std::string getCountExpression() const;
-	void setDownTimeTimeUnit(Util::TimeUnit downTimeTimeUnit);
-	Util::TimeUnit getDownTimeTimeUnit() const;
+	void setDownTimeTimeUnit(GenesysKernel::Util::TimeUnit downTimeTimeUnit);
+	GenesysKernel::Util::TimeUnit getDownTimeTimeUnit() const;
 	void setDownTimeExpression(std::string downTimeExpression);
 	std::string getDownTimeExpression() const;
-	void setUpTimeTimeUnit(Util::TimeUnit upTimeTimeUnit);
-	Util::TimeUnit getUpTimeTimeUnit() const;
+	void setUpTimeTimeUnit(GenesysKernel::Util::TimeUnit upTimeTimeUnit);
+	GenesysKernel::Util::TimeUnit getUpTimeTimeUnit() const;
 	void setUpTimeExpression(std::string upTimeExpression);
 	std::string getUpTimeExpression() const;
 	void setFailureRule(FailureRule _failureRule);
 	FailureRule getFailureRule() const;
 
-	List<Resource*>*falingResources() const;
+	GenesysKernel::List<Resource*>*falingResources() const;
 	void addResource(Resource* newResource);
 	void removeResource(Resource* resource);
 
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden .
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
@@ -109,20 +109,20 @@ private:
 		const FailureRule failureRule = FailureRule::IGNORE;
 		const std::string countExpression = "";
 		const std::string upTimeExpression = "";
-		const Util::TimeUnit upTimeTimeUnit = Util::TimeUnit::second;
+		const GenesysKernel::Util::TimeUnit upTimeTimeUnit = GenesysKernel::Util::TimeUnit::second;
 		const std::string downTimeExpression = "";
-		const Util::TimeUnit downTimeTimeUnit = Util::TimeUnit::second;
+		const GenesysKernel::Util::TimeUnit downTimeTimeUnit = GenesysKernel::Util::TimeUnit::second;
 	} DEFAULT;
 	FailureType _failureType = DEFAULT.failureType;
 	FailureRule _failureRule = DEFAULT.failureRule;
 	std::string _countExpression = DEFAULT.countExpression;
 	std::string _upTimeExpression = DEFAULT.upTimeExpression;
-	Util::TimeUnit _upTimeTimeUnit = DEFAULT.upTimeTimeUnit;
+	GenesysKernel::Util::TimeUnit _upTimeTimeUnit = DEFAULT.upTimeTimeUnit;
 	std::string _downTimeExpression = DEFAULT.downTimeExpression;
-	Util::TimeUnit _downTimeTimeUnit = DEFAULT.downTimeTimeUnit;
+	GenesysKernel::Util::TimeUnit _downTimeTimeUnit = DEFAULT.downTimeTimeUnit;
 private:
 	std::map<Resource*, unsigned int>* _releaseCounts = new std::map<Resource*, unsigned int>();
-	List<Resource*>* _falingResources = new List<Resource*>();
+	GenesysKernel::List<Resource*>* _falingResources = new GenesysKernel::List<Resource*>();
 };
 
 #endif /* FAILURE_H */

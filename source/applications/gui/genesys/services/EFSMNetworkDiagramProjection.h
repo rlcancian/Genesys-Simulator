@@ -2,7 +2,8 @@
 #define EFSMNETWORKDIAGRAMPROJECTION_H
 
 class ModelGraphicsScene;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class EFSMNetwork;
 struct EFSMNetworkDiagramLayout;
 

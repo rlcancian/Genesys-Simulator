@@ -10,8 +10,10 @@
 #include <memory>
 #include <string>
 
-class Simulator;
-class Model;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 class QWidget;
 class QFile;
 class QString;

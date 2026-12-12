@@ -16,6 +16,8 @@
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/PluginManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -104,8 +106,8 @@ ModelComponent* Buffer::LoadInstance(Model* model, PersistenceRecord *fields) {
 	return newComponent;
 }
 
-PluginInformation* Buffer::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Buffer>(), &Buffer::LoadInstance, &Buffer::NewInstance);
+GenesysKernel::PluginInformation* Buffer::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Buffer>(), &Buffer::LoadInstance, &Buffer::NewInstance);
 	info->setDescriptionHelp("//@TODO");
 	info->insertDynamicLibFileDependence("queue.so");
 	info->insertDynamicLibFileDependence("signaldata.so");
@@ -251,7 +253,7 @@ unsigned int Buffer::_handlerForSignalDataEvent(SignalData* signalData) {
 
 // void Buffer::_createAttachedAttributes() { }
 
-void Buffer::_addSimulationControl(SimulationControl* property) {
+void Buffer::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 	ModelDataDefinition::_addSimulationControl(property);
 }
 

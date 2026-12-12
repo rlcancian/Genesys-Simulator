@@ -12,7 +12,9 @@
 
 class CppCompiler;
 class GenericMessage;
+namespace GenesysKernel {
 class Sampler_if;
+}
 
 /*!
  * \brief Environment whose state is a set of named fields, built and updated by C++ code written
@@ -29,8 +31,8 @@ public:
 	virtual ~RuleEnvironment() override;
 
 public:
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
@@ -51,8 +53,8 @@ public:
 	virtual std::string show() override;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 
@@ -70,7 +72,7 @@ private:
 	RuleLibrary _library;
 	Function _initialize = nullptr;
 	Function _update = nullptr;
-	std::unique_ptr<Sampler_if> _sampler;
+	std::unique_ptr<GenesysKernel::Sampler_if> _sampler;
 	rule::Fields _fields;
 	/*! \brief The fields as every agent perceives them, rebuilt when they change. */
 	std::shared_ptr<GenericMessage> _perceived;

@@ -17,6 +17,8 @@
 #include <iostream>
 #include <iomanip>
 
+namespace GenesysKernel {
+
 class Exact {
 	//friend ostream &operator<<(ostream&, const Exact &);
 	//friend istream &operator>>(istream&, Exact &);
@@ -143,6 +145,8 @@ istream &operator>>(istream &input, Exact &num) {
 }
  */
 
+
+} // namespace GenesysKernel
 
 #endif /* Exact_H */
 

@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <sstream>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &AgentChannel::GetPluginInformation;
@@ -44,8 +46,8 @@ AgentChannel::AgentChannel(Model* model, std::string name)
 	_addSimulationControl(types);
 }
 
-PluginInformation* AgentChannel::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<AgentChannel>(), &AgentChannel::LoadInstance, &AgentChannel::NewInstance);
+GenesysKernel::PluginInformation* AgentChannel::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<AgentChannel>(), &AgentChannel::LoadInstance, &AgentChannel::NewInstance);
 	info->setCategory("Agents");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<GraphEdge>());
 	info->setDescriptionHelp("Directed channel between two agents of an AgentNetwork, with the message types it accepts.");

@@ -14,7 +14,7 @@
 class GenericMessage : public AgentMessage {
 public:
 	GenericMessage(AgentNode* sender, AgentNode* receiver, rule::Message content)
-		: AgentMessage(Util::TypeOf<GenericMessage>(), sender, receiver), _content(std::move(content)) {}
+		: AgentMessage(GenesysKernel::Util::TypeOf<GenericMessage>(), sender, receiver), _content(std::move(content)) {}
 	const rule::Message& getContent() const { return _content; }
 	std::string show() const override { return _content.fields.show(); }
 

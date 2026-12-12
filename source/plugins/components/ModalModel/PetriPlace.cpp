@@ -2,6 +2,8 @@
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 PetriPlace::PetriPlace(Model* model, std::string name) : DefaultNode(model, Util::TypeOf<PetriPlace>(), name) {
 }
 
@@ -42,8 +44,8 @@ std::map<std::string, unsigned int>* PetriPlace::getAllTokens() {
 	return _tokensByColor;
 }
 
-PluginInformation* PetriPlace::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<PetriPlace>(), &PetriPlace::LoadInstance, &PetriPlace::NewInstance);
+GenesysKernel::PluginInformation* PetriPlace::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<PetriPlace>(), &PetriPlace::LoadInstance, &PetriPlace::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDescriptionHelp("Petri net place with colored tokens.");
 	info->setReceiveTransfer(true); // Petri paces do not need to form a process flow

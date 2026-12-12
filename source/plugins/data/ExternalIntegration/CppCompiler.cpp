@@ -51,6 +51,8 @@
 #include <cctype>
 #include <algorithm>
 
+using namespace GenesysKernel;
+
 extern char **environ;
 
 namespace {
@@ -224,8 +226,8 @@ ModelDataDefinition* CppCompiler::LoadInstance(Model* model, PersistenceRecord *
 	return newElement;
 }
 
-PluginInformation* CppCompiler::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CppCompiler>(), &CppCompiler::LoadInstance, &CppCompiler::NewInstance);
+GenesysKernel::PluginInformation* CppCompiler::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CppCompiler>(), &CppCompiler::LoadInstance, &CppCompiler::NewInstance);
 	info->setDescriptionHelp("Compiles C/C++ source files into executables or libraries and optionally loads the generated dynamic library at runtime.");
 	//info->setObservation("");
 	//info->setMinimumOutputs();

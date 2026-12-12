@@ -29,6 +29,8 @@
 #include <utility>
 #include <vector>
 
+using namespace GenesysKernel;
+
 namespace {
 std::string stateAssociationKey(const FSMState* state) {
 	return "EFSMNetwork.State." + std::to_string(state != nullptr ? state->getId() : 0);
@@ -93,7 +95,7 @@ EFSMNetwork::EFSMNetwork(Model* model, std::string name)
 	: DefaultNetwork(model, name, Util::TypeOf<EFSMNetwork>()) {
 	addInputPort("input");
 	addOutputPort("output");
-	_sampler = new TraitsKernel<Sampler_if>::Implementation();
+	_sampler = new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation();
 
     auto* bound = new SimulationControlGeneric<unsigned int>(
         [this]() { return getMaxImmediateTransitionsPerActivation(); },
@@ -124,8 +126,8 @@ ModelDataDefinition* EFSMNetwork::NewInstance(Model* model, std::string name) {
 	return new EFSMNetwork(model, name);
 }
 
-PluginInformation* EFSMNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<EFSMNetwork>(), &EFSMNetwork::LoadInstance, &EFSMNetwork::NewInstance);
+GenesysKernel::PluginInformation* EFSMNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<EFSMNetwork>(), &EFSMNetwork::LoadInstance, &EFSMNetwork::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DefaultNetwork>());
 	info->setDescriptionHelp("Extended finite-state-machine network with explicit DefaultNetwork activation semantics.");

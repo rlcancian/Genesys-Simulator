@@ -13,7 +13,7 @@
 
 #include "ParserManager.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ParserManager::ParserManager() {
 }

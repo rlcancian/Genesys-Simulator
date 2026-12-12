@@ -14,6 +14,9 @@
 #include "kernel/simulator/model/ModelComponent.h"
 #include "plugins/data/Continuous/ODESolver.h"
 
+namespace GenesysKernel { class Event; }
+using GenesysKernel::Event;
+
 /*!
  * \brief Component that advances a continuous ODE system when entities arrive.
  *
@@ -32,10 +35,10 @@ public: // virtual
 	virtual std::string show() override;
 
 public: // static — required by the plugin framework
-	static PluginInformation*  GetPluginInformation();
-	static ModelComponent*     LoadInstance(Model* model, PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation*  GetPluginInformation();
+	static ModelComponent*     LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
-	static void                SaveInstance(PersistenceRecord* fields, ModelComponent* component);
+	static void                SaveInstance(GenesysKernel::PersistenceRecord* fields, ModelComponent* component);
 	static bool                Check(ModelComponent* component);
 	static void                CreateInternalData(ModelComponent* component);
 	static void                DispatchEvent(Event* event);
@@ -48,8 +51,8 @@ public: // getters & setters
 
 protected: // virtual — must be overridden
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _createEditableDataDefinitions() override;
 

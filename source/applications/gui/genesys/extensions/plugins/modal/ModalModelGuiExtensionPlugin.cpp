@@ -19,6 +19,9 @@
 #include <string>
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 namespace {
 class ModalModelBindingUndoCommand final : public QUndoCommand {
 public:

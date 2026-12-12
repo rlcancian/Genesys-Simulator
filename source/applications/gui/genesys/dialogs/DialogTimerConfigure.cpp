@@ -1,6 +1,9 @@
 #include "DialogTimerConfigure.h"
 #include "ui_DialogTimerConfigure.h"
 
+using namespace GenesysKernel;
+
+
 DialogTimerConfigure::DialogTimerConfigure(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogTimerConfigure)

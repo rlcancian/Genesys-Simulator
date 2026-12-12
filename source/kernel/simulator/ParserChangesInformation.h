@@ -17,6 +17,8 @@
 #include <string>
 #include <list>
 
+namespace GenesysKernel {
+
 class ParserChangesInformation {
 public:
 	ParserChangesInformation();
@@ -59,5 +61,6 @@ private:
 	std::string _functionProdutions = "";
 
 };
+} // namespace GenesysKernel
 
 #endif /* PARSERCHANGESINFORMATION_H */

@@ -13,6 +13,8 @@
 
 #include "PluginInformation.h"
 
+using namespace GenesysKernel;
+
 #include <cctype>
 #include <utility>
 

@@ -3,12 +3,16 @@
 
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/essentialPlugins/Counter.h"
+
+using namespace Plugins;
 #include "kernel/simulator/model/Model.h"
 #include "plugins/data/ExternalIntegration/CppCompiler.h"
 
 #include <algorithm>
 #include <functional>
 #include <stdexcept>
+
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -47,7 +51,7 @@ AgentNetwork::AgentNetwork(Model* model, std::string name)
 	auto* perReplication = new SimulationControlBool(
 		std::bind(&AgentNetwork::isFailureLimitPerReplication, this), std::bind(&AgentNetwork::setFailureLimitPerReplication, this, std::placeholders::_1),
 		Util::TypeOf<AgentNetwork>(), getName(), "FailureLimitPerReplication", "Counts failures per replication or over all replications.");
-	for (SimulationControl* control : std::vector<SimulationControl*>{environment, limit, perReplication}) {
+	for (GenesysKernel::SimulationControl* control : std::vector<GenesysKernel::SimulationControl*>{environment, limit, perReplication}) {
 		_parentModel->getControls()->insert(control);
 		_addSimulationControl(control);
 	}
@@ -57,8 +61,8 @@ AgentNetwork::~AgentNetwork() {
 	delete _environment;
 }
 
-PluginInformation* AgentNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<AgentNetwork>(), &AgentNetwork::LoadInstance, &AgentNetwork::NewInstance);
+GenesysKernel::PluginInformation* AgentNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<AgentNetwork>(), &AgentNetwork::LoadInstance, &AgentNetwork::NewInstance);
 	info->setCategory("Agents");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DirectedGraphNetwork>());
 	info->setDescriptionHelp("Network of agents and channels that runs one synchronous round each time a ModalModel activates it.");

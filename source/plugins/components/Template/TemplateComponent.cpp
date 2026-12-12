@@ -5,6 +5,8 @@
 
 #include <exception>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &TemplateComponent::GetPluginInformation;
@@ -39,8 +41,8 @@ std::string TemplateComponent::show() {
 }
 
 /** Metadata identifies this plugin; the factories create and restore instances. */
-PluginInformation* TemplateComponent::GetPluginInformation() {
-	auto* info = new PluginInformation(Util::TypeOf<TemplateComponent>(),
+GenesysKernel::PluginInformation* TemplateComponent::GetPluginInformation() {
+	auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<TemplateComponent>(),
 	                                  &TemplateComponent::LoadInstance,
 	                                  &TemplateComponent::NewInstance);
 	info->setCategory("Template");

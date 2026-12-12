@@ -16,6 +16,8 @@
 #include "plugins/data/DiscreteProcessing/Allocation/Resource.h"
 #include "plugins/components/DiscreteProcessing/Logic/Decide.h"
 
+using namespace Plugins;
+
 namespace {
 struct GuiSaveHarness {
     ModelGraphicsView view;
@@ -290,6 +292,9 @@ TEST(GuiClassroomLifecycle, PropertyCommitMarksDirtyBeforeDeferredRefresh) {
 #include "plugins/data/DiscreteProcessing/Logic/Set.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
 #include "kernel/simulator/essentialPlugins/Counter.h"
+
+using namespace GenesysKernel;
+
 
 class GuiClassroomRoundTrip : public ::testing::TestWithParam<int> {};
 TEST_P(GuiClassroomRoundTrip, SaveCloseOpenAndExecuteThroughMainWindow) {

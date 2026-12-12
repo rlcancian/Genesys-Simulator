@@ -21,6 +21,8 @@
 
 #include "SamplerDefaultImpl1.h"
 
+using namespace GenesysKernel;
+
 namespace {
 
 constexpr double kTwoPi = 6.283185307179586476925286766559;

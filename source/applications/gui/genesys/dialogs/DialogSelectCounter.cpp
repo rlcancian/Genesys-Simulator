@@ -21,7 +21,7 @@ DialogSelectCounter::DialogSelectCounter(QWidget *parent)
     connect(cancelButton, &QPushButton::clicked, this, &DialogSelectCounter::onCancelClicked);
 }
 
-Counter* DialogSelectCounter::selectedIndex() const {
+Plugins::Counter* DialogSelectCounter::selectedIndex() const {
     int currentIndex = comboBox->currentIndex();
     if (indexToCounter.contains(currentIndex)) {
         return indexToCounter[currentIndex];
@@ -38,7 +38,7 @@ void DialogSelectCounter::onCancelClicked() {
     reject();
 }
 
-void DialogSelectCounter::setCounterItems(QList<Counter *> *counters, Counter *counter) {
+void DialogSelectCounter::setCounterItems(QList<Plugins::Counter *> *counters, Plugins::Counter *counter) {
     comboBox->clear();
 
     QString standardInput = "None";

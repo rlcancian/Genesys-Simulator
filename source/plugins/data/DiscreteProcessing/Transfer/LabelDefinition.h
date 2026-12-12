@@ -3,7 +3,8 @@
 #include "../../../../kernel/simulator/model/ModelDataDefinition.h"
 #include "../../../../kernel/simulator/essentialPlugins/Entity.h"
 
-class ModelComponent;
+namespace GenesysKernel { class ModelComponent; }
+using GenesysKernel::ModelComponent;
 
 /**
  * Logical transfer destination. The model owns this definition; its receiver
@@ -14,8 +15,8 @@ public:
     LabelDefinition(Model* model, std::string name = "");
     ~LabelDefinition() override = default;
 
-    static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
-    static PluginInformation* GetPluginInformation();
+    static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
+    static GenesysKernel::PluginInformation* GetPluginInformation();
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
     std::string show() override;
@@ -28,8 +29,8 @@ public:
     void sendEntityToLabelComponent(Entity* entity, double timeDelay);
 
 protected:
-    bool _loadInstance(PersistenceRecord* fields) override;
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
     bool _check(std::string& errorMessage) override;
 
 private:

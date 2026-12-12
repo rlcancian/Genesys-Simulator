@@ -13,6 +13,8 @@
 
 #include "ParserChangesInformation.h"
 
+using namespace GenesysKernel;
+
 ParserChangesInformation::ParserChangesInformation() {
 }
 

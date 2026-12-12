@@ -18,6 +18,8 @@
 #include "plugins/components/DiscreteProcessing/Allocation/Seize.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Release.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 /*!
  * \brief Composite component that always chains an internal Seize, Delay
@@ -51,31 +53,31 @@ public: // constructors
 public: // virtual
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void setPriority(unsigned short _priority);
 	unsigned short getPriority() const;
 	void setPriorityExpression(std::string priority);
 	std::string getPriorityExpression() const;
-	void setAllocationType(Util::AllocationType _allocationType);
-	Util::AllocationType getAllocationType() const;
-	List<SeizableItem*>* getSeizeRequests() const;
+	void setAllocationType(GenesysKernel::Util::AllocationType _allocationType);
+	GenesysKernel::Util::AllocationType getAllocationType() const;
+	GenesysKernel::List<SeizableItem*>* getSeizeRequests() const;
 	void addSeizeRequest(SeizableItem* newRequest);
 	void removeSeizeRequest(SeizableItem* request);
 	void setQueueableItem(QueueableItem* _queueableItem);
 	QueueableItem* getQueueableItem() const;
 	void setDelayExpression(std::string _delayExpression);
-	void setDelayExpression(std::string _delayExpression, Util::TimeUnit _delayTimeUnit);
+	void setDelayExpression(std::string _delayExpression, GenesysKernel::Util::TimeUnit _delayTimeUnit);
 	std::string delayExpression() const;
-	void setDelayTimeUnit(Util::TimeUnit _delayTimeUnit);
-	Util::TimeUnit delayTimeUnit() const;
+	void setDelayTimeUnit(GenesysKernel::Util::TimeUnit _delayTimeUnit);
+	GenesysKernel::Util::TimeUnit delayTimeUnit() const;
 protected: // virtual
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
 	// virtual void _initBetweenReplications();
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // virtual
 	virtual bool _check(std::string& errorMessage) override;
 protected: // virtual

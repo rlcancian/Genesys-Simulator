@@ -13,7 +13,7 @@
 
 #include "Event.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 Event::Event(double time, Entity* entity, ModelComponent* component, unsigned int componentinputPortNumber) {
 	_time = time;

@@ -105,22 +105,22 @@ void ModelGraphicsView::setSimulator(Simulator* simulator) {
 	((ModelGraphicsScene*) scene())->setSimulator(simulator);
 }
 
-void ModelGraphicsView::setPropertyEditor(PropertyEditorGenesys* propEditor) {
+void ModelGraphicsView::setPropertyEditor(GenesysKernel::PropertyEditorGenesys* propEditor) {
 	_propertyEditor = propEditor;
 	((ModelGraphicsScene*) scene())->setPropertyEditor(propEditor);
 }
 
-void ModelGraphicsView::setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList) {
+void ModelGraphicsView::setPropertyList(std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propList) {
     _propertyList = propList;
     ((ModelGraphicsScene*) scene())->setPropertyList(propList);
 }
 
-void ModelGraphicsView::setPropertyEditorUI(std::map<SimulationControl*, DataComponentEditor*>* propEditorUI) {
+void ModelGraphicsView::setPropertyEditorUI(std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propEditorUI) {
     _propertyEditorUI = propEditorUI;
     ((ModelGraphicsScene*) scene())->setPropertyEditorUI(propEditorUI);
 }
 
-void ModelGraphicsView::setComboBox(std::map<SimulationControl*, ComboBoxEnum*>* propBox) {
+void ModelGraphicsView::setComboBox(std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propBox) {
     _propertyBox = propBox;
     ((ModelGraphicsScene*) scene())->setComboBox(propBox);
 }
@@ -216,7 +216,7 @@ void ModelGraphicsView::dragEnterEvent(QDragEnterEvent *event) {
 				QTreeWidgetItem* treeItem = tree->selectedItems().at(0);
 				QString name = treeItem->whatsThis(0);
 				//std::cout << "Drop name: " << name.toStdString() << std::endl;
-				Plugin* plugin = _simulator->getPluginManager()->find(name.toStdString());
+								GenesysKernel::Plugin* plugin = _simulator->getPluginManager()->find(name.toStdString());
 				if (plugin != nullptr) {
 					event->setDropAction(Qt::CopyAction);
 					event->accept();

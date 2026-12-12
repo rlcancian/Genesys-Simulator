@@ -11,7 +11,8 @@
 
 #include <QStringList>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 class QMainWindow;
 class QWidget;
 class QGraphicsItem;
@@ -19,13 +20,19 @@ class QMenu;
 class QUndoCommand;
 class ModelGraphicsView;
 class ModelGraphicsScene;
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
+namespace GenesysKernel {
 class ModelDataDefinition;
 class ModelComponent;
+}
+using GenesysKernel::ModelDataDefinition;
+using GenesysKernel::ModelComponent;
 class GraphicalModelComponent;
 struct GraphicalModelItemRenderContext;
 class ObjectPropertyBrowser;
-class Plugin;
+namespace GenesysKernel { class Plugin; }
+using GenesysKernel::Plugin;
 
 using GuiDiagramLayouts = std::map<unsigned long, std::any>;
 using GuiDiagramLayoutsByExtension = std::unordered_map<std::string, GuiDiagramLayouts>;

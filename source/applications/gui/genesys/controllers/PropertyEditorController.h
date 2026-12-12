@@ -7,12 +7,14 @@
 
 class ObjectPropertyBrowser;
 class ModelGraphicsView;
-class PropertyEditorGenesys;
-class SimulationControl;
+namespace GenesysKernel { class PropertyEditorGenesys; }
+namespace GenesysKernel { class SimulationControl; }
+using GenesysKernel::SimulationControl;
 class DataComponentProperty;
 class DataComponentEditor;
 class ComboBoxEnum;
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 class QObject;
 
 // Document the property-editor controller and post-commit synchronization pipeline.
@@ -38,10 +40,10 @@ public:
     /** @brief Creates the property-editor controller and its synchronization callbacks. */
     PropertyEditorController(ObjectPropertyBrowser* propertyBrowser,
                              ModelGraphicsView* graphicsView,
-                             PropertyEditorGenesys* propertyGenesys,
-                             std::map<SimulationControl*, DataComponentProperty*>* propertyList,
-                             std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI,
-                             std::map<SimulationControl*, ComboBoxEnum*>* propertyBox,
+                             GenesysKernel::PropertyEditorGenesys* propertyGenesys,
+                             std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propertyList,
+                             std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propertyEditorUI,
+                             std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propertyBox,
                              std::function<void()> markModelChanged,
                              std::function<void(bool)> actualizeModelComponents,
                              std::function<void(bool)> actualizeModelDataDefinitions,
@@ -66,10 +68,10 @@ private:
     // Keep direct access to the graphical view used for selection inspection.
     ModelGraphicsView* _graphicsView;
     // Keep direct access to property-editor dependencies required for activation.
-    PropertyEditorGenesys* _propertyGenesys;
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox;
+    GenesysKernel::PropertyEditorGenesys* _propertyGenesys;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox;
 
     // Keep narrow callbacks for MainWindow-owned update methods.
     std::function<void()> _markModelChanged;

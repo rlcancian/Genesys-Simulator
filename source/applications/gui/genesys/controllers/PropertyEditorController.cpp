@@ -28,6 +28,9 @@
 #include <cctype>
 #include <set>
 
+using namespace GenesysKernel;
+
+
 namespace {
 QString modelDataDefinitionIdentity(ModelDataDefinition* definition) {
     if (definition == nullptr) return {};
@@ -73,21 +76,21 @@ QSet<QString> graphicallyRepresentedDataDefinitionNames(ModelGraphicsScene* scen
  * references so the property browser only marks items that can actually be edited from the GUI.
  */
 void collectEditableReferencedDataDefinitions(
-    List<SimulationControl*>* controls,
+    List<GenesysKernel::SimulationControl*>* controls,
     QSet<QString>& names,
-    std::set<const SimulationControl*>& recursionPath,
+    std::set<const GenesysKernel::SimulationControl*>& recursionPath,
     int depth = 0
     ) {
     if (controls == nullptr || depth > 10) {
         return;
     }
 
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         if (control == nullptr || recursionPath.find(control) != recursionPath.end()) {
             continue;
         }
 
-        const GenesysPropertyDescriptor desc = GenesysPropertyIntrospection::describe(control);
+        const GenesysKernel::GenesysPropertyDescriptor desc = GenesysKernel::GenesysPropertyIntrospection::describe(control);
         if (desc.isModelDataDefinitionReference && !desc.readOnly) {
             ModelDataDefinition* referenced = control->getReferencedModelDataDefinition();
             if (referenced != nullptr) {
@@ -142,7 +145,7 @@ bool isPositiveIndexSuffix(const std::string& suffix) {
  * controls, class controls, and list-based class controls.
  */
 bool attachmentNameMatchesEditableControl(const std::string& attachmentName,
-                                          const GenesysPropertyDescriptor& descriptor) {
+                                          const GenesysKernel::GenesysPropertyDescriptor& descriptor) {
     if (attachmentName.empty() || descriptor.readOnly || !descriptor.isClass) {
         return false;
     }
@@ -172,8 +175,8 @@ void collectEditableAttachedDataDefinitionNames(ModelComponent* component, QSet<
         return;
     }
 
-    for (SimulationControl* control : *component->getSimulationControls()->list()) {
-        const GenesysPropertyDescriptor descriptor = GenesysPropertyIntrospection::describe(control);
+    for (GenesysKernel::SimulationControl* control : *component->getSimulationControls()->list()) {
+        const GenesysKernel::GenesysPropertyDescriptor descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(control);
         for (const auto& attachedData : *component->getAttachedData()) {
             ModelDataDefinition* dataDefinition = attachedData.second;
             if (dataDefinition == nullptr) {
@@ -187,7 +190,7 @@ void collectEditableAttachedDataDefinitionNames(ModelComponent* component, QSet<
 
     // Optional editable associations are an explicit kernel declaration of objects
     // exposed for editing (for example, Assign's Variable destination). They need
-    // not correspond to a class-valued SimulationControl.
+    // not correspond to a class-valued GenesysKernel::SimulationControl.
     if (auto* editable = component->getOptionalEditableDataDefinitions()) {
         for (const auto& entry : *editable) {
             if (entry.second != nullptr) {
@@ -214,7 +217,7 @@ QSet<QString> editableDataDefinitionNames(ModelGraphicsScene* scene) {
         return names;
     }
 
-    std::set<const SimulationControl*> recursionPath;
+    std::set<const GenesysKernel::SimulationControl*> recursionPath;
     if (model->getComponentManager() != nullptr) {
         for (ModelComponent* component : *model->getComponentManager()->getAllComponents()) {
             if (component != nullptr) {
@@ -283,10 +286,10 @@ void refreshGraphicalDataDefinitionEditability(
 PropertyEditorController::PropertyEditorController(
     ObjectPropertyBrowser* propertyBrowser,
     ModelGraphicsView* graphicsView,
-    PropertyEditorGenesys* propertyGenesys,
-    std::map<SimulationControl*, DataComponentProperty*>* propertyList,
-    std::map<SimulationControl*, DataComponentEditor*>* propertyEditorUI,
-    std::map<SimulationControl*, ComboBoxEnum*>* propertyBox,
+    GenesysKernel::PropertyEditorGenesys* propertyGenesys,
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propertyList,
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propertyEditorUI,
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propertyBox,
     std::function<void()> markModelChanged,
     std::function<void(bool)> actualizeModelComponents,
     std::function<void(bool)> actualizeModelDataDefinitions,

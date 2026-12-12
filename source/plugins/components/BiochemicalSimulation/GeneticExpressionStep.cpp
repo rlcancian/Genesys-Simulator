@@ -10,6 +10,8 @@
 #include "plugins/data/BiochemicalSimulation/GeneticCircuitPart.h"
 #include "plugins/data/BiochemicalSimulation/GeneticRegulation.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -64,8 +66,8 @@ GeneticExpressionStep::GeneticExpressionStep(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* GeneticExpressionStep::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GeneticExpressionStep>(), &GeneticExpressionStep::LoadInstance, &GeneticExpressionStep::NewInstance);
+GenesysKernel::PluginInformation* GeneticExpressionStep::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GeneticExpressionStep>(), &GeneticExpressionStep::LoadInstance, &GeneticExpressionStep::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

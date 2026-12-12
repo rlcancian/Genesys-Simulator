@@ -16,7 +16,7 @@
 
 #include "ParserChangesInformation.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class ParserManager {
 public:
@@ -60,5 +60,6 @@ public:
 	bool connectNewParser(ParserManager::NewParser newParser);
 private:
 };
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* PARSERMANAGER_H */

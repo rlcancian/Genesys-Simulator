@@ -9,11 +9,13 @@
 
 #include "kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 OptimizerDefaultImpl1::OptimizerDefaultImpl1() {
-	_availableControls = new List<SimulationControl*>();
-	_availableResponses = new List<SimulationResponse*>();
-	_selectedControls = new List<SimulationControl*>();
-	_selectedResponses = new List<SimulationResponse*>();
+	_availableControls = new List<GenesysKernel::SimulationControl*>();
+	_availableResponses = new List<GenesysKernel::SimulationResponse*>();
+	_selectedControls = new List<GenesysKernel::SimulationControl*>();
+	_selectedResponses = new List<GenesysKernel::SimulationResponse*>();
 	_objectives = new List<ObjectiveDefinition>();
 	_constraints = new List<ConstraintDefinition>();
 	_bestSolutions = new List<SolutionSummary>();
@@ -53,29 +55,29 @@ std::string OptimizerDefaultImpl1::getModelFilename() const {
 	return _modelFilename;
 }
 
-List<SimulationControl*>* OptimizerDefaultImpl1::getAvailableControls() const {
+List<GenesysKernel::SimulationControl*>* OptimizerDefaultImpl1::getAvailableControls() const {
 	return _availableControls;
 }
 
-List<SimulationResponse*>* OptimizerDefaultImpl1::getAvailableResponses() const {
+List<GenesysKernel::SimulationResponse*>* OptimizerDefaultImpl1::getAvailableResponses() const {
 	return _availableResponses;
 }
 
-void OptimizerDefaultImpl1::setSelectedControls(List<SimulationControl*>* controls) {
+void OptimizerDefaultImpl1::setSelectedControls(List<GenesysKernel::SimulationControl*>* controls) {
 	_copyControlList(controls, _selectedControls);
 	_updateReadyState();
 }
 
-void OptimizerDefaultImpl1::setSelectedResponses(List<SimulationResponse*>* responses) {
+void OptimizerDefaultImpl1::setSelectedResponses(List<GenesysKernel::SimulationResponse*>* responses) {
 	_copyResponseList(responses, _selectedResponses);
 	_updateReadyState();
 }
 
-List<SimulationControl*>* OptimizerDefaultImpl1::getSelectedControls() const {
+List<GenesysKernel::SimulationControl*>* OptimizerDefaultImpl1::getSelectedControls() const {
 	return _selectedControls;
 }
 
-List<SimulationResponse*>* OptimizerDefaultImpl1::getSelectedResponses() const {
+List<GenesysKernel::SimulationResponse*>* OptimizerDefaultImpl1::getSelectedResponses() const {
 	return _selectedResponses;
 }
 
@@ -249,22 +251,22 @@ void OptimizerDefaultImpl1::_refreshAvailableElementsFromModel() {
 	_copyResponseList(_model->getResponses(), _availableResponses);
 }
 
-void OptimizerDefaultImpl1::_copyControlList(List<SimulationControl*>* source, List<SimulationControl*>* target) {
+void OptimizerDefaultImpl1::_copyControlList(List<GenesysKernel::SimulationControl*>* source, List<GenesysKernel::SimulationControl*>* target) {
 	target->clear();
 	if (source == nullptr) {
 		return;
 	}
-	for (SimulationControl* control : *source->list()) {
+	for (GenesysKernel::SimulationControl* control : *source->list()) {
 		target->insert(control);
 	}
 }
 
-void OptimizerDefaultImpl1::_copyResponseList(List<SimulationResponse*>* source, List<SimulationResponse*>* target) {
+void OptimizerDefaultImpl1::_copyResponseList(List<GenesysKernel::SimulationResponse*>* source, List<GenesysKernel::SimulationResponse*>* target) {
 	target->clear();
 	if (source == nullptr) {
 		return;
 	}
-	for (SimulationResponse* response : *source->list()) {
+	for (GenesysKernel::SimulationResponse* response : *source->list()) {
 		target->insert(response);
 	}
 }

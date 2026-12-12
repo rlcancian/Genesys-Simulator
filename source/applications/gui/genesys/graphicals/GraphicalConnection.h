@@ -47,9 +47,9 @@ public:
     /** @brief Paints connection path and selection handles. */
 	void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
     /** @brief Returns auxiliary source Connection metadata. */
-    Connection* getSource() const;
+    GenesysKernel::Connection* getSource() const;
     /** @brief Returns auxiliary destination Connection metadata. */
-    Connection* getDestination() const;
+    GenesysKernel::Connection* getDestination() const;
     /** @brief Returns source graphical port. */
     GraphicalComponentPort* getSourceGraphicalPort();
     /** @brief Returns destination graphical port. */
@@ -102,8 +102,8 @@ private:
 	unsigned int _margin = TraitsGUI<GConnection>::margin;//2;
 	unsigned int _selWidth = TraitsGUI<GConnection>::selectionWidth;//8;
 	ConnectionType _connectionType = ConnectionType::HORIZONTAL;
-	Connection* _sourceConnection;
-	Connection* _destinationConnection;
+	GenesysKernel::Connection* _sourceConnection;
+	GenesysKernel::Connection* _destinationConnection;
 	QPointer<GraphicalComponentPort> _sourceGraphicalPort;
 	QPointer<GraphicalComponentPort> _destinationGraphicalPort;
     unsigned int _portSourceConnection;

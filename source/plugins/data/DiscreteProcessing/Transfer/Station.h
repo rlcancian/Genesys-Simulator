@@ -47,8 +47,8 @@ public:
 public:
 	virtual std::string show() override;
 public: // static 
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void initBetweenReplications();
@@ -57,8 +57,8 @@ public:
 	void setEnterIntoStationComponent(ModelComponent* _enterIntoStationComponent);
 	ModelComponent* getEnterIntoStationComponent() const;
 protected:
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	// virtual void _createInternalAndAttachedData() override;
 	virtual void _initBetweenReplications() override;
@@ -74,8 +74,8 @@ private:
 	unsigned int _numberInStation = 0;
 	ModelComponent* _enterIntoStationComponent = nullptr;
 private: // inner elements
-	StatisticsCollector* _cstatNumberInStation = nullptr;
-	StatisticsCollector* _cstatTimeInStation = nullptr;
+	Plugins::StatisticsCollector* _cstatNumberInStation = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeInStation = nullptr;
 	friend class StationTestProbe;
 };
 

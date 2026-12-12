@@ -7,6 +7,8 @@
 #include "Serializer.h"
 #include "../model/Model.h"
 
+namespace GenesysKernel {
+
 class XmlSerializer : public Serializer {
 public:
 	explicit XmlSerializer(Model *model);
@@ -28,5 +30,7 @@ private:
 	{
 	};
 };
+
+} // namespace GenesysKernel
 
 #endif // XMLSERIALIZER_H

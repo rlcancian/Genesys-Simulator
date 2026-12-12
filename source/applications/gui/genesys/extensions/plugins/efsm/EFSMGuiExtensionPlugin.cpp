@@ -22,6 +22,9 @@
 #include <utility>
 #include <charconv>
 
+using namespace GenesysKernel;
+
+
 class EFSMGuiExtensionPlugin final : public GuiExtensionPlugin {
 public:
     std::string extensionId() const override { return "modal.efsm.gui"; }

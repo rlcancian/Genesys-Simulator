@@ -12,9 +12,12 @@
 #include "../../../kernel/simulator/model/ModelDataDefinition.h"
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/util/List.h"
+#include "kernel/util/Util.h"
 #include "NetworkActivation.h"
 
+namespace Plugins {
 class Counter;
+}
 
 /*!
  * \brief Base class for a formalism-agnostic network model of computation
@@ -45,11 +48,11 @@ class Counter;
 class DefaultNetwork : public ModelDataDefinition {
 public:
 	bool isModelDataRoot() const override { return true; }
-	DefaultNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = Util::TypeOf<DefaultNetwork>());
+	DefaultNetwork(Model* model, std::string name = "", std::string dataDefinitionTypename = GenesysKernel::Util::TypeOf<DefaultNetwork>());
 	virtual ~DefaultNetwork() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // virtual
 	virtual std::string show() override;
@@ -89,8 +92,8 @@ public: // activation
     virtual NetworkActivationResult fireRefinement(const NetworkActivationFrame& frame);
     virtual bool postfireRefinement();
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
@@ -105,9 +108,9 @@ protected: // could be overriden by derived classes
 	 */
 	virtual NetworkActivationResult _activate(const NetworkActivationFrame& frame);
 private:
-	List<std::string>* _inputPortNames = new List<std::string>();
-	List<std::string>* _outputPortNames = new List<std::string>();
-	Counter* _activationCounter = nullptr;
+	GenesysKernel::List<std::string>* _inputPortNames = new GenesysKernel::List<std::string>();
+	GenesysKernel::List<std::string>* _outputPortNames = new GenesysKernel::List<std::string>();
+	Plugins::Counter* _activationCounter = nullptr;
 };
 
 #endif /* DEFAULTNETWORK_H */

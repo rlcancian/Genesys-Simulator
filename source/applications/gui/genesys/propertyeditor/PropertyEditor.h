@@ -4,7 +4,8 @@
 #include <QTreeWidget>
 #include <QObject>
 
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 
 class PropertyEditor : public QTreeWidget {
 public:

@@ -52,6 +52,9 @@
 #include <set>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 QString encodePortPositions(GraphicalModelComponent* component) {

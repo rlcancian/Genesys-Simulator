@@ -7,7 +7,8 @@
 #include <QList>
 #include <QMap>
 
-class ModelDataDefinition;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 
 class DialogSelectVariable : public QDialog {
     Q_OBJECT

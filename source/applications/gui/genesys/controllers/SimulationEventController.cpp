@@ -13,6 +13,8 @@
 #include "../../../../kernel/simulator/model/ModelManager.h"
 #include "kernel/util/Util.h"
 
+using namespace GenesysKernel;
+
 #include <QAction>
 #include <QCoreApplication>
 #include <QLabel>
@@ -25,6 +27,9 @@
 #include <cmath>
 #include <string>
 #include <utility>
+
+using namespace GenesysKernel;
+
 
 namespace {
 constexpr int kSimulationProgressScale = 1000000;

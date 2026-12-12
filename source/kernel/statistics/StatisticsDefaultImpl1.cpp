@@ -16,6 +16,8 @@
 #include <limits>
 
 #include "StatisticsDefaultImpl1.h"
+
+using namespace GenesysKernel;
 #include "../TraitsKernel.h"
 //#include "Integrator_if.h"
 //#include "ProbDistribDefaultImpl1.h"
@@ -24,7 +26,7 @@
 
 StatisticsDefaultImpl1::StatisticsDefaultImpl1() {
 	// Create and own the default collector implementation used by online statistics.
-	_collector = new TraitsKernel<Model>::StatisticsCollector_CollectorImplementation();
+	_collector = new GenesysKernel::TraitsKernel<GenesysKernel::Model>::StatisticsCollector_CollectorImplementation();
 	_ownsCollector = true;
 	this->_bindCollectorHandlers(_collector);
 	this->_resetStateForCurrentCollector();

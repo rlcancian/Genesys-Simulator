@@ -14,10 +14,14 @@
 #include "plugins/components/DiscreteProcessing/Decisions/DropOff.h"
 #include "../../../../kernel/simulator/model/Model.h"
 #include "../../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "../../../data/DiscreteProcessing/Grouping/EntityGroup.h"
 #include <algorithm>
 #include <cstdlib>
 #include <vector>
+
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 
@@ -151,8 +155,8 @@ bool DropOff::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* DropOff::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DropOff>(), &DropOff::LoadInstance, &DropOff::NewInstance);
+GenesysKernel::PluginInformation* DropOff::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DropOff>(), &DropOff::LoadInstance, &DropOff::NewInstance);
 	info->setCategory("Arena/Decisions");
 	info->setMinimumOutputs(2);
 	info->setMaximumOutputs(2);

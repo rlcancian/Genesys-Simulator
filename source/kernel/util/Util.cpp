@@ -15,12 +15,11 @@
 #include <typeinfo>
 #include <map>
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 Util::identification Util::_S_lastId = 0;
 unsigned int Util::_S_indentation;
 std::map<std::string, Util::identification> Util::_S_lastIdOfType = std::map<std::string, Util::identification>();
-std::map<std::string, std::string> Util::_S_TypeOf = std::map<std::string, std::string>();
 
 void Util::IncIndent() {
 	Util::_S_indentation++;

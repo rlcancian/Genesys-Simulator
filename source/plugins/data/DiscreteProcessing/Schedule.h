@@ -84,25 +84,25 @@ public:
 	Schedule(Model* model, std::string name = "");
 	virtual ~Schedule() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // virtual
 	virtual std::string show() override;
 public:
 	std::string getExpression();
-	List<SchedulableItem*>* getSchedulableItems() const;
+	GenesysKernel::List<SchedulableItem*>* getSchedulableItems() const;
 	void setRepeatAfterLast(bool _repeatAfterLast);
 	bool isRepeatAfterLast() const;
 protected: // must be overriden 
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 	/*! This method returns all changes in the parser that are needed by plugins of this ModelDatas. When connecting a new plugin, ParserChangesInformation are used to change parser source code, whch is after compiled and dinamically linked to to simulator kernel to reflect the changes */
-	virtual ParserChangesInformation* _getParserChangesInformation() override;
+	virtual GenesysKernel::ParserChangesInformation* _getParserChangesInformation() override;
 	virtual void _initBetweenReplications() override;
-	virtual void _addSimulationControl(SimulationControl* property) override;
+	virtual void _addSimulationControl(GenesysKernel::SimulationControl* property) override;
 protected:
 	// virtual void _createInternalStatisticReporters() override;
 	// virtual void _createNonEditableDataDefinitions() override;
@@ -117,7 +117,7 @@ private:
 		bool repeatAfterLast = true;
 	} DEFAULT;
 	bool _repeatAfterLast = DEFAULT.repeatAfterLast;
-	List<SchedulableItem*>* _schedulableItems = new List<SchedulableItem*>();
+	GenesysKernel::List<SchedulableItem*>* _schedulableItems = new GenesysKernel::List<SchedulableItem*>();
 	//std::string _someString = DEFAULT.someString;
 	//unsigned int _someUint = DEFAULT.someUint;
 };

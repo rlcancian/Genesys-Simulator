@@ -54,7 +54,7 @@ void DecideConditionUndoCommand::apply(bool after) {
 			_decide->editConditionInsertAt(_edit.index, _edit.before);
 			if (_edit.removedTarget != nullptr) {
 				_decide->getConnectionManager()->insertAtPort(_edit.index,
-					new Connection{_edit.removedTarget, {_edit.removedTargetPort, {}}});
+					new GenesysKernel::Connection{_edit.removedTarget, {_edit.removedTargetPort, {}}});
 			}
 		}
 		break;
@@ -103,7 +103,7 @@ void DecideConditionUndoCommand::restoreRemovedConnection() {
 		destination->getGraphicalInputPorts().at(static_cast<int>(_edit.removedTargetPort)), 0,
 		_edit.removedTargetPort, false);
 	_decide->getConnectionManager()->insertAtPort(_edit.index,
-		new Connection{_edit.removedTarget, {_edit.removedTargetPort, {}}});
+		new GenesysKernel::Connection{_edit.removedTarget, {_edit.removedTargetPort, {}}});
 	_graphical->setOcupiedOutputPorts(_graphical->getOcupiedOutputPorts() + 1);
 	destination->setOcupiedInputPorts(destination->getOcupiedInputPorts() + 1);
 }

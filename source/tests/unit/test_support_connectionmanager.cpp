@@ -3,7 +3,7 @@
 #include "kernel/simulator/ConnectionManager.h"
 
 TEST(SupportConnectionManagerClassTest, StartsEmpty) {
-    ConnectionManager manager;
+    GenesysKernel::ConnectionManager manager;
 
     EXPECT_EQ(manager.size(), 0u);
     EXPECT_EQ(manager.getFrontConnection(), nullptr);
@@ -11,9 +11,9 @@ TEST(SupportConnectionManagerClassTest, StartsEmpty) {
 }
 
 TEST(SupportConnectionManagerClassTest, InsertCreatesConnectionAtPortZero) {
-    ConnectionManager manager;
+    GenesysKernel::ConnectionManager manager;
 
-    manager.insert(static_cast<ModelComponent*>(nullptr));
+    manager.insert(static_cast<GenesysKernel::ModelComponent*>(nullptr));
 
     EXPECT_EQ(manager.size(), 1u);
     EXPECT_NE(manager.getFrontConnection(), nullptr);
@@ -21,8 +21,8 @@ TEST(SupportConnectionManagerClassTest, InsertCreatesConnectionAtPortZero) {
 }
 
 TEST(SupportConnectionManagerClassTest, RemoveAtPortClearsInsertedConnection) {
-    ConnectionManager manager;
-    manager.insert(static_cast<ModelComponent*>(nullptr));
+    GenesysKernel::ConnectionManager manager;
+    manager.insert(static_cast<GenesysKernel::ModelComponent*>(nullptr));
 
     manager.removeAtPort(0);
 
@@ -31,10 +31,10 @@ TEST(SupportConnectionManagerClassTest, RemoveAtPortClearsInsertedConnection) {
 }
 
 TEST(SupportConnectionManagerClassTest, InsertAtPortReplacesExistingConnectionWithoutGrowingSize) {
-    ConnectionManager manager;
+    GenesysKernel::ConnectionManager manager;
     // Build two raw connections to validate replacement and ownership in the same port.
-    Connection* first = new Connection{nullptr, {0, ""}};
-    Connection* second = new Connection{nullptr, {0, ""}};
+    GenesysKernel::Connection* first = new GenesysKernel::Connection{nullptr, {0, ""}};
+    GenesysKernel::Connection* second = new GenesysKernel::Connection{nullptr, {0, ""}};
 
     manager.insertAtPort(0, first);
     manager.insertAtPort(0, second);
@@ -44,9 +44,9 @@ TEST(SupportConnectionManagerClassTest, InsertAtPortReplacesExistingConnectionWi
 }
 
 TEST(SupportConnectionManagerClassTest, RemovingUnknownConnectionKeepsStateUnchanged) {
-    ConnectionManager manager;
-    Connection* inserted = new Connection{nullptr, {0, ""}};
-    Connection* neverInserted = new Connection{nullptr, {1, ""}};
+    GenesysKernel::ConnectionManager manager;
+    GenesysKernel::Connection* inserted = new GenesysKernel::Connection{nullptr, {0, ""}};
+    GenesysKernel::Connection* neverInserted = new GenesysKernel::Connection{nullptr, {1, ""}};
 
     // Inserts one connection and validates that removing an unknown pointer keeps the existing mapping intact.
     manager.insertAtPort(0, inserted);
@@ -59,8 +59,8 @@ TEST(SupportConnectionManagerClassTest, RemovingUnknownConnectionKeepsStateUncha
 }
 
 TEST(SupportConnectionManagerClassTest, ReplaceSamePointerDoesNotChangeSize) {
-    ConnectionManager manager;
-    Connection* reused = new Connection{nullptr, {0, ""}};
+    GenesysKernel::ConnectionManager manager;
+    GenesysKernel::Connection* reused = new GenesysKernel::Connection{nullptr, {0, ""}};
 
     // Reinserts the same pointer in the same port to validate the defensive no-growth replace path.
     manager.insertAtPort(0, reused);

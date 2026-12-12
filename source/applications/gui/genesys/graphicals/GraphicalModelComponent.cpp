@@ -37,13 +37,15 @@
 #include "UtilGUI.h"
 #include "plugins/components/DiscreteProcessing/Logic/Decide.h"
 #include "kernel/simulator/model/Model.h"
+
+using namespace Plugins;
 #include <QPainter>
 #include <QRgba64>
 #include <QSet>
 #include <QDebug>
 #include <limits>
 
-GraphicalModelComponent::GraphicalModelComponent(Plugin* plugin, ModelComponent* component, QPointF position,
+GraphicalModelComponent::GraphicalModelComponent(GenesysKernel::Plugin* plugin, ModelComponent* component, QPointF position,
                                                  QColor color, QGraphicsItem* parent) : GraphicalModelDataDefinition(
 	plugin, component, position, color) {
 	//  QGraphicsObject(parent) {

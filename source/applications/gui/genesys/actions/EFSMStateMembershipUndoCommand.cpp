@@ -10,6 +10,9 @@
 #include <algorithm>
 #include <iterator>
 
+using namespace GenesysKernel;
+
+
 EFSMStateMembershipUndoCommand::EFSMStateMembershipUndoCommand(
         Model* model, EFSMNetwork* network, std::unique_ptr<FSMState> state, QUndoCommand* parent)
     : QUndoCommand(parent), _model(model), _network(network), _state(state.get()),

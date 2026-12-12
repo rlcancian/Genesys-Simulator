@@ -44,6 +44,9 @@
 #include <utility>
 #include <unordered_set>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 constexpr auto kCpnExtensionId = "modal.cpn.gui";

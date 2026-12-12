@@ -16,6 +16,8 @@
 #include <cmath>
 #include <sstream>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -110,8 +112,8 @@ ModelDataDefinition* Schedule::LoadInstance(Model* model, PersistenceRecord *fie
 	return newElement;
 }
 
-PluginInformation* Schedule::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Schedule>(), &Schedule::LoadInstance, &Schedule::NewInstance);
+GenesysKernel::PluginInformation* Schedule::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Schedule>(), &Schedule::LoadInstance, &Schedule::NewInstance);
 	info->setDescriptionHelp("Defines a repeating or finite list of expression-duration items that can be queried by simulated time.");
 	//info->setDescriptionHelp("");
 	//info->setObservation("");
@@ -222,7 +224,7 @@ ParserChangesInformation* Schedule::_getParserChangesInformation() {
 	return changes;
 }
 
-void Schedule::_addSimulationControl(SimulationControl* property) {
+void Schedule::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 	/*!
 	 * \brief Keep local control registration aligned with the base model-data contract.
 	 */

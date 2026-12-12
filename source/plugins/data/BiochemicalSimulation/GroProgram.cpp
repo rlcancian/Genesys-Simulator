@@ -11,6 +11,8 @@
 
 #include <fstream>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -130,8 +132,8 @@ std::string GroProgram::show() {
 	return ModelDataDefinition::show() + ", sourceLength=" + std::to_string(_sourceCode.size());
 }
 
-PluginInformation* GroProgram::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GroProgram>(), &GroProgram::LoadInstance,
+GenesysKernel::PluginInformation* GroProgram::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GroProgram>(), &GroProgram::LoadInstance,
 	                                                &GroProgram::NewInstance);
 	info->setCategory("Biologic/OrganicSystem");
 	info->setDescriptionHelp("Stores reusable Gro source code for biological simulation components. "
@@ -154,7 +156,7 @@ void GroProgram::setSourceCode(std::string sourceCode) {
 	_sourceCode = sourceCode;
 }
 
-void GroProgram::setSourceCodeProperty(SourceCodeString sourceCode) {
+void GroProgram::setSourceCodeProperty(GenesysKernel::SourceCodeString sourceCode) {
 	_sourceCode = sourceCode.str();
 }
 
@@ -162,8 +164,8 @@ std::string GroProgram::getSourceCode() const {
 	return _sourceCode;
 }
 
-SourceCodeString GroProgram::getSourceCodeProperty() const {
-	return SourceCodeString(_sourceCode);
+GenesysKernel::SourceCodeString GroProgram::getSourceCodeProperty() const {
+	return GenesysKernel::SourceCodeString(_sourceCode);
 }
 
 bool GroProgram::createDefaultGroProgram(const std::string& filename) {

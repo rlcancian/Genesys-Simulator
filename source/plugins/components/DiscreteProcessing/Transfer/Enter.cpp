@@ -16,6 +16,10 @@
 #include "kernel/simulator/Simulator.h"
 #include "../../../../kernel/simulator/essentialPlugins/Counter.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -129,8 +133,8 @@ void Enter::_saveInstance(PersistenceRecord *fields, bool saveDefaultValues) {
 	fields->saveField("station", text, "", saveDefaultValues);
 }
 
-PluginInformation* Enter::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Enter>(), &Enter::LoadInstance, &Enter::NewInstance);
+GenesysKernel::PluginInformation* Enter::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Enter>(), &Enter::LoadInstance, &Enter::NewInstance);
 	info->setReceiveTransfer(true);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("station.so");

@@ -20,6 +20,8 @@
 #include <map>
 #include <string>
 
+namespace GenesysKernel {
+
 typedef double valueType;
 
 /*!
@@ -153,5 +155,7 @@ private:
 	bool _proportionCalculed = false;
 	double _proportion = 0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* STATISTICSDATAFILEDEFAULTIMPL_H */

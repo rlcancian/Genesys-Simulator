@@ -18,7 +18,7 @@
 #include "Model.h"
 #include "../PluginManager.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class ModelCheckerDefaultImpl1 : public ModelChecker_if {
 public:
@@ -36,6 +36,9 @@ private:
 private:
 	Model* _model;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelCheckerDefaultImpl1;
 #endif /* MODELCHECKERDEFAULTIMPL1_H */
 

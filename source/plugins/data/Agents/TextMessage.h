@@ -14,7 +14,7 @@
 class TextMessage : public AgentMessage {
 public:
 	TextMessage(AgentNode* sender, AgentNode* receiver, std::string text)
-		: AgentMessage(Util::TypeOf<TextMessage>(), sender, receiver), _text(std::move(text)) {}
+		: AgentMessage(GenesysKernel::Util::TypeOf<TextMessage>(), sender, receiver), _text(std::move(text)) {}
 	std::string getText() const { return _text; }
 	std::string show() const override { return _text; }
 

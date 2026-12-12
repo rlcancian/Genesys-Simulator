@@ -17,10 +17,13 @@
 #include <string>
 #include <list>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+
+namespace GenesysKernel {
 
 /*!
- * Represents a scenario where a specific model (defined my ModelFilename) will be simulated. To each scenario will be associated a set of SimulationControl and SimulationResponse, and their values are set to the scenario by the ProcessAnalyser.
+ * Represents a scenario where a specific model (defined my ModelFilename) will be simulated. To each scenario will be associated a set of GenesysKernel::SimulationControl and GenesysKernel::SimulationResponse, and their values are set to the scenario by the ProcessAnalyser.
  */
 /**
  * @brief Represents a candidate simulation scenario within the unfinished experiment layer.
@@ -68,5 +71,10 @@ private:
 	// @ToDo: (importante): Define initialization and ownership rules for response values.
 	std::list<std::pair<std::string, double>*>* _responseValues = new std::list<std::pair<std::string, double>*>(); /*!< stored values of the results returned by simulation <name of response, value returned>*/
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::SimulationScenario;
 
 #endif /* SIMULATIONSCENARIO_H */

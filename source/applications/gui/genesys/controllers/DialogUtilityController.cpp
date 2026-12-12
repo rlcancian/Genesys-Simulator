@@ -91,6 +91,9 @@
 #include <numeric>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 struct DataSummary {
     int count = 0;
@@ -226,7 +229,7 @@ static QString parserGrammarSummary() {
         "- precedence flows from logical OR down to XOR, AND/NAND, NOT, relational operators, addition/subtraction, multiplication/division, power, unary signs, and primary values.\n"
         "- primary values include numbers, parenthesized expressions, functions, attributes, variables, formulas, simulation responses, and simulation controls.\n"
         "- commands currently include if(...) and a limited for...to...do assignment form.\n"
-        "- parser symbols that depend on model context are resolved through the current ModelDataManager, SimulationResponse list, and SimulationControl list.\n\n"
+        "- parser symbols that depend on model context are resolved through the current ModelDataManager, GenesysKernel::SimulationResponse list, and GenesysKernel::SimulationControl list.\n\n"
         "DOT export:\n"
         "The DOT text in this tab is a simplified graph generated from the grammar structure. A future build step can ask Bison to emit an automaton report/DOT and load it here.");
 }

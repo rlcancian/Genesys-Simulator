@@ -23,6 +23,8 @@
 #include <list>
 #include <utility>
 
+using namespace Plugins;
+
 namespace {
 
 template <typename MapType>

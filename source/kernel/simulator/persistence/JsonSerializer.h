@@ -7,6 +7,8 @@
 #include "Serializer.h"
 #include "../model/Model.h"
 
+namespace GenesysKernel {
+
 class JsonSerializer : public Serializer {
 public:
 	explicit JsonSerializer(Model *model);
@@ -28,5 +30,7 @@ private:
 	{
 	};
 };
+
+} // namespace GenesysKernel
 
 #endif // JSONSERIALIZER_H

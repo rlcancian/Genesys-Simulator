@@ -8,6 +8,8 @@
 
 #include "../Simulator.h"
 
+using namespace GenesysKernel;
+
 
 namespace {
 

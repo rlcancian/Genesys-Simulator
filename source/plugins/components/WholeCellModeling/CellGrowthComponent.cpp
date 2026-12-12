@@ -3,6 +3,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/ConnectionManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &CellGrowthComponent::GetPluginInformation;
@@ -56,8 +58,8 @@ CellGrowthComponent::CellGrowthComponent(Model* model, std::string name)
 	_addSimulationControl(propDeltaT);
 }
 
-PluginInformation* CellGrowthComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<CellGrowthComponent>(), &CellGrowthComponent::LoadInstance, &CellGrowthComponent::NewInstance);
+GenesysKernel::PluginInformation* CellGrowthComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<CellGrowthComponent>(), &CellGrowthComponent::LoadInstance, &CellGrowthComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

@@ -9,7 +9,8 @@
 class EFSMNetwork;
 class EFSMTransition;
 class FSMState;
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 class EFSMStateMembershipUndoCommand final : public QUndoCommand {
 public:

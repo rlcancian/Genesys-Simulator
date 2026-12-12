@@ -10,6 +10,8 @@
 #include "../../../kernel/simulator/PluginManager.h"
 #include "../../../kernel/simulator/Simulator.h"
 #include "../../../kernel/simulator/essentialPlugins/Attribute.h"
+
+using namespace Plugins;
 #include "plugins/data/ModalModel/DefaultNetwork.h"
 #include "plugins/data/ModalModel/GraphNetwork.h"
 #include "plugins/data/ModalModel/NetworkActivation.h"
@@ -20,6 +22,8 @@
 #include <utility>
 #include <memory>
 #include "kernel/simulator/model/ModelDataManager.h"
+
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -33,11 +37,11 @@ constexpr const char* kNetworkAssociationKey = "ModalModelDefault.Network";
 
 using ModalModelNetworkControlBase = SimulationControlGenericClass<DefaultNetwork*, Model*, DefaultNetwork>;
 
-class ModalModelBindingPropertyControl final : public SimulationControl {
+class ModalModelBindingPropertyControl final : public GenesysKernel::SimulationControl {
 public:
 	ModalModelBindingPropertyControl(ModalModel* adapter, bool output, unsigned int port,
 	                                 const std::string& portName)
-		: SimulationControl(Util::TypeOf<ModalModel>(), adapter->getName(), "", "", false, false, false),
+		: GenesysKernel::SimulationControl(Util::TypeOf<ModalModel>(), adapter->getName(), "", "", false, false, false),
 		  _adapter(adapter), _output(output), _port(port) {
 		_propertyType = Util::TypeOf<std::string>();
 		setPort(port, portName, true);
@@ -119,20 +123,20 @@ public:
 	bool supportsReferenceRemoval() const override { return true; }
 	bool supportsReferenceChildEditing() const override { return true; }
 
-	List<SimulationControl*>* getChildSimulationControls(int index = 0) override {
+	List<GenesysKernel::SimulationControl*>* getChildSimulationControls(int index = 0) override {
 		(void)index;
 		DefaultNetwork* network = _getter();
 		if (network == nullptr) return nullptr;
 		_children.clear();
 		if (network->getSimulationControls() != nullptr) {
-			for (SimulationControl* control : *network->getSimulationControls()->list()) {
+			for (GenesysKernel::SimulationControl* control : *network->getSimulationControls()->list()) {
 				_children.insert(control);
 			}
 		}
 		if (_capabilityControl != nullptr && !_capabilityControl->getValue().empty()) {
 			_children.insert(_capabilityControl.get());
 		}
-		for (SimulationControl* control : _adapter->getNetworkBindingControls()) {
+		for (GenesysKernel::SimulationControl* control : _adapter->getNetworkBindingControls()) {
 			if (control != nullptr) _children.insert(control);
 		}
 		return &_children;
@@ -166,8 +170,8 @@ private:
 	ModalModel* _adapter;
 	GetterGeneric<DefaultNetwork*> _getter;
 	SetterGeneric<DefaultNetwork*> _setter;
-	List<SimulationControl*> _children;
-	std::unique_ptr<SimulationControl> _capabilityControl;
+	List<GenesysKernel::SimulationControl*> _children;
+	std::unique_ptr<GenesysKernel::SimulationControl> _capabilityControl;
 };
 
 std::string networkChoice(DefaultNetwork* network) {
@@ -226,8 +230,8 @@ std::string ModalModel::show() {
 	       ", network=\"" + (_network != nullptr ? _network->getName() : _networkName) + "\"";
 }
 
-PluginInformation* ModalModel::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<ModalModel>(), &ModalModel::LoadInstance,
+GenesysKernel::PluginInformation* ModalModel::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<ModalModel>(), &ModalModel::LoadInstance,
 	                                                &ModalModel::NewInstance);
 	info->setCategory("ModalModel");
 	info->setMaximumOutputs(2);
@@ -268,7 +272,7 @@ int ModalModel::getDynamicOutputPortCount() const {
 	return _network == nullptr ? 0 : static_cast<int>(_network->getNumOutputPorts());
 }
 
-const std::vector<SimulationControl*>& ModalModel::getNetworkBindingControls() const {
+const std::vector<GenesysKernel::SimulationControl*>& ModalModel::getNetworkBindingControls() const {
 	return _networkBindingControls;
 }
 
@@ -387,7 +391,7 @@ void ModalModel::_rebuildNetworkBindingControls() {
 	_networkBindingControls.clear();
 	const unsigned int inputCount = _network != nullptr ? _network->getNumInputPorts() : 0;
 	const unsigned int outputCount = _network != nullptr ? _network->getNumOutputPorts() : 0;
-	auto update = [this](std::vector<SimulationControl*>& controls, bool output, unsigned int count) {
+	auto update = [this](std::vector<GenesysKernel::SimulationControl*>& controls, bool output, unsigned int count) {
 		for (unsigned int port = 0; port < count; ++port) {
 			if (controls.size() <= port) {
 				auto* control = new ModalModelBindingPropertyControl(

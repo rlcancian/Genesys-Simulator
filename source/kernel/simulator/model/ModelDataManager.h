@@ -20,7 +20,7 @@
 #include "../../util/List.h"
 #include "ModelDataDefinition.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 class Model;
 
 /*!
@@ -151,5 +151,8 @@ private:
 	Model* _parentModel;
 	bool _hasChanged = false;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelDataManager;
 #endif /* ELEMENTMANAGER_H */

@@ -35,6 +35,9 @@
 #include <QUndoCommand>
 #include <QUndoStack>
 
+using namespace GenesysKernel;
+
+
 // Bind Phase 9 dependencies required to preserve existing edit command behavior.
 EditCommandController::EditCommandController(Simulator* simulator,
                                              ModelGraphicsView* graphicsView,

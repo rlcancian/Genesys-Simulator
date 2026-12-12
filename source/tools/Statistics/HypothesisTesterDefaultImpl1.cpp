@@ -14,12 +14,15 @@
 #include "ProbabilityDistribution.h"
 #include "tools/Continuous/SolverDefaultImpl1.h"
 #include "kernel/statistics/StatisticsDataFile_if.h"
+#include "kernel/statistics/CollectorDatafile_if.h"
 #include "kernel/TraitsKernel.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
 #include <memory>
 #include <stdexcept>
+
+using namespace GenesysKernel;
 
 namespace {
 
@@ -212,13 +215,13 @@ HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::varianceRa
 // confidence intervals based on datafile
 
 HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::averageConfidenceInterval(std::string sampleDataFilename, double confidenceLevel) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	return averageConfidenceInterval(stat->average(), stat->stddeviation(), stat->numElements(), confidenceLevel);
 }
 
 HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::proportionConfidenceInterval(std::string sampleDataFilename, checkProportionFunction function, double confidenceLevel) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	unsigned long count = 0;
 	double value;
@@ -232,7 +235,7 @@ HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::proportion
 }
 
 HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::proportionConfidenceInterval(std::string sampleDataFilename, checkProportionFunction function, double N, double confidenceLevel) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	unsigned long count = 0;
 	for (unsigned long i = 0; i < stat->numElements(); i++) {
@@ -246,7 +249,7 @@ HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::proportion
 }
 
 HypothesisTester_if::ConfidenceInterval HypothesisTesterDefaultImpl1::varianceConfidenceInterval(std::string sampleDataFilename, double confidenceLevel) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	return varianceConfidenceInterval(stat->variance(), stat->numElements(), confidenceLevel);
 }
@@ -460,13 +463,13 @@ HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testVariance(doubl
 // one population based on datafile
 
 HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testAverage(std::string sampleDataFilename, double avgSample, double confidenceLevel, HypothesisTester_if::H1Comparition comp) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	return testAverage(avgSample, stat->stddeviation(), stat->numElements(), stat->average(), confidenceLevel, comp);
 }
 
 HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testProportion(std::string sampleDataFilename, checkProportionFunction function, double proptest, double confidenceLevel, HypothesisTester_if::H1Comparition comp) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	unsigned long count = 0;
 	for (unsigned long i = 0; i < stat->numElements(); i++) {
@@ -480,23 +483,23 @@ HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testProportion(std
 }
 
 HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testVariance(std::string sampleDataFilename, double vartest, double confidenceLevel, HypothesisTester_if::H1Comparition comp) {
-	auto stat = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto stat = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (stat->getCollector())->setDataFilename(sampleDataFilename);
 	return testVariance(stat->variance(), stat->numElements(), vartest, confidenceLevel, comp);
 }
 // two populations based on datafile
 
 HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testAverage(std::string firstSampleDataFilename, std::string secondSampleDataFilename, double confidenceLevel, HypothesisTester_if::H1Comparition comp) {
-	auto first = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
-	auto second = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto first = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
+	auto second = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (first->getCollector())->setDataFilename(firstSampleDataFilename);
 	static_cast<CollectorDatafile_if*> (second->getCollector())->setDataFilename(secondSampleDataFilename);
 	return testAverage(first->average(), first->stddeviation(), first->numElements(), second->average(), second->stddeviation(), second->numElements(), confidenceLevel, comp);
 }
 
 HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testProportion(std::string firstSampleDataFilename, std::string secondSampleDataFilename, checkProportionFunction function, double confidenceLevel, HypothesisTester_if::H1Comparition comp) {
-	auto first = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
-	auto second = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto first = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
+	auto second = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (first->getCollector())->setDataFilename(firstSampleDataFilename);
 	static_cast<CollectorDatafile_if*> (second->getCollector())->setDataFilename(secondSampleDataFilename);
 	unsigned long firstCount = 0;
@@ -519,8 +522,8 @@ HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testProportion(std
 }
 
 HypothesisTester_if::TestResult HypothesisTesterDefaultImpl1::testVariance(std::string firstSampleDataFilename, std::string secondSampleDataFilename, double confidenceLevel, HypothesisTester_if::H1Comparition comp) {
-	auto first = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
-	auto second = std::make_unique<TraitsKernel<StatisticsDatafile_if>::Implementation>();
+	auto first = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
+	auto second = std::make_unique<GenesysKernel::TraitsKernel<GenesysKernel::StatisticsDatafile_if>::Implementation>();
 	static_cast<CollectorDatafile_if*> (first->getCollector())->setDataFilename(firstSampleDataFilename);
 	static_cast<CollectorDatafile_if*> (second->getCollector())->setDataFilename(secondSampleDataFilename);
 	return testVariance(first->variance(), first->numElements(), second->variance(), second->numElements(), confidenceLevel, comp);

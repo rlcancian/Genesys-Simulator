@@ -3,6 +3,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &TemplateDataDefinition::GetPluginInformation;
@@ -36,8 +38,8 @@ std::string TemplateDataDefinition::show() {
 }
 
 /** Returns plugin metadata plus factories used for loading and creating instances. */
-PluginInformation* TemplateDataDefinition::GetPluginInformation() {
-	auto* info = new PluginInformation(Util::TypeOf<TemplateDataDefinition>(),
+GenesysKernel::PluginInformation* TemplateDataDefinition::GetPluginInformation() {
+	auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<TemplateDataDefinition>(),
 	                                  &TemplateDataDefinition::LoadInstance,
 	                                  &TemplateDataDefinition::NewInstance);
 	info->setCategory("Template");

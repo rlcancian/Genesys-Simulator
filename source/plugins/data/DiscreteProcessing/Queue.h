@@ -105,8 +105,8 @@ public:
 public:
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	void insertElement(Waiting* modeldatum);
@@ -121,17 +121,17 @@ public:
 	void setOrderRuleInt(int orderRule);
 	int getOrderRuleInt() const;
 public: // to implement SIMAN functions
-	double sumAttributesFromWaiting(Util::identification attributeID); // use to implement SIMAN SAQUE function
-	double getAttributeFromWaitingRank(unsigned int rank, Util::identification attributeID);
+	double sumAttributesFromWaiting(GenesysKernel::Util::identification attributeID); // use to implement SIMAN SAQUE function
+	double getAttributeFromWaitingRank(unsigned int rank, GenesysKernel::Util::identification attributeID);
 	//public:
 	//	void initBetweenReplications();
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
-	virtual ParserChangesInformation* _getParserChangesInformation() override;
+	virtual GenesysKernel::ParserChangesInformation* _getParserChangesInformation() override;
 protected:
 	virtual void _createInternalStatisticReporters() override;
 	// virtual void _createNonEditableDataDefinitions() override;
@@ -142,7 +142,7 @@ private:
 	void _initCStats();
 	void _configureListComparator();
 private:
-	List<Waiting*>* _list = new List<Waiting*>();
+	GenesysKernel::List<Waiting*>* _list = new GenesysKernel::List<Waiting*>();
 	double _lastTimeNumberInQueueChanged = 0.0;
 	unsigned long long _nextArrivalOrder = 0;
 private: //1::1
@@ -154,8 +154,8 @@ private: //1::1
 	OrderRule _orderRule = DEFAULT.orderRule;
 	std::string _attributeName = DEFAULT.attributeName;
 private: // inner internal elements
-	StatisticsCollector* _cstatNumberInQueue = nullptr;
-	StatisticsCollector* _cstatTimeInQueue = nullptr;
+	Plugins::StatisticsCollector* _cstatNumberInQueue = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeInQueue = nullptr;
 };
 
 #endif /* QUEUE_H */

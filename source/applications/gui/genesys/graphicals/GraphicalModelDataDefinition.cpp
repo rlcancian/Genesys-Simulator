@@ -12,7 +12,7 @@
 
 #include <QRgba64>
 
-GraphicalModelDataDefinition::GraphicalModelDataDefinition(Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color, QGraphicsItem *parent)
+GraphicalModelDataDefinition::GraphicalModelDataDefinition(GenesysKernel::Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color, QGraphicsItem *parent)
 	:  QGraphicsObject(parent) {
 	_element = element;
 	_color = color;

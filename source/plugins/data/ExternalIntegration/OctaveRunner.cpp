@@ -22,6 +22,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -126,12 +128,12 @@ OctaveRunner::OctaveRunner(Model* model, std::string name)
 			std::bind(&OctaveRunner::getWorkingDirectory, this), std::bind(&OctaveRunner::setWorkingDirectory, this, std::placeholders::_1),
 			Util::TypeOf<OctaveRunner>(), getName(), "WorkingDirectory", "");
 	SimulationControlSourceCodeString* propPreludeScript = new SimulationControlSourceCodeString(
-			[this]() { return SourceCodeString(getPreludeScript()); },
-			[this](SourceCodeString value) { setPreludeScript(value.str()); },
+			[this]() { return GenesysKernel::SourceCodeString(getPreludeScript()); },
+			[this](GenesysKernel::SourceCodeString value) { setPreludeScript(value.str()); },
 			Util::TypeOf<OctaveRunner>(), getName(), "PreludeScript", "");
 	SimulationControlSourceCodeString* propCommand = new SimulationControlSourceCodeString(
-			[this]() { return SourceCodeString(getCommand()); },
-			[this](SourceCodeString value) { setCommand(value.str()); },
+			[this]() { return GenesysKernel::SourceCodeString(getCommand()); },
+			[this](GenesysKernel::SourceCodeString value) { setCommand(value.str()); },
 			Util::TypeOf<OctaveRunner>(), getName(), "Command", "");
 	SimulationControlGeneric<std::string>* propLastStatus = new SimulationControlGeneric<std::string>(
 			std::bind(&OctaveRunner::getLastStatus, this), std::bind(&OctaveRunner::setLastStatus, this, std::placeholders::_1),
@@ -180,8 +182,8 @@ OctaveRunner::OctaveRunner(Model* model, std::string name)
 	_addSimulationControl(propLastResponseFilename);
 }
 
-PluginInformation* OctaveRunner::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<OctaveRunner>(), &OctaveRunner::LoadInstance, &OctaveRunner::NewInstance);
+GenesysKernel::PluginInformation* OctaveRunner::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<OctaveRunner>(), &OctaveRunner::LoadInstance, &OctaveRunner::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->setDescriptionHelp("Executes Octave code through Rscript. The runner writes the configured prelude and command into a temporary .Octave script, runs Rscript --vanilla, captures stdout/stderr and stores status, exit code and response payload in the model data definition.");
 	info->setObservation("First Octave integration runner. It executes local Octave scripts through Rscript and does not require additional Octave packages.");

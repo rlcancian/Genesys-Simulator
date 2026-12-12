@@ -20,6 +20,9 @@
 #include <string>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 QString formatStoichiometry(double value) {

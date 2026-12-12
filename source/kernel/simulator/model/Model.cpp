@@ -32,7 +32,8 @@
 #include "../essentialPlugins/StatisticsCollector.h"
 //#include "Access.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
+using namespace Plugins;
 
 bool EventCompare(const Event* a, const Event* b) {
     return a->getTime() < b->getTime();
@@ -115,8 +116,8 @@ Model::Model(Simulator* simulator, unsigned int level) {
     _parentSimulator = simulator; // a simulator is the "parent" of a model
     _level = level;
     // for process analyser (create this lists before other component add any contyrol or response
-    _responses = new List<SimulationResponse*>();
-    _controls = new List<SimulationControl*>();
+    _responses = new List<GenesysKernel::SimulationResponse*>();
+    _controls = new List<GenesysKernel::SimulationControl*>();
     // 1:1 associations (no Traits)
     _traceManager = simulator->getTraceManager();
     // every model starts with the same tracer, unless a specific one is set
@@ -127,9 +128,9 @@ Model::Model(Simulator* simulator, unsigned int level) {
     _componentManager = new ModelComponentManager(this);
     _simulation = new ModelSimulation(this);
     // 1:1 associations (Traits)
-    _parser = new TraitsKernel<Parser_if>::Implementation(this, new TraitsKernel<Sampler_if>::Implementation());
-    _modelChecker = new TraitsKernel<ModelChecker_if>::Implementation(this);
-    _modelPersistence = new TraitsKernel<Persistence_if>::Implementation(this);
+    _parser = new GenesysKernel::TraitsKernel<GenesysKernel::Parser_if>::Implementation(this, new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation());
+    _modelChecker = new GenesysKernel::TraitsKernel<GenesysKernel::ModelChecker_if>::Implementation(this);
+    _modelPersistence = new GenesysKernel::TraitsKernel<GenesysKernel::Persistence_if>::Implementation(this);
     // 1:n associations
     _futureEvents = new List<Event*>(); // The future events list must be chronologicaly sorted
     //_events->setSortFunc(&EventCompare); // It works too
@@ -150,18 +151,18 @@ Model::Model(Simulator* simulator, unsigned int level) {
     controls->insert(control);
      */
     /*
-    _controls->insert(new SimulationControl("ModelSimulation", "ReplicationLength",
+    _controls->insert(new GenesysKernel::SimulationControl("ModelSimulation", "ReplicationLength",
             DefineGetterMember<ModelSimulation>(this->_simulation, &ModelSimulation::getReplicationLength),
             DefineSetterMember<ModelSimulation>(this->_simulation, &ModelSimulation::setReplicationLength)) );
-    _controls->insert(new SimulationControl("ModelSimulation", "WarmupPeriod",
+    _controls->insert(new GenesysKernel::SimulationControl("ModelSimulation", "WarmupPeriod",
             DefineGetterMember<ModelSimulation>(this->_simulation, &ModelSimulation::getWarmUpPeriod),
             DefineSetterMember<ModelSimulation>(this->_simulation, &ModelSimulation::setWarmUpPeriod)) );
      */
     //for NEW process analyser
 
     // insert NEW controls
-    //_responsesNew = new List<SimulationResponse*>();
-    //_controlsNew = new List<SimulationControl*>();
+    //_responsesNew = new List<GenesysKernel::SimulationResponse*>();
+    //_controlsNew = new List<GenesysKernel::SimulationControl*>();
     /*
     _controls->insert(new PropertyT<unsigned int>("ModelSimulation", "NumberOfReplications",
             DefineGetter<ModelSimulation, unsigned int>(this->_simulation, &ModelSimulation::getNumberOfReplications),
@@ -533,7 +534,7 @@ void Model::_showComponents() const {
 void Model::_showSimulationControls() const {
     getTracer()->trace("Simulation Controls:", TraceManager::Level::L2_results);
     Util::IncIndent();
-    for (SimulationControl* control : *_controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *_controls->list()) {
         getTracer()->trace(control->show(), TraceManager::Level::L2_results); ////
     }
     Util::DecIndent();
@@ -542,7 +543,7 @@ void Model::_showSimulationControls() const {
 void Model::_showSimulationResponses() const {
     getTracer()->trace("Simulation Responses:", TraceManager::Level::L2_results);
     Util::IncIndent();
-    for (SimulationResponse* response : *_responses->list()) {
+    for (GenesysKernel::SimulationResponse* response : *_responses->list()) {
         getTracer()->trace(response->show(), TraceManager::Level::L2_results); ////
     }
     Util::DecIndent();
@@ -780,11 +781,11 @@ void Model::_clearOrphanedDataDefinitions() {
     Util::DecIndent();
 }
 
-List<SimulationControl*>* Model::getControls() const {
+List<GenesysKernel::SimulationControl*>* Model::getControls() const {
     return _controls;
 }
 
-List<SimulationResponse*>* Model::getResponses() const {
+List<GenesysKernel::SimulationResponse*>* Model::getResponses() const {
     return _responses;
 }
 

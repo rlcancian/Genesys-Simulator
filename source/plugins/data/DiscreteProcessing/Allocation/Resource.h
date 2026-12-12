@@ -79,8 +79,8 @@ public:
 public:
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	bool seize(unsigned int quantity, double priority = 0);
@@ -108,8 +108,8 @@ public: // g&s
 	unsigned int getNumberBusy() const;
 
 protected: // protected must override
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // protected could override
 	virtual bool _check(std::string& errorMessage) override;
 	// virtual void _createInternalAndAttachedData() override;
@@ -124,7 +124,7 @@ protected:
 
 private: //methods
 	void _notifyReleaseEventHandlers(); //!< Notify observer classes that some of the resource capacity has been released. It is useful for allocation components (such as Seize) to know when an entity waiting into a queue can try to seize the resource again
-	void _onReplicationEnd(SimulationEvent* se); //!< Nofified whe replication ended to update cstats based on final replication length
+	void _onReplicationEnd(GenesysKernel::SimulationEvent* se); //!< Nofified whe replication ended to update cstats based on final replication length
 	void _fail();
 	void _active();
 	void _checkFailByCount();
@@ -160,22 +160,22 @@ private: // only gets
 private: // not gets nor sets
 	unsigned int _originalCapacity; // used for failing purposes, when _capacity changes to 0
 private: //1::n
-	List<SortedResourceEventHandler*>* _resourceEventHandlers = new List<SortedResourceEventHandler*>();
-	List<Failure*>* _failures = new List<Failure*>();
+	GenesysKernel::List<SortedResourceEventHandler*>* _resourceEventHandlers = new GenesysKernel::List<SortedResourceEventHandler*>();
+	GenesysKernel::List<Failure*>* _failures = new GenesysKernel::List<Failure*>();
 private: // attached elements
 	Schedule* _capacitySchedule = nullptr;
 private: // internal elements
-	StatisticsCollector* _cstatTimeSeized = nullptr;
-	StatisticsCollector* _cstatTimeFailed = nullptr;
-	StatisticsCollector* _cstatProportionSeized = nullptr;
-	StatisticsCollector* _cstatCapacityUtilization = nullptr;
-	Counter* _counterTotalTimeSeized = nullptr;
-	Counter* _counterTotalTimeFailed = nullptr;
-	Counter* _counterNumSeizes = nullptr;
-	Counter* _counterNumReleases = nullptr;
-	Counter* _counterTotalCostPerUse = nullptr;
-	Counter* _counterTotalCostBusy = nullptr;
-	Counter* _counterTotalCostIdle = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeSeized = nullptr;
+	Plugins::StatisticsCollector* _cstatTimeFailed = nullptr;
+	Plugins::StatisticsCollector* _cstatProportionSeized = nullptr;
+	Plugins::StatisticsCollector* _cstatCapacityUtilization = nullptr;
+	Plugins::Counter* _counterTotalTimeSeized = nullptr;
+	Plugins::Counter* _counterTotalTimeFailed = nullptr;
+	Plugins::Counter* _counterNumSeizes = nullptr;
+	Plugins::Counter* _counterNumReleases = nullptr;
+	Plugins::Counter* _counterTotalCostPerUse = nullptr;
+	Plugins::Counter* _counterTotalCostBusy = nullptr;
+	Plugins::Counter* _counterTotalCostIdle = nullptr;
 };
 
 #endif /* RESOURCE_H */

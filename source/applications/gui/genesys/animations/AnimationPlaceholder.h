@@ -8,7 +8,8 @@
 #include <QString>
 #include <limits>
 
-class Model;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 class AnimationPlaceholder : public QGraphicsRectItem {
 public:

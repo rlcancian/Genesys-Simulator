@@ -13,6 +13,8 @@
 #include "plugins/components/DiscreteProcessing/Transfer/PickableStationItem.h"
 #include "kernel/simulator/Simulator.h"
 
+using namespace GenesysKernel;
+
 PickableStationItem::PickableStationItem(Model* model, std::string stationName, std::string queueName, std::string resourceName) {
     ModelDataDefinition* station = model->getDataManager()->getDataDefinition(Util::TypeOf<Station>(), stationName);
     ModelDataDefinition* resource = model->getDataManager()->getDataDefinition(Util::TypeOf<Resource>(), resourceName);
@@ -110,10 +112,10 @@ void PickableStationItem::setStation(Station* _station) {
     this->_station = _station;
 }
 
-void PickableStationItem::_addSimulationControl(SimulationControl* control) {
+void PickableStationItem::_addSimulationControl(GenesysKernel::SimulationControl* control) {
     _simulationControls->insert(control);
 }
 
-List<SimulationControl*>* PickableStationItem::getSimulationControls() const {
+List<GenesysKernel::SimulationControl*>* PickableStationItem::getSimulationControls() const {
     return _simulationControls;
 }

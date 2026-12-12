@@ -15,6 +15,8 @@
 #include <sstream>
 #include <unordered_map>
 
+using namespace GenesysKernel;
+
 namespace {
 
 std::string doubleToPersistentString(double value) {
@@ -75,7 +77,7 @@ MarkovChainNetwork::MarkovChainNetwork(Model* model, std::string name)
 	: DefaultNetwork(model, name, Util::TypeOf<MarkovChainNetwork>()) {
 	addInputPort("step");
 	addOutputPort("state");
-	_sampler = new TraitsKernel<Sampler_if>::Implementation();
+	_sampler = new GenesysKernel::TraitsKernel<GenesysKernel::Sampler_if>::Implementation();
 }
 
 MarkovChainNetwork::~MarkovChainNetwork() {
@@ -92,8 +94,8 @@ ModelDataDefinition* MarkovChainNetwork::NewInstance(Model* model, std::string n
 	return new MarkovChainNetwork(model, name);
 }
 
-PluginInformation* MarkovChainNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MarkovChainNetwork>(), &MarkovChainNetwork::LoadInstance, &MarkovChainNetwork::NewInstance);
+GenesysKernel::PluginInformation* MarkovChainNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MarkovChainNetwork>(), &MarkovChainNetwork::LoadInstance, &MarkovChainNetwork::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DefaultNetwork>());
 	info->setDescriptionHelp("Finite time-homogeneous DTMC network. One activation samples exactly one transition from the current state.");

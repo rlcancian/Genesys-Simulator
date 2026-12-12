@@ -18,7 +18,7 @@
 #include <map>
 #include "../util/List.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class ModelComponent;
 
@@ -169,5 +169,6 @@ private:
 	unsigned int _minOutputConnections = 0;
 	unsigned int _maxOutputConnections = 0;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* CONNECTIONMANAGER_H */

@@ -66,6 +66,8 @@
 {
 # include "Genesys++-driver.h"
 # include <exception>
+using namespace GenesysKernel;
+using namespace Plugins;
 
 namespace {
 
@@ -79,11 +81,11 @@ void failProbFunction(genesyspp_driver& driver, const std::string& message) {
 }
 
 std::string parserIndexPart(double value) {
-	return SparseValueStore::makeIndexKey(std::vector<unsigned int>{static_cast<unsigned int>(value)});
+	return GenesysKernel::SparseValueStore::makeIndexKey(std::vector<unsigned int>{static_cast<unsigned int>(value)});
 }
 
 std::string appendParserIndex(const std::string& currentKey, double value) {
-	return SparseValueStore::appendIndexKeyFromDouble(currentKey, value);
+	return GenesysKernel::SparseValueStore::appendIndexKeyFromDouble(currentKey, value);
 }
 
 void copyAttributeStore(genesyspp_driver& driver, const obj_t& destination, const obj_t& source) {

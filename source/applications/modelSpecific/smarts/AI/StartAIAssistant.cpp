@@ -6,6 +6,7 @@
 
 
 #include "kernel/simulator/Simulator.h"
+#include "kernel/util/Util.h"
 
 #include "plugins/components/AI/AIAssistant.h"
 #include "plugins/components/DiscreteProcessing/Allocation/Delay.h"
@@ -39,7 +40,7 @@ int StartAIAssistant::main(int argc, char** argv) {
 
     Create* create = plugins->newInstance<Create>(model, "CreateOrders");
     create->setEntityTypeName("Order");
-    create->setTimeBetweenCreationsExpression("unif(1,3)", Util::TimeUnit::second);
+    create->setTimeBetweenCreationsExpression("unif(1,3)", GenesysKernel::Util::TimeUnit::second);
     create->setFirstCreation(0.0);
     create->setEntitiesPerCreation(1);
     create->setMaxCreations(6);
@@ -57,12 +58,12 @@ int StartAIAssistant::main(int argc, char** argv) {
     Seize* seize = plugins->newInstance<Seize>(model, "HoldResource");
     seize->setQueueableItem(new QueueableItem(queue));
     seize->addRequest(new SeizableItem(resource, "1"));
-    seize->setAllocationType(Util::AllocationType::Transfer);
+    seize->setAllocationType(GenesysKernel::Util::AllocationType::Transfer);
     seize->setPriorityExpression("prioridade");
 
     Delay* preAiDelay = plugins->newInstance<Delay>(model, "PreAIHold");
     preAiDelay->setDelayExpression("tempo_processamento / 2");
-    preAiDelay->setDelayTimeUnit(Util::TimeUnit::second);
+    preAiDelay->setDelayTimeUnit(GenesysKernel::Util::TimeUnit::second);
 
     AISupport* support = plugins->newInstance<AISupport>(model, "AISupport_1");
     support->setProvider(envOr("GENESYS_AI_PROVIDER", "Local"));
@@ -97,14 +98,14 @@ int StartAIAssistant::main(int argc, char** argv) {
 
     Delay* factoryDelay = plugins->newInstance<Delay>(model, "FactoryDelay");
     factoryDelay->setDelayExpression("tempo_processamento");
-    factoryDelay->setDelayTimeUnit(Util::TimeUnit::second);
+    factoryDelay->setDelayTimeUnit(GenesysKernel::Util::TimeUnit::second);
     Release* factoryRelease = plugins->newInstance<Release>(model, "FactoryRelease");
     factoryRelease->addReleaseRequests(new SeizableItem(resource, "1"));
     Dispose* factoryDispose = plugins->newInstance<Dispose>(model, "FactoryDispose");
 
     Delay* depotDelay = plugins->newInstance<Delay>(model, "DepotDelay");
     depotDelay->setDelayExpression("tempo_processamento / 3");
-    depotDelay->setDelayTimeUnit(Util::TimeUnit::second);
+    depotDelay->setDelayTimeUnit(GenesysKernel::Util::TimeUnit::second);
     Release* depotRelease = plugins->newInstance<Release>(model, "DepotRelease");
     depotRelease->addReleaseRequests(new SeizableItem(resource, "1"));
     Dispose* depotDispose = plugins->newInstance<Dispose>(model, "DepotDispose");
@@ -125,7 +126,7 @@ int StartAIAssistant::main(int argc, char** argv) {
               << ", baseUrl=" << (support->getBaseUrl().empty() ? "<default>" : support->getBaseUrl())
               << std::endl;
 
-    model->getSimulation()->setReplicationLength(30, Util::TimeUnit::second);
+    model->getSimulation()->setReplicationLength(30, GenesysKernel::Util::TimeUnit::second);
     model->getSimulation()->setNumberOfReplications(1);
     model->save("./models/StartAIAssistant.gen");
     model->getSimulation()->start();

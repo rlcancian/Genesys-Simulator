@@ -12,8 +12,8 @@ class DialogSelectCounter : public QDialog {
 public:
     explicit DialogSelectCounter(QWidget *parent = nullptr);
 
-    Counter* selectedIndex() const;
-    void setCounterItems(QList<Counter *> *counters, Counter *counter);
+    Plugins::Counter* selectedIndex() const;
+    void setCounterItems(QList<Plugins::Counter *> *counters, Plugins::Counter *counter);
 
 private slots:
     void onOkClicked();
@@ -23,7 +23,7 @@ private:
     QComboBox *comboBox;
     QPushButton *okButton;
     QPushButton *cancelButton;
-    QMap<int, Counter*> indexToCounter;
+    QMap<int, Plugins::Counter*> indexToCounter;
 };
 
 #endif // DIALOGSELECTCOUNTER_H

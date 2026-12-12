@@ -29,6 +29,9 @@
 // This include provides std::move used to store constructor callbacks.
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 // This helper keeps legacy label escaping semantics for Graphviz output.
 static std::string _escapeDotLabelText(const std::string& text) {
     std::string escaped;

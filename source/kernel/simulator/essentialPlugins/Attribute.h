@@ -24,7 +24,7 @@
 #include "../PluginInformation.h"
 #include "SparseValueStore.h"
 
-//namespace GenesysKernel {
+namespace Plugins {
 
 /*!
  * \brief Data definition declaring one named, per-entity attribute (its
@@ -49,14 +49,14 @@
 class Attribute : public ModelDataDefinition {
 public:
 	/*! \brief Creates an entity attribute definition in the model. */
-	Attribute(Model* model, std::string name = "", std::string dataDefinitionTypename = Util::TypeOf<Attribute>());
+	Attribute(Model* model, std::string name = "", std::string dataDefinitionTypename = GenesysKernel::Util::TypeOf<Attribute>());
 	/*! \brief Releases sparse initial values owned by this definition. */
 	virtual ~Attribute() override;
 public:
 	virtual std::string show() override;
 public: // public static methods
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	/*! \brief Returns the initial values serialized in bracket notation. */
@@ -78,20 +78,22 @@ public:
 	/*! \brief Returns mutable initial sparse values for compatibility with existing callers. */
 	std::map<std::string, double>* getInitialValues() const;
 	/*! \brief Returns the sparse initial value store used by this attribute. */
-	SparseValueStore* getInitialValueStore();
+	GenesysKernel::SparseValueStore* getInitialValueStore();
 	/*! \brief Returns whether the last textual initial value is syntactically valid. */
 	bool isInitialValuesTextValid() const;
 protected: //! must be overriden by derived classes
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: //! could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 private:
 	void _syncInitialValuesTextFromStore();
-	SparseValueStore* _initialValues = new SparseValueStore();
+	GenesysKernel::SparseValueStore* _initialValues = new GenesysKernel::SparseValueStore();
 	std::string _initialValuesText = "0";
 	bool _initialValuesTextValid = true;
 	std::string _initialValuesTextErrorMessage;
 };
-//namespace\\}
+
+} // namespace Plugins
+
 #endif /* ATTRIBUTE_H */

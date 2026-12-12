@@ -13,6 +13,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -53,11 +55,11 @@ RSimulator::RSimulator(Model* model, std::string name)
 			std::bind(&RSimulator::getWorkingDirectory, this), std::bind(&RSimulator::setWorkingDirectory, this, std::placeholders::_1),
 			Util::TypeOf<RSimulator>(), getName(), "WorkingDirectory", "");
 	SimulationControlSourceCodeString* propPreludeScript = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getPreludeScript()); }, [this](SourceCodeString value) { setPreludeScript(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getPreludeScript()); }, [this](GenesysKernel::SourceCodeString value) { setPreludeScript(value.str()); },
 			Util::TypeOf<RSimulator>(), getName(), "PreludeScript", "");
 	SimulationControlSourceCodeString* propCommandList = new SimulationControlSourceCodeString(
-			[this]() { return SourceCodeString(getCommandList()); },
-			[this](SourceCodeString value) { setCommandList(value.str()); },
+			[this]() { return GenesysKernel::SourceCodeString(getCommandList()); },
+			[this](GenesysKernel::SourceCodeString value) { setCommandList(value.str()); },
 			Util::TypeOf<RSimulator>(), getName(), "CommandList", "");
 
 	_parentModel->getControls()->insert(propRExecutable);
@@ -89,8 +91,8 @@ ModelComponent* RSimulator::LoadInstance(Model* model, PersistenceRecord *fields
 	return newComponent;
 }
 
-PluginInformation* RSimulator::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<RSimulator>(), &RSimulator::LoadInstance, &RSimulator::NewInstance);
+GenesysKernel::PluginInformation* RSimulator::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<RSimulator>(), &RSimulator::LoadInstance, &RSimulator::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->insertDynamicLibFileDependence("rsimulatorrunner.so");
 	info->setDescriptionHelp("Executes a sequence of R commands whenever an entity reaches the component. Commands are delegated to an internal RSimulatorRunner, which writes a temporary R script, runs Rscript --vanilla and stores stdout, stderr, status and exit code. This first component version traces the runner result and then forwards the entity.");

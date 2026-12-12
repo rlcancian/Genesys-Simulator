@@ -34,6 +34,9 @@
 #include <limits>
 #include <memory>
 
+using namespace GenesysKernel;
+
+
 EFSMNetworkEditorController::EFSMNetworkEditorController(MainWindow* host) : _host(host) {}
 
 void EFSMNetworkEditorController::createState() {

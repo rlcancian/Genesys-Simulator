@@ -21,6 +21,8 @@
 
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -125,10 +127,10 @@ RSimulatorRunner::RSimulatorRunner(Model* model, std::string name)
 			std::bind(&RSimulatorRunner::getWorkingDirectory, this), std::bind(&RSimulatorRunner::setWorkingDirectory, this, std::placeholders::_1),
 			Util::TypeOf<RSimulatorRunner>(), getName(), "WorkingDirectory", "");
 	SimulationControlSourceCodeString* propPreludeScript = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getPreludeScript()); }, [this](SourceCodeString value) { setPreludeScript(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getPreludeScript()); }, [this](GenesysKernel::SourceCodeString value) { setPreludeScript(value.str()); },
 			Util::TypeOf<RSimulatorRunner>(), getName(), "PreludeScript", "");
 	SimulationControlSourceCodeString* propCommand = new SimulationControlSourceCodeString(
-									[this]() { return SourceCodeString(getCommand()); }, [this](SourceCodeString value) { setCommand(value.str()); },
+									[this]() { return GenesysKernel::SourceCodeString(getCommand()); }, [this](GenesysKernel::SourceCodeString value) { setCommand(value.str()); },
 			Util::TypeOf<RSimulatorRunner>(), getName(), "Command", "");
 	SimulationControlGeneric<std::string>* propLastStatus = new SimulationControlGeneric<std::string>(
 			std::bind(&RSimulatorRunner::getLastStatus, this), std::bind(&RSimulatorRunner::setLastStatus, this, std::placeholders::_1),
@@ -177,8 +179,8 @@ RSimulatorRunner::RSimulatorRunner(Model* model, std::string name)
 	_addSimulationControl(propLastResponseFilename);
 }
 
-PluginInformation* RSimulatorRunner::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<RSimulatorRunner>(), &RSimulatorRunner::LoadInstance, &RSimulatorRunner::NewInstance);
+GenesysKernel::PluginInformation* RSimulatorRunner::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<RSimulatorRunner>(), &RSimulatorRunner::LoadInstance, &RSimulatorRunner::NewInstance);
 	info->setCategory("ExternalIntegration");
 	info->setDescriptionHelp("Executes R code through Rscript. The runner writes the configured prelude and command into a temporary .R script, runs Rscript --vanilla, captures stdout/stderr and stores status, exit code and response payload in the model data definition.");
 	info->setObservation("First R integration runner. It executes local R scripts through Rscript and does not require additional R packages.");

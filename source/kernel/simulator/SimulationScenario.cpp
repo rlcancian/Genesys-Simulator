@@ -15,6 +15,8 @@
 #include <algorithm>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 SimulationScenario::SimulationScenario() = default;
 
 SimulationScenario::~SimulationScenario() {

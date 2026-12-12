@@ -17,6 +17,8 @@
 #include <string>
 #include <functional>
 
+namespace GenesysKernel {
+
 /*!
  */
 typedef std::function<void(double, double) > CollectorAddValueHandler;
@@ -80,5 +82,7 @@ public:
 	/*! \brief Registers a callback triggered when the collector is cleared. */
 	virtual void setClearHandler(CollectorClearHandler clearHandler) = 0;
 };
+
+} // namespace GenesysKernel
 
 #endif /* COLLECTOR_IF_H */

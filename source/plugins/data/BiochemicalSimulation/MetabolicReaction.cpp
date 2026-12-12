@@ -6,6 +6,8 @@
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 #include "plugins/data/BiochemicalSimulation/BioSpecies.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -66,8 +68,8 @@ MetabolicReaction::MetabolicReaction(Model* model, std::string name)
 	_addSimulationControl(propGeneRule);
 }
 
-PluginInformation* MetabolicReaction::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MetabolicReaction>(), &MetabolicReaction::LoadInstance, &MetabolicReaction::NewInstance);
+GenesysKernel::PluginInformation* MetabolicReaction::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MetabolicReaction>(), &MetabolicReaction::LoadInstance, &MetabolicReaction::NewInstance);
 	info->setCategory("Biologic/Biochemical/Metabolic");
 	info->setDescriptionHelp("Metabolic reaction for constraint-based models with stoichiometry, flux bounds, and optional gene rule.");
 	return info;

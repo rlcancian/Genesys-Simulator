@@ -17,6 +17,7 @@
 
 // GEnSyS Simulator
 #include "kernel/simulator/Simulator.h"
+#include "kernel/util/Util.h"
 
 // Model Components
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
@@ -72,7 +73,7 @@ int Smart_HoldSearchRemove::main(int argc, char** argv) {
 	remove1->getConnectionManager()->insert(dispose1);
 	remove1->getConnectionManager()->insert(dispose2);
 	// set options, save and simulate
-	model->getSimulation()->setReplicationLength(10, Util::TimeUnit::second);
+	model->getSimulation()->setReplicationLength(10, GenesysKernel::Util::TimeUnit::second);
 	model->save("./models/Smart_HoldSearchRemove.gen");
 	model->check();
 	do {

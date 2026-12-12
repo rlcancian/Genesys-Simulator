@@ -14,7 +14,7 @@
 #include "TraceManager.h"
 #include "../TraitsKernel.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 std::string TraceManager::convertEnumToStr(TraceManager::Level level) {
 	switch (level) {
@@ -45,7 +45,7 @@ TraceManager::TraceManager(Simulator* simulator) {//(Model* model) {
 	_traceSimulationHandlersMethod = new List<traceSimulationListenerMethod>();
 	_traceSimulationExceptionRule = new List<void*>();
 	_errorMessages = new List<std::string>();
-	_traceLevel = TraitsKernel<Simulator>::traceLevel; // inherits the kernel trace level
+	_traceLevel = GenesysKernel::TraitsKernel<GenesysKernel::Simulator>::traceLevel; // inherits the kernel trace level
 	_shuttingDown = false;
 	_lastTimeTraceSimulation = -1.0; // an invalid time
 	_lastEntityTraceSimulation = 0;

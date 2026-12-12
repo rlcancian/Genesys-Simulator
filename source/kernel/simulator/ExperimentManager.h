@@ -21,7 +21,10 @@
 #include "SimulationExperiment.h"
 #include "../util/List.h"
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+
+namespace GenesysKernel {
 
 /**
  * @brief Manages higher-level simulation experiments.
@@ -96,5 +99,10 @@ private:
 	List<SimulationExperiment*>* _experiments = new List<SimulationExperiment*>();
 
 };
+
+} // namespace GenesysKernel
+
+// Temporary compatibility bridge during the namespace migration.
+using GenesysKernel::ExperimentManager;
 
 #endif /* EXPERIMENTMANAGER_H */

@@ -16,7 +16,7 @@
 
 #include "model/ModelComponent.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * This class is the basis for any component representing the end of a process flow, such as a Dispose.
@@ -35,6 +35,9 @@ protected:
 	virtual bool _check(std::string& errorMessage) override;
 private:
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::SinkModelComponent;
 #endif /* SINKMODELCOMPONENT_H */
 

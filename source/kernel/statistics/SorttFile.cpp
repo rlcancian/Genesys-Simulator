@@ -11,6 +11,8 @@
  */
 
 #include "SorttFile.h"
+
+using namespace GenesysKernel;
 #include <fstream>
 #include <iostream>
 #include <iomanip> 

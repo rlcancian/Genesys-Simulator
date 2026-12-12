@@ -22,6 +22,9 @@
 
 #include <string>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 QString formatParameterLine(const BioParameter* parameter) {

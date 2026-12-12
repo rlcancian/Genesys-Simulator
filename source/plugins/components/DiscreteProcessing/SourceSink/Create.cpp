@@ -17,6 +17,10 @@
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
 #include <cassert>
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -64,7 +68,7 @@ Create::Create(Model* model, std::string name) : SourceModelComponent(model, Uti
 
 	// Configure the inherited SourceModelComponent property without touching
 	// controls belonging to other model objects with the same property name.
-	for (SimulationControl* control : *getSimulationControls()->list()) {
+	for (GenesysKernel::SimulationControl* control : *getSimulationControls()->list()) {
 		if (control != nullptr && control->getName() == "TimeBetweenArrivals") {
 			control->setDynamicEnabled([this]() -> bool {
 				return this->getTimeBetweenCreationsFormula() == nullptr
@@ -136,8 +140,8 @@ void Create::_onDispatchEvent(Entity* entity, unsigned int inputPortNumber) {
 	_parentModel->sendEntityToComponent(entity, this->getConnectionManager()->getFrontConnection());
 }
 
-PluginInformation* Create::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Create>(), &Create::LoadInstance, &Create::NewInstance);
+GenesysKernel::PluginInformation* Create::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Create>(), &Create::LoadInstance, &Create::NewInstance);
 	info->setSource(true);
 	info->setMaximumInputs(0);
 	info->setMinimumInputs(0);

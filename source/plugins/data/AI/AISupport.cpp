@@ -8,6 +8,8 @@
 #include <functional>
 #include <utility>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() { return &AISupport::GetPluginInformation; }
 #endif
@@ -54,8 +56,8 @@ AISupport::AISupport(Model* model, std::string name)
     addBool("ClearHistoryBetweenReplications", std::bind(&AISupport::isClearHistoryBetweenReplications, this), std::bind(&AISupport::setClearHistoryBetweenReplications, this, std::placeholders::_1));
 }
 
-PluginInformation* AISupport::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<AISupport>(), &AISupport::LoadInstance, &AISupport::NewInstance);
+GenesysKernel::PluginInformation* AISupport::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<AISupport>(), &AISupport::LoadInstance, &AISupport::NewInstance);
     info->setCategory("AI");
     info->setDescriptionHelp("Shared AI provider configuration and conversation history for AIAssistant components. API keys are read from an environment variable and are never persisted.");
     return info;

@@ -18,7 +18,7 @@
 #include "../../util/Util.h"
 #include "../Persistence.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * ModelInfo stores basic model project information, such as the project and analyst names.
@@ -107,5 +107,8 @@ private: // with public access (get & set)
 	std::string _version = "1.0";
 	bool _hasChanged = false;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelInfo;
 #endif /* MODELINFO_H */

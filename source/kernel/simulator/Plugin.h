@@ -22,7 +22,7 @@
 #include "Persistence.h"
 #include "PluginInformation.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * A Plugin represents a dynamically linked component class (ModelComponent) or modeldatum class (ModelDataDefinition); It gives access to a ModelComponent so it can be used by the model. Classes like Create, Delay, and Dispose are examples of PlugIns.  It corresponds directly to the  "Expansible" part (the capitalized 'E') of the GenESyS acronymous
@@ -97,5 +97,6 @@ private: // read only
 private:
 	StaticGetPluginInformation _StatMethodGetInformation;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* PLUGIN_H */

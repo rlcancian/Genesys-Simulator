@@ -17,7 +17,7 @@
 #include "Sampler_if.h"
 #include <stdint.h>
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 /*!
  * \brief Default pseudo-random sampler implementation used by the kernel.
@@ -98,6 +98,7 @@ private:
 	double _lastnormal;
 };
 
+} // namespace GenesysKernel
 
 /*
  

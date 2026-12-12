@@ -28,6 +28,8 @@
 class Simulator;
 class Model;
 
+namespace GenesysKernel {
+
 /*!
  * \brief Optional policy hooks used while inserting a plugin.
  *
@@ -93,8 +95,6 @@ private:
 	std::string _message;
 	SystemDependencyCheckResult _systemDependencyResult;
 };
-
-//namespace GenesysKernel {
 
 /*!
  * \brief Manages discovery, loading, lookup and instantiation of simulation plugins.
@@ -233,5 +233,6 @@ private:
 	SystemCommandExecutor_if* _systemCommandExecutor;
 };
 
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* PLUGINMANAGER_H */

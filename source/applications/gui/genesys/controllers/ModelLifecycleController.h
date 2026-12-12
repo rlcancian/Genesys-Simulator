@@ -7,8 +7,10 @@
 class QFile;
 class QString;
 class QWidget;
-class Simulator;
-class Model;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+namespace GenesysKernel { class Model; }
+using GenesysKernel::Model;
 
 namespace Ui {
 class MainWindow;

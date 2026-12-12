@@ -15,10 +15,10 @@
 
 namespace {
 
-class CollectorSinkComponentProbe final : public ModelComponent {
+class CollectorSinkComponentProbe final : public GenesysKernel::ModelComponent {
 public:
     CollectorSinkComponentProbe(Model* model, const std::string& name)
-        : ModelComponent(model, "CollectorSinkComponentProbe", name) {}
+        : GenesysKernel::ModelComponent(model, "CollectorSinkComponentProbe", name) {}
 
     const std::vector<Entity*>& receivedEntities() const {
         return _receivedEntities;
@@ -30,12 +30,12 @@ protected:
         _receivedEntities.push_back(entity);
     }
 
-    bool _loadInstance(PersistenceRecord* fields) override {
-        return ModelComponent::_loadInstance(fields);
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override {
+        return GenesysKernel::ModelComponent::_loadInstance(fields);
     }
 
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override {
-        ModelComponent::_saveInstance(fields, saveDefaultValues);
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override {
+        GenesysKernel::ModelComponent::_saveInstance(fields, saveDefaultValues);
     }
 
 private:
@@ -77,9 +77,9 @@ public:
 void drainFutureEvents(Model* model) {
     ASSERT_NE(model, nullptr);
     while (!model->getFutureEvents()->empty()) {
-        Event* event = model->getFutureEvents()->front();
+        GenesysKernel::Event* event = model->getFutureEvents()->front();
         model->getFutureEvents()->pop_front();
-        ModelComponent::DispatchEvent(event);
+        GenesysKernel::ModelComponent::DispatchEvent(event);
         delete event;
     }
 }
@@ -114,8 +114,8 @@ TEST(SearchRemoveRuntimeTest, ClearingOneSharedQueueReferenceKeepsTheQueueAndOth
     RemoveProbe remove(model, "SharedRemove");
     search.setSearchIn(&queue);
     remove.setRemoveFrom(&queue);
-    SimulationControl* searchReference = nullptr;
-    SimulationControl* removeReference = nullptr;
+    GenesysKernel::SimulationControl* searchReference = nullptr;
+    GenesysKernel::SimulationControl* removeReference = nullptr;
     for (auto* control : *search.getSimulationControls()->list())
         if (control->getName() == "SearchIn") searchReference = control;
     for (auto* control : *remove.getSimulationControls()->list())
@@ -157,7 +157,7 @@ TEST(SearchRemoveRuntimeTest, SearchQueueFindsEntityInRangeSavesRankAndRoutesToF
     search.setEndRank("3");
     search.setSearchCondition("1");
     search.setSaveFounRankAttribute("SearchFoundRankAttr");
-    Attribute searchFoundRankAttribute(model, "SearchFoundRankAttr");
+    Plugins::Attribute searchFoundRankAttribute(model, "SearchFoundRankAttr");
 
     CollectorSinkComponentProbe producer(model, "SearchFindProducer");
     queue.insertElement(new Waiting(model->createEntity("SearchFindQueueE0", true), 0.0, &producer));
@@ -214,7 +214,7 @@ TEST(SearchRemoveRuntimeTest, SearchQueueNotFoundRoutesToPortZeroAndSavesZeroRan
     search.setEndRank("2");
     search.setSearchCondition("0");
     search.setSaveFounRankAttribute("SearchNotFoundRankAttr");
-    Attribute searchNotFoundRankAttribute(model, "SearchNotFoundRankAttr");
+    Plugins::Attribute searchNotFoundRankAttribute(model, "SearchNotFoundRankAttr");
 
     CollectorSinkComponentProbe producer(model, "SearchNotFoundProducer");
     queue.insertElement(new Waiting(model->createEntity("SearchNotFoundQueueE0", true), 0.0, &producer));

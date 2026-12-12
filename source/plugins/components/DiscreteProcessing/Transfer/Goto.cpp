@@ -4,6 +4,8 @@
 #include <algorithm>
 #include <cmath>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
     return &Goto::GetPluginInformation;
@@ -37,16 +39,16 @@ Goto::Goto(Model* model, std::string name)
         std::bind(&Goto::setTimeDelayTimeUnit, this, std::placeholders::_1),
         Util::TypeOf<Goto>(), getName(), "TimeDelayTimeUnit", "");
 
-    for (auto* control : {static_cast<SimulationControl*>(propDestination),
-                          static_cast<SimulationControl*>(propExpression),
-                          static_cast<SimulationControl*>(propUnit)}) {
+    for (auto* control : {static_cast<GenesysKernel::SimulationControl*>(propDestination),
+                          static_cast<GenesysKernel::SimulationControl*>(propExpression),
+                          static_cast<GenesysKernel::SimulationControl*>(propUnit)}) {
         _parentModel->getControls()->insert(control);
         _addSimulationControl(control);
     }
 }
 
-PluginInformation* Goto::GetPluginInformation() {
-    auto* info = new PluginInformation(Util::TypeOf<Goto>(), &Goto::LoadInstance, &Goto::NewInstance);
+GenesysKernel::PluginInformation* Goto::GetPluginInformation() {
+    auto* info = new GenesysKernel::PluginInformation(Util::TypeOf<Goto>(), &Goto::LoadInstance, &Goto::NewInstance);
     info->setCategory("Arena/Transfer");
     info->setSendTransfer(true);
     info->setMinimumInputs(1);

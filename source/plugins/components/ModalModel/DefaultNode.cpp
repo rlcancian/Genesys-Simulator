@@ -14,6 +14,8 @@
 #include "plugins/components/ModalModel/DefaultNode.h"
 #include "../../../kernel/simulator/model/Model.h"
 #include <algorithm>
+
+using namespace GenesysKernel;
 //#include "kernel/simulator/Simulator.h"
 //#include "kernel/simulator/PluginManager.h"
 
@@ -186,8 +188,8 @@ std::string DefaultNode::show() {
 // public: /// static methods that must have implementations (Load and New just the same. GetInformation must provide specific infos for the new component
 //
 
-PluginInformation* DefaultNode::GetPluginInformation() {
-    PluginInformation* info = new PluginInformation(Util::TypeOf<DefaultNode>(), &DefaultNode::LoadInstance, &DefaultNode::NewInstance);
+GenesysKernel::PluginInformation* DefaultNode::GetPluginInformation() {
+    GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DefaultNode>(), &DefaultNode::LoadInstance, &DefaultNode::NewInstance);
 	info->setCategory("ModalModel");
 	//info->setMinimumInputs(1);
 	//info->setMinimumOutputs(1);
@@ -276,7 +278,7 @@ void DefaultNode::_initBetweenReplications() {
 */
 
 /*
-void DefaultNode::_addSimulationControl(SimulationControl* property) {
+void DefaultNode::_addSimulationControl(GenesysKernel::SimulationControl* property) {
 }
 */
 

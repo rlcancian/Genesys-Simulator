@@ -9,6 +9,9 @@
 #include <QPushButton>
 #include <algorithm>
 
+using namespace GenesysKernel;
+
+
 /*! \brief Builds the simulation-configuration dialog and seeds the static combobox content.
  *
  * The dialog currently owns a placeholder entry for distributed parallelization while the local

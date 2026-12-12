@@ -19,6 +19,10 @@
 #include "../../../data/DiscreteProcessing/Transfer/Sequence.h"
 #include "../../../data/DiscreteProcessing/Transfer/LabelDefinition.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -283,8 +287,8 @@ void Route::_saveInstance(PersistenceRecord *fields, bool saveDefaultValues) {
 	fields->saveField("routeTimeTimeUnit", _routeTimeTimeUnit, DEFAULT.routeTimeTimeUnit, saveDefaultValues);
 }
 
-PluginInformation* Route::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Route>(), &Route::LoadInstance, &Route::NewInstance);
+GenesysKernel::PluginInformation* Route::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Route>(), &Route::LoadInstance, &Route::NewInstance);
 	info->setSendTransfer(true);
 	info->setCategory("Arena/Transfer");
 	info->insertDynamicLibFileDependence("station.so");

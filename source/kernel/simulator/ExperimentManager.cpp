@@ -14,6 +14,8 @@
 #include "ExperimentManager.h"
 #include "Simulator.h"
 
+using namespace GenesysKernel;
+
 ExperimentManager::ExperimentManager(Simulator* simulator) {
 	_simulator = simulator;
 	_currentSimulationExperiment = nullptr;

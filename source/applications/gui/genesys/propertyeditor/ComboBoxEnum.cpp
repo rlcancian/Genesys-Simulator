@@ -3,8 +3,8 @@
 #include <utility>
 
 ComboBoxEnum::ComboBoxEnum(
-    PropertyEditorGenesys* editor,
-    SimulationControl* property,
+    GenesysKernel::PropertyEditorGenesys* editor,
+    GenesysKernel::SimulationControl* property,
     AfterChange afterChange
     ) : _editor(editor), _property(property), _afterChange(std::move(afterChange)) {
 
@@ -33,13 +33,13 @@ void ComboBoxEnum::open_box() {
     _comboBox->showPopup();
 }
 
-void ComboBoxEnum::configure_options(SimulationControl* property) {
+void ComboBoxEnum::configure_options(GenesysKernel::SimulationControl* property) {
     _comboBox->clear();
     if (property == nullptr || property->getStrValues() == nullptr) {
         return;
     }
 
-    List<std::string>* values = property->getStrValues();
+    GenesysKernel::List<std::string>* values = property->getStrValues();
     for (const std::string& item : *values->list()) {
         _comboBox->addItem(QString::fromStdString(item));
     }

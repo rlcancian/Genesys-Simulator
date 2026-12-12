@@ -17,6 +17,7 @@
 #include <list>
 #include <fstream>
 #include "../../../../kernel/simulator/model/ModelComponent.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Writes one or more literal/expression text lines to the screen
@@ -56,14 +57,14 @@ public: // virtual
 	virtual std::string show() override;
 
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 protected: // virtual
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 
 protected: // virtual
 	virtual bool _check(std::string& errorMessage) override;
@@ -87,7 +88,7 @@ private: // attributes 1:1
 	std::ofstream _savefile;
 
 private: // attributes 1:n
-	List<std::string>* _writeElements = new List<std::string>();
+	GenesysKernel::List<std::string>* _writeElements = new GenesysKernel::List<std::string>();
 };
 
 

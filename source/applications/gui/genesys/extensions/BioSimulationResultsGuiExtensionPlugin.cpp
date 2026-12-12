@@ -25,6 +25,9 @@
 #include <string>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 void showTextDialog(QWidget* parentWidget, const QString& title, const QString& text) {

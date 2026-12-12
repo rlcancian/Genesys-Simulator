@@ -20,6 +20,8 @@
 #include "Smart_PublicConsultation.h"
 
 #include "kernel/simulator/Simulator.h"
+#include "kernel/simulator/TraceManager.h"
+#include "kernel/util/Util.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/ModalModel/ModalModel.h"
@@ -69,7 +71,7 @@ int Smart_PublicConsultation::main(int argc, char** argv) {
 	const int rounds = std::stoi(args["rounds"]);
 
 	Simulator* genesys = new Simulator();
-	genesys->getTraceManager()->setTraceLevel(TraceManager::Level::L5_event);
+	genesys->getTraceManager()->setTraceLevel(GenesysKernel::TraceManager::Level::L5_event);
 	setDefaultTraceHandlers(genesys->getTraceManager());
 	genesys->getPluginManager()->autoInsertPlugins();
 	Model* model = genesys->getModelManager()->newModel();
@@ -109,7 +111,7 @@ int Smart_PublicConsultation::main(int argc, char** argv) {
 			auto* channel = new AgentChannel(model, source + "_" + destination);
 			channel->setSource(network->findNodeByName(source));
 			channel->setDestination(network->findNodeByName(destination));
-			channel->setAcceptedMessageTypes({Util::TypeOf<TextMessage>()});
+			channel->setAcceptedMessageTypes({GenesysKernel::Util::TypeOf<TextMessage>()});
 			network->addEdge(channel);
 		}
 	}
@@ -121,13 +123,13 @@ int Smart_PublicConsultation::main(int argc, char** argv) {
 	auto* create = new Create(model, "Rounds");
 	create->setEntityTypeName("Round");
 	create->setFirstCreation(0.0);
-	create->setTimeBetweenCreationsExpression("1", Util::TimeUnit::second);
+	create->setTimeBetweenCreationsExpression("1", GenesysKernel::Util::TimeUnit::second);
 	create->setMaxCreations(rounds);
 	auto* modal = new ModalModel(model, "Agents");
 	modal->setNetwork(network);
 	create->connectTo(modal);
 	modal->connectTo(new Dispose(model, "Done"));
-	model->getSimulation()->setReplicationLength(rounds, Util::TimeUnit::second);
+	model->getSimulation()->setReplicationLength(rounds, GenesysKernel::Util::TimeUnit::second);
 	model->getSimulation()->setNumberOfReplications(1);
 	model->getSimulation()->setShowReportsAfterReplication(false);
 

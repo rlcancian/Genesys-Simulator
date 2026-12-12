@@ -21,6 +21,8 @@
 #include <cmath>
 #include "plugins/components/DiscreteProcessing/auxiliar/ResourceSetSelection.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -208,8 +210,8 @@ bool Release::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Release::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Release>(), &Release::LoadInstance, &Release::NewInstance);
+GenesysKernel::PluginInformation* Release::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Release>(), &Release::LoadInstance, &Release::NewInstance);
 	info->insertDynamicLibFileDependence("resource.so");
 	std::string help = "The Release module is used to release units of a resource that an entity previously has seized.";
 	help += " This module may be used to release individual resources or may be used to release resources within a set.";

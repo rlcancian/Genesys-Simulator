@@ -8,8 +8,10 @@
 
 class QLabel;
 class QCheckBox;
-class Simulator;
-class ModelDataDefinition;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+namespace GenesysKernel { class ModelDataDefinition; }
+using GenesysKernel::ModelDataDefinition;
 
 // Document the service used to export graphical model representations via Graphviz.
 /**

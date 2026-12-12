@@ -20,7 +20,7 @@
 #include "../../parser/Genesys++-driver.h"
 
 
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class ParserDefaultImpl2 : public Parser_if {
 public:
@@ -61,5 +61,6 @@ private:
 	genesyspp_driver _wrapper;
 	bool _ownsSampler = false;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* PARSERDEFAULTIMPL2_H */

@@ -17,6 +17,8 @@
 #include "plugins/data/DiscreteProcessing/Queue.h"
 #include "../../../data/DiscreteProcessing/Logic/Set.h"
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
+#include "../../../../kernel/util/List.h"
+#include "../../../../kernel/util/Util.h"
 
 // @TODO should inhere from a common base to SeizeableItem
 
@@ -32,8 +34,8 @@ public:
 	QueueableItem(ModelDataDefinition* queueOrSet, QueueableItem::QueueableType queueableType = QueueableItem::QueueableType::QUEUE, std::string index = "0");
 	QueueableItem(Model* model, std::string queueName);
 public:
-	bool loadInstance(PersistenceRecord *fields);
-	void saveInstance(PersistenceRecord *fields, bool saveDefaultValues);
+	bool loadInstance(GenesysKernel::PersistenceRecord *fields);
+	void saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues);
 public:
 	std::string show();
 	void setIndex(std::string index);
@@ -50,8 +52,8 @@ public:
 	ModelDataDefinition* getQueueable() const;
 	void setElementManager(ModelDataManager* _modeldataManager);
 	//void setComponentManager(ModelComponentManager* _componentManager);
-	List<SimulationControl*>* getSimulationControls() const;
-	void _addSimulationControl(SimulationControl* control);
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* getSimulationControls() const;
+	void _addSimulationControl(GenesysKernel::SimulationControl* control);
 
 	std::string getTypeDC() {return _typeDC;};
 private:
@@ -70,11 +72,11 @@ private:
 	ModelDataDefinition* _queueOrSet = nullptr;
 	std::string _queueableName;
 	std::string _index = DEFAULT.index;
-	std::string _typeDC = Util::TypeOf<Queue>();
+	std::string _typeDC = GenesysKernel::Util::TypeOf<Queue>();
 private:
 	//ModelComponentManager* _componentManager;
 	ModelDataManager* _modeldataManager = nullptr;
-	List<SimulationControl*>* _simulationControls = new List<SimulationControl*>();
+	GenesysKernel::List<GenesysKernel::SimulationControl*>* _simulationControls = new GenesysKernel::List<GenesysKernel::SimulationControl*>();
 };
 
 

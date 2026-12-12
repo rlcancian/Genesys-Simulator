@@ -17,11 +17,15 @@
 #include "../../../../kernel/simulator/essentialPlugins/Counter.h"
 #include <iterator>
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 namespace {
-class DecideConditionsControl final : public SimulationControl {
+class DecideConditionsControl final : public GenesysKernel::SimulationControl {
 public:
 	DecideConditionsControl(Decide* owner)
-		: SimulationControl(Util::TypeOf<Decide>(), owner->getName(), "Conditions", "Ordered conditions; final output is Else", true),
+		: GenesysKernel::SimulationControl(Util::TypeOf<Decide>(), owner->getName(), "Conditions", "Ordered conditions; final output is Else", true),
 		  _owner(owner) {}
 	std::string getValue() const override {
 		return std::to_string(_owner->getConditions()->size()) + " Items";
@@ -96,7 +100,7 @@ ModelDataDefinition* Decide::NewInstance(Model* model, std::string name) {
 }
 
 Decide::Decide(Model* model, std::string name) : ModelComponent(model, Util::TypeOf<Decide>(), name) {
-	SimulationControl* propConditions = new DecideConditionsControl(this);
+	GenesysKernel::SimulationControl* propConditions = new DecideConditionsControl(this);
 
 	_parentModel->getControls()->insert(propConditions);
 
@@ -285,8 +289,8 @@ bool Decide::_check(std::string& errorMessage) {
 
 // void Decide::_createAttachedAttributes() { }
 
-PluginInformation* Decide::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Decide>(), &Decide::LoadInstance, &Decide::NewInstance);
+GenesysKernel::PluginInformation* Decide::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Decide>(), &Decide::LoadInstance, &Decide::NewInstance);
 	info->setCategory("Arena/Logic");
 	info->setMinimumOutputs(1);
 	info->setMaximumOutputs(999);

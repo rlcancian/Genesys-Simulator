@@ -14,6 +14,10 @@
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "../../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
+using namespace Plugins;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -95,8 +99,8 @@ void Dispose::_createAttachedAttributes() {
 }
 
 
-PluginInformation* Dispose::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Dispose>(), &Dispose::LoadInstance, &Dispose::NewInstance);
+GenesysKernel::PluginInformation* Dispose::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Dispose>(), &Dispose::LoadInstance, &Dispose::NewInstance);
 	info->setSink(true);
 	info->setMinimumOutputs(0);
 	info->setMaximumOutputs(0);

@@ -4,6 +4,8 @@
 
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &MolecularSpecies::GetPluginInformation;
@@ -44,8 +46,8 @@ MolecularSpecies::MolecularSpecies(Model* model, std::string name)
 	_addSimulationControl(propUnit);
 }
 
-PluginInformation* MolecularSpecies::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MolecularSpecies>(), &MolecularSpecies::LoadInstance, &MolecularSpecies::NewInstance);
+GenesysKernel::PluginInformation* MolecularSpecies::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MolecularSpecies>(), &MolecularSpecies::LoadInstance, &MolecularSpecies::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setDescriptionHelp("Discrete molecular species with integer copy count for Gillespie SSA whole-cell simulations.");
 	return info;

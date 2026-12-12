@@ -3,6 +3,8 @@
 #include "kernel/simulator/PluginManager.h"
 #include "kernel/simulator/Simulator.h"
 #include "kernel/simulator/persistence/GenSerializer.h"
+
+using namespace GenesysKernel;
 #include "plugins/data/BiochemicalSimulation/GroProgram.h"
 
 #include <chrono>
@@ -28,10 +30,10 @@ std::string complexTextPayload() {
         "};\n";
 }
 
-std::unique_ptr<PersistenceRecord> makeGroProgramRecord(GenSerializer& serializer,
+std::unique_ptr<GenesysKernel::PersistenceRecord> makeGroProgramRecord(GenSerializer& serializer,
                                                         const std::string& name,
                                                         const std::string& sourceCode) {
-    auto fields = std::unique_ptr<PersistenceRecord>(serializer.newPersistenceRecord());
+    auto fields = std::unique_ptr<GenesysKernel::PersistenceRecord>(serializer.newPersistenceRecord());
     fields->saveField("id", 143u);
     fields->saveField("typename", "GroProgram");
     fields->saveField("name", name);
@@ -62,7 +64,7 @@ std::string loadSingleTextRecord(const std::string& serialized, const std::strin
     std::istringstream input(serialized);
     EXPECT_TRUE(reader.load(input));
 
-    auto loadedFields = std::unique_ptr<PersistenceRecord>(reader.newPersistenceRecord());
+    auto loadedFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(reader.newPersistenceRecord());
     EXPECT_TRUE(reader.get(name, loadedFields.get()));
     return loadedFields->loadField("sourceCode", std::string{});
 }
@@ -94,7 +96,7 @@ TEST(GenSerializerTextPersistence, ComplexTextFieldRoundTripsExactly) {
     std::istringstream input(serialized.str());
     ASSERT_TRUE(reader.load(input));
 
-    auto loadedFields = std::unique_ptr<PersistenceRecord>(reader.newPersistenceRecord());
+    auto loadedFields = std::unique_ptr<GenesysKernel::PersistenceRecord>(reader.newPersistenceRecord());
     ASSERT_TRUE(reader.get("ComplexGro", loadedFields.get()));
     EXPECT_EQ(loadedFields->loadField("sourceCode", std::string{}), sourceCode);
 }
@@ -109,7 +111,7 @@ TEST(GenSerializerTextPersistence, SimpleLegacyQuotedTextRemainsLoadable) {
     std::istringstream input(legacy);
     ASSERT_TRUE(reader.load(input));
 
-    auto fields = std::unique_ptr<PersistenceRecord>(reader.newPersistenceRecord());
+    auto fields = std::unique_ptr<GenesysKernel::PersistenceRecord>(reader.newPersistenceRecord());
     ASSERT_TRUE(reader.get("LegacyGro", fields.get()));
     EXPECT_EQ(fields->loadField("sourceCode", std::string{}),
               R"(C:\new\test program p() := { tick(); })");
@@ -129,7 +131,7 @@ TEST(GenSerializerTextPersistence, LegacyMultilineQuotedGroSourceRemainsLoadable
     std::istringstream input(legacyRecord);
     ASSERT_TRUE(reader.load(input));
 
-    auto fields = std::unique_ptr<PersistenceRecord>(reader.newPersistenceRecord());
+    auto fields = std::unique_ptr<GenesysKernel::PersistenceRecord>(reader.newPersistenceRecord());
     ASSERT_TRUE(reader.get("LegacyMultilineGro", fields.get()));
     EXPECT_EQ(fields->loadField("sourceCode", std::string{}), sourceCode);
 }

@@ -6,7 +6,7 @@
 #include "Genesys++-driver.h"
 //#include "../Traits.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 namespace {
 // Deep-copy the referred-data registry so copied drivers do not share list ownership.
@@ -408,11 +408,11 @@ genesyspp_driver::error(const std::string& m) {
 	setResult(-1);
 }
 
-SimulationResponse* genesyspp_driver::findSimulationResponse(const std::string& name) const {
+GenesysKernel::SimulationResponse* genesyspp_driver::findSimulationResponse(const std::string& name) const {
 	if (_model == nullptr || _model->getResponses() == nullptr || _model->getResponses()->list() == nullptr) {
 		return nullptr;
 	}
-	for (SimulationResponse* response : *_model->getResponses()->list()) {
+	for (GenesysKernel::SimulationResponse* response : *_model->getResponses()->list()) {
 		if (response != nullptr && response->getName() == name) {
 			return response;
 		}
@@ -420,11 +420,11 @@ SimulationResponse* genesyspp_driver::findSimulationResponse(const std::string& 
 	return nullptr;
 }
 
-SimulationControl* genesyspp_driver::findSimulationControl(const std::string& name) const {
+GenesysKernel::SimulationControl* genesyspp_driver::findSimulationControl(const std::string& name) const {
 	if (_model == nullptr || _model->getControls() == nullptr || _model->getControls()->list() == nullptr) {
 		return nullptr;
 	}
-	for (SimulationControl* control : *_model->getControls()->list()) {
+	for (GenesysKernel::SimulationControl* control : *_model->getControls()->list()) {
 		if (control != nullptr && control->getName() == name) {
 			return control;
 		}
@@ -433,19 +433,19 @@ SimulationControl* genesyspp_driver::findSimulationControl(const std::string& na
 }
 
 double genesyspp_driver::getSimulationResponseValueAsDouble(const std::string& name) const {
-	SimulationResponse* response = findSimulationResponse(name);
+	GenesysKernel::SimulationResponse* response = findSimulationResponse(name);
 	if (response == nullptr) {
 		return 0.0;
 	}
-	return stringToDoubleOrWarn("SimulationResponse", name, response->getValue());
+	return stringToDoubleOrWarn("GenesysKernel::SimulationResponse", name, response->getValue());
 }
 
 double genesyspp_driver::getSimulationControlValueAsDouble(const std::string& name) const {
-	SimulationControl* control = findSimulationControl(name);
+	GenesysKernel::SimulationControl* control = findSimulationControl(name);
 	if (control == nullptr) {
 		return 0.0;
 	}
-	return stringToDoubleOrWarn("SimulationControl", name, control->getValue());
+	return stringToDoubleOrWarn("GenesysKernel::SimulationControl", name, control->getValue());
 }
 
 double genesyspp_driver::stringToDoubleOrWarn(const std::string& sourceType, const std::string& symbolName, const std::string& valueText) const {

@@ -17,6 +17,8 @@
 #include <typeinfo>
 #include <string>
 
+namespace GenesysKernel {
+
 //#include "Model.h"
 //class Model;
 
@@ -52,5 +54,10 @@ public:
 	 */
 	virtual bool checkLimits() = 0; /*!< Checks if the model (its components and elements) fits the limits based on the activation code */
 };
+
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelChecker_if;
 
 #endif /* MODELCHECKER_IF_H */

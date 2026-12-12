@@ -49,8 +49,8 @@ public:
 	Set(Model* model, std::string name = "", std::vector<std::string> allowedElementTypes = {});
 	virtual ~Set() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
 	virtual std::string show() override;
@@ -76,7 +76,7 @@ public:
 	void addAllowedElementType(const std::string& allowedElementType);
 	/*! \brief Returns the currently accepted concrete member types for GUI and tooling contracts. */
 	std::vector<std::string> getAllowedElementTypes() const;
-	List<ModelDataDefinition*>* getElementSet() const;
+	GenesysKernel::List<ModelDataDefinition*>* getElementSet() const;
 
 	void addElementSet(ModelDataDefinition* newElement);
 	void removeElementSet(ModelDataDefinition* element);
@@ -89,11 +89,11 @@ public:
 	ModelDataDefinition* createElementSetOfType(const std::string& typeName, const std::string& name = "");
 
 protected: // must be overriden 
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden 
 	virtual bool _check(std::string& errorMessage) override;
-	virtual ParserChangesInformation* _getParserChangesInformation() override;
+	virtual GenesysKernel::ParserChangesInformation* _getParserChangesInformation() override;
 protected:
 	// virtual void _createInternalStatisticReporters() override;
 	// virtual void _createNonEditableDataDefinitions() override;
@@ -109,7 +109,7 @@ private:
 		const unsigned int membersSize = 0;
 		const std::string setOfType = "";
 	} DEFAULT;
-	List<ModelDataDefinition*>* _elementSet = new List<ModelDataDefinition*>();
+	GenesysKernel::List<ModelDataDefinition*>* _elementSet = new GenesysKernel::List<ModelDataDefinition*>();
 	std::string _setOfType = DEFAULT.setOfType;
 	std::vector<std::string> _allowedElementTypes;
 };

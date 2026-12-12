@@ -7,6 +7,8 @@
 #include "kernel/simulator/essentialPlugins/EntityType.h"
 #include "plugins/data/DiscreteProcessing/Transfer/Station.h"
 
+using namespace Plugins;
+
 namespace {
 
 Entity* createStationEntity(Model* model, Station* station, const std::string& name) {

@@ -29,27 +29,27 @@ public:
 	virtual std::string show() override;
 
 public: // static plugin interface
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
 	/*! \brief Replaces the stored Gro source text. */
 	void setSourceCode(std::string sourceCode);
 	/*! \brief Replaces the stored Gro source text through the property-editor wrapper type. */
-	void setSourceCodeProperty(SourceCodeString sourceCode);
+	void setSourceCodeProperty(GenesysKernel::SourceCodeString sourceCode);
 	/*! \brief Returns the stored Gro source text. */
 	std::string getSourceCode() const;
 	/*! \brief Returns the stored Gro source text wrapped for the property editor. */
-	SourceCodeString getSourceCodeProperty() const;
+	GenesysKernel::SourceCodeString getSourceCodeProperty() const;
 	/*! \brief Creates a small starter Gro program and optionally writes it to a file. */
 	bool createDefaultGroProgram(const std::string& filename = "");
 	/*! \brief Performs a permissive lexical sanity check for the stored source. */
 	bool validateSyntax(std::string& errorMessage) const;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 
 

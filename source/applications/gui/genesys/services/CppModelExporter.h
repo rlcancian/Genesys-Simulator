@@ -4,7 +4,8 @@
 #include <string>
 
 class QPlainTextEdit;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 // Document the service that generates C++ model representation text.
 /**

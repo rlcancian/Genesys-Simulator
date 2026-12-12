@@ -12,6 +12,8 @@
 #include "../../../kernel/simulator/model/Model.h"
 #include "../../../kernel/simulator/model/ModelDataManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -72,8 +74,8 @@ BioSimulate::BioSimulate(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* BioSimulate::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioSimulate>(), &BioSimulate::LoadInstance, &BioSimulate::NewInstance);
+GenesysKernel::PluginInformation* BioSimulate::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioSimulate>(), &BioSimulate::LoadInstance, &BioSimulate::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

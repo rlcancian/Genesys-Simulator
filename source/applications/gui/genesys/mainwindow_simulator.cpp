@@ -9,6 +9,8 @@
  * not define a new class; it is a thematic partition of MainWindow.
  */
 #include "mainwindow.h"
+
+using namespace GenesysKernel;
 #include "ui_mainwindow.h"
 // Include dedicated Phase 4 controllers used by simulator compatibility wrappers.
 #include "controllers/TraceConsoleController.h"

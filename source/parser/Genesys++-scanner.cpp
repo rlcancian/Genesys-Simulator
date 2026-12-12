@@ -5315,6 +5315,8 @@ char *yytext;
 # include "kernel/simulator/essentialPlugins/Counter.h"
 # include "kernel/simulator/model/ModelDataDefinition.h"
 # include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
+using namespace GenesysKernel;
+using namespace Plugins;
 /**begin_Includes_plugins**/
 /**begin_Includes:Variable**/
 #include "plugins/data/DiscreteProcessing/Logic/Variable.h"
@@ -6157,13 +6159,13 @@ YY_RULE_SETUP
         }
 
 		// check SIMULATION RESPONSE (not a ModelDataDefinition)
-		SimulationResponse* simResponse = driver.findSimulationResponse(std::string(yytext));
+		GenesysKernel::SimulationResponse* simResponse = driver.findSimulationResponse(std::string(yytext));
 		if (simResponse != nullptr) {
 			return yy::genesyspp_parser::make_SIMRESP(obj_t(0, std::string(yytext)), loc);
 		}
 
 		// check SIMULATION CONTROL (not a ModelDataDefinition)
-		SimulationControl* simControl = driver.findSimulationControl(std::string(yytext));
+		GenesysKernel::SimulationControl* simControl = driver.findSimulationControl(std::string(yytext));
 		if (simControl != nullptr) {
 			return yy::genesyspp_parser::make_SIMCTRL(obj_t(0, std::string(yytext)), loc);
 		}

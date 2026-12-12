@@ -17,6 +17,8 @@
 
 #include "LicenceManager.h"
 
+using namespace GenesysKernel;
+
 extern "C" GenesysSimulator CreateSimulator2() {
 	return new /*GenesysKernel::*/Simulator();
 }
@@ -33,8 +35,6 @@ extern "C" void DestroySimulator(/*GenesysKernel::*/Simulator* p) {
 	delete p; // Can use a base class or derived class pointer here
 }
 
-
-//using namespace GenesysKernel;
 
 /*!
  * Simulator constructor basically constructs inner classes (managers) and shows basic information on the console.

@@ -2,6 +2,8 @@
 
 #include "plugins/data/ModalModel/GraphEdge.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &DirectedAcyclicGraphNetwork::GetPluginInformation;
@@ -16,8 +18,8 @@ ModelDataDefinition* DirectedAcyclicGraphNetwork::NewInstance(Model* model, std:
 	return new DirectedAcyclicGraphNetwork(model, name);
 }
 
-PluginInformation* DirectedAcyclicGraphNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<DirectedAcyclicGraphNetwork>(), &DirectedAcyclicGraphNetwork::LoadInstance, &DirectedAcyclicGraphNetwork::NewInstance);
+GenesysKernel::PluginInformation* DirectedAcyclicGraphNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<DirectedAcyclicGraphNetwork>(), &DirectedAcyclicGraphNetwork::LoadInstance, &DirectedAcyclicGraphNetwork::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DirectedGraphNetwork>());
 	info->setDescriptionHelp("Directed acyclic mathematical graph network with cycle validation and topological ordering.");

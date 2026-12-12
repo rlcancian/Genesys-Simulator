@@ -11,9 +11,12 @@
 
 #include "ComboBoxEnum.h"
 
+using namespace GenesysKernel;
+
+
 DataComponentEditor::DataComponentEditor(
-    PropertyEditorGenesys* editor,
-    SimulationControl* property,
+    GenesysKernel::PropertyEditorGenesys* editor,
+    GenesysKernel::SimulationControl* property,
     AfterChange afterChange
     ) : _editor(editor), _afterChange(std::move(afterChange)) {
 
@@ -46,8 +49,8 @@ DataComponentEditor::DataComponentEditor(
 }
 
 DataComponentEditor::DataComponentEditor(
-    PropertyEditorGenesys* editor,
-    List<SimulationControl*>* properties,
+    GenesysKernel::PropertyEditorGenesys* editor,
+    List<GenesysKernel::SimulationControl*>* properties,
     AfterChange afterChange
     ) : _editor(editor), _afterChange(std::move(afterChange)) {
 
@@ -88,7 +91,7 @@ void DataComponentEditor::_notifyChanged() {
     }
 }
 
-void DataComponentEditor::open_window(SimulationControl* property) {
+void DataComponentEditor::open_window(GenesysKernel::SimulationControl* property) {
     _view->clear();
     configure_properties(property);
     _window->show();
@@ -96,7 +99,7 @@ void DataComponentEditor::open_window(SimulationControl* property) {
     _window->activateWindow();
 }
 
-void DataComponentEditor::open_window(List<SimulationControl*>* properties) {
+void DataComponentEditor::open_window(List<GenesysKernel::SimulationControl*>* properties) {
     _view->clear();
     configure_properties(properties);
     _window->show();
@@ -104,12 +107,12 @@ void DataComponentEditor::open_window(List<SimulationControl*>* properties) {
     _window->activateWindow();
 }
 
-void DataComponentEditor::configure_properties(SimulationControl* property) {
+void DataComponentEditor::configure_properties(GenesysKernel::SimulationControl* property) {
     if (property == nullptr) {
         return;
     }
 
-    List<SimulationControl*>* nestedProperties = property->getEditableChildSimulationControls();
+    List<GenesysKernel::SimulationControl*>* nestedProperties = property->getEditableChildSimulationControls();
     if (nestedProperties == nullptr) {
         return;
     }
@@ -122,7 +125,7 @@ void DataComponentEditor::configure_properties(SimulationControl* property) {
     }
 }
 
-void DataComponentEditor::configure_properties(List<SimulationControl*>* properties) {
+void DataComponentEditor::configure_properties(List<GenesysKernel::SimulationControl*>* properties) {
     if (properties == nullptr) {
         return;
     }
@@ -135,13 +138,13 @@ void DataComponentEditor::configure_properties(List<SimulationControl*>* propert
     }
 }
 
-void DataComponentEditor::editProperty(SimulationControl* property) {
-    qInfo() << "[DataComponentEditor] editProperty(SimulationControl*) enter";
+void DataComponentEditor::editProperty(GenesysKernel::SimulationControl* property) {
+    qInfo() << "[DataComponentEditor] editProperty(GenesysKernel::SimulationControl*) enter";
     if (property == nullptr) {
         return;
     }
 
-    List<SimulationControl*>* nestedProperties = property->getEditableChildSimulationControls();
+    List<GenesysKernel::SimulationControl*>* nestedProperties = property->getEditableChildSimulationControls();
     if (nestedProperties == nullptr) {
         return;
     }
@@ -178,10 +181,10 @@ void DataComponentEditor::editProperty(SimulationControl* property) {
         }
         ++index;
     }
-    qInfo() << "[DataComponentEditor] editProperty(SimulationControl*) exit";
+    qInfo() << "[DataComponentEditor] editProperty(GenesysKernel::SimulationControl*) exit";
 }
 
-void DataComponentEditor::editProperty(List<SimulationControl*>* properties) {
+void DataComponentEditor::editProperty(List<GenesysKernel::SimulationControl*>* properties) {
     qInfo() << "[DataComponentEditor] editProperty(List*) enter";
     if (properties == nullptr) {
         return;

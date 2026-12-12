@@ -12,6 +12,8 @@
 #include <QUndoStack>
 #include <set>
 #include "kernel/simulator/OnEventManager.h"
+
+using namespace GenesysKernel;
 #include "graphicals/ModelGraphicsView.h"
 #include "graphicals/GraphicalConnection.h"
 #include "graphicals/GraphicalModelDataDefinition.h"
@@ -39,9 +41,9 @@ struct RoundTripGui {
     Simulator simulator;
     ModelGraphicsView view;
     PropertyEditorGenesys properties;
-    std::map<SimulationControl*,DataComponentProperty*> propertyList;
-    std::map<SimulationControl*,DataComponentEditor*> editors;
-    std::map<SimulationControl*,ComboBoxEnum*> combos;
+    std::map<GenesysKernel::SimulationControl*,DataComponentProperty*> propertyList;
+    std::map<GenesysKernel::SimulationControl*,DataComponentEditor*> editors;
+    std::map<GenesysKernel::SimulationControl*,ComboBoxEnum*> combos;
     QUndoStack undo;
     QPlainTextEdit text;
     QTextEdit console;

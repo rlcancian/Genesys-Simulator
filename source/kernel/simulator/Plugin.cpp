@@ -12,6 +12,8 @@
  */
 
 #include "Plugin.h"
+
+using namespace GenesysKernel;
 #include "model/Model.h"
 #include "SourceModelComponent.h"
 #include "SinkModelComponent.h"

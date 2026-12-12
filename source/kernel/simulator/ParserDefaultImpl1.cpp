@@ -13,7 +13,7 @@
 
 #include "ParserDefaultImpl1.h"
 
-//namespace GenesysKernel {
+using namespace GenesysKernel;
 
 ParserDefaultImpl1::ParserDefaultImpl1(Model* model) {
 	_model = model;

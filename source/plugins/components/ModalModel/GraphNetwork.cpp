@@ -15,6 +15,8 @@
 #include <queue>
 #include <set>
 
+using namespace GenesysKernel;
+
 namespace {
 std::string graphAssociationKey(const char* kind, const ModelDataDefinition* definition) {
 	return std::string("GraphNetwork.") + kind + "." + std::to_string(definition != nullptr ? definition->getId() : 0);
@@ -68,8 +70,8 @@ ModelDataDefinition* GraphNetwork::NewInstance(Model* model, std::string name) {
 	return new GraphNetwork(model, name);
 }
 
-PluginInformation* GraphNetwork::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<GraphNetwork>(), &GraphNetwork::LoadInstance, &GraphNetwork::NewInstance);
+GenesysKernel::PluginInformation* GraphNetwork::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<GraphNetwork>(), &GraphNetwork::LoadInstance, &GraphNetwork::NewInstance);
 	info->setCategory("ModalModel");
 	info->setDataDefinitionBaseTypeName(Util::TypeOf<DefaultNetwork>());
 	info->setDescriptionHelp("Undirected mathematical graph network with topology and graph algorithms; not a process Connection network.");

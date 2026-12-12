@@ -34,13 +34,13 @@ public:
                            std::function<bool()> traceWidgetsEnabled = {});
 
     /** @brief Renders generic traces to the main console pane. */
-    void simulatorTraceHandler(TraceEvent e) const;
+    void simulatorTraceHandler(GenesysKernel::TraceEvent e) const;
     /** @brief Renders error traces to the main console pane. */
-    void simulatorTraceErrorHandler(TraceErrorEvent e) const;
+    void simulatorTraceErrorHandler(GenesysKernel::TraceErrorEvent e) const;
     /** @brief Renders simulation traces to the simulation output pane. */
-    void simulatorTraceSimulationHandler(TraceSimulationEvent e) const;
+    void simulatorTraceSimulationHandler(GenesysKernel::TraceSimulationEvent e) const;
     /** @brief Renders reports traces to the reports output pane. */
-    void simulatorTraceReportsHandler(TraceEvent e) const;
+    void simulatorTraceReportsHandler(GenesysKernel::TraceEvent e) const;
 
 private:
     // Keep the console trace sink used by normal/error traces.

@@ -20,7 +20,8 @@ class QTableWidget;
 class QTabWidget;
 class QTextEdit;
 class QTextBrowser;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 class DataAnalyzerWindow : public QMainWindow {
 public:

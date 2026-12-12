@@ -17,14 +17,16 @@
 #include "../model/Model.h"
 #include <cassert>
 
-//using namespace GenesysKernel;
+using namespace Plugins;
+
+using namespace GenesysKernel;
 
 Entity::Entity(Model* model, std::string name, bool insertIntoModel) : ModelDataDefinition(model, Util::TypeOf<Entity>(), name, insertIntoModel) {
 	_entityNumber = Util::GetLastIdOfType(Util::TypeOf<Entity>());
-	unsigned int numAttributes = _parentModel->getDataManager()->getNumberOfDataDefinitions(Util::TypeOf<Attribute>());
+	unsigned int numAttributes = _parentModel->getDataManager()->getNumberOfDataDefinitions(Util::TypeOf<Plugins::Attribute>());
 	for (unsigned i = 0; i < numAttributes; i++) {
-		SparseValueStore* store = new SparseValueStore();
-		Attribute* attribute = dynamic_cast<Attribute*>(_parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<Attribute>())->getAtRank(i));
+		GenesysKernel::SparseValueStore* store = new GenesysKernel::SparseValueStore();
+		Plugins::Attribute* attribute = dynamic_cast<Plugins::Attribute*>(_parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<Plugins::Attribute>())->getAtRank(i));
 		if (attribute != nullptr) {
 			// Each entity receives its own mutable copy of the attribute initial sparse values.
 			*store = *attribute->getInitialValueStore();
@@ -35,7 +37,7 @@ Entity::Entity(Model* model, std::string name, bool insertIntoModel) : ModelData
 
 Entity::~Entity() {
 	// Release each per-attribute sparse value store owned by this entity instance.
-	for (SparseValueStore* attributeStore : *_attributeValues->list()) {
+	for (GenesysKernel::SparseValueStore* attributeStore : *_attributeValues->list()) {
 		delete attributeStore;
 	}
 	// Release the container that tracks all attribute stores created for this entity.
@@ -44,7 +46,7 @@ Entity::~Entity() {
 }
 
 void Entity::setEntityTypeName(std::string entityTypeName) {
-	EntityType* entitytype = dynamic_cast<EntityType*> (_parentModel->getDataManager()->getDataDefinition(Util::TypeOf<EntityType>(), entityTypeName));
+	Plugins::EntityType* entitytype = dynamic_cast<Plugins::EntityType*> (_parentModel->getDataManager()->getDataDefinition(Util::TypeOf<Plugins::EntityType>(), entityTypeName));
 	if (entitytype != nullptr) {
 		this->_entityType = entitytype;
 	}
@@ -54,12 +56,12 @@ std::string Entity::getEntityTypeName() const {
 	return this->_entityType->getName();
 }
 
-void Entity::setEntityType(EntityType* entityType) {
+void Entity::setEntityType(Plugins::EntityType* entityType) {
 
 	_entityType = entityType;
 }
 
-EntityType* Entity::getEntityType() const {
+Plugins::EntityType* Entity::getEntityType() const {
 	return _entityType;
 }
 
@@ -71,7 +73,7 @@ std::string Entity::show() {
 	message += ",attributes=[";
 	_attributeValues->front();
 	for (unsigned int i = 0; i < _attributeValues->size(); i++) {
-		SparseValueStore* store = _attributeValues->current();
+		GenesysKernel::SparseValueStore* store = _attributeValues->current();
 		std::map<std::string, double>* values = store != nullptr ? store->values() : nullptr;
 		std::string attributeName = _parentModel->getDataManager()->getDataDefinitionList(Util::TypeOf<Attribute>())->getAtRank(i)->getName();
 		message += attributeName + "=";
@@ -149,8 +151,8 @@ void Entity::copyAttributeValues(std::string destinationAttributeName, std::stri
 		traceError("Attribute \"" + sourceAttributeName + "\" not found", TraceManager::Level::L3_errorRecover);
 		return;
 	}
-	SparseValueStore* destinationStore = _ensureAttributeStore(static_cast<unsigned int>(destinationRank));
-	SparseValueStore* sourceStore = _ensureAttributeStore(static_cast<unsigned int>(sourceRank));
+	GenesysKernel::SparseValueStore* destinationStore = _ensureAttributeStore(static_cast<unsigned int>(destinationRank));
+	GenesysKernel::SparseValueStore* sourceStore = _ensureAttributeStore(static_cast<unsigned int>(sourceRank));
 	if (destinationStore != nullptr && sourceStore != nullptr) {
 		destinationStore->copyFrom(*sourceStore);
 	}
@@ -173,13 +175,13 @@ bool Entity::_check(std::string& errorMessage) {
 	return true;
 }
 
-SparseValueStore* Entity::_ensureAttributeStore(unsigned int rank) {
+GenesysKernel::SparseValueStore* Entity::_ensureAttributeStore(unsigned int rank) {
 	while (_attributeValues->size() <= rank) {
-		_attributeValues->insert(new SparseValueStore());
+		_attributeValues->insert(new GenesysKernel::SparseValueStore());
 	}
-	SparseValueStore* store = _attributeValues->getAtRank(rank);
+	GenesysKernel::SparseValueStore* store = _attributeValues->getAtRank(rank);
 	if (store == nullptr) {
-		store = new SparseValueStore();
+		store = new GenesysKernel::SparseValueStore();
 		_attributeValues->setAtRank(rank, store);
 	}
 	return store;

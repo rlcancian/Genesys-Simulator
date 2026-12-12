@@ -55,13 +55,13 @@ public: // constructors
 public: // virtual
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
-	void setGroupedEntityType(EntityType* groupedEntityType);
+        void setGroupedEntityType(Plugins::EntityType* groupedEntityType);
 	void setGroupedEntityTypeName(std::string groupedEntityTypeName);
-	EntityType* getGroupedEntityType() const;
+        Plugins::EntityType* getGroupedEntityType() const;
 	void setBatchType(Batch::BatchType batchType);
 	Batch::BatchType getBatchType() const;
 	void setAttributeName(std::string attributeName);
@@ -82,8 +82,8 @@ protected: // virtual should
 	virtual bool _check(std::string& errorMessage) override;
 protected: // virtual must
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 
 protected:
 
@@ -103,7 +103,7 @@ private: // attributes 1:1
 	std::string _batchSize = DEFAULT.batchSize;
 	std::string _attributeName = DEFAULT.attributeName;
 private: // attributes 1:1
-	EntityType* _groupedEntityType = nullptr;
+        Plugins::EntityType* _groupedEntityType = nullptr;
 	EntityGroup* _entityGroup = nullptr;
 	Queue* _queue = nullptr;
 private: // attributes 1:n

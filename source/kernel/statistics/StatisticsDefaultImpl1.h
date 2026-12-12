@@ -17,7 +17,8 @@
 #include "Statistics_if.h"
 #include "Collector_if.h"
 #include <map>
-//namespace GenesysKernel {
+
+namespace GenesysKernel {
 
 /*!
  * \brief Default online statistics implementation over a \c Collector_if source.
@@ -102,5 +103,7 @@ private:
 		{0.995, 2.807}
 	};
 };
-//namespace\\}
+
+} // namespace GenesysKernel
+
 #endif /* STATISTICSDEFAULTIMPL1_H */

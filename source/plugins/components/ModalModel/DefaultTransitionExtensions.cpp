@@ -4,6 +4,8 @@
 #include <cmath>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 EFSMTransition::EFSMTransition(DefaultNode* source, DefaultNode* destination, std::string name)
 	: DefaultNodeTransition(source, destination, name) {
 	setTransitionKind(TransitionKind::DETERMINISTIC);

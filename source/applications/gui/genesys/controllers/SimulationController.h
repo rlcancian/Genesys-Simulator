@@ -4,8 +4,10 @@
 #include <functional>
 
 class QWidget;
-class Simulator;
-class ModelSimulation;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
+namespace GenesysKernel { class ModelSimulation; }
+using GenesysKernel::ModelSimulation;
 
 // Document the simulation precondition controller role in the refactored GUI architecture.
 /**

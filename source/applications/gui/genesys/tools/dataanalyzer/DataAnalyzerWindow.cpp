@@ -905,7 +905,7 @@ void DataAnalyzerWindow::refreshModelResponses() {
         return;
     }
 
-    for (SimulationResponse* response: *model->getResponses()->list()) {
+    for (GenesysKernel::SimulationResponse* response: *model->getResponses()->list()) {
         if (response == nullptr) {
             continue;
         }

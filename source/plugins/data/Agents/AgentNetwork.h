@@ -12,7 +12,9 @@
 #include <string>
 #include <vector>
 
+namespace Plugins {
 class Counter;
+}
 
 /*!
  * \brief Network of agents activated by a ModalModel: each activation runs one synchronous round.
@@ -27,8 +29,8 @@ public:
 	virtual ~AgentNetwork() override;
 
 public:
-	static PluginInformation* GetPluginInformation();
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord* fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 public:
@@ -48,8 +50,8 @@ public:
 	unsigned int getTotalFailures() const;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord* fields) override;
-	virtual void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	virtual void _initBetweenReplications() override;
 	virtual void _createInternalStatisticReporters() override;
@@ -77,10 +79,10 @@ private:
 	bool _failureLimitPerReplication = true;
 	unsigned int _replicationFailures = 0;
 	unsigned int _totalFailures = 0;
-	Counter* _decisionsCounter = nullptr;
-	Counter* _messagesCounter = nullptr;
-	Counter* _failuresCounter = nullptr;
-	Counter* _totalFailuresCounter = nullptr;
+	Plugins::Counter* _decisionsCounter = nullptr;
+	Plugins::Counter* _messagesCounter = nullptr;
+	Plugins::Counter* _failuresCounter = nullptr;
+	Plugins::Counter* _totalFailuresCounter = nullptr;
 };
 
 #endif /* AGENTNETWORK_H */

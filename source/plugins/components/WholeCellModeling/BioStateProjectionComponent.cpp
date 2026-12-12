@@ -11,6 +11,8 @@
 #include "plugins/data/BiochemicalSimulation/BioSpecies.h"
 #include "kernel/simulator/ConnectionManager.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &BioStateProjectionComponent::GetPluginInformation;
@@ -67,8 +69,8 @@ BioStateProjectionComponent::BioStateProjectionComponent(Model* model, std::stri
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* BioStateProjectionComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioStateProjectionComponent>(), &BioStateProjectionComponent::LoadInstance, &BioStateProjectionComponent::NewInstance);
+GenesysKernel::PluginInformation* BioStateProjectionComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioStateProjectionComponent>(), &BioStateProjectionComponent::LoadInstance, &BioStateProjectionComponent::NewInstance);
 	info->setCategory("Biologic/WholeCellModeling");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

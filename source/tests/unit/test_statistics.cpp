@@ -7,6 +7,8 @@
 #include "kernel/statistics/SamplerDefaultImpl1.h"
 #include "kernel/statistics/StatisticsDefaultImpl1.h"
 
+using namespace GenesysKernel;
+
 namespace {
 
 constexpr double kTolerance = 1e-9;

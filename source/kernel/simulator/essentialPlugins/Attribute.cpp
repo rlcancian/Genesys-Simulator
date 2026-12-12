@@ -12,6 +12,8 @@
  */
 
 #include "Attribute.h"
+
+using namespace Plugins;
 #include "../model/Model.h"
 
 #include <cctype>
@@ -21,7 +23,7 @@
 #include <stdexcept>
 #include <utility>
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 
@@ -332,9 +334,9 @@ bool inferShape(const InitialValueNode& node, std::vector<unsigned int>* shape, 
 
 void writeNodeToStore(const InitialValueNode& node,
                       std::vector<unsigned int>* indexPath,
-                      SparseValueStore* store) {
+                      GenesysKernel::SparseValueStore* store) {
 	if (node.leaf) {
-		store->setValue(node.value, SparseValueStore::makeIndexKey(*indexPath));
+		store->setValue(node.value, GenesysKernel::SparseValueStore::makeIndexKey(*indexPath));
 		return;
 	}
 
@@ -346,7 +348,7 @@ void writeNodeToStore(const InitialValueNode& node,
 		})) {
 			for (std::size_t columnIndex = 0; columnIndex < row.size(); ++columnIndex) {
 				indexPath->push_back(static_cast<unsigned int>(columnIndex));
-				store->setValue(row.at(columnIndex)->value, SparseValueStore::makeIndexKey(*indexPath));
+				store->setValue(row.at(columnIndex)->value, GenesysKernel::SparseValueStore::makeIndexKey(*indexPath));
 				indexPath->pop_back();
 			}
 			return;
@@ -371,7 +373,7 @@ void writeNodeToStore(const InitialValueNode& node,
 		})) {
 			for (std::size_t columnIndex = 0; columnIndex < row.size(); ++columnIndex) {
 				indexPath->push_back(static_cast<unsigned int>(columnIndex));
-				store->setValue(row.at(columnIndex)->value, SparseValueStore::makeIndexKey(*indexPath));
+				store->setValue(row.at(columnIndex)->value, GenesysKernel::SparseValueStore::makeIndexKey(*indexPath));
 				indexPath->pop_back();
 			}
 		} else if (row.size() == 1 && row.front() != nullptr) {
@@ -393,12 +395,12 @@ std::string formatNumber(double value) {
 	return out.str();
 }
 
-std::string serializeNode(const SparseValueStore* store,
+std::string serializeNode(const GenesysKernel::SparseValueStore* store,
                           const std::list<unsigned int>& dimensions,
                           std::vector<unsigned int>* indexPath,
                           std::size_t level) {
 	if (level >= dimensions.size()) {
-		return formatNumber(store->value(SparseValueStore::makeIndexKey(*indexPath)));
+		return formatNumber(store->value(GenesysKernel::SparseValueStore::makeIndexKey(*indexPath)));
 	}
 
 	std::ostringstream out;
@@ -417,7 +419,7 @@ std::string serializeNode(const SparseValueStore* store,
 }
 
 bool parseInitialValuesText(const std::string& valuesText,
-                            SparseValueStore* initialValues,
+                            GenesysKernel::SparseValueStore* initialValues,
                             std::string* errorMessage) {
 	if (initialValues == nullptr) {
 		if (errorMessage != nullptr) {
@@ -438,7 +440,7 @@ bool parseInitialValuesText(const std::string& valuesText,
 		return false;
 	}
 
-	SparseValueStore parsedStore;
+	GenesysKernel::SparseValueStore parsedStore;
 	for (unsigned int dimension : shape) {
 		parsedStore.insertDimensionSize(dimension);
 	}
@@ -459,7 +461,7 @@ Attribute::Attribute(Model* model, std::string name, std::string dataDefinitionT
 				dataDefinitionTypename, getName(), "InitialValue", "",
 				false, false, false,
 				[this](const std::string& value, std::string& errorMessage) {
-					SparseValueStore parsedStore;
+					GenesysKernel::SparseValueStore parsedStore;
 					return parseInitialValuesText(value, &parsedStore, &errorMessage);
 				});
 		propInitialValue->setPreferredEditorHint(SimulationControlEditorHint::MultiLineText);
@@ -483,7 +485,7 @@ std::string Attribute::getInitialValuesText() const {
 }
 
 void Attribute::setInitialValuesText(std::string valuesText) {
-	SparseValueStore parsedStore;
+	GenesysKernel::SparseValueStore parsedStore;
 	std::string errorMessage;
 	if (!parseInitialValuesText(valuesText, &parsedStore, &errorMessage)) {
 		_initialValuesText = valuesText;
@@ -510,8 +512,8 @@ bool Attribute::_loadInstance(PersistenceRecord* fields) {
 	return result;
 }
 
-PluginInformation* Attribute::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Attribute>(), &Attribute::LoadInstance,
+GenesysKernel::PluginInformation* Attribute::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Attribute>(), &Attribute::LoadInstance,
 	                                                &Attribute::NewInstance);
 	// @ToDo: (pequena alteração): Add Attribute description help
 	info->setDescriptionHelp("");
@@ -584,7 +586,7 @@ std::map<std::string, double>* Attribute::getInitialValues() const {
 	return _initialValues->values();
 }
 
-SparseValueStore* Attribute::getInitialValueStore() {
+GenesysKernel::SparseValueStore* Attribute::getInitialValueStore() {
 	return _initialValues;
 }
 

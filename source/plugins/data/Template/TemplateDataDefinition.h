@@ -30,16 +30,16 @@ public: /// virtual public methods
 	virtual std::string show() override;
 
 	/** @brief Supplies the stable plugin ID and the load/create factories. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/** @brief Constructs and loads one persisted data definition. */
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/** @brief Constructs and registers a fresh definition with the model. */
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 	/** @brief Restores base fields and this example's configurable properties. */
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
 	/** @brief Persists base fields and this example's configurable properties. */
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	/** @brief Rejects empty SomeString and zero SomeUint configurations. */
 	virtual bool _check(std::string& errorMessage) override;
 

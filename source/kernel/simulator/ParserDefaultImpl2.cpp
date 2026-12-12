@@ -14,7 +14,7 @@
 #include "ParserDefaultImpl2.h"
 #include <exception>
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 // Construct parser wrapper in-place to avoid copying partially initialized driver state.
 ParserDefaultImpl2::ParserDefaultImpl2(Model* model, Sampler_if* sampler, bool throws)

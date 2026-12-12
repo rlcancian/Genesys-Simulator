@@ -13,6 +13,8 @@
 #include "kernel/simulator/SimulationControlAndResponse.h"
 #include "plugins/data/DiscreteProcessing/Logic/Variable.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &ContinuousSystemComponent::GetPluginInformation;
@@ -52,8 +54,8 @@ void ContinuousSystemComponent::DispatchEvent(Event* event) {
 	ModelComponent::DispatchEvent(event);
 }
 
-PluginInformation* ContinuousSystemComponent::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(
+GenesysKernel::PluginInformation* ContinuousSystemComponent::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(
 			Util::TypeOf<ContinuousSystemComponent>(),
 			&ContinuousSystemComponent::LoadInstance,
 			&ContinuousSystemComponent::NewInstance);

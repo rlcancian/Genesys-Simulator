@@ -13,7 +13,7 @@
 
 #include "ConnectionManager.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
 ConnectionManager::ConnectionManager() {
 }

@@ -15,6 +15,8 @@
 #include "../../../../kernel/simulator/model/Model.h"
 #include "kernel/simulator/SimulationControlAndResponse.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -229,8 +231,8 @@ bool Write::_check(std::string& errorMessage) {
 	return resultAll;
 }
 
-PluginInformation* Write::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<Write>(), &Write::LoadInstance, &Write::NewInstance);
+GenesysKernel::PluginInformation* Write::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<Write>(), &Write::LoadInstance, &Write::NewInstance);
 	info->setCategory("Arena/Logic");
 	// ...
 	return info;

@@ -36,6 +36,9 @@
 #include <string>
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 void showTextDialog(QWidget* parentWidget, const QString& title, const QString& text) {

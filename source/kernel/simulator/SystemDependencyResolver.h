@@ -13,6 +13,8 @@
 #include <list>
 #include <string>
 
+namespace GenesysKernel {
+
 /*!
  * \brief Captures the result of executing a system command used by dependency checks.
  */
@@ -173,5 +175,7 @@ public:
 	static SystemDependencyInstallResult installMissingDependencies(const SystemDependencyCheckResult& checkResult,
 	                                                               SystemCommandExecutor_if& executor);
 };
+
+} // namespace GenesysKernel
 
 #endif /* SYSTEMDEPENDENCYRESOLVER_H */

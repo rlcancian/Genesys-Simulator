@@ -17,6 +17,7 @@
 #include "../../../kernel/simulator/model/ModelDataDefinition.h"
 #include "kernel/simulator/model/ModelDataManager.h"
 #include "kernel/simulator/Plugin.h"
+#include "../../../kernel/util/List.h"
 
 class ODEfunction {
 public:
@@ -37,8 +38,8 @@ public:
 public:
     virtual std::string show() override;
 public:
-    static PluginInformation* GetPluginInformation();
-    static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+    static GenesysKernel::PluginInformation* GetPluginInformation();
+    static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
     static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public:
     double solve();
@@ -46,12 +47,12 @@ public:
     double getStepH() const;
     void setEndTime(double _endTime);
     double getEndTime() const;
-    List<ODEfunction*>* getODEfunctions() const;
+    GenesysKernel::List<ODEfunction*>* getODEfunctions() const;
     void addODEfunction(ODEfunction* newFunction);
     void removeODEfunction(ODEfunction* function);
 protected: // must be overriden
-    virtual bool _loadInstance(PersistenceRecord *fields) override;
-    virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+    virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+    virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
     virtual bool _check(std::string& errorMessage) override;
 
 protected:
@@ -63,7 +64,7 @@ protected:
 private:
 
 private:
-    List<ODEfunction*>* _ODEfunctions = new List<ODEfunction*>();
+    GenesysKernel::List<ODEfunction*>* _ODEfunctions = new GenesysKernel::List<ODEfunction*>();
     double _stepH = 0.1;
     double _endTime;
 };

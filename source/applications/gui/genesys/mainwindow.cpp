@@ -17,6 +17,8 @@
 #include "../../../kernel/simulator/essentialPlugins/Attribute.h"
 #include "../../../kernel/simulator/essentialPlugins/Counter.h"
 #include "../../../kernel/simulator/essentialPlugins/StatisticsCollector.h"
+
+using namespace Plugins;
 #include "kernel/simulator/PluginManager.h"
 #include "kernel/simulator/Plugin.h"
 #include "../../../kernel/simulator/model/ModelComponent.h"
@@ -118,6 +120,9 @@
 #include <QTimer>
 #include <QToolBar>
 #include <QVBoxLayout>
+
+using namespace GenesysKernel;
+
 
 namespace {
 struct ReportPlotItem {
@@ -401,10 +406,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     simulator->getTraceManager()->addTraceReportHandler<MainWindow>(this, &MainWindow::_simulatorTraceReportsHandler);
     simulator->getTraceManager()->addTraceSimulationHandler<MainWindow>(this, &MainWindow::_simulatorTraceSimulationHandler);
 
-	propertyGenesys = new PropertyEditorGenesys();
-    propertyList = new std::map<SimulationControl*, DataComponentProperty*>();
-    propertyEditorUI = new std::map<SimulationControl*, DataComponentEditor*>();
-    propertyBox = new std::map<SimulationControl*, ComboBoxEnum*>();
+	propertyGenesys = new GenesysKernel::PropertyEditorGenesys();
+    propertyList = new std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>();
+    propertyEditorUI = new std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>();
+    propertyBox = new std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>();
 
     //
     // Docks //@TODO how place them in a specified rank?
@@ -1614,10 +1619,10 @@ void MainWindow::_rebuildViewDependentControllers() {
         CONST.TabCentralReportsIndex,
         SimulationEventController::Callbacks{
             [this]() { _actualizeActions(); },
-            [this](SimulationEvent* re) { _actualizeSimulationEvents(re); },
+            [this](GenesysKernel::SimulationEvent* re) { _actualizeSimulationEvents(re); },
             [this](bool force) { _actualizeDebugEntities(force); },
             [this](bool force) { _actualizeDebugVariables(force); },
-            [this](SimulationEvent* re) { _actualizeGraphicalModel(re); }});
+            [this](GenesysKernel::SimulationEvent* re) { _actualizeGraphicalModel(re); }});
     _graphicalModelBuilder = std::make_unique<GraphicalModelBuilder>(simulator,
                                                                       ui->graphicsView,
                                                                       ui->graphicsView->getScene(),
@@ -2535,9 +2540,9 @@ void MainWindow::_initUiForNewModel(Model* m) {
         ui->TextCodeEditor->clear();
         // create a basic initial template for the model
         std::string tempFilename = "./temp.tmp";
-        m->getPersistence()->setOption(Persistence_if::Options::SAVEDEFAULTS, true);
+        m->getPersistence()->setOption(GenesysKernel::Persistence_if::Options::SAVEDEFAULTS, true);
         bool res = m->save(tempFilename);
-        m->getPersistence()->setOption(Persistence_if::Options::SAVEDEFAULTS, false);
+        m->getPersistence()->setOption(GenesysKernel::Persistence_if::Options::SAVEDEFAULTS, false);
         if (res) { // read the file saved and copy its contents to the model text editor
             std::string line;
             std::ifstream file(tempFilename);

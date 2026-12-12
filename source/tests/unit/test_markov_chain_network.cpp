@@ -22,25 +22,28 @@
 #include <unistd.h>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
 	bool save(std::string) override { return false; }
 	bool load(std::string) override { return false; }
 	bool hasChanged() override { return false; }
 	void setHasChanged(bool) override {}
-	bool getOption(Persistence_if::Options) override { return false; }
-	void setOption(Persistence_if::Options, bool) override {}
-	std::string getFormatedField(PersistenceRecord*) override { return ""; }
+	bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+	void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+	std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class MarkovChainNetworkProbe : public MarkovChainNetwork {
 public:
 	MarkovChainNetworkProbe(Model* model, const std::string& name = "") : MarkovChainNetwork(model, name) {}
 	bool CheckProbe(std::string& errorMessage) { return _check(errorMessage); }
-	void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
-	bool LoadInstanceProbe(PersistenceRecord* fields) { return _loadInstance(fields); }
+	void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = true) { _saveInstance(fields, saveDefaultValues); }
+	bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) { return _loadInstance(fields); }
 	void InitBetweenReplicationsProbe() { _initBetweenReplications(); }
 };
 
@@ -301,7 +304,7 @@ TEST(MarkovChainNetworkTest, PersistenceRoundTripPreservesStatesTransitionsAndCu
 	source.setCurrentState(&b);
 
 	FakeModelPersistenceRuntime persistence;
-	PersistenceRecord fields(persistence);
+	GenesysKernel::PersistenceRecord fields(persistence);
 	source.SaveInstanceProbe(&fields, true);
 
 	MarkovChainNetworkProbe loaded(model, "LoadedChain");
@@ -423,7 +426,7 @@ TEST(MarkovChainNetworkTest, SharedChainActivatedThroughTwoModalModelsKeepsNetwo
 	network.addTransition(transition(&a, &b, 1.0, "AB"));
 	network.addTransition(transition(&b, &c, 1.0, "BC"));
 	network.addTransition(transition(&c, &c, 1.0, "CC"));
-	Attribute stateAttribute(model, "SharedState");
+        Plugins::Attribute stateAttribute(model, "SharedState");
 
 	ModalModelProbe modalA(model, "ModalA");
 	ModalModelProbe modalB(model, "ModalB");
@@ -532,7 +535,7 @@ TEST(MarkovChainNetworkTest, PluginRegistrationCreatesMarkovNetworkDataDefinitio
 	EXPECT_NE(dynamic_cast<MarkovState*>(state), nullptr);
 	EXPECT_NE(dynamic_cast<MarkovChainNetwork*>(network), nullptr);
 
-	std::unique_ptr<PluginInformation> info(MarkovChainNetwork::GetPluginInformation());
+	std::unique_ptr<GenesysKernel::PluginInformation> info(MarkovChainNetwork::GetPluginInformation());
 	ASSERT_NE(info, nullptr);
 	EXPECT_FALSE(info->isComponent());
 	EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<MarkovChainNetwork>());

@@ -11,6 +11,7 @@
 
 // GEnSyS Simulator
 #include "kernel/simulator/Simulator.h"
+#include "kernel/util/Util.h"
 
 // Model Components
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
@@ -46,7 +47,7 @@ int Smart_CellularAutomata1::main(int argc, char** argv) {
 	create1->getConnectionManager()->insert(ca);
 	ca->getConnectionManager()->insert(dispose1);
 	// set options, save and simulate
-	model->getSimulation()->setReplicationLength(60, Util::TimeUnit::second);
+	model->getSimulation()->setReplicationLength(60, GenesysKernel::Util::TimeUnit::second);
 	model->getSimulation()->setTerminatingCondition("count(Dispose_1.CountNumberIn)>30");
 	model->save("./models/Smart_CellularAutomata1.gen");
 	model->getSimulation()->start();

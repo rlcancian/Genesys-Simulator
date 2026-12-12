@@ -46,12 +46,12 @@ public:
 	 * \param fields Serialized fields.
 	 * \return Newly created reaction instance.
 	 */
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	/*!
 	 * \brief Returns plugin metadata for this reaction type.
 	 * \return Plugin information block.
 	 */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/*!
 	 * \brief Creates a new empty reaction instance.
 	 * \param model Parent model.
@@ -193,8 +193,8 @@ public:
 	virtual std::string show() override;
 
 protected:
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 	virtual bool _check(std::string& errorMessage) override;
 	// virtual void _createInternalAndAttachedData() override;
 

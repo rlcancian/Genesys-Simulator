@@ -3,7 +3,8 @@
 
 #include <QDialog>
 
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 namespace Ui {
 	class DialogSystemPreferences;

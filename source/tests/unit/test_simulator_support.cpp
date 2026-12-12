@@ -20,11 +20,14 @@
 #include <type_traits>
 #include <vector>
 
+using namespace GenesysKernel;
+
+
 
 // Test-only link shim:
 // ExperimentManager.cpp references Simulator::getTraceManager() const
 // in methods that are not exercised by this unit test target.
-TraceManager* Simulator::getTraceManager() const {
+GenesysKernel::TraceManager* Simulator::getTraceManager() const {
     return nullptr;
 }
 
@@ -52,8 +55,8 @@ bool Model::load(std::string filename) {
 }
 
 
-PluginInformation* BuildTestComponentPluginInfo() {
-    auto* info = new PluginInformation("TestComponent", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+GenesysKernel::PluginInformation* BuildTestComponentPluginInfo() {
+    auto* info = new GenesysKernel::PluginInformation("TestComponent", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
     info->setCategory("Test");
     info->setSource(true);
     info->setGenerateReport(true);
@@ -64,29 +67,29 @@ PluginInformation* BuildTestComponentPluginInfo() {
     return info;
 }
 
-PluginInformation* BuildTestElementPluginInfo() {
-    auto* info = new PluginInformation("TestElement", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+GenesysKernel::PluginInformation* BuildTestElementPluginInfo() {
+    auto* info = new GenesysKernel::PluginInformation("TestElement", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
     info->setCategory("Test");
     return info;
 }
 
-PluginInformation* GetTestComponentPluginInformation() {
+GenesysKernel::PluginInformation* GetTestComponentPluginInformation() {
     return BuildTestComponentPluginInfo();
 }
 
-PluginInformation* GetTestElementPluginInformation() {
+GenesysKernel::PluginInformation* GetTestElementPluginInformation() {
     return BuildTestElementPluginInfo();
 }
 
-PluginInformation* ThrowingPluginInformationFactory() {
+GenesysKernel::PluginInformation* ThrowingPluginInformationFactory() {
     throw 42;
 }
 
 
-class TestSimulationResponse : public SimulationResponse {
+class TestSimulationResponse : public GenesysKernel::SimulationResponse {
 public:
     explicit TestSimulationResponse(std::function<std::string()> getter, bool isEnum = false)
-        : SimulationResponse("TestClass", "TestElement", "TestResponse", "", false, false, isEnum),
+        : GenesysKernel::SimulationResponse("TestClass", "TestElement", "TestResponse", "", false, false, isEnum),
           _getter(std::move(getter)) {
     }
 
@@ -98,10 +101,10 @@ private:
     std::function<std::string()> _getter;
 };
 
-class TestSimulationControl : public SimulationControl {
+class TestSimulationControl : public GenesysKernel::SimulationControl {
 public:
     TestSimulationControl(std::function<std::string()> getter, std::function<void(std::string)> setter)
-        : SimulationControl("TestClass", "TestElement", "TestControl"),
+        : GenesysKernel::SimulationControl("TestClass", "TestElement", "TestControl"),
           _getter(std::move(getter)),
           _setter(std::move(setter)) {
         _readonly = !_setter;
@@ -133,15 +136,15 @@ struct KernelAccessorProbe {
     }
 };
 
-class FakeModelPersistence : public Persistence_if {
+class FakeModelPersistence : public GenesysKernel::Persistence_if {
 public:
     bool save(std::string) override { return false; }
     bool load(std::string) override { return false; }
     bool hasChanged() override { return false; }
     void setHasChanged(bool) override {}
-    bool getOption(Persistence_if::Options) override { return false; }
-    void setOption(Persistence_if::Options, bool) override {}
-    std::string getFormatedField(PersistenceRecord*) override { return ""; }
+    bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+    void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+    std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class FakeSystemCommandExecutor : public SystemCommandExecutor_if {
@@ -240,7 +243,7 @@ TEST(SimulatorSupportTest, ModelInfoSettersMarkObjectAsChanged) {
 
 TEST(SimulatorSupportTest, ModelInfoSaveAndLoadRoundTrip) {
     FakeModelPersistence persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
 
     ModelInfo saved;
     saved.setName("Model_X");
@@ -329,7 +332,7 @@ TEST(SimulatorSupportTest, ParserChangesInformationSupportsMultilineAndOverwrite
 }
 
 TEST(SimulatorSupportTest, PluginInformationComponentConstructorConfiguresComponentMode) {
-    PluginInformation info("Create", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Create", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_TRUE(info.isComponent());
     EXPECT_EQ(info.getPluginTypename(), "Create");
@@ -339,7 +342,7 @@ TEST(SimulatorSupportTest, PluginInformationComponentConstructorConfiguresCompon
 }
 
 TEST(SimulatorSupportTest, PluginInformationDataDefinitionConstructorConfiguresElementMode) {
-    PluginInformation info("Queue", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Queue", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_FALSE(info.isComponent());
     EXPECT_EQ(info.getPluginTypename(), "Queue");
@@ -349,7 +352,7 @@ TEST(SimulatorSupportTest, PluginInformationDataDefinitionConstructorConfiguresE
 }
 
 TEST(SimulatorSupportTest, PluginInformationStoresMetadataAndLimits) {
-    PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     info.setGenerateReport(true);
     info.setSendTransfer(true);
@@ -406,7 +409,7 @@ TEST(SimulatorSupportTest, SystemDependencyStoresDeclarativeCommands) {
 }
 
 TEST(SimulatorSupportTest, PluginInformationStoresSystemDependenciesInOrder) {
-    PluginInformation info("BioSimulatorRunner", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("BioSimulatorRunner", static_cast<StaticLoaderDataDefinitionInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_FALSE(info.hasSystemDependencies());
     ASSERT_NE(info.getSystemDependencies(), nullptr);
@@ -542,7 +545,7 @@ TEST(SimulatorSupportTest, SystemDependencyResolverInstallDiagnosticIncludesComm
 }
 
 TEST(SimulatorSupportTest, PluginInformationDefaultsAndContainerReplacementWork) {
-    PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
+    GenesysKernel::PluginInformation info("Delay", static_cast<StaticLoaderComponentInstance>(nullptr), static_cast<StaticConstructorDataDefinitionInstance>(nullptr));
 
     EXPECT_EQ(info.getCategory(), "Arena");
     EXPECT_FALSE(info.isGenerateReport());
@@ -605,7 +608,7 @@ TEST(SimulatorSupportTest, PluginMarksFactoryFailureAsInvalid) {
     EXPECT_FALSE(plugin.isIsValidPlugin());
 }
 
-// PersistenceRecord class-focused tests moved to test_support_persistence.cpp
+// GenesysKernel::PersistenceRecord class-focused tests moved to test_support_persistence.cpp
 
 // ParserManager class-focused tests moved to test_support_parsermanager.cpp
 
@@ -725,19 +728,19 @@ TEST(SimulatorSupportTest, DefineSimulationGetterAndSetterBindKernelMethods) {
 
 TEST(SimulatorSupportTest, ModelDataDefinitionGetPropertiesNowReturnsSimulationControlList) {
     using ReturnType = decltype(std::declval<const ModelDataDefinition*>()->getSimulationControls());
-    constexpr bool is_expected = std::is_same_v<ReturnType, List<SimulationControl*>*>;
+    constexpr bool is_expected = std::is_same_v<ReturnType, List<GenesysKernel::SimulationControl*>*>;
     EXPECT_TRUE(is_expected);
 }
 
 TEST(SimulatorSupportTest, ModelGetResponsesNowReturnsSimulationResponseList) {
     using ReturnType = decltype(std::declval<const Model*>()->getResponses());
-    constexpr bool is_expected = std::is_same_v<ReturnType, List<SimulationResponse*>*>;
+    constexpr bool is_expected = std::is_same_v<ReturnType, List<GenesysKernel::SimulationResponse*>*>;
     EXPECT_TRUE(is_expected);
 }
 
 TEST(SimulatorSupportTest, ModelGetControlsStillReturnSimulationControlList) {
     using ReturnType = decltype(std::declval<const Model*>()->getControls());
-    constexpr bool is_expected = std::is_same_v<ReturnType, List<SimulationControl*>*>;
+    constexpr bool is_expected = std::is_same_v<ReturnType, List<GenesysKernel::SimulationControl*>*>;
     EXPECT_TRUE(is_expected);
 }
 
@@ -752,6 +755,6 @@ TEST(SimulatorSupportTest, SimulationResponseDoubleIsNotAWritableControl) {
 
     EXPECT_EQ(response.getValue(), std::to_string(2.5));
 
-    SimulationResponse* base = &response;
-    EXPECT_EQ(dynamic_cast<SimulationControl*>(base), nullptr);
+    GenesysKernel::SimulationResponse* base = &response;
+    EXPECT_EQ(dynamic_cast<GenesysKernel::SimulationControl*>(base), nullptr);
 }

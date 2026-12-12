@@ -15,6 +15,7 @@
 #define LSODE_H
 
 #include "../../../kernel/simulator/model/ModelComponent.h"
+#include "../../../kernel/util/List.h"
 #include "../../data/DiscreteProcessing/Logic/Formula.h"
 #include "../../data/DiscreteProcessing/Logic/Variable.h"
 
@@ -28,8 +29,8 @@ public: // constructors
 public: // virtual
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // g&s
 	void setTimeVariable(Variable* _timeVariable);
@@ -38,15 +39,15 @@ public: // g&s
 	double getStep() const;
 	void setVariable(Variable* _variables);
 	Variable* getVariable() const;
-	List<std::string>* getDiffEquations() const;
+	GenesysKernel::List<std::string>* getDiffEquations() const;
 	void addDiffEquation(std::string newDiffEquation);
     void removeDiffEquation(std::string diffEquation);
 	void setFilename(std::string filename);
 	std::string getFileName() const;
 protected: // virtual
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // virtual
 	//virtual void _initBetweenReplications();
 	// virtual void _createInternalStatisticReporters() override;
@@ -66,7 +67,7 @@ private: // attributes 1:1
 		const std::string filename = "";
 		const double step = 0.0;
 	} DEFAULT;
-	List<std::string>* _diffEquations = new List<std::string>();
+	GenesysKernel::List<std::string>* _diffEquations = new GenesysKernel::List<std::string>();
 	Variable* _variable = nullptr;
 	Variable* _timeVariable = nullptr;
 	std::string _filename = DEFAULT.filename;

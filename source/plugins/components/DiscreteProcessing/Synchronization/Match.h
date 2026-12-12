@@ -16,6 +16,7 @@
 
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "plugins/data/DiscreteProcessing/Queue.h"
+#include "../../../../kernel/util/List.h"
 
 /*!
  * \brief Brings together one entity from each of several input queues,
@@ -42,13 +43,13 @@ public: // constructors
 public: // virtual
 	virtual std::string show() override;
 public: // static
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // virtual
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 public:
 	void setRule(Match::Rule _rule);
 	Match::Rule getRule() const;
@@ -93,7 +94,7 @@ private: // attributes 1:1
 private: // attributes 1:1
 	std::map<Queue*, std::map<double, unsigned int>*>* _entitiesByAttrib = new std::map<Queue*, std::map<double, unsigned int>*>();
 private: // attributes 1:n
-	List<Queue*>* _queues = new List<Queue*>();
+	GenesysKernel::List<Queue*>* _queues = new GenesysKernel::List<Queue*>();
 };
 
 

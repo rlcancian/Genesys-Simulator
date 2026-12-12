@@ -75,7 +75,7 @@ public:
 	 */
 	void setDatasetDescription(std::string description);
 	std::string getDatasetDescription() const;
-	StatisticsCollector* getCstatExpression() const;	
+        Plugins::StatisticsCollector* getCstatExpression() const;
 	bool getTimeDependent() const;
 	void setTimeDependent(bool timeDependent);
 
@@ -83,14 +83,14 @@ public:
 	virtual std::string show() override;
 
 public:
-	static PluginInformation* GetPluginInformation();
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 protected:
 	virtual void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 
 protected:
 	virtual void _initBetweenReplications() override;
@@ -125,7 +125,7 @@ private:
 	std::string _filename = DEFAULT.filename;
 private:
 	const std::string _separator = " ";
-	StatisticsCollector* _cstatExpression = nullptr;
+        Plugins::StatisticsCollector* _cstatExpression = nullptr;
 	/* @TODO: Create an internal class to agregate ExpressionStatisticsColelctor, and change Record to got a list of it, so Record can record a set of expressions into a set of files */
 };
 

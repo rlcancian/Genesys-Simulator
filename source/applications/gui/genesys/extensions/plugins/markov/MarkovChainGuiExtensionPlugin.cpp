@@ -31,6 +31,9 @@
 #include <vector>
 #include <optional>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 constexpr auto kMarkovExtensionId = "modal.markov.gui";

@@ -6,6 +6,8 @@
 #include "SimulationControlAndResponse.h"
 #include "../util/Util.h"
 
+namespace GenesysKernel {
+
 enum class GenesysPropertyKind {
     Unknown,
     Boolean,
@@ -21,7 +23,7 @@ enum class GenesysPropertyKind {
 };
 
 struct GenesysPropertyDescriptor {
-    SimulationControl* control = nullptr;
+    GenesysKernel::SimulationControl* control = nullptr;
 
     std::string ownerClassName;
     std::string ownerElementName;
@@ -63,20 +65,22 @@ struct GenesysPropertyDescriptor {
 
 class GenesysPropertyIntrospection {
 public:
-    static GenesysPropertyDescriptor describe(SimulationControl* control);
-    static std::vector<GenesysPropertyDescriptor> describe(List<SimulationControl*>* controls);
+    static GenesysPropertyDescriptor describe(GenesysKernel::SimulationControl* control);
+    static std::vector<GenesysPropertyDescriptor> describe(List<GenesysKernel::SimulationControl*>* controls);
 
-    static GenesysPropertyKind deduceKind(const SimulationControl* control);
+    static GenesysPropertyKind deduceKind(const GenesysKernel::SimulationControl* control);
 
     static bool setValue(
-        SimulationControl* control,
+        GenesysKernel::SimulationControl* control,
         const std::string& value,
         bool remove = false,
         std::string* errorMessage = nullptr
         );
 
-    static std::vector<SimulationControl*> children(
-        SimulationControl* control,
+    static std::vector<GenesysKernel::SimulationControl*> children(
+        GenesysKernel::SimulationControl* control,
         int index = 0
         );
 };
+
+} // namespace GenesysKernel

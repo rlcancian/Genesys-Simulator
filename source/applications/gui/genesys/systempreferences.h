@@ -103,9 +103,9 @@ public:
     static void setCheckSystemPackagesAtStart(bool newCheckSystemPackagesAtStart);
 
     /** @brief Returns the current trace verbosity level. */
-    static TraceManager::Level traceLevel();
+    static GenesysKernel::TraceManager::Level traceLevel();
     /** @brief Updates the trace verbosity level. */
-    static void setTraceLevel(TraceManager::Level newTraceLevel);
+    static void setTraceLevel(GenesysKernel::TraceManager::Level newTraceLevel);
 
     /** @brief Returns the selected visual theme. */
     static VisualTheme visualTheme();
@@ -154,7 +154,7 @@ private:
     static QString interfaceStyleToString(InterfaceStyle value);
     static AutomaticPositioningStrategy automaticPositioningStrategyFromString(const QString& value);
     static QString automaticPositioningStrategyToString(AutomaticPositioningStrategy value);
-    static TraceManager::Level traceLevelFromInt(int value);
+    static GenesysKernel::TraceManager::Level traceLevelFromInt(int value);
 
     static bool _startMaximized;
     static bool _autoLoadPlugins;
@@ -164,7 +164,7 @@ private:
     static std::string _lastModelFilename;
     static std::vector<std::string> _recentModelFiles;
     static unsigned int _recentModelFilesLimit;
-    static TraceManager::Level _traceLevel;
+    static GenesysKernel::TraceManager::Level _traceLevel;
     static VisualTheme _visualTheme;
     static InterfaceStyle _interfaceStyle;
     static int _applicationFontPointSize;

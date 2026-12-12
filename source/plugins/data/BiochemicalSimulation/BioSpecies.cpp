@@ -4,6 +4,8 @@
 
 #include "../../../kernel/simulator/model/Model.h"
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -45,8 +47,8 @@ BioSpecies::BioSpecies(Model* model, std::string name) : ModelDataDefinition(mod
 	_addSimulationControl(propUnit);
 }
 
-PluginInformation* BioSpecies::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BioSpecies>(), &BioSpecies::LoadInstance, &BioSpecies::NewInstance);
+GenesysKernel::PluginInformation* BioSpecies::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BioSpecies>(), &BioSpecies::LoadInstance, &BioSpecies::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setDescriptionHelp("Biochemical species with initial amount, current amount, units, and SBML-like constant/boundary flags.");
 	return info;

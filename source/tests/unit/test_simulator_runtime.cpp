@@ -33,6 +33,8 @@
 #include "plugins/data/DiscreteProcessing/Transportation/Conveyor.h"
 #include "plugins/data/DiscreteProcessing/Transportation/Distance.h"
 #include "plugins/data/DiscreteProcessing/Transfer/Sequence.h"
+
+using namespace Plugins;
 #include "plugins/data/DiscreteProcessing/Transportation/Segment.h"
 #include "plugins/data/DiscreteProcessing/Transportation/Transporter.h"
 #include "../../plugins/data/DiscreteProcessing/Synchronization/SignalData.h"
@@ -132,6 +134,9 @@
 #define protected public
 #include "../../plugins/components/DiscreteProcessing/Synchronization/Wait.h"
 #include "../../plugins/components/DiscreteProcessing/Synchronization/Signal.h"
+
+using namespace GenesysKernel;
+
 #undef protected
 #undef private
 
@@ -267,10 +272,10 @@ static unsigned int g_countingWaitingProbeDestructorCount = 0;
 static unsigned int g_countingSequenceStepProbeDestructorCount = 0;
 
 // Tracks owned-property deletion through ModelDataDefinition teardown.
-class CountingSimulationControlProbe : public SimulationControl {
+class CountingSimulationControlProbe : public GenesysKernel::SimulationControl {
 public:
     CountingSimulationControlProbe(const std::string& elementName, const std::string& propertyName)
-        : SimulationControl("CountingSimulationControlProbe", elementName, propertyName, "") {}
+        : GenesysKernel::SimulationControl("CountingSimulationControlProbe", elementName, propertyName, "") {}
 
     ~CountingSimulationControlProbe() override {
         ++g_countingControlProbeDestructorCount;
@@ -296,7 +301,7 @@ public:
         _internalDataInsert(key, child);
     }
 
-    void AttachOwnedProperty(SimulationControl* property) {
+    void AttachOwnedProperty(GenesysKernel::SimulationControl* property) {
         _addSimulationControl(property);
     }
 
@@ -342,11 +347,11 @@ public:
         _initBetweenReplications();
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -359,11 +364,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -376,11 +381,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -397,11 +402,11 @@ public:
         _createInternalAndAttachedData();
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -418,11 +423,11 @@ public:
         _createInternalAndAttachedData();
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -439,11 +444,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -456,11 +461,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -473,11 +478,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -494,11 +499,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -528,11 +533,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -575,11 +580,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -604,11 +609,11 @@ public:
         _createInternalAndAttachedData();
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -625,11 +630,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -684,11 +689,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -746,11 +751,11 @@ protected:
         _received.push_back(entity);
     }
 
-    bool _loadInstance(PersistenceRecord* fields) override {
+    bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override {
         return ModelComponent::_loadInstance(fields);
     }
 
-    void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override {
+    void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override {
         ModelComponent::_saveInstance(fields, saveDefaultValues);
     }
 
@@ -821,11 +826,11 @@ public:
         _onDispatchEvent(entity, inputPortNumber);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 };
@@ -838,11 +843,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -863,11 +868,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -888,11 +893,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -931,11 +936,11 @@ public:
         return _check(errorMessage);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -1027,11 +1032,11 @@ class FailureProbe : public Failure {
 public:
     FailureProbe(Model* model, const std::string& name = "") : Failure(model, name) {}
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
@@ -1048,11 +1053,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1073,11 +1078,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1094,11 +1099,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1111,11 +1116,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1132,11 +1137,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1157,11 +1162,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1182,11 +1187,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1203,11 +1208,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1224,11 +1229,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1245,11 +1250,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1266,11 +1271,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1287,11 +1292,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1312,11 +1317,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1329,11 +1334,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1351,11 +1356,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1368,11 +1373,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1385,11 +1390,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1406,11 +1411,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1427,11 +1432,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1444,11 +1449,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1465,11 +1470,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1482,11 +1487,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1499,11 +1504,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1516,11 +1521,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1533,11 +1538,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1550,11 +1555,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1571,11 +1576,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1592,11 +1597,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1613,11 +1618,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1634,11 +1639,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1655,11 +1660,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1676,11 +1681,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 };
@@ -1693,11 +1698,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1714,11 +1719,11 @@ public:
         return _check(errorMessage);
     }
 
-    bool LoadInstanceProbe(PersistenceRecord* fields) {
+    bool LoadInstanceProbe(GenesysKernel::PersistenceRecord* fields) {
         return _loadInstance(fields);
     }
 
-    void SaveInstanceProbe(PersistenceRecord* fields, bool saveDefaultValues = false) {
+    void SaveInstanceProbe(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues = false) {
         _saveInstance(fields, saveDefaultValues);
     }
 
@@ -1763,15 +1768,15 @@ public:
     }
 };
 
-class FakeModelPersistenceRuntime : public Persistence_if {
+class FakeModelPersistenceRuntime : public GenesysKernel::Persistence_if {
 public:
     bool save(std::string) override { return false; }
     bool load(std::string) override { return false; }
     bool hasChanged() override { return false; }
     void setHasChanged(bool) override {}
-    bool getOption(Persistence_if::Options) override { return false; }
-    void setOption(Persistence_if::Options, bool) override {}
-    std::string getFormatedField(PersistenceRecord*) override { return ""; }
+    bool getOption(GenesysKernel::Persistence_if::Options) override { return false; }
+    void setOption(GenesysKernel::Persistence_if::Options, bool) override {}
+    std::string getFormatedField(GenesysKernel::PersistenceRecord*) override { return ""; }
 };
 
 class CountingWaitingProbe final : public Waiting {
@@ -2251,7 +2256,7 @@ TEST(SimulatorRuntimeTest, AttributeSupportsSparseInitialValuesAndPersistence) {
     EXPECT_DOUBLE_EQ(source.getInitialValue("1,2,5"), 0.0);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     AttributeLifecycleProbe loaded(model, "AttributeSparseLoaded");
@@ -2323,8 +2328,8 @@ TEST(SimulatorRuntimeTest, AttributeInitialValuePropertyUsesMultiLineTextEditorH
 
     Attribute attribute(model, "AttributeMatrixEditorHint");
 
-    SimulationControl* initialValueControl = nullptr;
-    for (SimulationControl* control : *model->getControls()->list()) {
+    GenesysKernel::SimulationControl* initialValueControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *model->getControls()->list()) {
         if (control == nullptr) {
             continue;
         }
@@ -2536,7 +2541,7 @@ TEST(SimulatorRuntimeTest, ModelDataDefinitionDestructorRemovesOwnedPropertyAlso
     auto* ownedProperty = new CountingSimulationControlProbe(owner->getName(), "OwnedControlAndResponse");
     // Registers the same owned property in controls and responses so destructor cleanup must remove both references.
     model->getControls()->insert(ownedProperty);
-    model->getResponses()->insert(static_cast<SimulationResponse*>(ownedProperty));
+    model->getResponses()->insert(static_cast<GenesysKernel::SimulationResponse*>(ownedProperty));
     owner->AttachOwnedProperty(ownedProperty);
 
     EXPECT_EQ(model->getControls()->size(), controlsAfterOwnerConstruction + 1);
@@ -2873,7 +2878,7 @@ TEST(SimulatorRuntimeTest, VariableSavePersistsMultipleDimensionsWithIncreasingI
     variable.insertDimentionSize(7u);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     variable.SaveInstanceProbe(&fields, true);
 
     EXPECT_EQ(fields.loadField("dimensions", 0u), 3u);
@@ -2892,7 +2897,7 @@ TEST(SimulatorRuntimeTest, VariableSaveAndLoadPreservesInitialValues) {
     source.setInitialValue(8.5, "1,1");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     VariableLifecycleProbe loaded(model, "VariablePersistValuesLoaded");
@@ -2915,7 +2920,7 @@ TEST(SimulatorRuntimeTest, VariableSaveAndLoadPreservesNDInitialValues) {
     source.setInitialValue(17.75, "1,2,3,4");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     VariableLifecycleProbe loaded(model, "VariablePersistNDLoaded");
@@ -2935,7 +2940,7 @@ TEST(SimulatorRuntimeTest, VariableLoadedCurrentAndInitialContainersRemainIndepe
     source.setInitialValue(12.0, "shared");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     VariableLifecycleProbe loaded(model, "VariableContainerIndependenceLoaded");
@@ -2986,14 +2991,14 @@ TEST(SimulatorRuntimeTest, ScheduleLoadInstanceReplacesSchedulableItemsWithoutKe
     firstPersisted.setRepeatAfterLast(false);
     firstPersisted.getSchedulableItems()->insert(new SchedulableItem("stale", 4.0));
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fieldsFirst(persistence);
+    GenesysKernel::PersistenceRecord fieldsFirst(persistence);
     firstPersisted.SaveInstanceProbe(&fieldsFirst, true);
 
     ScheduleProbe secondPersisted(model, "ScheduleReloadSecond");
     secondPersisted.setRepeatAfterLast(false);
     secondPersisted.getSchedulableItems()->insert(new SchedulableItem("11", 3.0));
     secondPersisted.getSchedulableItems()->insert(new SchedulableItem("22", 5.0, SchedulableItem::Rule::WAIT));
-    PersistenceRecord fieldsSecond(persistence);
+    GenesysKernel::PersistenceRecord fieldsSecond(persistence);
     secondPersisted.SaveInstanceProbe(&fieldsSecond, true);
 
     ScheduleProbe schedule(model, "ScheduleReloadTarget");
@@ -3180,7 +3185,7 @@ TEST(SimulatorRuntimeTest, ResourceSaveAndLoadPreservesCapacityScheduleReference
     source.setCapacitySchedule(&schedule);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     ResourceProbe loaded(model, "ResourcePersistScheduleLoaded");
@@ -3201,7 +3206,7 @@ TEST(SimulatorRuntimeTest, ResourceSaveAndLoadPreservesFailuresReferenceList) {
     source.insertFailure(&failureB);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     ResourceProbe loaded(model, "ResourcePersistFailureLoaded");
@@ -3363,7 +3368,7 @@ TEST(SimulatorRuntimeTest, FailureSaveAndLoadPreservesFalingResourcesBidirection
     source.addResource(&resourceB);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     FailureProbe loaded(model, "FailurePersistLoaded");
@@ -3438,7 +3443,7 @@ TEST(SimulatorRuntimeTest, SequenceSaveAndLoadPreservesAssignmentsPerStepWithout
     source.getSteps()->insert(stepB);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     SequenceProbe loaded(model, "SequencePersistAssignmentsLoaded");
@@ -3470,7 +3475,7 @@ TEST(SimulatorRuntimeTest, SequenceSaveAndLoadPreservesStationAndLabelPerStep) {
     source.getSteps()->insert(new SequenceStep(&label));
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     SequenceProbe loaded(model, "SequencePersistRoutingLoaded");
@@ -3594,7 +3599,7 @@ TEST(SimulatorRuntimeTest, DistanceSaveAndLoadPreservesEntries) {
     source.insertEntry(new DistanceEntry("DockB", "DockC", 4.75, false));
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     DistanceProbe loaded(model, "DistancePersistLoaded");
@@ -3618,7 +3623,7 @@ TEST(SimulatorRuntimeTest, DistanceSaveAndLoadPreservesEntries) {
 }
 
 TEST(SimulatorRuntimeTest, DistancePluginInformationExposesTransportationCategory) {
-    std::unique_ptr<PluginInformation> info(Distance::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(Distance::GetPluginInformation());
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<Distance>());
     EXPECT_EQ(info->getCategory(), "Arena/Transportation");
@@ -3670,7 +3675,7 @@ TEST(SimulatorRuntimeTest, SegmentSaveAndLoadPreservesOrderedSteps) {
     source.insertStep(new SegmentStep("Pack", 0.0));
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     SegmentProbe loaded(model, "SegmentPersistLoaded");
@@ -3694,7 +3699,7 @@ TEST(SimulatorRuntimeTest, SegmentSaveAndLoadPreservesOrderedSteps) {
 }
 
 TEST(SimulatorRuntimeTest, SegmentPluginInformationExposesTransportationCategory) {
-    std::unique_ptr<PluginInformation> info(Segment::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(Segment::GetPluginInformation());
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<Segment>());
     EXPECT_EQ(info->getCategory(), "Arena/Transportation");
@@ -3737,7 +3742,7 @@ TEST(SimulatorRuntimeTest, LabelLoadWithMissingEnteringComponentRemainsTraceable
     ASSERT_NE(model, nullptr);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     fields.saveField("typename", Util::TypeOf<LabelDefinition>());
     fields.saveField("id", 1u);
     fields.saveField("name", "LabelLoadMissingDestination");
@@ -3786,7 +3791,7 @@ TEST(SimulatorRuntimeTest, LabelSaveAndLoadRoundTripPreservesLabelAndEnteringCom
     LabelProbe source(model, "LabelPersistSource");
     source.setLabel("QueueToSink");
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     LabelProbe loaded(model, "LabelPersistLoaded");
@@ -3831,12 +3836,12 @@ TEST(SimulatorRuntimeTest, SetLoadInstanceReplacesStateWithoutResidualMembers) {
     set.addElementSet(&memberA);
     set.addElementSet(&memberB);
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord firstFields(persistence);
+    GenesysKernel::PersistenceRecord firstFields(persistence);
     set.SaveInstanceProbe(&firstFields, true);
 
     set.getElementSet()->clear();
     set.addElementSet(&memberC);
-    PersistenceRecord secondFields(persistence);
+    GenesysKernel::PersistenceRecord secondFields(persistence);
     set.SaveInstanceProbe(&secondFields, true);
 
     ASSERT_TRUE(set.LoadInstanceProbe(&firstFields));
@@ -3897,8 +3902,8 @@ TEST(SimulatorRuntimeTest, SetSimulationControlExposesTypedListContract) {
     SetProbe set(model, "SetControlTyped");
     set.setAllowedElementTypes({Util::TypeOf<Resource>(), Util::TypeOf<Queue>()});
 
-    SimulationControl* elementSetControl = nullptr;
-    for (SimulationControl* control : *set.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* elementSetControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *set.getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "ElementSet") {
             elementSetControl = control;
             break;
@@ -4112,7 +4117,7 @@ TEST(SimulatorRuntimeTest, StorageSaveAndLoadRoundTripPreservesParameters) {
     source.setUnitsPerArea(5.25);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     StorageProbe loaded(model, "StorageSaveLoaded");
@@ -4135,7 +4140,7 @@ TEST(SimulatorRuntimeTest, StorageRegistersMainControlsAsOwnedProperties) {
     bool hasCapacity = false;
     bool hasTotalArea = false;
     bool hasUnitsPerArea = false;
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         ASSERT_NE(control, nullptr);
         hasCapacity = hasCapacity || control->getName() == "Capacity";
         hasTotalArea = hasTotalArea || control->getName() == "TotalArea";
@@ -4205,7 +4210,7 @@ TEST(SimulatorRuntimeTest, StoreSaveAndLoadPreserveStorageAndQuantityExpression)
     source.setQuantityExpression("3");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     StoreProbe loaded(model, "StorePersistLoaded");
@@ -4344,7 +4349,7 @@ TEST(SimulatorRuntimeTest, DropOffSaveAndLoadPreserveExpressions) {
     source.setStartingRankExpression("3");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     DropOffProbe loaded(model, "DropOffPersistLoaded");
@@ -4374,7 +4379,7 @@ TEST(SimulatorRuntimeTest, ConveyorCheckRoundTripAndResetPreserveMinimumRuntimeC
     EXPECT_DOUBLE_EQ(conveyor.getDistanceBetween("S1", "S3"), 3.5);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     conveyor.SaveInstanceProbe(&fields, true);
 
     ConveyorProbe loaded(model, "LoadedConveyor");
@@ -4468,7 +4473,7 @@ TEST(SimulatorRuntimeTest, TransporterCheckRoundTripAndResetPreserveDistanceDriv
     EXPECT_EQ(transporter.getCurrentStation(), &destination);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     transporter.SaveInstanceProbe(&fields, true);
 
     TransporterProbe loaded(model, "LoadedTransporter");
@@ -4547,7 +4552,7 @@ TEST(SimulatorRuntimeTest, MoveSaveAndLoadPreserveTransporterAndStationExpressio
     source.setStationExpression(std::to_string(destination.getId()));
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     MoveProbe loaded(model, "MovePersistLoaded");
@@ -4633,7 +4638,7 @@ TEST(SimulatorRuntimeTest, TemplateDataDefinitionSaveAndLoadRoundTripPreservesPa
     source.setSomeUint(77u);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     TemplateDataDefinitionProbe loaded(model, "DummyLoaded");
@@ -4654,7 +4659,7 @@ TEST(SimulatorRuntimeTest, TemplateDataDefinitionRegistersMainControlsAsOwnedPro
 
     bool hasSomeString = false;
     bool hasSomeUint = false;
-    for (SimulationControl* control : *controls->list()) {
+    for (GenesysKernel::SimulationControl* control : *controls->list()) {
         ASSERT_NE(control, nullptr);
         hasSomeString = hasSomeString || control->getName() == "SomeString";
         hasSomeUint = hasSomeUint || control->getName() == "SomeUint";
@@ -4914,8 +4919,8 @@ TEST(SimulatorRuntimeTest, WaitAndSignalPersistenceRoundTripPreservesSharedSigna
     sourceSignal.setLimitExpression("2");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord waitFields(persistence);
-    PersistenceRecord signalFields(persistence);
+    GenesysKernel::PersistenceRecord waitFields(persistence);
+    GenesysKernel::PersistenceRecord signalFields(persistence);
     sourceWait.SaveInstanceProbe(&waitFields, true);
     sourceSignal.SaveInstanceProbe(&signalFields, true);
 
@@ -5204,7 +5209,7 @@ TEST(SimulatorRuntimeTest, BufferExposesAllSimulationControlsAsProperties) {
 
     BufferProbe buffer(model, "BufferProperties");
     std::vector<std::string> propertyNames;
-    for (SimulationControl* control : *buffer.getSimulationControls()->list()) {
+    for (GenesysKernel::SimulationControl* control : *buffer.getSimulationControls()->list()) {
         propertyNames.push_back(control->getName());
     }
 
@@ -5489,8 +5494,8 @@ TEST(SimulatorRuntimeTest, EnterStationReferenceCanBeSelectedAndRemovedThroughSi
 
     Station station(model, "EnterReferenceStation");
     EnterProbe enter(model, "EnterReference");
-    SimulationControl* stationControl = nullptr;
-    for (SimulationControl* control : *enter.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* stationControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *enter.getSimulationControls()->list()) {
         if (control != nullptr && control->getName() == "Station") {
             stationControl = control;
             break;
@@ -5579,7 +5584,7 @@ TEST(SimulatorRuntimeTest, RouteSaveAndLoadPreservesStationExpression) {
     source.setRouteTimeTimeUnit(Util::TimeUnit::minute);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     RouteProbe loaded(model, "RoutePersistLoaded");
@@ -5987,7 +5992,7 @@ TEST(SimulatorRuntimeTest, MatchPersistenceRoundTripPreservesRuleQueueCountMatch
     source.setQueueOrderAttributeName("Price");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     MatchProbe loaded(model, "MatchPersistLoaded");
@@ -6495,7 +6500,7 @@ TEST(SimulatorRuntimeTest, ProcessPersistenceRoundTripPreservesConfigurationAndR
     source.CreateInternalAndAttachedDataProbe();
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     ProcessProbe loaded(model, "ProcessPersistLoaded");
@@ -6629,7 +6634,7 @@ TEST(SimulatorRuntimeTest, SearchPersistenceRoundTripPreservesConfiguration) {
     source.setSaveFounRankAttribute("SearchPersistFoundRank");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     SearchProbe loaded(model, "SearchPersistLoaded");
@@ -6767,7 +6772,7 @@ TEST(SimulatorRuntimeTest, RemovePersistenceRoundTripPreservesConfiguration) {
     source.setRemoveEndRank("5");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     RemoveProbe loaded(model, "RemovePersistLoaded");
@@ -6822,7 +6827,7 @@ TEST(SimulatorRuntimeTest, AssignSaveLoadPreservesMultipleAssignmentsWithoutInde
     source.addAssignment(new Assignment("vCounter", "7", false));
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     AssignProbe loaded(model, "AssignPersistLoaded");
@@ -6867,8 +6872,8 @@ TEST(SimulatorRuntimeTest, AssignmentBooleanControlAcceptsTextAndNumericValuesWi
     Simulator simulator;
     Model* model = simulator.getModelManager()->newModel();
     Assignment assignment(model, "Entity.boolDestination", "1", true);
-    SimulationControl* destinationType = nullptr;
-    for (SimulationControl* control : *assignment.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* destinationType = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assignment.getSimulationControls()->list()) {
         if (control->getName() == "DestinationIsAttribute") destinationType = control;
     }
     ASSERT_NE(destinationType, nullptr);
@@ -6892,7 +6897,7 @@ TEST(SimulatorRuntimeTest, AssignmentSaveLoadRoundTripPreservesDestinationExpres
     source.setExpression("5*6");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.saveInstance(&fields, 0, true);
 
     Assignment loaded("placeholder", "0", true);
@@ -6924,8 +6929,8 @@ TEST(SimulatorRuntimeTest, AssignListEditorCreationExposesAssignmentChildPropert
 
     AssignProbe assign(model, "AssignListEditorCreation");
 
-    SimulationControl* assignmentsControl = nullptr;
-    for (SimulationControl* control : *assign.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* assignmentsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assign.getSimulationControls()->list()) {
         if (control->getName() == "Assignments") {
             assignmentsControl = control;
             break;
@@ -6937,12 +6942,12 @@ TEST(SimulatorRuntimeTest, AssignListEditorCreationExposesAssignmentChildPropert
     ASSERT_TRUE(assignmentsControl->createNewListElement());
     ASSERT_EQ(assign.getAssignments()->size(), 1u);
 
-    List<SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControls, nullptr);
     EXPECT_EQ(childControls->size(), 3u);
 
     std::vector<std::string> childNames;
-    for (SimulationControl* child : *childControls->list()) {
+    for (GenesysKernel::SimulationControl* child : *childControls->list()) {
         childNames.push_back(child->getName());
     }
 
@@ -6974,8 +6979,8 @@ TEST(SimulatorRuntimeTest, AssignDirectListInsertMaterializesChildPropertiesOnDe
     AssignProbe assign(model, "AssignDirectInsertMaterializes");
     assign.getAssignments()->insert(new Assignment("Entity.attrDirectInsert", "99", true));
 
-    SimulationControl* assignmentsControl = nullptr;
-    for (SimulationControl* control : *assign.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* assignmentsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assign.getSimulationControls()->list()) {
         if (control->getName() == "Assignments") {
             assignmentsControl = control;
             break;
@@ -6984,11 +6989,11 @@ TEST(SimulatorRuntimeTest, AssignDirectListInsertMaterializesChildPropertiesOnDe
 
     ASSERT_NE(assignmentsControl, nullptr);
 
-    List<SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControls, nullptr);
     EXPECT_EQ(childControls->size(), 3u);
 
-    List<SimulationControl*>* childControlsSecondLookup = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControlsSecondLookup = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControlsSecondLookup, nullptr);
     EXPECT_EQ(childControlsSecondLookup->size(), 3u);
 }
@@ -7083,8 +7088,8 @@ TEST(SimulatorRuntimeTest, AssignGuiDestinationEditCreatesAndAttachesDestination
 
     AssignProbe assign(model, "AssignGuiEditCreatesDestination");
 
-    SimulationControl* assignmentsControl = nullptr;
-    for (SimulationControl* control : *assign.getSimulationControls()->list()) {
+    GenesysKernel::SimulationControl* assignmentsControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *assign.getSimulationControls()->list()) {
         if (control->getName() == "Assignments") {
             assignmentsControl = control;
             break;
@@ -7094,12 +7099,12 @@ TEST(SimulatorRuntimeTest, AssignGuiDestinationEditCreatesAndAttachesDestination
     ASSERT_NE(assignmentsControl, nullptr);
     ASSERT_TRUE(assignmentsControl->createNewListElement());
 
-    List<SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
+    List<GenesysKernel::SimulationControl*>* childControls = assignmentsControl->getEditableChildSimulationControls(0);
     ASSERT_NE(childControls, nullptr);
 
-    SimulationControl* destinationControl = nullptr;
-    SimulationControl* attributeNotVariableControl = nullptr;
-    for (SimulationControl* child : *childControls->list()) {
+    GenesysKernel::SimulationControl* destinationControl = nullptr;
+    GenesysKernel::SimulationControl* attributeNotVariableControl = nullptr;
+    for (GenesysKernel::SimulationControl* child : *childControls->list()) {
         if (child->getName() == "Destination") {
             destinationControl = child;
         } else if (child->getName() == "DestinationIsAttribute") {
@@ -7229,7 +7234,7 @@ TEST(SimulatorRuntimeTest, CreateSaveLoadRoundTripPreservesBasicConfiguration) {
     source.setTimeBetweenCreationsExpression("2", Util::TimeUnit::minute);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     CreateProbe loaded(model, "CreatePersistLoaded");
@@ -7252,14 +7257,14 @@ TEST(SimulatorRuntimeTest, WritePersistenceRoundTripPreservesAllTextElementsInOr
     source.insertText({"alpha", "@1+2", "omega"});
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord saved(persistence);
+    GenesysKernel::PersistenceRecord saved(persistence);
     source.SaveInstanceProbe(&saved, true);
 
     WriteProbe loaded(model, "WritePersistLoaded");
     ASSERT_TRUE(loaded.LoadInstanceProbe(&saved));
 
     FakeModelPersistenceRuntime persistenceAfterLoad;
-    PersistenceRecord loadedSaved(persistenceAfterLoad);
+    GenesysKernel::PersistenceRecord loadedSaved(persistenceAfterLoad);
     loaded.SaveInstanceProbe(&loadedSaved, true);
 
     const unsigned int writesCount = loadedSaved.loadField("writes", 0u);
@@ -7306,14 +7311,14 @@ TEST(SimulatorRuntimeTest, WriteInsertTextHandlesEdgeCasesWithoutBreakingAppendS
     WriteProbe emptyList(model, "WriteInsertEmptyList");
     emptyList.insertText({});
     FakeModelPersistenceRuntime persistenceEmpty;
-    PersistenceRecord savedEmpty(persistenceEmpty);
+    GenesysKernel::PersistenceRecord savedEmpty(persistenceEmpty);
     emptyList.SaveInstanceProbe(&savedEmpty, true);
     EXPECT_EQ(savedEmpty.loadField("writes", 0u), 0u);
 
     WriteProbe plainText(model, "WriteInsertPlainText");
     plainText.insertText({"plain"});
     FakeModelPersistenceRuntime persistencePlain;
-    PersistenceRecord savedPlain(persistencePlain);
+    GenesysKernel::PersistenceRecord savedPlain(persistencePlain);
     plainText.SaveInstanceProbe(&savedPlain, true);
     ASSERT_EQ(savedPlain.loadField("writes", 0u), 2u);
     EXPECT_EQ(savedPlain.loadField("write[0]", std::string("")), "plain");
@@ -7322,7 +7327,7 @@ TEST(SimulatorRuntimeTest, WriteInsertTextHandlesEdgeCasesWithoutBreakingAppendS
     WriteProbe emptyString(model, "WriteInsertEmptyString");
     emptyString.insertText({""});
     FakeModelPersistenceRuntime persistenceEmptyString;
-    PersistenceRecord savedEmptyString(persistenceEmptyString);
+    GenesysKernel::PersistenceRecord savedEmptyString(persistenceEmptyString);
     emptyString.SaveInstanceProbe(&savedEmptyString, true);
     ASSERT_EQ(savedEmptyString.loadField("writes", 0u), 2u);
     EXPECT_EQ(savedEmptyString.loadField("write[0]", std::string("default")), "");
@@ -7340,7 +7345,7 @@ TEST(SimulatorRuntimeTest, WritePersistenceRoundTripPreservesWriteToTypeAndFilen
     source.insertText({"payload"});
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord saved(persistence);
+    GenesysKernel::PersistenceRecord saved(persistence);
     source.SaveInstanceProbe(&saved, true);
 
     WriteProbe loaded(model, "WritePersistFieldsLoaded");
@@ -7450,7 +7455,7 @@ TEST(SimulatorRuntimeTest, CppCompilerPersistenceRoundTripPreservesMainFields) {
     source.setLibraryLoaded(true); // No artifact exists, so the runtime state stays false.
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
     // Old models may persist this UI flag, but no dlopen handle survives reload.
     fields.saveField("libraryLoaded", true, false, true);
@@ -7628,7 +7633,7 @@ TEST(SimulatorRuntimeTest, SPICERunnerPersistenceRoundTripPreservesOperationalFi
     source.setWorkingDirectory("persist_workdir");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     SPICERunnerProbe loaded(model, "SPICERunnerPersistLoaded");
@@ -7740,7 +7745,7 @@ TEST(SimulatorRuntimeTest, BioSimulatorRunnerDefaultsExposeStructuralConfigurati
 }
 
 TEST(SimulatorRuntimeTest, BioSimulatorRunnerPluginInformationDeclaresLibSBMLDependency) {
-    std::unique_ptr<PluginInformation> info(BioSimulatorRunner::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(BioSimulatorRunner::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<BioSimulatorRunner>());
@@ -7856,7 +7861,7 @@ TEST(SimulatorRuntimeTest, BioSimulatorRunnerPersistenceRoundTripPreservesMainFi
     source.setAutoValidateModel(false);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     BioSimulatorRunnerProbe loaded(model, "BioSimulatorPersistLoaded");
@@ -8906,7 +8911,7 @@ TEST(SimulatorRuntimeTest, BioSpeciesPersistenceAndReplicationResetPreserveAmoun
     source.setUnit("mmol");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     BioSpeciesProbe loaded(model, "LoadedS1");
@@ -9093,7 +9098,7 @@ TEST(SimulatorRuntimeTest, BioReactionPersistencePreservesKineticLawExpression) 
     source.setReversible(true);
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     BioReactionProbe loaded(model, "LoadedReaction");
@@ -10855,7 +10860,7 @@ TEST(SimulatorRuntimeTest, BioNetworkPersistencePreservesExplicitMembership) {
     source.addReaction("A_to_B");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     BioNetworkProbe loaded(model, "LoadedScopedNetwork");
@@ -10952,7 +10957,7 @@ TEST(SimulatorRuntimeTest, GeneticCircuitPartPersistenceAndValidation) {
     ASSERT_TRUE(source.CheckProbe(errorMessage)) << errorMessage;
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     GeneticCircuitPartProbe loaded(model, "loadedPart");
@@ -11053,7 +11058,7 @@ TEST(SimulatorRuntimeTest, GeneticRegulationRejectsMissingReferencesAndPersists)
     ASSERT_TRUE(regulation.CheckProbe(errorMessage)) << errorMessage;
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     regulation.SaveInstanceProbe(&fields, true);
 
     GeneticRegulationProbe loaded(model, "loadedRegulation");
@@ -11097,7 +11102,7 @@ TEST(SimulatorRuntimeTest, MetabolicReactionValidatesBoundsAndPersistence) {
     ASSERT_TRUE(source.CheckProbe(errorMessage)) << errorMessage;
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     MetabolicReactionProbe loaded(model, "loadedMetabolicReaction");
@@ -11154,7 +11159,7 @@ TEST(SimulatorRuntimeTest, GeneticCircuitValidatesMembershipAndPersistence) {
     ASSERT_TRUE(source.CheckProbe(errorMessage)) << errorMessage;
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     GeneticCircuitProbe loaded(model, "LoadedCircuit");
@@ -11205,7 +11210,7 @@ TEST(SimulatorRuntimeTest, MetabolicNetworkValidatesMembershipAndPersistence) {
     ASSERT_TRUE(source.CheckProbe(errorMessage)) << errorMessage;
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     MetabolicNetworkProbe loaded(model, "LoadedMetabolicNetwork");
@@ -11320,7 +11325,7 @@ TEST(SimulatorRuntimeTest, RSimulatorRunnerDefaultsExposeConfigurationAndResults
 }
 
 TEST(SimulatorRuntimeTest, RSimulatorRunnerPluginInformationDeclaresRDependency) {
-    std::unique_ptr<PluginInformation> info(RSimulatorRunner::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(RSimulatorRunner::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<RSimulatorRunner>());
@@ -11381,7 +11386,7 @@ TEST(SimulatorRuntimeTest, RSimulatorRunnerPersistenceRoundTripPreservesConfigur
     source.setLastResponseFilename("/tmp/genesys_r_test.stdout");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     RSimulatorRunnerProbe loaded(model, "RPersistLoaded");
@@ -11534,7 +11539,7 @@ TEST(SimulatorRuntimeTest, RSimulatorPersistenceRoundTripPreservesConfiguration)
     source.insertCommand("cat(base + 2)");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     RSimulatorProbe loaded(model, "RComponentPersistLoaded");
@@ -11584,7 +11589,7 @@ TEST(SimulatorRuntimeTest, RSimulatorCreatesInternalRunnerAndSynchronizesConfigu
 }
 
 TEST(SimulatorRuntimeTest, RSimulatorPluginInformationDeclaresRunnerDependency) {
-    std::unique_ptr<PluginInformation> info(RSimulator::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(RSimulator::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<RSimulator>());
@@ -11644,7 +11649,7 @@ TEST(SimulatorRuntimeTest, PythonRuntimePersistenceRoundTripPreservesConfigurati
     source.setLastStderr("stderr");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     PythonRuntimeProbe loaded(model, "PyPersistLoaded");
@@ -11717,7 +11722,7 @@ TEST(SimulatorRuntimeTest, PythonForGCreatesInternalRuntimeAndPersistsConfigurat
     EXPECT_EQ(runtime->getName(), "PyComponentSource.PythonRuntime");
 
     FakeModelPersistenceRuntime persistence;
-    PersistenceRecord fields(persistence);
+    GenesysKernel::PersistenceRecord fields(persistence);
     source.SaveInstanceProbe(&fields, true);
 
     // A persistence load reconstructs a model in a fresh Model/DataManager.
@@ -11733,7 +11738,7 @@ TEST(SimulatorRuntimeTest, PythonForGCreatesInternalRuntimeAndPersistsConfigurat
 }
 
 TEST(SimulatorRuntimeTest, PythonForGPluginInformationDeclaresRuntimeDependency) {
-    std::unique_ptr<PluginInformation> info(PythonForG::GetPluginInformation());
+    std::unique_ptr<GenesysKernel::PluginInformation> info(PythonForG::GetPluginInformation());
 
     ASSERT_NE(info, nullptr);
     EXPECT_EQ(info->getPluginTypename(), Util::TypeOf<PythonForG>());
@@ -12298,8 +12303,8 @@ TEST(SimulatorRuntimeTest, VariableInitialValuePropertyUsesTextEditorHint) {
 
     Variable variable(model, "MatrixVariableEditorHint");
 
-    SimulationControl* initialValueControl = nullptr;
-    for (SimulationControl* control : *model->getControls()->list()) {
+    GenesysKernel::SimulationControl* initialValueControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *model->getControls()->list()) {
         if (control == nullptr) {
             continue;
         }
@@ -12326,8 +12331,8 @@ TEST(SimulatorRuntimeTest, GroProgramSourceCodePropertyUsesCodeEditorHint) {
 
     GroProgram groProgram(model, "GroProgramEditorHint");
 
-    SimulationControl* sourceCodeControl = nullptr;
-    for (SimulationControl* control : *model->getControls()->list()) {
+    GenesysKernel::SimulationControl* sourceCodeControl = nullptr;
+    for (GenesysKernel::SimulationControl* control : *model->getControls()->list()) {
         if (control == nullptr) {
             continue;
         }
@@ -12674,13 +12679,13 @@ TEST(SimulatorRuntimeTest, PropertyIntrospectionReportsDynamicEnabledStateIndepe
         "Test", "Element", "Expression");
     control.setDynamicEnabled([&]() { return enabled; });
 
-    auto descriptor = GenesysPropertyIntrospection::describe(&control);
+    auto descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(&control);
     EXPECT_FALSE(descriptor.readOnly);
     EXPECT_FALSE(descriptor.enabled);
     EXPECT_TRUE(descriptor.hasDynamicEnabledCondition);
 
     enabled = true;
-    descriptor = GenesysPropertyIntrospection::describe(&control);
+    descriptor = GenesysKernel::GenesysPropertyIntrospection::describe(&control);
     EXPECT_FALSE(descriptor.readOnly);
     EXPECT_TRUE(descriptor.enabled);
     EXPECT_TRUE(descriptor.hasDynamicEnabledCondition);
@@ -12697,5 +12702,5 @@ TEST(SimulatorRuntimeTest, DynamicEnabledPredicateExceptionsRemainObservable) {
     });
 
     EXPECT_THROW(control.isEnabled(), std::runtime_error);
-    EXPECT_THROW(GenesysPropertyIntrospection::describe(&control), std::runtime_error);
+    EXPECT_THROW(GenesysKernel::GenesysPropertyIntrospection::describe(&control), std::runtime_error);
 }

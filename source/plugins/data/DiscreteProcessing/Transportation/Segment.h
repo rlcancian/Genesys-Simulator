@@ -49,23 +49,23 @@ public:
 	Segment(Model* model, std::string name = "");
 	virtual ~Segment() override;
 public: // static
-	static ModelDataDefinition* LoadInstance(Model* model, PersistenceRecord *fields);
-	static PluginInformation* GetPluginInformation();
+	static ModelDataDefinition* LoadInstance(Model* model, GenesysKernel::PersistenceRecord *fields);
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 public: // virtual
 	virtual std::string show() override;
 public:
-	List<SegmentStep*>* getSteps() const;
+	GenesysKernel::List<SegmentStep*>* getSteps() const;
 	void insertStep(SegmentStep* step);
 	/*! \brief Sums lengthToNext from fromStationName up to (not including) toStationName; returns -1 when either station is absent or out of order. */
 	double getDistanceBetween(const std::string& fromStationName, const std::string& toStationName) const;
 protected: // must be overriden
-	virtual bool _loadInstance(PersistenceRecord *fields) override;
-	virtual void _saveInstance(PersistenceRecord *fields, bool saveDefaultValues) override;
+	virtual bool _loadInstance(GenesysKernel::PersistenceRecord *fields) override;
+	virtual void _saveInstance(GenesysKernel::PersistenceRecord *fields, bool saveDefaultValues) override;
 protected: // could be overriden by derived classes
 	virtual bool _check(std::string& errorMessage) override;
 private:
-	List<SegmentStep*>* _steps = new List<SegmentStep*>();
+	GenesysKernel::List<SegmentStep*>* _steps = new GenesysKernel::List<SegmentStep*>();
 };
 
 #endif /* SEGMENT_H */

@@ -20,6 +20,9 @@
 #include "Schelling.h"
 
 #include "kernel/simulator/Simulator.h"
+#include "kernel/simulator/TraceManager.h"
+#include "kernel/simulator/OnEventManager.h"
+#include "kernel/util/Util.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Create.h"
 #include "plugins/components/DiscreteProcessing/SourceSink/Dispose.h"
 #include "plugins/components/ModalModel/ModalModel.h"
@@ -50,7 +53,7 @@ struct ReplicationSummary {
 	RuleEnvironment* environment = nullptr;
 	bool series = false;
 	int replication = 0;
-	void onReplicationEnd(SimulationEvent*) {
+	void onReplicationEnd(GenesysKernel::SimulationEvent*) {
 		const rule::Fields& grid = environment->getFields();
 		const auto y = grid.get<std::vector<double>>("y");
 		const auto unsatisfied = grid.get<std::vector<int>>("insatisfeitos");
@@ -87,7 +90,7 @@ int Smart_Schelling::main(int argc, char** argv) {
 	const bool trace = args["trace"] != "0";
 
 	Simulator* genesys = new Simulator();
-	genesys->getTraceManager()->setTraceLevel(trace ? TraceManager::Level::L5_event : TraceManager::Level::L1_errorFatal);
+	genesys->getTraceManager()->setTraceLevel(trace ? GenesysKernel::TraceManager::Level::L5_event : GenesysKernel::TraceManager::Level::L1_errorFatal);
 	setDefaultTraceHandlers(genesys->getTraceManager());
 	genesys->getPluginManager()->autoInsertPlugins();
 	Model* model = genesys->getModelManager()->newModel();
@@ -99,13 +102,13 @@ int Smart_Schelling::main(int argc, char** argv) {
 	auto* create = new Create(model, "Steps");
 	create->setEntityTypeName("Step");
 	create->setFirstCreation(0.0);
-	create->setTimeBetweenCreationsExpression("1", Util::TimeUnit::second);
+	create->setTimeBetweenCreationsExpression("1", GenesysKernel::Util::TimeUnit::second);
 	create->setMaxCreations(rounds);
 	auto* modal = new ModalModel(model, "Agents");
 	modal->setNetwork(network);
 	create->connectTo(modal);
 	modal->connectTo(new Dispose(model, "Done"));
-	model->getSimulation()->setReplicationLength(rounds, Util::TimeUnit::second);
+	model->getSimulation()->setReplicationLength(rounds, GenesysKernel::Util::TimeUnit::second);
 	model->getSimulation()->setNumberOfReplications(replications);
 	model->getSimulation()->setShowReportsAfterReplication(false);
 	model->getSimulation()->setShowReportsAfterSimulation(trace);

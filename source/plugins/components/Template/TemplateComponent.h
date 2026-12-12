@@ -26,17 +26,17 @@ public:
 	std::string show() override;
 
 	/** @brief Returns plugin ID, metadata and the load/create factory functions. */
-	static PluginInformation* GetPluginInformation();
+	static GenesysKernel::PluginInformation* GetPluginInformation();
 	/** @brief Reconstructs a component from its persistence record. */
-	static ModelComponent* LoadInstance(Model* model, PersistenceRecord* fields);
+	static ModelComponent* LoadInstance(Model* model, GenesysKernel::PersistenceRecord* fields);
 	/** @brief Creates a new component instance through the Plugin Manager. */
 	static ModelDataDefinition* NewInstance(Model* model, std::string name = "");
 
 protected:
 	/** @brief Loads common component data and reconnects/creates its associated definition. */
-	bool _loadInstance(PersistenceRecord* fields) override;
+	bool _loadInstance(GenesysKernel::PersistenceRecord* fields) override;
 	/** @brief Saves the common component record and any component-specific fields. */
-	void _saveInstance(PersistenceRecord* fields, bool saveDefaultValues) override;
+	void _saveInstance(GenesysKernel::PersistenceRecord* fields, bool saveDefaultValues) override;
 	/** @brief Implements this component's entity-arrival and forwarding behavior. */
 	void _onDispatchEvent(Entity* entity, unsigned int inputPortNumber) override;
 	/** @brief Ensures the associated definition exists before model checking/simulation. */

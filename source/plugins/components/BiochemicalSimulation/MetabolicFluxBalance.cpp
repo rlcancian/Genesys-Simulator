@@ -14,6 +14,8 @@
 #include "tools/Biochemical/GlpkFluxBalanceSolver.h"
 #endif
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -62,8 +64,8 @@ MetabolicFluxBalance::MetabolicFluxBalance(Model* model, std::string name)
 	_addSimulationControl(propLastMessage);
 }
 
-PluginInformation* MetabolicFluxBalance::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<MetabolicFluxBalance>(), &MetabolicFluxBalance::LoadInstance, &MetabolicFluxBalance::NewInstance);
+GenesysKernel::PluginInformation* MetabolicFluxBalance::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<MetabolicFluxBalance>(), &MetabolicFluxBalance::LoadInstance, &MetabolicFluxBalance::NewInstance);
 	info->setCategory("Biologic/Biochemical");
 	info->setMinimumInputs(1);
 	info->setMaximumInputs(1);

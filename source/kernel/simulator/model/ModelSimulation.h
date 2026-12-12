@@ -23,7 +23,7 @@
 #include "../SimulationReporter_if.h"
 #include "../OnEventManager.h"
 //#include "Counter.h"
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 //#include "Model.h" // for friend functions
 class Model;
@@ -195,7 +195,7 @@ private:
 	ModelInfo* _info;
 	SimulationReporter_if* _simulationReporter;
 	bool _ownsSimulationReporter = true;
-	List<SimulationControl*>* _ownedControls = new List<SimulationControl*>();
+	List<GenesysKernel::SimulationControl*>* _ownedControls = new List<GenesysKernel::SimulationControl*>();
 	// @ToDo: (importante): Change List below to a MAP, associating every CstatOuCounter in the replication to the equivalent in the simulation
 	List<ModelDataDefinition*>* _cstatsAndCountersSimulation = new List<ModelDataDefinition*>();
 	std::map<ModelDataDefinition*, ModelDataDefinition*>* _cstatsAndCountersMapSimulation = new std::map<ModelDataDefinition*, ModelDataDefinition*>();
@@ -205,5 +205,8 @@ private:
 	ModelComponent* _justTriggeredBreakpointsOnComponent = nullptr;
 	Entity* _justTriggeredBreakpointsOnEntity = nullptr;
 };
-//namespace\\}
+} // namespace GenesysKernel
+
+// TEMPORARY NAMESPACE-MIGRATION BRIDGE: remove after all consumers are qualified.
+using GenesysKernel::ModelSimulation;
 #endif /* MODELSIMULATION_H */

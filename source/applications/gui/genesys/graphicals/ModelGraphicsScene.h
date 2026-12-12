@@ -123,11 +123,11 @@ public: // editing graphic model
         ATTRIBUTE, ENTITY, EVENT, EXPRESSION, PLOT, QUEUE_PLACEHOLDER, RESOURCE, STATION, STATISTICS
     };
     /** @brief Creates and inserts one graphical component into the scene. */
-    GraphicalModelComponent* addGraphicalModelComponent(Plugin* plugin, ModelComponent* component, QPointF position, QColor color = Qt::blue, bool notify = false, GraphicalModelComponent* autoConnectSource = nullptr);
+    GraphicalModelComponent* addGraphicalModelComponent(GenesysKernel::Plugin* plugin, GenesysKernel::ModelComponent* component, QPointF position, QColor color = Qt::blue, bool notify = false, GraphicalModelComponent* autoConnectSource = nullptr);
     /** @brief Creates and inserts one graphical connection between two ports. */
     GraphicalConnection* addGraphicalConnection(GraphicalComponentPort* sourcePort, GraphicalComponentPort* destinationPort, unsigned int portSourceConnection, unsigned int portDestinationConnection, bool notify = false);
     /** @brief Creates and inserts one graphical data definition into the scene. */
-    GraphicalModelDataDefinition* addGraphicalModelDataDefinition(Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color = Qt::blue);
+    GraphicalModelDataDefinition* addGraphicalModelDataDefinition(GenesysKernel::Plugin* plugin, ModelDataDefinition* element, QPointF position, QColor color = Qt::blue);
     /** @brief Creates or updates a diagram-level connection between data definitions. */
     GraphicalDiagramConnection* addGraphicalDiagramConnection(QGraphicsItem* dataDefinition, QGraphicsItem* linkedTo, GraphicalDiagramConnection::ConnectionType type);
     /** @brief Starts the interactive drawing workflow for animation-related items. */
@@ -227,7 +227,7 @@ public: // editing graphic model
     /** @brief Returns the list of graphical component items currently in the scene. */
     QList<GraphicalModelComponent*> graphicalModelComponentItems();
     /** @brief Finds one graphical component by kernel identification. */
-    GraphicalModelComponent* findGraphicalModelComponent(Util::identification id);
+    GraphicalModelComponent* findGraphicalModelComponent(GenesysKernel::Util::identification id);
     /** @brief Finds one graphical data definition by kernel pointer. */
     GraphicalModelDataDefinition* findGraphicalModelDataDefinition(ModelDataDefinition* dataDefinition);
     /** @brief Clears scene-owned graphical overlays contributed by one GUI extension. */
@@ -287,13 +287,13 @@ public:
     /** @brief Sets the simulator dependency used by scene logic. */
     void setSimulator(Simulator *simulator);
     /** @brief Sets the property editor dependency used by scene logic. */
-    void setPropertyEditor(PropertyEditorGenesys *propEditor);
+    void setPropertyEditor(GenesysKernel::PropertyEditorGenesys *propEditor);
     /** @brief Sets the property list dependency used by scene logic. */
-    void setPropertyList(std::map<SimulationControl*, DataComponentProperty*>* propList);
+    void setPropertyList(std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* propList);
     /** @brief Sets the property-editor widget map used by scene logic. */
-    void setPropertyEditorUI(std::map<SimulationControl*, DataComponentEditor*>* propEditorUI);
+    void setPropertyEditorUI(std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* propEditorUI);
     /** @brief Sets the enum combo-box map used by scene logic. */
-    void setComboBox(std::map<SimulationControl*, ComboBoxEnum*>* propCombo);
+    void setComboBox(std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* propCombo);
     /** @brief Records which tree item is currently being dragged into the scene. */
     void setObjectBeingDragged(QTreeWidgetItem* objectBeingDragged);
     /** @brief Marks whether the scene is restoring persisted GUI layout. */
@@ -349,7 +349,7 @@ public:
     /** @brief Returns the placeholder animation items tracked by the scene. */
     QList<AnimationPlaceholder *> *getAnimationsPlaceholder();
     /** @brief Returns paused animations indexed by their simulation event. */
-    QMap<Event *, QList<AnimationTransition *> *> *getAnimationPaused();
+    QMap<GenesysKernel::Event *, QList<AnimationTransition *> *> *getAnimationPaused();
     /** @brief Returns true when the scene should suppress animation-driven event handling. */
     bool checkIgnoreEvent();
     /** @brief Clears all animation categories tracked by the scene. */
@@ -483,15 +483,15 @@ public:
 
 public:
     /** @brief Starts a transition animation between two model components. */
-    void animateTransition(ModelComponent *source, ModelComponent *destination, bool viewSimulation, Event *event);
+    void animateTransition(GenesysKernel::ModelComponent *source, GenesysKernel::ModelComponent *destination, bool viewSimulation, GenesysKernel::Event *event);
     /** @brief Runs one transition animation instance until completion. */
-    void runAnimateTransition(AnimationTransition *animationTransition, Event *event, bool restart = false);
+    void runAnimateTransition(AnimationTransition *animationTransition, GenesysKernel::Event *event, bool restart = false);
     /** @brief Handles animation state changes for transition-driven event loops. */
-    void handleAnimationStateChanged(QAbstractAnimation::State newState, QEventLoop* loop, Event* event, AnimationTransition* animationTransition);
+    void handleAnimationStateChanged(QAbstractAnimation::State newState, QEventLoop* loop, GenesysKernel::Event* event, AnimationTransition* animationTransition);
     /** @brief Creates the queue-insert animation overlay for one component. */
-    void animateEntityArrival(ModelComponent *component, bool visible);
+    void animateEntityArrival(GenesysKernel::ModelComponent *component, bool visible);
     /** @brief Creates the queue-remove animation overlay for one component. */
-    void animateEntityDeparture(ModelComponent *component);
+    void animateEntityDeparture(GenesysKernel::ModelComponent *component);
     /** @brief Updates the counter animation overlay. */
     void animateCounter();
     /** @brief Updates the variable animation overlay. */
@@ -527,10 +527,10 @@ private:
 private:
     GRID _grid;
     Simulator* _simulator = nullptr;
-    PropertyEditorGenesys* _propertyEditor = nullptr;
-    std::map<SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
-    std::map<SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
-    std::map<SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
+    GenesysKernel::PropertyEditorGenesys* _propertyEditor = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* _propertyList = nullptr;
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* _propertyEditorUI = nullptr;
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* _propertyBox = nullptr;
     QTreeWidgetItem* _objectBeingDragged = nullptr;
     // Initialize the parent widget pointer to a known null state.
     QWidget* _parentWidget = nullptr;
@@ -542,7 +542,7 @@ private:
     QMetaObject::Connection _undoProjectionRefreshConnection;
     QMap<QGraphicsItemGroup *, QList<GraphicalModelComponent *> > _listComponentsGroup;
     QMap<QGraphicsItem *, QPointF> _oldPositionsItems;
-    QList<Counter *> *_counters = new QList<Counter *>();
+    QList<Plugins::Counter *> *_counters = new QList<Plugins::Counter *>();
     QList<ModelDataDefinition *> *_variables = new QList<ModelDataDefinition *>();
 private:
     DrawingMode _drawingMode = NONE;
@@ -574,7 +574,7 @@ private:
     // Initialize the current timer drawing pointer to avoid indeterminate access.
     AnimationTimer *_currentTimer = nullptr;
     AnimationPlaceholder *_currentPlaceholderAnimation = nullptr;
-    QMap<Event *, QList<AnimationTransition *> *> *_animationPaused = new QMap<Event *, QList<AnimationTransition *> *>();
+    QMap<GenesysKernel::Event *, QList<AnimationTransition *> *> *_animationPaused = new QMap<GenesysKernel::Event *, QList<AnimationTransition *> *>();
 
 private:
     QList<QString> *_imagesAnimation = new QList<QString>;

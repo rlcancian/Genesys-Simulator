@@ -12,9 +12,9 @@
 #include "../util/Util.h"
 #include "../util/List.h"
 
-//namespace GenesysKernel {
+namespace GenesysKernel { class ModelDataDefinition; }
 
-class ModelDataDefinition;
+namespace GenesysKernel {
 
 class SourceCodeString {
 public:
@@ -1406,4 +1406,4 @@ private:
     ListElementDataDefinitionGetter _listElementDataDefinitionGetter;
 };
 
-//namespace\\}
+} // namespace GenesysKernel

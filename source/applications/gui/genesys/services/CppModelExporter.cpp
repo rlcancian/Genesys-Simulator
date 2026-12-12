@@ -19,6 +19,9 @@
 #include <map>
 #include <utility>
 
+using namespace GenesysKernel;
+
+
 
 // Store simulator and output editor used by C++ export rendering.
 CppModelExporter::CppModelExporter(Simulator* simulator, QPlainTextEdit* cppCodeEditor)
@@ -90,7 +93,7 @@ void CppModelExporter::actualizeModelCppCode() const {
         tabs++;
         text += addCppCodeLine("// Create simulator, a property editor, a model and get acess to plugins", tabs);
         text += addCppCodeLine("Simulator* genesys = new Simulator();", tabs);
-        text += addCppCodeLine("PropertyEditorGenesys* propertyEditor = new PropertyEditorGenesys();", tabs);
+        text += addCppCodeLine("GenesysKernel::PropertyEditorGenesys* propertyEditor = new GenesysKernel::PropertyEditorGenesys();", tabs);
         text += addCppCodeLine("Model* model = genesys->getModels()->newModel();", tabs);
         text += addCppCodeLine("PluginManager* plugins = genesys->getPlugins();", tabs);
         text += addCppCodeLine("model->getTracer()->setTraceLevel(TraceManager::TraceLevel::L9_mostDetailed);", tabs);
@@ -106,7 +109,7 @@ void CppModelExporter::actualizeModelCppCode() const {
                     text += addCppCodeLine(ddClassname + "* " + name + " = plugins->newInstance<" + ddClassname + ">(model, \"" + name + "\");", tabs);
                 }
                 for (auto prop : *modeldata->getSimulationControls()->list()) {
-                    text += addCppCodeLine("SimulationControl* property = propertyEditor->findProperty(" + std::to_string(modeldata->getId()) + ", " + prop->getName() + ");", tabs);
+                    text += addCppCodeLine("GenesysKernel::SimulationControl* property = propertyEditor->findProperty(" + std::to_string(modeldata->getId()) + ", " + prop->getName() + ");", tabs);
                     text += addCppCodeLine("propertyEditor->changeProperty(property, " + prop->getValue() + ", false);", tabs);
                 }
                 text += addCppCodeLine("", tabs);

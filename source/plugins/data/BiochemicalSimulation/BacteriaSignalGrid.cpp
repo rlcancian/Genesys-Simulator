@@ -13,6 +13,8 @@
 #include <sstream>
 #include <stdexcept>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -120,8 +122,8 @@ std::string BacteriaSignalGrid::show() {
 	       ",decayRate=" + Util::StrTruncIfInt(std::to_string(_decayRate));
 }
 
-PluginInformation* BacteriaSignalGrid::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<BacteriaSignalGrid>(),
+GenesysKernel::PluginInformation* BacteriaSignalGrid::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<BacteriaSignalGrid>(),
 	                                                &BacteriaSignalGrid::LoadInstance,
 	                                                &BacteriaSignalGrid::NewInstance);
 	info->setCategory("Biologic/OrganicSystem");

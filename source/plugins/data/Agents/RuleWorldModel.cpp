@@ -7,6 +7,8 @@
 #include <functional>
 #include <vector>
 
+using namespace GenesysKernel;
+
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
 	return &RuleWorldModel::GetPluginInformation;
@@ -23,8 +25,8 @@ RuleWorldModel::RuleWorldModel(Model* model, std::string name)
 	_addSimulationControl(initialValues);
 }
 
-PluginInformation* RuleWorldModel::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<RuleWorldModel>(), &RuleWorldModel::LoadInstance, &RuleWorldModel::NewInstance);
+GenesysKernel::PluginInformation* RuleWorldModel::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<RuleWorldModel>(), &RuleWorldModel::LoadInstance, &RuleWorldModel::NewInstance);
 	info->setCategory("Agents");
 	info->setDescriptionHelp("World model of a rule-based agent, with named fields that keep numbers, texts or objects.");
 	return info;

@@ -6,6 +6,8 @@
 
 #include "kernel/simulator/PluginInformation.h"
 #include "kernel/simulator/essentialPlugins/StatisticsCollector.h"
+
+using namespace Plugins;
 #include "kernel/simulator/model/Model.h"
 #include "plugins/data/AI/AISupport.h"
 
@@ -16,6 +18,8 @@
 #include <map>
 #include <optional>
 #include <stdexcept>
+
+using namespace GenesysKernel;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -213,14 +217,14 @@ LLMBehavior::LLMBehavior(Model* model, std::string name)
 		std::bind(&LLMBehavior::getPromptTemplate, this), std::bind(&LLMBehavior::setPromptTemplate, this, std::placeholders::_1),
 		Util::TypeOf<LLMBehavior>(), getName(), "PromptTemplate", "Instructions written at the end of the prompt, after what the agent is, remembers and perceives.");
 	promptTemplate->setPreferredEditorHint(SimulationControlEditorHint::MultiLineText);
-	for (SimulationControl* control : std::vector<SimulationControl*>{support, promptTemplate}) {
+	for (GenesysKernel::SimulationControl* control : std::vector<GenesysKernel::SimulationControl*>{support, promptTemplate}) {
 		_parentModel->getControls()->insert(control);
 		_addSimulationControl(control);
 	}
 }
 
-PluginInformation* LLMBehavior::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<LLMBehavior>(), &LLMBehavior::LoadInstance, &LLMBehavior::NewInstance);
+GenesysKernel::PluginInformation* LLMBehavior::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<LLMBehavior>(), &LLMBehavior::LoadInstance, &LLMBehavior::NewInstance);
 	info->setCategory("Agents");
 	info->insertDynamicLibFileDependence("aisupport.so");
 	info->setDescriptionHelp("Behavior of LLM agents: builds the prompt with the persona, the memory and the perception of each agent and consults an AISupport.");

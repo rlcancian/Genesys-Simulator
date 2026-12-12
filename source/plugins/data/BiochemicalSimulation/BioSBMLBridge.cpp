@@ -20,6 +20,8 @@
 #include "plugins/data/BiochemicalSimulation/BioReaction.h"
 #include "plugins/data/BiochemicalSimulation/BioSpecies.h"
 
+using namespace GenesysKernel;
+
 namespace {
 
 std::string trim(const std::string& text) {

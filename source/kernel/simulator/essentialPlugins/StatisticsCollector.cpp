@@ -12,11 +12,13 @@
  */
 
 #include "StatisticsCollector.h"
+
+using namespace Plugins;
 #include "../../TraitsKernel.h"
 
-//using namespace GenesysKernel;
+using namespace GenesysKernel;
 
-typedef TraitsKernel<Model>::StatisticsCollector_StatisticsImplementation StatisticsClass;
+typedef GenesysKernel::TraitsKernel<GenesysKernel::Model>::StatisticsCollector_StatisticsImplementation StatisticsClass;
 
 #ifdef PLUGINCONNECT_DYNAMIC
 extern "C" StaticGetPluginInformation GetPluginInformation() {
@@ -49,7 +51,7 @@ StatisticsCollector::StatisticsCollector(Model* model, std::string name, ModelDa
 }
 
 StatisticsCollector::~StatisticsCollector() {
-	for (SimulationResponse* response : _ownedResponses) {
+	for (GenesysKernel::SimulationResponse* response : _ownedResponses) {
 		if (response == nullptr) {
 			continue;
 		}
@@ -64,7 +66,7 @@ StatisticsCollector::~StatisticsCollector() {
 	delete collector;
 }
 
-void StatisticsCollector::_addOwnedResponse(SimulationResponse* response) {
+void StatisticsCollector::_addOwnedResponse(GenesysKernel::SimulationResponse* response) {
 	if (response == nullptr) {
 		return;
 	}
@@ -73,7 +75,7 @@ void StatisticsCollector::_addOwnedResponse(SimulationResponse* response) {
 }
 
 void StatisticsCollector::_initStaticsAndCollector() {
-	Collector_if* collector = new TraitsKernel<Model>::StatisticsCollector_CollectorImplementation();
+	Collector_if* collector = new GenesysKernel::TraitsKernel<GenesysKernel::Model>::StatisticsCollector_CollectorImplementation();
 	_statistics = new StatisticsClass(collector);
 }
 
@@ -103,8 +105,8 @@ ModelDataDefinition* StatisticsCollector::NewInstance(Model* model, std::string 
 	return new StatisticsCollector(model, name);
 }
 
-PluginInformation* StatisticsCollector::GetPluginInformation() {
-	PluginInformation* info = new PluginInformation(Util::TypeOf<StatisticsCollector>(), &StatisticsCollector::LoadInstance, &StatisticsCollector::NewInstance);
+GenesysKernel::PluginInformation* StatisticsCollector::GetPluginInformation() {
+	GenesysKernel::PluginInformation* info = new GenesysKernel::PluginInformation(Util::TypeOf<StatisticsCollector>(), &StatisticsCollector::LoadInstance, &StatisticsCollector::NewInstance);
 	info->setGenerateReport(true);
 	info->setDescriptionHelp("The StatisticsCollector is the ModelDataDefinition responsible for collecting data from the model (using the Collector) and simultaneouly keeping statistics updated (using the Statistics)");
 	info->setCategory("Essential");

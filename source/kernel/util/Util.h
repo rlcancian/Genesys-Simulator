@@ -24,6 +24,9 @@
 
 #include <map>
 #include <typeinfo>
+#include <cxxabi.h>
+#include <cstdlib>
+#include <memory>
 #include <string>
 #include <list>
 #include <cctype>
@@ -43,7 +46,7 @@
 
 #include <iostream>
 #include <string>
-//namespace GenesysKernel {
+namespace GenesysKernel {
 
 class Util {
 public:
@@ -115,7 +118,6 @@ private:
 	static unsigned int _S_indentation;
 	static Util::identification _S_lastId;
 	static std::map<std::string, Util::identification> _S_lastIdOfType;
-	static std::map<std::string, std::string> _S_TypeOf;
 
 public: // indentation and string
 	/*!
@@ -320,25 +322,34 @@ public: // files
 public: // template implementations
 
 	/*!
-	 * \brief Returns the compiler type name used for \c T.
-	 * \tparam T Type to inspect.
-	 * \return Compiler-provided type name, normalized when possible.
+	 * \brief Returns the RTTI identity of T, for in-process type comparisons.
+	 * \details This identity is not a persistent or cross-ABI identifier.
+	 */
+	template <typename T>
+	static const std::type_info& TypeId() noexcept {
+		return typeid(T);
+	}
+
+	/*!
+	 * \brief Returns the demangled C++ type name of T.
+	 * \details Removes only a leading Plugins:: prefix for historical plugin
+	 * names; other namespaces are preserved. Not a stable cross-ABI identifier.
 	 */
 	template <typename T>
 	static std::string TypeOf() {
-		std::string name = typeid(T).name();
-		std::map<std::string, std::string>::iterator it = _S_TypeOf.find(name);
-		if (it != _S_TypeOf.end()) {
-			return (*it).second;
-		}
-		else {
-			std::string newname(name);
-			while (std::isdigit(newname[0])) {
-				newname.erase(0, 1);
+		static const std::string name = [] {
+			int status = 0;
+			std::unique_ptr<char, decltype(&std::free)> demangled(
+				abi::__cxa_demangle(TypeId<T>().name(), nullptr, nullptr, &status),
+				&std::free);
+			std::string result = status == 0 && demangled
+				? demangled.get() : TypeId<T>().name();
+			if (result.starts_with("Plugins::")) {
+				result.erase(0, sizeof("Plugins::") - 1);
 			}
-			_S_TypeOf.insert(std::pair<std::string, std::string>(name, newname));
-			return newname;
-		}
+			return result;
+		}();
+		return name;
 	}
 
 	/*!
@@ -366,5 +377,6 @@ private:
 	virtual ~Util() = default;
 };
 
-//namespace\\}
+} // namespace GenesysKernel
+
 #endif /* UTIL_H */

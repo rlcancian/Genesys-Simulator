@@ -8,6 +8,9 @@
 
 #include <memory>
 
+using namespace GenesysKernel;
+
+
 namespace {
 
 bool hasCompletedMetadata(PluginManager* pluginManager) {
@@ -19,7 +22,7 @@ bool hasCompletedMetadata(PluginManager* pluginManager) {
         if (plugin == nullptr || plugin->getPluginInfo() == nullptr) {
             continue;
         }
-        PluginInformation* information = plugin->getPluginInfo();
+        GenesysKernel::PluginInformation* information = plugin->getPluginInfo();
         if (!information->getFields()->empty() || !information->getLanguageTemplate().empty()) {
             return true;
         }

@@ -5,7 +5,8 @@
 
 class QWidget;
 class QPlainTextEdit;
-class Simulator;
+namespace GenesysKernel { class Simulator; }
+using GenesysKernel::Simulator;
 
 // Document the service boundary for textual model representation synchronization.
 /**

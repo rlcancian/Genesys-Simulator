@@ -58,6 +58,8 @@
 #include <QUndoStack>
 #include <QVBoxLayout>
 
+using namespace GenesysKernel;
+
 #include "../../../../kernel/simulator/model/Model.h"
 #include "../../../../kernel/simulator/model/ModelComponent.h"
 #include "../../../../kernel/simulator/model/ModelDataManager.h"
@@ -68,7 +70,7 @@
 namespace {
 // Code editors own their editing workflow; the expression builder is optional.
 bool requiresDedicatedEditor(const GenesysPropertyDescriptor& desc) {
-    return desc.technicalTypeName == Util::TypeOf<SourceCodeString>()
+    return desc.technicalTypeName == Util::TypeOf<GenesysKernel::SourceCodeString>()
         || desc.editorHint == SimulationControlEditorHint::CodeEditor;
 }
 
@@ -611,9 +613,9 @@ void ObjectPropertyBrowser::setActiveObject(
     const QSet<QString>& graphicallyRepresentedModelObjects,
     const QSet<QString>& editableModelObjects,
     PropertyEditorGenesys* peg,
-    std::map<SimulationControl*, DataComponentProperty*>* pl,
-    std::map<SimulationControl*, DataComponentEditor*>* peUI,
-    std::map<SimulationControl*, ComboBoxEnum*>* pb
+    std::map<GenesysKernel::SimulationControl*, DataComponentProperty*>* pl,
+    std::map<GenesysKernel::SimulationControl*, DataComponentEditor*>* peUI,
+    std::map<GenesysKernel::SimulationControl*, ComboBoxEnum*>* pb
     ) {
     // Adds scoped tracing for critical Property Editor crash-diagnosis paths.
     const GuiScopeTrace scopeTrace("ObjectPropertyBrowser::setActiveObject", this);
@@ -885,7 +887,7 @@ int ObjectPropertyBrowser::_enumIndexFor(const GenesysPropertyDescriptor& desc) 
 }
 
 QVariant ObjectPropertyBrowser::_toVariant(const GenesysPropertyDescriptor& desc) const {
-    if (desc.technicalTypeName == Util::TypeOf<SourceCodeString>()) {
+    if (desc.technicalTypeName == Util::TypeOf<GenesysKernel::SourceCodeString>()) {
         return QVariant(sourceCodePreviewText(desc.currentValue));
     }
 
@@ -939,7 +941,7 @@ std::string ObjectPropertyBrowser::_fromVariant(const GenesysPropertyDescriptor&
 }
 
 bool ObjectPropertyBrowser::_hasSpecializedEditor(const GenesysPropertyDescriptor& desc) const {
-    return desc.technicalTypeName == Util::TypeOf<SourceCodeString>()
+    return desc.technicalTypeName == Util::TypeOf<GenesysKernel::SourceCodeString>()
         || desc.editorHint == SimulationControlEditorHint::CodeEditor
         || desc.editorHint == SimulationControlEditorHint::ParserExpression
         || (desc.kind == GenesysPropertyKind::String && !desc.readOnly);
@@ -950,7 +952,7 @@ QString ObjectPropertyBrowser::_specializedEditorActionText(const GenesysPropert
         return "Edit list...";
     }
 
-    if (desc.technicalTypeName == Util::TypeOf<SourceCodeString>()) {
+    if (desc.technicalTypeName == Util::TypeOf<GenesysKernel::SourceCodeString>()) {
         return "Edit source code...";
     }
     if (desc.editorHint == SimulationControlEditorHint::CodeEditor) {
@@ -1061,9 +1063,9 @@ QtProperty* ObjectPropertyBrowser::_createLeafProperty(const GenesysPropertyDesc
 }
 
 QtProperty* ObjectPropertyBrowser::_createObjectListProperty(
-    SimulationControl* control,
+    GenesysKernel::SimulationControl* control,
     const GenesysPropertyDescriptor& desc,
-    std::set<const SimulationControl*>& recursionPath,
+    std::set<const GenesysKernel::SimulationControl*>& recursionPath,
     int depth
     ) {
     if (control == nullptr) {
@@ -1192,7 +1194,7 @@ QtProperty* ObjectPropertyBrowser::_createObjectListProperty(
             continue;
         }
 
-        List<SimulationControl*>* elementProperties = control->getEditableChildSimulationControls(index);
+        List<GenesysKernel::SimulationControl*>* elementProperties = control->getEditableChildSimulationControls(index);
         if (elementProperties == nullptr) {
             QtVariantProperty* emptyNode = _variantManager->addProperty(QVariant::String, "Info");
             emptyNode->setEnabled(false);
@@ -1201,12 +1203,12 @@ QtProperty* ObjectPropertyBrowser::_createObjectListProperty(
             continue;
         }
 
-        std::vector<SimulationControl*> children;
-        for (SimulationControl* child : *elementProperties->list()) {
+        std::vector<GenesysKernel::SimulationControl*> children;
+        for (GenesysKernel::SimulationControl* child : *elementProperties->list()) {
             children.push_back(child);
         }
 
-        for (SimulationControl* child : children) {
+        for (GenesysKernel::SimulationControl* child : children) {
             _appendDescriptorRecursively(elementGroup, child, recursionPath, depth + 1);
         }
     }
@@ -1333,7 +1335,7 @@ bool ObjectPropertyBrowser::_hasGraphicalRepresentation(const GenesysPropertyDes
 
 bool ObjectPropertyBrowser::_isModelObjectActionProperty(
     const GenesysPropertyDescriptor& desc,
-    SimulationControl* control
+    GenesysKernel::SimulationControl* control
     ) const {
     (void)control;
     return desc.isModelDataDefinitionReference && !desc.isInlineObject && _modelObject != nullptr;
@@ -1701,8 +1703,8 @@ void ObjectPropertyBrowser::_appendBrushProperties(QtProperty* group, const QBru
 
 void ObjectPropertyBrowser::_appendDescriptorRecursively(
     QtProperty* parent,
-    SimulationControl* control,
-    std::set<const SimulationControl*>& recursionPath,
+    GenesysKernel::SimulationControl* control,
+    std::set<const GenesysKernel::SimulationControl*>& recursionPath,
     int depth
     ) {
     if (parent == nullptr || control == nullptr) {
@@ -1725,11 +1727,11 @@ void ObjectPropertyBrowser::_appendDescriptorRecursively(
             parent->addSubProperty(reference);
         }
         if (_isModelObjectActionProperty(desc, control) && control->supportsReferenceChildEditing()) {
-            List<SimulationControl*>* children = control->getEditableChildSimulationControls();
+            List<GenesysKernel::SimulationControl*>* children = control->getEditableChildSimulationControls();
             if (children != nullptr && !children->empty()) {
                 QtProperty* details = _groupManager->addProperty(QString::fromStdString(desc.displayName + " Details"));
                 parent->addSubProperty(details);
-                for (SimulationControl* child : *children->list()) {
+                for (GenesysKernel::SimulationControl* child : *children->list()) {
                     _appendDescriptorRecursively(details, child, recursionPath, depth + 1);
                 }
             }
@@ -1785,7 +1787,7 @@ void ObjectPropertyBrowser::_appendDescriptorRecursively(
         group->addSubProperty(refProperty);
     }
 
-    List<SimulationControl*>* childrenList = control->getEditableChildSimulationControls();
+    List<GenesysKernel::SimulationControl*>* childrenList = control->getEditableChildSimulationControls();
     if (childrenList == nullptr) {
         QtVariantProperty* emptyNode = _variantManager->addProperty(QVariant::String, "Info");
         emptyNode->setEnabled(false);
@@ -1798,13 +1800,13 @@ void ObjectPropertyBrowser::_appendDescriptorRecursively(
         return;
     }
 
-    std::vector<SimulationControl*> children;
-    for (SimulationControl* child : *childrenList->list()) {
+    std::vector<GenesysKernel::SimulationControl*> children;
+    for (GenesysKernel::SimulationControl* child : *childrenList->list()) {
         children.push_back(child);
     }
 
     recursionPath.insert(control);
-    for (SimulationControl* child : children) {
+    for (GenesysKernel::SimulationControl* child : children) {
         _appendDescriptorRecursively(group, child, recursionPath, depth + 1);
     }
     recursionPath.erase(control);
@@ -1834,7 +1836,7 @@ void ObjectPropertyBrowser::_populateKernelProperties(ModelDataDefinition* mdd) 
             group = found->second;
         }
 
-        std::set<const SimulationControl*> recursionPath;
+        std::set<const GenesysKernel::SimulationControl*> recursionPath;
         _appendDescriptorRecursively(group, desc.control, recursionPath);
     }
 }
@@ -2398,7 +2400,7 @@ bool ObjectPropertyBrowser::_openSpecializedEditor(QtProperty* property) {
         return false;
     }
 
-    SimulationControl* control = binding.control;
+    GenesysKernel::SimulationControl* control = binding.control;
     if (control == nullptr) {
         return false;
     }
@@ -2407,7 +2409,7 @@ bool ObjectPropertyBrowser::_openSpecializedEditor(QtProperty* property) {
         return false;
     }
 
-    if (binding.descriptor.technicalTypeName == Util::TypeOf<SourceCodeString>()
+    if (binding.descriptor.technicalTypeName == Util::TypeOf<GenesysKernel::SourceCodeString>()
         || binding.descriptor.editorHint == SimulationControlEditorHint::CodeEditor) {
         return _openTextDialogEditor(binding, false);
     }
@@ -2576,7 +2578,7 @@ bool ObjectPropertyBrowser::_openSpecializedEditorForCurrentItem() {
     if (!_isKernelEditingEnabled(binding.descriptor)) {
         return false;
     }
-    if (binding.descriptor.technicalTypeName == Util::TypeOf<SourceCodeString>()
+    if (binding.descriptor.technicalTypeName == Util::TypeOf<GenesysKernel::SourceCodeString>()
         || binding.descriptor.editorHint == SimulationControlEditorHint::CodeEditor) {
         return _openTextDialogEditor(binding, true);
     }
@@ -3056,7 +3058,7 @@ bool ObjectPropertyBrowser::_moveListItem(QtProperty* property, int destination)
     QPointer<GraphicalModelComponent> graphical = dynamic_cast<GraphicalModelComponent*>(_graphicalObject.data());
     ModelGraphicsScene* rawScene = _graphicalItem == nullptr ? _modelScene.data() : dynamic_cast<ModelGraphicsScene*>(_graphicalItem->scene());
     QPointer<ModelGraphicsScene> scene(rawScene);
-    SimulationControl* control = binding.control;
+    GenesysKernel::SimulationControl* control = binding.control;
     ModelDataDefinition* owner = binding.owner;
     auto apply = [browser, graphicalObject, graphical, scene, control, owner](int source, int target) {
         control->moveListElement(source, target);
@@ -3100,7 +3102,7 @@ bool ObjectPropertyBrowser::_removeListItem(QtProperty* property) {
         return false;
     }
 
-    SimulationControl* control = binding.control;
+    GenesysKernel::SimulationControl* control = binding.control;
     ModelDataDefinition* owner = binding.owner;
     ModelGraphicsScene* scene = _graphicalItem != nullptr && _graphicalItem->scene() != nullptr
         ? dynamic_cast<ModelGraphicsScene*>(_graphicalItem->scene()) : _modelScene.data();
